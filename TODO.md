@@ -21,14 +21,25 @@ are queued, step by step, in [`docs/decisions.md`](docs/decisions.md).
 | 3 | Nouns and adjectives | plural patterns only | nothing | a harvest that is not built yet |
 | 4 | Numerals | 23 meanings in all 36 lects | nothing | step 3, for the ordinals |
 | 5 | Proper nouns | nothing | nothing | a rule for where a name's form comes from |
-| 6 | Lexicon, the Bible first | 8,069 Bible words, with candidate forms in every lect | nothing | steps 0 to 5 |
+| 6 | Lexicon: the Bible first, then modern words | 8,069 Bible words, with candidate forms in every lect; no modern list yet | nothing | steps 0 to 5 |
 
-After the lexicon: derivation, syntax, then a dictionary, texts and the
-primer.
+After the lexicon: derivation, syntax and a dictionary. With those the
+language is built.
+
+Everything else is **icing**. It uses the language or shows it off, nothing in
+the build waits on it, and it can be done any time after the parts it uses,
+or not at all. That makes it optional, not unimportant. It is marked *Icing*
+where it turns up in a step and listed together under [Icing](#icing).
+The Bible is part of the build in one role only: its Latin text is the word
+list that says which meanings get words (step 6). Translating the Bible is
+icing, like Le Petit Prince. The last piece of icing is publishing the paper
+on Zenodo.
 
 ```
 0 spelling ──┐
-1 verbs ─────┼─> 2 small words ──> 3 nouns, adjectives ──> 4 numerals ──> 5 proper nouns ──> 6 lexicon ──> derivation, syntax, texts
+1 verbs ─────┼─> 2 small words ──> 3 nouns, adjectives ──> 4 numerals ──> 5 proper nouns ──> 6 lexicon: Bible, then modern ──> derivation, syntax, dictionary
+
+icing, any time after the parts it uses: translations, sample texts, primer ──> paper on Zenodo
 ```
 
 Steps 0 and 1 run side by side. Sourcing for step 6 was done ahead of its
@@ -211,8 +222,9 @@ question is settled at step 2.
       *Numerals*).
 - [ ] The rest of the tens, and how each daughter builds the numbers above
       ten (a fused word, or ten-and-one).
-- [ ] The Bible's own numerals: 69 of its 8,069 words are numerals, many of
-      them ordinals and distributives (*quinquagenus*, fifty each).
+- [ ] *Icing.* The Bible's own numerals: 69 of its 8,069 words are numerals,
+      many of them ordinals and distributives (*quinquagenus*, fifty each).
+      Translating the Bible needs them; building the numbers does not.
 
 **Gate G4** (decision 4.1). One to ten, the tens, hundred, thousand; the rule
 for building the numbers between; whether ordinals are words of their own or
@@ -226,19 +238,24 @@ name forms that are no dictionary word (*Israel*, *David*, *Ierusalem*,
 hundred more are in the dictionary as words (*Aegyptus*, *Iudaeus*,
 *Galilaeus*). The dictionary fetches so far left names out on purpose.
 
-- [ ] **Names table.** Bring the Vulgate's name forms to one entry each, with
-      counts (*Moyses, Moysen, Moysi* are one name).
-- [ ] **Harvest.** Each name as the five modern Bibles and the lects' own
-      Bible texts write it (`scripts/align_bible.py` already pairs a Latin
-      word it cannot trace with the word that looks like it), and
-      Wiktionary's proper-noun entries as a second source.
+The build needs the rule (Gate G5), tried on a sample of names. A form for
+every one of the 4,000 Vulgate names is needed only to translate the Bible,
+so it is icing.
+
+- [ ] *Icing past a sample.* **Names table.** Bring the Vulgate's name
+      forms to one entry each, with counts (*Moyses, Moysen, Moysi* are one
+      name).
+- [ ] *Icing past a sample.* **Harvest.** Each name as the five modern
+      Bibles and the lects' own Bible texts write it (`scripts/align_bible.py`
+      already pairs a Latin word it cannot trace with the word that looks like
+      it), and Wiktionary's proper-noun entries as a second source.
 - [ ] **Pages and shortlist**, like any class.
 
 **Gate G5** (decisions 5.1 and 5.2). Where a name's form comes from: the
 daughters, like any other word, or one fixed source adapted by rule. Whether
 a name inflects. What happens to a sound the inventory lacks.
 
-## Step 6. Lexicon, the Bible first
+## Step 6. Lexicon: the Bible first, then modern words
 
 Sourcing, done:
 
@@ -289,10 +306,40 @@ a review estimate puts roughly a tenth of words in a homophone pair at 1,000
 meanings under the present policy, and far more when most cells come from a
 few lects.
 
-After the Bible, a second word list for the anchors if one is wanted: the
-Intercontinental Dictionary Series and NorthEuraLex (both on lexibank, CC-BY)
-give about 1,300 and 1,000 meanings for French, Spanish, Portuguese, Italian,
-Romanian and Catalan.
+### Then modern words
+
+The Bible's word list is an ancient one: it has no word for a car, a hospital
+or a computer. The lexicon is not finished with the Bible. Everyday modern
+words come next, picked by the same rule, as a second set of rows.
+
+Fewer lects stand behind each modern word: no Dalmatian text names a
+microprocessor, and the thin lects' dictionaries are old. In the English
+Wiktionary's translation tables already on disk, 2,949 senses have forms in
+five or more daughters. Only 307 of those have no Latin word, and 12 such
+senses reach ten daughters. Most modern forms will come from the large lects'
+own dictionaries (all word classes, on disk for French, Spanish, Portuguese,
+Italian, Romanian and Catalan).
+
+- [ ] **The word list** (decision 6.6). Rows are keyed by sense, not by a
+      Latin word, since most modern words have none. Candidates: GATITOS's
+      4,000 common English words (CC BY 4.0, already read for four lects);
+      the Intercontinental Dictionary Series and NorthEuraLex (about 1,300 and
+      1,000 concepts, on lexibank, CC BY); ranked by how often the anchors use
+      them today (a subtitle or Wikipedia word count; neither is on disk yet).
+      A meaning the Bible already has keeps its Bible row.
+- [ ] **Forms.** The English Wiktionary's translation tables, one sense per
+      table (`data/sources/wikt_translations/en.tsv`), the anchors' own
+      Wiktionaries, GATITOS, Apertium and the lects' own Wiktionaries, through
+      the same routes and sense checks as the Bible pool.
+- [ ] **Loans and learned coinages** (decision 6.7), settled before any modern
+      row competes. A loan is often the shortest form: Romansh lists the
+      English *computer* (three syllables) beside *calculader*, and Norman
+      lists *e-mail*.
+- [ ] **Rows and pins.** Modern rows get their own project-owned ids and go
+      to the optimizer after the Bible slices, with the Bible's roots pinned
+      so that modern words cannot move them.
+- [ ] **Slice by slice**, commonest first, with the homophone count reported
+      as for the Bible.
 
 ## After the lexicon
 
@@ -305,9 +352,42 @@ Romanian and Catalan.
   placement, coordination, comparison, possession. Sentence realisation takes
   role-labelled input instead of going by word position. Needs the verb table:
   every demo sentence has a verb or the copula.
-- **Dictionary, texts, primer.** A tracked dictionary export under
-  `docs/lexicon/`; sample texts with a report of what cannot yet be produced;
-  a refreshed `books/beginners-guide/`.
+- **Dictionary.** A tracked dictionary export under `docs/lexicon/`.
+
+## Icing
+
+None of this is needed to build the language. Each piece can start once the
+classes it uses are picked.
+
+- **Translations** under `books/`: the Bible, Le Petit Prince, Alice, Don
+  Quixote, the Inferno, Os Lusíadas, Miorița and the kids' book. All are
+  stubs today, chapter headings with no text.
+- **Idioms and text-talk** (`books/idioms/`, `books/text-talk/`): stubs too.
+- **Sample texts**, with a report of what cannot yet be produced.
+- **The primer**: a refreshed `books/beginners-guide/`.
+- **The Bible's own numerals** (step 4) and **a form for every Vulgate name**
+  (step 5).
+- **The paper on Zenodo**, last of all (next section).
+
+## Last: the paper on Zenodo
+
+The paper ([`docs/paper/vulgultra-paper.tex`](docs/paper/vulgultra-paper.tex))
+goes out after everything above, so that its figures describe the finished
+language. The Zenodo draft is record 25422260, and its DOI,
+10.5281/zenodo.25422260, was reserved on 19 December 2026. The DOI resolves
+only once the record is published. A published record cannot be withdrawn
+and its files cannot be changed: a later fix is a new version.
+
+- [x] ORCID iD under the author name (0009-0002-7728-0891).
+- [ ] No `\todo` left (22 on 19 December 2026), and no "Draft" in the date
+      line.
+- [ ] Regenerate the reports under `docs/eval/` and recheck every number the
+      paper copies from them.
+- [ ] `./build.sh`, then `./zenodo_upload.py --check` and
+      `./zenodo_upload.py`. The token has the `deposit:write` scope only and
+      sits in the keychain item `zenodo-token`; the script never publishes.
+- [ ] On zenodo.org, check the draft's metadata (creator with ORCID, licence,
+      this repository as a related work), then publish there.
 
 ## Elsewhere
 

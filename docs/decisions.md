@@ -80,7 +80,7 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   you may want names picked by how many lects agree rather than by length.*
 - **5.2 Whether a name inflects**, once 2.1 and 3.1 are settled: a plural, a case, a gender.
 
-## Step 6. Lexicon, the Bible first
+## Step 6. Lexicon: the Bible first, then modern words
 
 - **6.1 Latin as the word list, the five modern Bibles as the guide.** The Vulgate gives the list
   of words a Bible needs and how often each occurs. Each Latin word names a family of daughter
@@ -107,6 +107,23 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   images works (Pușcariu's glossary is read in full, and was right on the column I compared) and
   costs usage: ten pages took about 240,000 tokens. Popovici is 72 pages, Byhan 224, and Capidan
   has 951 entries to re-read. Say how far to go.
+- **6.6 The modern word list.** The Bible's list has no car, hospital or computer, so modern words
+  come as a second set of rows, keyed by sense rather than by a Latin word. Which list, and how
+  far? Candidates: GATITOS's 4,000 common English words, already translated by hand into four of
+  the lects; the Intercontinental Dictionary Series and NorthEuraLex (about 1,300 and 1,000
+  concepts); ranked by how often the anchors use each word today. *Suggestion: GATITOS first, since
+  it is everyday modern vocabulary, then IDS and NorthEuraLex for what it lacks; each modern row
+  goes in after the Bible's, with the Bible's roots pinned.*
+  Expect fewer lects behind each word: of the English Wiktionary's senses with forms in five or
+  more daughters, 307 have no Latin word, and only 12 of those reach ten daughters.
+  ([`../TODO.md`](../TODO.md), *Then modern words*)
+- **6.7 Loans and learned coinages.** Is a word a daughter took from outside Romance one of its
+  forms? Romansh lists the English *computer* beside *calculader*, Norman lists *e-mail*, and a loan
+  is often the shortest form, so it would win. Learned coinages from Latin and Greek
+  (*microprocessore*, *televisione*) are a second case: every large lect shares them. Count both
+  like any form; count the coinages but not the loans; or count a loan only where no daughter has
+  a native form (*internet*). *Suggestion: the third. Coinages are built from Latin inside the
+  daughters, so they count. A loan counts only when no daughter has anything else.*
 
 ## Picked so far
 
@@ -128,11 +145,12 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   transcriber or the spec is changed until then.
 
 - **19 December 2026, follow-ups on the same day.**
-  - **Nasal vowels stay nasal, written with a tilde as in Portuguese** (ã ẽ ĩ õ ũ), but only at the end
-    of a word or before a glide (*bõ, ũ, kãw, omẽy*). Before a consonant a nasal is a consonant, as said:
-    Portuguese *grande* is "grahn-djee", not *grãde*.
-    - The Portuguese reader now keeps the n the voice says (*grande, kantar, tempu*).
-    - Smoothing restores it in the northern lects that no longer say it (French *monde* → *mond*).
+  - **A tilde as in Portuguese, and only where Portuguese writes one** (*cão, mãe, irmã, põe*). A nasal
+    the word is written with *n* or *m* is that consonant, as said: *grande* is "grahn-djee" and *bom*
+    is "bohm", not *grãde* and *bõ*.
+    - The Portuguese reader now keeps the *n*/*m* the voice says (*grande, kantar, bom, um, omem*).
+    - Smoothing writes the *n* back in the northern lects that no longer say it (French *bon* → *bon*,
+      *vin* → *ven*, *monde* → *mond*).
   - **Transcriber fixes, at your request:**
     - **Hiatus is kept.** Spanish *fría* is 2 syllables, not *frya*; *veo* is not *veyo*. Where a voice
       reads the word, its stress tells a hiatus from a diphthong. Elsewhere an accented í/ú does
