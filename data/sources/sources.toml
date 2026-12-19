@@ -927,6 +927,15 @@ sha256 = "ea5a8196144b6ef8be2f994274f1f4c734a8f8f168b0815553a2f577a63dd512"
 licence = "CC BY-SA 4.0 (Wiktionary via Kaikki)"
 note = "Kaikki extract of the Venetan entries of the English Wiktionary; Kaikki rebuilds it every week"
 
+[[file]]
+path = "data/sources/frwikt_kaikki/frp.jsonl"
+url = "https://kaikki.org/frwiktionary/Francoprovençal/kaikki.org-dictionary-Francoprovençal.jsonl"
+stable = false
+size = 9639800
+sha256 = "a14695af59f2fb269725395a67b4c252cc0a9e20a11ef8e4f7e44643013dd4d2"
+licence = "CC BY-SA 4.0 (Wiktionary via Kaikki)"
+note = "Kaikki extract of the Francoprovençal entries of the French Wiktionary, fetched 2026-12-19: 6,841 rows, 2,356 with IPA, variety tags (Valaisan, Valdôtain, Vaudois ...), conjugated forms; frwikt_blocks/frp.jsonl has 1,852 rows from an older dump and no IPA"
+
 
 # ---- Other downloads, pinned
 
@@ -1059,6 +1068,54 @@ sha256 = "bbf4b079ee387e58fc8076feffc2f41ddc8e22bb84f9aba50314432c604c0cf2"
 licence = "photocopied pages of books in copyright, hosted by Verbix; not republished"
 note = "scanned pages Verbix cites for Istro-Romanian"
 
+[[file]]
+path = "data/sources/ais_reloaded/ais_lexicalvariant_past.csv"
+url = "https://zenodo.org/api/records/19832160/files/ais_lexicalvariant_past.csv/content"
+size = 65565838
+sha256 = "334075db54cde540dbd0bea753bf55784ac9a50885da44924648d39e390a79d7"
+licence = "CC BY-NC-SA 4.0 (Zenodo record 19832160)"
+note = "AIS, reloaded 2.0.0 (Loporcaro et al., Univ. Zurich, 2026): the AIS forms of 1928-40, original transcription and IPA, 407 points, 3,970 maps; md5 0fddc6abf161f9ad99afaa216695698f per the record's README. Zenodo answers 403 to some clients; a browser user agent gets the file"
+
+[[file]]
+path = "data/sources/ais_reloaded/ais_lexicalvariant_present.csv"
+url = "https://zenodo.org/api/records/19832160/files/ais_lexicalvariant_present.csv/content"
+size = 13104383
+sha256 = "8df4f10804b3df7dbd9555da067fa3c35cc285f2d096bffd34477e377159fa06"
+licence = "CC BY-NC-SA 4.0 (Zenodo record 19832160)"
+note = "AIS, reloaded 2.0.0: the new recordings of Southern Switzerland and Lombardy, with IPA; md5 9ef7e37ce8f8f7904c052a8c67be156d per the README"
+
+[[file]]
+path = "data/sources/etym/raw/romanischesetymo03meyeuoft_djvu.txt"
+url = "https://archive.org/download/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+size = 5614966
+sha256 = "035bc4c0923c5cc716966a1835ccaea38bf8eb6cf23436b2da63ed560949f7c1"
+licence = "Meyer-Lübke d. 1936: public domain where the term is life + 70; a 1935 foreign work may stay protected in the US to the end of 2030"
+note = "W. Meyer-Lübke, Romanisches etymologisches Wörterbuch, 3rd ed., 1935: archive.org OCR (Tesseract, deu); letters with diacritics are often lost"
+
+[[file]]
+path = "data/sources/etym/raw/romanischesetymo00meyeuoft_djvu.txt"
+url = "https://archive.org/download/romanischesetymo00meyeuoft/romanischesetymo00meyeuoft_djvu.txt"
+size = 5058884
+sha256 = "d780af24a6e8882ca6a8846143a6828571cb6e5cbd125032b83918260242ce09"
+licence = "published 1911-20; NOT_IN_COPYRIGHT"
+note = "W. Meyer-Lübke, Romanisches etymologisches Wörterbuch, 1st ed.: archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/wa/raw/haust-1933_djvu.txt"
+url = "https://archive.org/download/dictionnaire-liegeois/Dictionnaire%20Li%C3%A9geois_djvu.txt"
+size = 3444129
+sha256 = "a6103150425b926b215f1f7554d80329a587254a8070a6cb6e3995e8737fa2c9"
+licence = "Haust d. 1946 (Wikidata Q1685565): public domain in Belgium since 2017; a 1933 Belgian work may stay protected in the US to the end of 2028"
+note = "J. Haust, Dictionnaire liégeois, 1933: archive.org OCR (Tesseract 5); Liège å comes out as ä throughout"
+
+[[file]]
+path = "data/sources/glossaries/sc/raw/spano-2004_djvu.txt"
+url = "https://archive.org/download/vocabolariu-sardu-italianu/Vocabolariu_Sardu_Italianu_Spano_djvu.txt"
+size = 2400033
+sha256 = "a8ebc12f2a7b988858c291e518e7fbaa6db9525cd84b92cf1335e5302d60fd7b"
+licence = "Spano d. 1878: the text is public domain; the 2004 re-typeset edition is Ilisso's, so not republished"
+note = "G. Spano, Vocabolariu sardu-italianu (1851), Ilisso 2004 re-edition: archive.org OCR of a clean typeset page, stress accents and Log./Mer./Sett. tags kept, Latin etyma"
+
 
 # ---- Page images archive.org renders one by one
 
@@ -1188,6 +1245,27 @@ path = "vendor/recursos_es-ext"
 url = "https://github.com/juanro49/recursos_es-ext.git"
 rev = "57082335f75f5aefc690caa72dde4035d87ac801"
 licence = "CC0-1.0"
+
+[[git]]
+path = "data/sources/tppsr"
+url = "https://github.com/lexibank/tppsr.git"
+rev = "8edee93b595a73627a0f1cabc46ffac8a0e498a0"
+licence = "CC-BY-4.0"
+note = "v1.1.3. Gauchat, Jeanjaquet, Tappolet, Tableaux phonétiques des patois suisses romands (1925): 62 Swiss localities recorded 1903-10, about 45 of them Franco-Provençal, 480 concepts, original notation and IPA segments"
+
+[[git]]
+path = "data/sources/rvid"
+url = "https://gitlab.com/sbeniamine/Romance_Verbal_Inflection_Dataset.git"
+rev = "288225f6e3cd579094a81e521a8cdc60eef832fc"
+licence = "GPL-3.0"
+note = "v2.0.4, the whole Romance Verbal Inflection Dataset (74 varieties); rvid_megleno/ in git is the Megleno-Romanian part of 2.0"
+
+[[git]]
+path = "data/sources/aromanian_tales"
+url = "https://github.com/senisioi/aromanian.git"
+rev = "eece6253b24a9c5d523dd7f1516864f871103dad"
+licence = "GPL-3.0"
+note = "Aromanian tales sentence-aligned with Romanian, English, French and Spanish; Aromanian in four spellings. Who holds the rights in the source stories is not stated"
 
 
 # ---- Rebuilt by a script

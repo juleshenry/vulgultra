@@ -1,0 +1,583 @@
+# text = Tnez, l'eute jour j'alloais à l'Préféture.
+1	Tnez	étnir	VERB	VERBCONJ	_	_	_	Gloss=Tenez|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	l'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+4	eute	eute	ADJ	ADJ	_	_	_	Gloss=autre
+5	jour	jour	NOUN	NOUN	_	_	_	Gloss=jour
+6	j'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+7	alloais	alleu	VERB	VERBCONJ	_	_	_	Gloss=allais
+8	à	à	ADP	ADP	_	_	_	Gloss=à
+9	l'	le	DET	DET	_	_	_	Gloss=la|SpaceAfter=No
+10	Préféture	Préféture	PROPN	PROPN	_	_	_	Gloss=Préfecture|NamedType=B-ORG,org.adm|SpaceAfter=No
+11	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = J'avoais passè chol poaire lo, conme éj vo disoais.
+1	J'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+2	avoais	avoér	VERB	VERBCONJ	_	_	_	Gloss=avais
+3	passè	passeu	VERB	VERBPP	_	_	_	Gloss=passé
+4	chol	chol	DET	DET	_	_	_	Gloss=la
+5	poaire	poaire	NOUN	NOUN	_	_	_	Gloss=paire
+6	lo	lo	ADV	ADV	_	_	_	Gloss=là|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	conme	conme	ADV	ADV	_	_	_	Gloss=comme
+9	éj	éj	PRON	PRONPERS	_	_	_	Gloss=je
+10	vo	vo	PRON	PRONPERS	_	_	_	Gloss=vous
+11	disoais	dire	VERB	VERBCONJ	_	_	_	Gloss=disais|SpaceAfter=No
+12	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Là bos, iz ont rimpli chés allèes aveuc chés tchots cailleux in tchéstion.
+1	Là bos	là-bos	ADV	ADVLOC	_	_	_	Gloss=Là-bas|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	iz	i	PRON	PRONPERS	_	_	_	Gloss=ils
+4	ont	avoér	VERB	VERBCONJ	_	_	_	Gloss=ont
+5	rimpli	rimplir	VERB	VERBPP	_	_	_	Gloss=rempli
+6	chés	ch	DET	DET	_	_	_	Gloss=les
+7	allèes	allèe	NOUN	NOUN	_	_	_	Gloss=allées
+8	aveuc	aveuc	ADP	ADP	_	_	_	Gloss=avec
+9	chés	ch	DET	DET	_	_	_	Gloss=les
+10	tchots	tchot	ADJ	ADJ	_	_	_	Gloss=petits
+11	cailleux	cailleu	NOUN	NOUN	_	_	_	Gloss=cailloux
+12	in	in	ADP	ADP	_	_	_	Gloss=en
+13	tchéstion	tchéstion	NOUN	NOUN	_	_	_	Gloss=question|SpaceAfter=No
+14	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Pour y écaper i feuroait passer din chés plates-bindes o bien su chés gazons...
+1	Pour	pour	ADP	ADP	_	_	_	Gloss=Pour
+2	y	y	PRON	PRONIND	_	_	_	Gloss=y
+3	écaper	écaper	VERB	VERBINF	_	_	_	Gloss=échapper
+4	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+5	feuroait	falloér	VERB	VERBCONJ	_	_	_	Gloss=faudrait
+6	passer	passer	VERB	VERBINF	_	_	_	Gloss=passer
+7	din	din	ADP	ADP	_	_	_	Gloss=dans
+8	chés	ch	DET	DET	_	_	_	Gloss=les
+9	plates-bindes	plates-bindes	NOUN	NOUNCCOMP	_	_	_	Gloss=Plate-bandes
+10	o	o	CCONJ	CCONJ	_	_	_	Gloss=ou
+11	bien	bien	ADV	ADV	_	_	_	Gloss=bien
+12	su	su	ADP	ADP	_	_	_	Gloss=sur
+13	chés	ch	DET	DET	_	_	_	Gloss=les
+14	gazons	gazon	NOUN	NOUN	_	_	_	Gloss=gazons|SpaceAfter=No
+15	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+
+# text = Mais i n'veut miu point s'y avinturer.
+1	Mais	mais	CCONJ	CCONJ	_	_	_	Gloss=Mais
+2	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+3	n'	ne	PART	PART	_	_	_	Gloss=ne|SpaceAfter=No
+4	veut	vouloér	VERB	VERBCONJ	_	_	_	Gloss=vaut
+5	miu	miu	ADV	ADV	_	_	_	Gloss=mieux
+6	point	point	ADV	ADV	_	_	_	Gloss=point
+7	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+8	y	y	PRON	PRONIND	_	_	_	Gloss=y
+9	avinturer	avinturer	VERB	VERBINF	_	_	_	Gloss=aventurer|SpaceAfter=No
+10	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Bon, j'monte chés marches d'éscayer, j'rinte, j'échue mes pieds à ch'tapis.
+1	Bon	bon	INTJ	INTJ	_	_	_	Gloss=Bon|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	j'	éj	PRON	PRONPERS	_	_	_	Gloss=je|SpaceAfter=No
+4	monte	monteu	VERB	VERBCONJ	_	_	_	Gloss=monte
+5	chés	ch	DET	DET	_	_	_	Gloss=les
+6	marches	marche	NOUN	NOUN	_	_	_	Gloss=marches
+7	d'	du	ADP	ADPDET	_	_	_	Gloss=des|SpaceAfter=No
+8	éscayer	éscayer	NOUN	NOUN	_	_	_	Gloss=escaliers|SpaceAfter=No
+9	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+10	j'	éj	ADP	ADP	_	_	_	Gloss=je|SpaceAfter=No
+11	rinte	rintreu	VERB	VERBCONJ	_	_	_	Gloss=rentre|SpaceAfter=No
+12	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+13	j'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+14	échue	échueu	VERB	VERBCONJ	_	_	_	Gloss=essuie
+15	mes	min	ADJ	ADJPOSS	_	_	_	Gloss=mes
+16	pieds	pied	NOUN	NOUN	_	_	_	Gloss=pieds
+17	à	à	ADP	ADP	_	_	_	Gloss=à
+18	ch'	éch	PRON	PRONDEM	_	_	_	Gloss=le|SpaceAfter=No
+19	tapis	tapis	NOUN	NOUN	_	_	_	Gloss=tapis|SpaceAfter=No
+20	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Point mantchè, j'avoais un cailleu d'inclaftè in dsous.
+1	Point	point	ADV	ADV	_	_	_	Gloss=point
+2	mantchè	mantchè	ADJ	ADJ	_	_	_	Gloss=manqué|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	j'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+5	avoais	avoér	VERB	VERBCONJ	_	_	_	Gloss=avais
+6	un	un	DET	DET	_	_	_	Gloss=un
+7	cailleu	cailleu	NOUN	NOUN	_	_	_	Gloss=caillou
+8	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+9	inclaftè	inclaftè	ADJ	ADJ	_	_	_	Gloss=coincé
+10	in	in	ADP	ADP	_	_	_	Gloss=en-dessous
+11	dsous	dsous	ADV	ADV	_	_	_	Gloss=IDEM-1|SpaceAfter=No
+12	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Un gros, bien dossu.
+1	Un	un	DET	DET	_	_	_	Gloss=un
+2	gros	gros	ADJ	ADJ	_	_	_	Gloss=gros|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	bien	bien	ADV	ADV	_	_	_	Gloss=bien
+5	dossu	dossu	ADJ	ADJ	_	_	_	Gloss=dodu|SpaceAfter=No
+6	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = J'él sintoais butcher in travér éd chol smelle.
+1	J'	éj	PRON	PRONPERS	_	_	_	Gloss=je|SpaceAfter=No
+2	él	le	PRON	PRONPERS	_	_	_	Gloss=le
+3	sintoais	sintir	VERB	VERBCONJ	_	_	_	Gloss=sentais
+4	butcher	butcher	VERB	VERBINF	_	_	_	Gloss=butter
+5	in	in	ADP	ADP	_	_	_	Gloss=à
+6	travér	travér	ADV	ADV	_	_	_	Gloss=travers
+7	éd	éd	ADP	ADP	_	_	_	Gloss=de
+8	chol	chol	DET	DET	_	_	_	Gloss=la
+9	smelle	smelle	NOUN	NOUN	_	_	_	Gloss=semelle|SpaceAfter=No
+10	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Pi ch'est qu'din ch'batimint lo o s'diroait din chés ministéres.
+1	Pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+2	ch'	ch	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+3	est	ête	VERB	VERBCONJ	_	_	_	Gloss=est
+4	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+5	din	din	ADP	ADP	_	_	_	Gloss=dans
+6	ch'	éch	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+7	batimint	batimint	NOUN	NOUN	_	_	_	Gloss=bâtiment
+8	lo	lo	ADV	ADV	_	_	_	Gloss=là
+9	o	o	PRON	PRONPERS	_	_	_	Gloss=on
+10	s'	se	PRON	PRONPERS	_	_	_	Gloss=se|SpaceAfter=No
+11	diroait	dire	VERB	VERBCONJ	_	_	_	Gloss=dirait
+12	din	din	ADP	ADP	_	_	_	Gloss=dans
+13	chés	ch	DET	DET	_	_	_	Gloss=les
+14	ministéres	ministére	NOUN	NOUN	_	_	_	Gloss=ministères|SpaceAfter=No
+15	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Tout partout ch'est des plantchers chirès, qu'i mil't, o voét meume él jour éd chés cassis qu'i donne éndin.
+1	Tout	tout	ADV	ADV	_	_	_	Gloss=partout
+2	partout	partout	ADV	ADV	_	_	_	Gloss=IDEM-1
+3	ch'	ché	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+4	est	ête	VERB	VERBCONJ	_	_	_	Gloss=est
+5	des	un	DET	DET	_	_	_	Gloss=des
+6	plantchers	plantcher	NOUN	NOUN	_	_	_	Gloss=planchers
+7	chirès	chiré	NOUN	NOUN	_	_	_	Gloss=cirés|SpaceAfter=No
+8	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+9	qu'	que	PRON	PRONREL	_	_	_	Gloss=qu'|SpaceAfter=No
+10	i	il	PRON	PRONPERS	_	_	_	Gloss=ils
+11	mil't	mileu	VERB	VERBCONJ	_	_	_	Gloss=brillent|SpaceAfter=No
+12	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+13	o	o	PRON	PRONPERS	_	_	_	Gloss=on
+14	voét	vir	VERB	VERBCONJ	_	_	_	Gloss=voit
+15	meume	meume	ADV	ADV	_	_	_	Gloss=même
+16	él	le	DET	DET	_	_	_	Gloss=le
+17	jour	jour	NOUN	NOUN	_	_	_	Gloss=jour
+18	éd	de	ADP	ADP	_	_	_	Gloss=de
+19	chés	ché	DET	DET	_	_	_	Gloss=les
+20	cassis	cassi	NOUN	NOUN	_	_	_	Gloss=fenêtres à petits carreaux
+21	qu'	que	PRON	PRONREL	_	_	_	Gloss=que|SpaceAfter=No
+22	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+23	donne	donneu	VERB	VERBCONJ	_	_	_	Gloss=donne
+24	éndin	éndin	ADV	ADV	_	_	_	Gloss=dedans|SpaceAfter=No
+25	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = J'étoais din mes tchots solers, conme o dit, j'vo l'garantis.
+1	J'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+2	étoais	ête	VERB	VERBCONJ	_	_	_	Gloss=étais
+3	din	din	ADP	ADP	_	_	_	Gloss=dans
+4	mes	min	ADJ	ADJPOSS	_	_	_	Gloss=mes
+5	tchots	tchot	ADJ	ADJ	_	_	_	Gloss=petits
+6	solers	soler	NOUN	NOUN	_	_	_	Gloss=souliers|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	conme	conme	ADV	ADV	_	_	_	Gloss=comme
+9	o	o	PRON	PRONPERS	_	_	_	Gloss=on
+10	dit	dire	VERB	VERBCONJ	_	_	_	Gloss=dit|SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+12	j'	éj	PRON	PRONPERS	_	_	_	Gloss=je|SpaceAfter=No
+13	vo	vo	PRON	PRONPERS	_	_	_	Gloss=vous
+14	l'	le	PRON	PRONPERS	_	_	_	Gloss=le|SpaceAfter=No
+15	garantis	garantir	VERB	VERBCONJ	_	_	_	Gloss=garantis|SpaceAfter=No
+16	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Driére éch guichet j'ai bien inséyè d'déssatcher min cailleu aveuc min doét.
+1	Driére	driére	ADP	ADP	_	_	_	Gloss=Derrière
+2	éch	éch	DET	DET	_	_	_	Gloss=le
+3	guichet	guichet	NOUN	NOUN	_	_	_	Gloss=guichet
+4	j'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+5	ai	avoér	VERB	VERBCONJ	_	_	_	Gloss=ai
+6	bien	bien	ADV	ADV	_	_	_	Gloss=bien
+7	inséyè	inséyeu	VERB	VERBPP	_	_	_	Gloss=essayé
+8	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+9	déssatcher	déssatcher	VERB	VERBINF	_	_	_	Gloss=détacher
+10	min	min	ADJ	ADJPOSS	_	_	_	Gloss=mon
+11	cailleu	cailleu	NOUN	NOUN	_	_	_	Gloss=caillou
+12	aveuc	aveuc	ADP	ADP	_	_	_	Gloss=avec
+13	min	min	ADJ	ADJPOSS	_	_	_	Gloss=mon
+14	doét	doét	NOUN	NOUN	_	_	_	Gloss=doigt|SpaceAfter=No
+15	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Point moéyin.
+1	Point	point	VERB	VERBINF	_	_	_	Gloss=point
+2	moéyin	moéyin	NOUN	NOUN	_	_	_	Gloss=moyen|SpaceAfter=No
+3	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Il étoait intitchè din ch'fond d'éch crin !
+1	Il	il	PRON	PRONPERS	_	_	_	Gloss=il
+2	étoait	ête	VERB	VERBCONJ	_	_	_	Gloss=était
+3	intitchè	intitcheu	VERB	VERBPP	_	_	_	Gloss=enfoncé
+4	din	din	ADP	ADP	_	_	_	Gloss=dans
+5	ch'	éch	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+6	fond	fond	NOUN	NOUN	_	_	_	Gloss=fond
+7	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+8	éch	éch	DET	DET	_	_	_	Gloss=le
+9	crin	crin	NOUN	NOUN	_	_	_	Gloss=cran
+10	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = O savez, conme à chés reules éd voéture, quante iz ont rgoudronnè chés routes.
+1	O	o	PRON	PRONPERS	_	_	_	Gloss=vous
+2	savez	savoér	VERB	VERBCONJ	_	_	_	Gloss=savez|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	conme	conme	ADV	ADV	_	_	_	Gloss=comme
+5	à	à	ADP	ADP	_	_	_	Gloss=à
+6	chés	ch	DET	DET	_	_	_	Gloss=les
+7	reules	reules	NOUN	NOUN	_	_	_	Gloss=roues
+8	éd	de	ADP	ADP	_	_	_	Gloss=de
+9	voéture	voéture	NOUN	NOUN	_	_	_	Gloss=voiture|SpaceAfter=No
+10	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+11	quante	quante	SCONJ	SCONJ	_	_	_	Gloss=quand
+12	iz	I	PRON	PRONPERS	_	_	_	Gloss=ils
+13	ont	avoér	VERB	VERBCONJ	_	_	_	Gloss=ont
+14	rgoudronnè	rgoudronneu	VERB	VERBPP	_	_	_	Gloss=regoudronné
+15	chés	ch	DET	DET	_	_	_	Gloss=les
+16	routes	route	NOUN	NOUN	_	_	_	Gloss=routes|SpaceAfter=No
+17	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Seulmint à chés autos a n'impéque point d'rouler, et pi à forche éd vionner, chés reules iz invoét'té dindjer chés cailleux tout seu.
+1	Seulmint	seulmint	ADV	ADV	_	_	_	Gloss=Seulement
+2	à	à	ADP	ADP	_	_	_	Gloss=à
+3	chés	ch	DET	DET	_	_	_	Gloss=les
+4	autos	auto	NOUN	NOUN	_	_	_	Gloss=automobiles
+5	a	a	PRON	PRONDEM	_	_	_	Gloss=ça
+6	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+7	impéque	impéqueu	VERB	VERBCONJ	_	_	_	Gloss=empêche
+8	point	point	ADV	ADV	_	_	_	Gloss=point
+9	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+10	rouler	rouler	VERB	VERBINF	_	_	_	Gloss=rouler|SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+12	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+13	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=IDEM-1
+14	à	à	ADP	ADP	_	_	_	Gloss=à
+15	forche	forche	NOUN	NOUN	_	_	_	Gloss=force
+16	éd	de	ADP	ADP	_	_	_	Gloss=de
+17	vionner	vionner	VERB	VERBINF	_	_	_	Gloss=tourner|SpaceAfter=No
+18	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+19	chés	ch	DET	DET	_	_	_	Gloss=les
+20	reules	reule	NOUN	NOUN	_	_	_	Gloss=roues
+21	iz	i	PRON	PRONPERS	_	_	_	Gloss=elles
+22	invoét'té	invoéyeu	VERB	VERBCONJ	_	_	_	Gloss=envoient
+23	dindjer	dindjer	VERB	VERBINF	_	_	_	Gloss=rabrouer
+24	chés	ch	DET	DET	_	_	_	Gloss=les
+25	cailleux	cailleu	NOUN	NOUN	_	_	_	Gloss=cailloux
+26	tout	tout	ADV	ADV	_	_	_	Gloss=tout
+27	seu	seu	ADJ	ADJ	_	_	_	Gloss=seul|SpaceAfter=No
+28	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Rvénons nné à l'miéne, éd cailleu : pour é-ll'avoér, i m'éroait follu un coutieu, un créyon...
+1	Rvénons	ervnir	VERB	VERBCONJ	_	_	_	Gloss=revenons
+2	nné	nné	PRON	PRONPERS	_	_	_	Gloss=en
+3	à	à	ADP	ADP	_	_	_	Gloss=à
+4	l'	l'	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+5	miéne	miéne	ADJ	ADJPOSS	_	_	_	Gloss=mien|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	éd	de	ADP	ADP	_	_	_	Gloss=de
+8	cailleu	cailleu	NOUN	NOUN	_	_	_	Gloss=caillou
+9	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+10	pour	pour	ADP	ADP	_	_	_	Gloss=Pour
+11	é-	é-	PART	EPE	_	_	_	Gloss=é-|SpaceAfter=No
+12	ll'	ll	PRON	PRONPERS	_	_	_	Gloss=l'|SpaceAfter=No
+13	avoér	avoér	VERB	VERBINF	_	_	_	Gloss=avoir|SpaceAfter=No
+14	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+15	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+16	m'	me	PRON	PRONPERS	_	_	_	Gloss=m'|SpaceAfter=No
+17	éroait	avoér	VERB	VERBCONJ	_	_	_	Gloss=aurait
+18	follu	falloér	VERB	VERBPP	_	_	_	Gloss=fallu
+19	un	un	DET	DET	_	_	_	Gloss=un
+20	coutieu	coutieu	NOUN	NOUN	_	_	_	Gloss=couteau|SpaceAfter=No
+21	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+22	un	un	DET	DET	_	_	_	Gloss=un
+23	créyon	créyon	NOUN	NOUN	_	_	_	Gloss=crayon|SpaceAfter=No
+24	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+
+# text = Pi ch'est aladon qu'i y avoait un éstylo dsu ch'comptoér.
+1	Pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+2	ch'	ch	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+3	est	ête	VERB	VERBCONJ	_	_	_	Gloss=est
+4	aladon	aladon	SCONJ	SCONJ	_	_	_	Gloss=pour cette raison
+5	qu'	que	PRON	PRONREL	_	_	_	Gloss=que|SpaceAfter=No
+6	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+7	y	y	PRON	PRONPERS	_	_	_	Gloss=y
+8	avoait	avoér	VERB	VERBCONJ	_	_	_	Gloss=avait
+9	un	un	DET	DET	_	_	_	Gloss=un
+10	éstylo	éstylo	NOUN	NOUN	_	_	_	Gloss=stylo
+11	dsu	dsu	ADV	ADV	_	_	_	Gloss=sur
+12	ch'	éch	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+13	comptoér	comptoér	NOUN	NOUN	_	_	_	Gloss=comptoir|SpaceAfter=No
+14	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = J'él prinds, j'l'infique intar-deux m'ésmelle et pi ch'cailleu.
+1	J'	éj	PRON	PRONPERS	_	_	_	Gloss=je|SpaceAfter=No
+2	él	le	PRON	PRONPERS	_	_	_	Gloss=le
+3	prinds	prinde	VERB	VERBCONJ	_	_	_	Gloss=prends|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+5	j'	éj	PRON	PRONPERS	_	_	_	Gloss=je|SpaceAfter=No
+6	l'	le	PRON	PRONPERS	_	_	_	Gloss=l'|SpaceAfter=No
+7	infique	infiqueu	VERB	VERBCONJ	_	_	_	Gloss=enfile
+8	intar-deux	intar-deux	ADP	ADP	_	_	_	Gloss=entre deux
+9	m'	me	ADJ	ADJPOSS	_	_	_	Gloss=ma|SpaceAfter=No
+10	ésmelle	ésmelle	NOUN	NOUN	_	_	_	Gloss=semelle
+11	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+12	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=IDEM-1
+13	ch'	éch	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+14	cailleu	cailleu	NOUN	NOUN	_	_	_	Gloss=caillou|SpaceAfter=No
+15	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = I n'passoait point, j'l'értorne, du cotè d'chol mine : paf !
+1	I	I	PRON	PRONPERS	_	_	_	Gloss=il
+2	n'	ne	PART	PART	_	_	_	Gloss=ne|SpaceAfter=No
+3	passoait	passeu	VERB	VERBCONJ	_	_	_	Gloss=passait
+4	point	point	ADV	ADV	_	_	_	Gloss=point|SpaceAfter=No
+5	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+6	j'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+7	l'	le	PRON	PRONPERS	_	_	_	Gloss=l'|SpaceAfter=No
+8	értorne	értorneu	VERB	VERBCONJ	_	_	_	Gloss=retourne|SpaceAfter=No
+9	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+10	du	du	ADP	ADP	_	_	_	Gloss=du
+11	cotè	cotè	NOUN	NOUN	_	_	_	Gloss=côté
+12	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+13	chol	chol	DET	DET	_	_	_	Gloss=la
+14	mine	mine	NOUN	NOUN	_	_	_	Gloss=mine
+15	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+16	paf	paf	INTJ	INTJ	_	_	_	Gloss=paf
+17	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = Chol téte d'éstylo al claque.
+1	Chol	chol	DET	DET	_	_	_	Gloss=la
+2	téte	téte	NOUN	NOUN	_	_	_	Gloss=tête
+3	d'	de	ADP	ADP	_	_	_	Gloss=du|SpaceAfter=No
+4	éstylo	éstylo	NOUN	NOUN	_	_	_	Gloss=stylo
+5	al	al	PRON	PRONPERS	_	_	_	Gloss=elle
+6	claque	claqueu	VERB	VERBCONJ	_	_	_	Gloss=claque|SpaceAfter=No
+7	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Manque éd chance, non ?
+1	Manque	manque	NOUN	NOUN	_	_	_	Gloss=manque
+2	éd	de	ADP	ADP	_	_	_	Gloss=de
+3	chance	chance	NOUN	NOUN	_	_	_	Gloss=chance|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+5	non	non	ADV	ADV	_	_	_	Gloss=non
+6	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+
+# text = O volez qu'éj vo diche : du plastique ch'est dol gnognote.
+1	O	o	PRON	PRONPERS	_	_	_	Gloss=vous
+2	volez	vouloér	VERB	VERBCONJ	_	_	_	Gloss=voulez
+3	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+4	éj	éj	PRON	PRONPERS	_	_	_	Gloss=j'
+5	vo	vo	PRON	PRONPERS	_	_	_	Gloss=vous
+6	diche	dire	VERB	VERBCONJ	_	_	_	Gloss=dise
+7	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+8	du	du	ADP	ADPDET	_	_	_	Gloss=du
+9	plastique	plastique	NOUN	NOUN	_	_	_	Gloss=plastique
+10	ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+11	est	ête	VERB	VERBCONJ	_	_	_	Gloss=est
+12	dol	dol	ADP	ADPDET	_	_	_	Gloss=de la
+13	gnognote	gnognote	NOUN	NOUN	_	_	_	Gloss=gnognote|SpaceAfter=No
+14	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = J'ai don muchè chés morcieux d'plastique bérzillès din m'poche, pi j'ai arrétè d'quèrfouiller à mn'ésmelle.
+1	J'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+2	ai	avoér	VERB	VERBCONJ	_	_	_	Gloss=ai
+3	don	don	CCONJ	CCONJ	_	_	_	Gloss=donc
+4	muchè	mucheu	VERB	VERBPP	_	_	_	Gloss=caché
+5	chés	ch	DET	DET	_	_	_	Gloss=les
+6	morcieux	morcieu	NOUN	NOUN	_	_	_	Gloss=morceaux
+7	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+8	plastique	plastique	NOUN	NOUN	_	_	_	Gloss=plastique
+9	bérzillès	berzillè	ADJ	ADJ	_	_	_	Gloss=brisés
+10	din	din	ADP	ADP	_	_	_	Gloss=dans
+11	m'	min	ADJ	ADJPOSS	_	_	_	Gloss=ma|SpaceAfter=No
+12	poche	poche	NOUN	NOUN	_	_	_	Gloss=poche|SpaceAfter=No
+13	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+14	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+15	j'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+16	ai	avoér	VERB	VERBCONJ	_	_	_	Gloss=ai
+17	arrétè	arréteu	VERB	VERBPP	_	_	_	Gloss=arrêté
+18	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+19	quèrfouiller	quèrfouiller	VERB	VERBCONJ	_	_	_	Gloss=trifouiller
+20	à	à	ADP	ADP	_	_	_	Gloss=à
+21	mn'	min	ADJ	ADJPOSS	_	_	_	Gloss=ma|SpaceAfter=No
+22	ésmelle	ésmelle	NOUN	NOUN	_	_	_	Gloss=semelle|SpaceAfter=No
+23	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Un molé pu tèrd, au momint d'siner chés papiers, j'ai nmandè à chl'imploéyè qu'i m'passe éd quoè écrire.
+1	Un	Un	DET	DET	_	_	_	Gloss=Un
+2	molé	molé	NOUN	NOUN	_	_	_	Gloss=peu
+3	pu	pu	ADV	ADV	_	_	_	Gloss=plus
+4	tèrd	tèrd	ADV	ADV	_	_	_	Gloss=tard|SpaceAfter=No
+5	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+6	au	au	ADP	ADPDET	_	_	_	Gloss=au
+7	momint	momint	NOUN	NOUN	_	_	_	Gloss=moment
+8	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+9	siner	siner	VERB	VERBINF	_	_	_	Gloss=signer
+10	chés	ch	DET	DET	_	_	_	Gloss=les
+11	papiers	papier	NOUN	NOUN	_	_	_	Gloss=papiers|SpaceAfter=No
+12	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+13	j'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+14	ai	avoér	VERB	VERBCONJ	_	_	_	Gloss=ai
+15	nmandè	dmandeu	VERB	VERBPP	_	_	_	Gloss=demandé
+16	à	à	ADP	ADP	_	_	_	Gloss=à
+17	chl'	chol	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+18	imploéyè	imploéyè	NOUN	NOUN	_	_	_	Gloss=employé
+19	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+20	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+21	m'	me	PRON	PRONPERS	_	_	_	Gloss=me|SpaceAfter=No
+22	passe	passeu	VERB	VERBCONJ	_	_	_	Gloss=passe
+23	éd	de	ADP	ADP	_	_	_	Gloss=de
+24	quoè	quoè	SCONJ	SCONJ	_	_	_	Gloss=quoi
+25	écrire	écrire	VERB	VERBINF	_	_	_	Gloss=écrire|SpaceAfter=No
+26	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Acoutez, vlo cmint qu'a s'a passè :
+1	Acoutez	acouteu	VERB	VERBCONJ	_	_	_	Gloss=Ecoutez|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	vlo	vlo	ADV	ADV	_	_	_	Gloss=voilà
+4	cmint	cmint	ADV	ADV	_	_	_	Gloss=comment
+5	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+6	a	a	PRON	PRONPERS	_	_	_	Gloss=ça
+7	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+8	a	avoér	VERB	VERBCONJ	_	_	_	Gloss=est
+9	passè	passeu	VERB	VERBPP	_	_	_	Gloss=passé
+10	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+
+# text = «Oz avez un éstylo à vo disposition, qu'i m'o déclatchè cht'honme.
+1	«	«	PUNCT	PUNCT	_	_	_	Gloss=«|SpaceAfter=No
+2	Oz	oz	PRON	PRONPERS	_	_	_	Gloss=vous
+3	avez	avoér	VERB	VERBCONJ	_	_	_	Gloss=avez
+4	un	un	DET	DET	_	_	_	Gloss=un
+5	éstylo	éstylo	NOUN	NOUN	_	_	_	Gloss=stylo
+6	à	à	ADP	ADP	_	_	_	Gloss=à
+7	vo	vo	ADJ	ADJPOSS	_	_	_	Gloss=votre
+8	disposition	disposition	NOUN	NOUN	_	_	_	Gloss=disposition|SpaceAfter=No
+9	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+10	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+11	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+12	m'	me	PRON	PRONPERS	_	_	_	Gloss=m'|SpaceAfter=No
+13	o	avoér	VERB	VERBCONJ	_	_	_	Gloss=a
+14	déclatchè	déclatcheu	VERB	VERBPP	_	_	_	Gloss=déclaré
+15	cht'	ch	PRON	PRONDEM	_	_	_	Gloss=cet|SpaceAfter=No
+16	honme	honme	NOUN	NOUN	_	_	_	Gloss=homme|SpaceAfter=No
+17	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Éj vo nmande pardon, mais j'n'él voés point... qu'éj li rinfique tout flouc (i feut qu'éj voz avouche éq tous chés cailleux lo iz ont foait d'mi un vrai boin minteu).
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Éj	éj	PRON	PRONPERS	_	_	_	Gloss=je
+3	vo	vo	PRON	PRONPERS	_	_	_	Gloss=vous
+4	nmande	dmandeu	VERB	VERBCONJ	_	_	_	Gloss=demande
+5	pardon	pardon	NOUN	NOUN	_	_	_	Gloss=pardon|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	mais	mais	CCONJ	CCONJ	_	_	_	Gloss=Mais
+8	j'	éj	PRON	PRONPERS	_	_	_	Gloss=je|SpaceAfter=No
+9	n'	ne	PART	PART	_	_	_	Gloss=ne|SpaceAfter=No
+10	él	le	PRON	PRONPERS	_	_	_	Gloss=le
+11	voés	vir	VERB	VERBCONJ	_	_	_	Gloss=vois
+12	point	point	ADV	ADV	_	_	_	Gloss=point|SpaceAfter=No
+13	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+14	qu'	li	PRON	PRONPERS	_	_	_	Gloss=lui|SpaceAfter=No
+15	éj	éj	PRON	PRONPERS	_	_	_	Gloss=je
+16	li	li	PRON	PRONPERS	_	_	_	Gloss=lui
+17	rinfique	rinfiqueu	VERB	VERBCONJ	_	_	_	Gloss=réponds
+18	tout	tout	ADV	ADV	_	_	_	Gloss=tout
+19	flouc	flouc	ADJ	ADJ	_	_	_	Gloss=flou
+20	(	(	PUNCT	PUNCT	_	_	_	Gloss=(|SpaceAfter=No
+21	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+22	feut	falloér	VERB	VERBCONJ	_	_	_	Gloss=faut
+23	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+24	éj	éj	PRON	PRONPERS	_	_	_	Gloss=je
+25	voz	vo	PRON	PRONPERS	_	_	_	Gloss=vous
+26	avouche	avoucheu	VERB	VERBCONJ	_	_	_	Gloss=avoue
+27	éq	que	SCONJ	SCONJ	_	_	_	Gloss=que
+28	tous	tous	ADJ	ADJIND	_	_	_	Gloss=tous
+29	chés	ch	DET	DET	_	_	_	Gloss=les
+30	cailleux	cailleu	NOUN	NOUN	_	_	_	Gloss=cailloux
+31	lo	lo	ADV	ADV	_	_	_	Gloss=là
+32	iz	I	VERB	VERBPP	_	_	_	Gloss=ils
+33	ont	ont	VERB	VERBCONJ	_	_	_	Gloss=ont
+34	foait	faire	VERB	VERBPP	_	_	_	Gloss=fait
+35	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+36	mi	mi	PRON	PRONPERS	_	_	_	Gloss=moi
+37	un	un	DET	DET	_	_	_	Gloss=un
+38	vrai	vrai	ADJ	ADJ	_	_	_	Gloss=vrai
+39	boin	boin	ADJ	ADJ	_	_	_	Gloss=bon
+40	minteu	minteu	NOUN	NOUN	_	_	_	Gloss=menteur|SpaceAfter=No
+41	)	)	PUNCT	PUNCT	_	_	_	Gloss=)|SpaceAfter=No
+42	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - René, oz a coér dérouflè chl'éstylo ! qu'il invoée à sn'acolyte.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	René	René	PROPN	PROPN	_	_	_	Gloss=René|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	oz	oz	PRON	PRONPERS	_	_	_	Gloss=on
+5	a	avoér	VERB	VERBCONJ	_	_	_	Gloss=a
+6	coér	coér	ADV	ADV	_	_	_	Gloss=encore
+7	dérouflè	rdéroufleu	VERB	VERBPP	_	_	_	Gloss=volé
+8	chl'	chol	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+9	éstylo	éstylo	NOUN	NOUN	_	_	_	Gloss=stylo
+10	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+11	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+12	il	il	PRON	PRONPERS	_	_	_	Gloss=il
+13	invoée	invoéyeu	VERB	VERBCONJ	_	_	_	Gloss=envoie
+14	à	à	ADP	ADP	_	_	_	Gloss=à
+15	sn'	sin	ADJ	ADJPOSS	_	_	_	Gloss=son|SpaceAfter=No
+16	acolyte	acolyte	NOUN	NOUN	_	_	_	Gloss=acolyte|SpaceAfter=No
+17	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Coér ?
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Coér	coér	ADV	ADV	_	_	_	Gloss=encore
+3	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+
+# text = J'viens juste éd nin rmette un...
+1	J'	éj	PRON	PRONPERS	_	_	_	Gloss=je|SpaceAfter=No
+2	viens	évnir	VERB	VERBCONJ	_	_	_	Gloss=viens
+3	juste	juste	ADV	ADV	_	_	_	Gloss=juste
+4	éd	de	ADP	ADP	_	_	_	Gloss=d'
+5	nin	nin	PRON	PRONPERS	_	_	_	Gloss=en
+6	rmette	rmette	VERB	VERBINF	_	_	_	Gloss=mettre
+7	un	un	DET	DET	_	_	_	Gloss=un|SpaceAfter=No
+8	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+
+# text = Oz éte seur qu'i n'est point à terre, monsieu ?
+1	Oz	oz	PRON	PRONPERS	_	_	_	Gloss=vous
+2	éte	ête	VERB	VERBCONJ	_	_	_	Gloss=êtes
+3	seur	seur	ADJ	ADJ	_	_	_	Gloss=sûr
+4	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+5	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+6	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+7	est	ête	VERB	VERBCONJ	_	_	_	Gloss=est
+8	point	point	ADV	ADV	_	_	_	Gloss=point
+9	à	à	ADP	ADP	_	_	_	Gloss=à
+10	terre	terre	NOUN	NOUN	_	_	_	Gloss=terre|SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+12	monsieu	monsieu	NOUN	NOUN	_	_	_	Gloss=monsieur
+13	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+
+# text = - Heuh non...» qu'éj li réponds point gramint rasseurè, in foaisant mine d'érlutcher à terre.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Heuh	heuh	INTJ	INTJ	_	_	_	Gloss=heuh
+3	non	non	ADV	ADV	_	_	_	Gloss=non|SpaceAfter=No
+4	...	…	PUNCT	PUNCT	_	_	_	Gloss=…|SpaceAfter=No
+5	»	»	PUNCT	PUNCT	_	_	_	Gloss=»
+6	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+7	éj	éj	PRON	PRONPERS	_	_	_	Gloss=je
+8	li	le	PRON	PRONPERS	_	_	_	Gloss=lui
+9	réponds	réponne	VERB	VERBCONJ	_	_	_	Gloss=réponds
+10	point	point	ADV	ADV	_	_	_	Gloss=pas
+11	gramint	gramint	ADV	ADV	_	_	_	Gloss=vraiment
+12	rasseurè	rasseurè	ADJ	ADJ	_	_	_	Gloss=rassuré|SpaceAfter=No
+13	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+14	in	in	ADP	ADP	_	_	_	Gloss=en
+15	foaisant	faire	VERB	VERBPPR	_	_	_	Gloss=faisant
+16	mine	mine	NOUN	NOUN	_	_	_	Gloss=mine
+17	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+18	érlutcher	érlutcher	VERB	VERBINF	_	_	_	Gloss=regarder
+19	à	à	ADP	ADP	_	_	_	Gloss=à
+20	terre	terre	NOUN	NOUN	_	_	_	Gloss=terre|SpaceAfter=No
+21	.	.	PUNCT	PUNCT	_	_	_	Gloss=.

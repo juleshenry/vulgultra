@@ -1,0 +1,573 @@
+# text = L' CARACO D' MERGRITE
+1	L'	le	DET	DET	_	_	_	Gloss=le
+2	CARACO	caraco	NOUN	NOUN	_	_	_	Gloss=caraco
+3	D'	de	ADP	ADP	_	_	_	Gloss=de
+4	MERGRITE	Mergrite	PROPN	PROPN	_	_	_	Gloss=Mergrite
+
+# text = - Mergrite tchot Treu feume ède Pierre Azeu ?
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Mergrite	Mergrite	PROPN	PROPN	_	_	_	Gloss=Mergrite
+3	tchot	tchot	ADJ	ADJ	_	_	_	Gloss=petit
+4	Treu	treu	NOUN	NOUN	_	_	_	Gloss=bout de
+5	feume	feume	NOUN	NOUN	_	_	_	Gloss=femme
+6	ède	de	ADP	ADP	_	_	_	Gloss=de
+7	Pierre	Pierre	PROPN	PROPN	_	_	_	Gloss=Pierre
+8	Azeu	Azeu	PROPN	PROPN	_	_	_	Gloss=Azeu
+9	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+
+# text = - Ch'est mi.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+3	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+4	mi	mi	PRON	PRONPERS	_	_	_	Gloss=moi|SpaceAfter=No
+5	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Vo homme i n'est point aveuc vous ?
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Vo	vo	ADJ	ADJPOSS	_	_	_	Gloss=votre
+3	homme	homme	NOUN	NOUN	_	_	_	Gloss=homme
+4	i	i	PRON	PRONPERS	_	_	_	Gloss=il
+5	n'	n	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+6	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+7	point	point	ADV	ADV	_	_	_	Gloss=point
+8	aveuc	aveuc	ADP	ADP	_	_	_	Gloss=avec
+9	vous	vous	PRON	PRONPERS	_	_	_	Gloss=vous
+10	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+
+# text = - Non, Monsieu ch' juge.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Non	non	ADV	ADV	_	_	_	Gloss=non|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	Monsieu	monsieu	NOUN	NOUN	_	_	_	Gloss=monsieur
+5	ch'	ech	DET	DET	_	_	_	Gloss=le
+6	juge	juge	NOUN	NOUN	_	_	_	Gloss=juge|SpaceAfter=No
+7	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Il est ein route à fouir no 
+# gardin.
+1	Il	il	PRON	PRONPERS	_	_	_	Gloss=il
+2	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+3	ein	ein	ADP	ADP	_	_	_	Gloss=en
+4	route	route	NOUN	NOUN	_	_	_	Gloss=route
+5	à	à	ADP	ADP	_	_	_	Gloss=à
+6	fouir	fouir	VERB	VERBINF	_	_	_	Gloss=bêcher
+7	no	no	ADJ	ADJPOSS	_	_	_	Gloss=notre
+8	gardin	gardin	NOUN	NOUN	_	_	_	Gloss=jardin|SpaceAfter=No
+9	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Ah !
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Ah	ah	INTJ	INTJ	_	_	_	Gloss=ah
+3	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = bon...
+1	bon	bon	INTJ	INTJ	_	_	_	Gloss=bon|SpaceAfter=No
+2	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+
+# text = Raconteu m'un mollet ch' qui s'est r'passé 
+# aveuc Zabeth la Trognotte.
+1	Raconteu	raconter	VERB	VERBCONJ	_	_	_	Gloss=racontez
+2	m'	mi	PRON	PRONPERS	_	_	_	Gloss=moi|SpaceAfter=No
+3	un	un	DET	DET	_	_	_	Gloss=un
+4	mollet	mollet	ADV	ADV	_	_	_	Gloss=peu
+5	ch'	che	PRON	PRONREL	_	_	_	Gloss=ce
+6	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+7	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+8	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+9	r'passé	r'passer	VERB	VERBPP	_	_	_	Gloss=passé
+10	aveuc	aveuc	ADP	ADP	_	_	_	Gloss=avec
+11	Zabeth	Zabeth	PROPN	PROPN	_	_	_	Gloss=Zabeth
+12	la	la	DET	DET	_	_	_	Gloss=la
+13	Trognotte	Trognotte	ADJ	ADJ	_	_	_	Gloss=Trognotte|SpaceAfter=No
+14	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Ben v'lo, Monsieu ch' juge : J'avoais b'soin d'un 
+# caraco d' pilou, vu qué l' mienne l'étoait à flèpes.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Ben	ben	INTJ	INTJ	_	_	_	Gloss=ben
+3	v'lo	v'lo	ADV	ADV	_	_	_	Gloss=voilà|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+5	Monsieu	monsieu	NOUN	NOUN	_	_	_	Gloss=monsieur
+6	ch'	ech	DET	DET	_	_	_	Gloss=le
+7	juge	juge	NOUN	NOUN	_	_	_	Gloss=juge
+8	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+9	J'	je	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+10	avoais	avoer	VERB	VERBCONJ	_	_	_	Gloss=avais
+11	b'soin	b'soin	NOUN	NOUN	_	_	_	Gloss=besoin
+12	d'	de	ADP	ADP	_	_	_	Gloss=d'|SpaceAfter=No
+13	un	un	DET	DET	_	_	_	Gloss=un
+14	caraco	caraco	NOUN	NOUN	_	_	_	Gloss=caraco
+15	d'	de	ADP	ADP	_	_	_	Gloss=de
+16	pilou	pilou	NOUN	NOUN	_	_	_	Gloss=pilou|SpaceAfter=No
+17	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+18	vu	vu	ADV	ADV	_	_	_	Gloss=vu
+19	qué	qué	SCONJ	SCONJ	_	_	_	Gloss=que
+20	l'	le	DET	DET	_	_	_	Gloss=la
+21	mienne	mien	PRON	PRONPOSS	_	_	_	Gloss=mienne
+22	l'	il	PRON	PRONPERS	_	_	_	Gloss=elle|SpaceAfter=No
+23	étoait	être	VERB	VERBCONJ	_	_	_	Gloss=était
+24	à	à	ADP	ADP	_	_	_	Gloss=en
+25	flèpes	flèpe	NOUN	NOUN	_	_	_	Gloss=morceaux|SpaceAfter=No
+26	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = J' m'ein
+# vau don mon d' Zabeth la Trognotte pour n'ein coésir un.
+1	J'	je	PRON	PRONPERS	_	_	_	Gloss=je
+2	m'	me	PRON	PRONPERS	_	_	_	Gloss=m'|SpaceAfter=No
+3	ein	ein	PRON	PRONPERS	_	_	_	Gloss=en
+4	vau	aller	VERB	VERBCONJ	_	_	_	Gloss=va
+5	don	don	CCONJ	CCONJ	_	_	_	Gloss=donc
+6	mon	mon	ADP	ADP	_	_	_	Gloss=chez
+7	d'	de	ADP	ADP	_	_	_	Gloss=de
+8	Zabeth	Zabeth	PROPN	PROPN	_	_	_	Gloss=Zabeth
+9	la	la	DET	DET	_	_	_	Gloss=la
+10	Trognotte	Trognotte	ADJ	ADJ	_	_	_	Gloss=Trognotte
+11	pour	pour	ADP	ADP	_	_	_	Gloss=pour
+12	n'	n	PART	EPE	_	_	_	Gloss=n'|SpaceAfter=No
+13	ein	ein	PRON	PRONPERS	_	_	_	Gloss=en
+14	coésir	coésir	VERB	VERBINF	_	_	_	Gloss=choisir
+15	un	un	NUM	NUM	_	_	_	Gloss=un|SpaceAfter=No
+16	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = A 
+# m'ein montre un séquant,
+1	A	il	PRON	PRONPERS	_	_	_	Gloss=elle
+2	m'	me	PRON	PRONPERS	_	_	_	Gloss=m'|SpaceAfter=No
+3	ein	ein	PRON	PRONPERS	_	_	_	Gloss=en
+4	montre	montrer	VERB	VERBCONJ	_	_	_	Gloss=montre
+5	un	un	NUM	NUM	_	_	_	Gloss=un
+6	séquant	séquant	ADJ	ADJIND	_	_	_	Gloss=certain nombre|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+
+# text = - Ch' tichi m' plaît, qué j' li dis.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Ch' tichi	ch'tichi	PRON	PRONDEM	_	_	_	Gloss=celui-ci
+3	m'	me	PRON	PRONPERS	_	_	_	Gloss=me
+4	plaît	plaire	VERB	VERBCONJ	_	_	_	Gloss=plaît|SpaceAfter=No
+5	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+6	qué	que	SCONJ	SCONJ	_	_	_	Gloss=que
+7	j'	je	PRON	PRONPERS	_	_	_	Gloss=je
+8	li	li	PRON	PRONPERS	_	_	_	Gloss=lui
+9	dis	dire	VERB	VERBCONJ	_	_	_	Gloss=dis|SpaceAfter=No
+10	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Jo
+# l' preinds.
+1	Jo	je	PRON	PRONPERS	_	_	_	Gloss=je
+2	l'	le	PRON	PRONPERS	_	_	_	Gloss=le
+3	preinds	preindre	VERB	VERBCONJ	_	_	_	Gloss=prends|SpaceAfter=No
+4	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Poye-té, qué j' foais ein li teindant un billet d' cheint 
+# francs.
+1	Poye	poéyer	VERB	VERBCONJ	_	_	_	Gloss=Paie|SpaceAfter=No
+2	-	-	PUNCT	PUNCT	_	_	_	Gloss=-|SpaceAfter=No
+3	té	té	PRON	PRONPERS	_	_	_	Gloss=toi|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+5	qué	que	SCONJ	SCONJ	_	_	_	Gloss=que
+6	j'	je	PRON	PRONPERS	_	_	_	Gloss=je
+7	foais	foaire	VERB	VERBCONJ	_	_	_	Gloss=fais
+8	ein	ein	ADP	ADP	_	_	_	Gloss=en
+9	li	li	PRON	PRONPERS	_	_	_	Gloss=lui
+10	teindant	teindre	VERB	VERBPPR	_	_	_	Gloss=tendant
+11	un	un	DET	DET	_	_	_	Gloss=un
+12	billet	billet	NOUN	NOUN	_	_	_	Gloss=billet
+13	d'	de	ADP	ADP	_	_	_	Gloss=de
+14	cheint	cheint	NUM	NUM	_	_	_	Gloss=cent
+15	francs	franc	NOUN	NOUN	_	_	_	Gloss=francs|SpaceAfter=No
+16	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Cha n'est point assez, qua m' racache.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Cha	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+3	n'	n	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+4	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+5	point	point	ADV	ADV	_	_	_	Gloss=point
+6	assez	assez	ADV	ADV	_	_	_	Gloss=assez|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	qua	il	PRON	PRONPERS	_	_	_	Gloss=elle
+9	m'	me	PRON	PRONPERS	_	_	_	Gloss=me
+10	racache	racacher	VERB	VERBCONJ	_	_	_	Gloss=rabroue|SpaceAfter=No
+11	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = A coûte
+# neuf cheint quatre - vingt tquinze francs
+1	A	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+2	coûte	coûter	VERB	VERBCONJ	_	_	_	Gloss=coûte
+3	neuf	neuf	NUM	NUM	_	_	_	Gloss=neuf
+4	cheint	cheint	NUM	NUM	_	_	_	Gloss=cent
+5	quatre - vingt	quatre-vingt	NUM	NUM	_	_	_	Gloss=quatre-vingt
+6	tquinze	tquinze	NUM	NUM	_	_	_	Gloss=quinze
+7	francs	franc	NOUN	NOUN	_	_	_	Gloss=francs
+
+# text = Quoi qu' tu 
+# démaques ?
+1	Quoi	quoi	SCONJ	SCONJ	_	_	_	Gloss=quoique
+2	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=IDEM-1
+3	tu	tu	PRON	PRONPERS	_	_	_	Gloss=tu
+4	démaques	démaquer	VERB	VERBCONJ	_	_	_	Gloss=demandes
+5	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+
+# text = Neuf cheint quatre-vingt tquinze francs ?...
+1	Neuf	neuf	NUM	NUM	_	_	_	Gloss=neuf
+2	cheint	cheint	NUM	NUM	_	_	_	Gloss=cent
+3	quatre-vingt	quatre-vingt	NUM	NUM	_	_	_	Gloss=quatre-vingt
+4	tquinze	tquinze	NUM	NUM	_	_	_	Gloss=quinze
+5	francs	franc	NOUN	NOUN	_	_	_	Gloss=francs
+6	?	?	PUNCT	PUNCT	_	_	_	Gloss=?|SpaceAfter=No
+7	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+
+# text = T'os 
+# des bleuses-vues, L' darein qu' tu m'os veindu, j' l'ai poéyé 
+# quarante-neuf francs.
+1	T'	tu	PRON	PRONPERS	_	_	_	Gloss=t'|SpaceAfter=No
+2	os	avoer	VERB	VERBCONJ	_	_	_	Gloss=as
+3	des	un	DET	DET	_	_	_	Gloss=des
+4	bleuses-vues	bleuse-vue	NOUN	NOUNCCOMP	_	_	_	Gloss=mirages|SpaceAfter=No
+5	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+6	L'	le	DET	DET	_	_	_	Gloss=le
+7	darein	darein	ADJ	ADJ	_	_	_	Gloss=dernier
+8	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que
+9	tu	tu	PRON	PRONPERS	_	_	_	Gloss=tu
+10	m'	me	PRON	PRONPERS	_	_	_	Gloss=m'|SpaceAfter=No
+11	os	avoer	VERB	VERBCONJ	_	_	_	Gloss=as
+12	veindu	veindre	VERB	VERBPP	_	_	_	Gloss=vendu|SpaceAfter=No
+13	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+14	j'	je	PRON	PRONPERS	_	_	_	Gloss=je
+15	l'	le	PRON	PRONPERS	_	_	_	Gloss=l'|SpaceAfter=No
+16	ai	avoer	VERB	VERBCONJ	_	_	_	Gloss=ai
+17	poéyé	poéyer	VERB	VERBPP	_	_	_	Gloss=payé
+18	quarante-neuf	quarante-neuf	NUM	NUM	_	_	_	Gloss=quarante-neuf
+19	francs	franc	NOUN	NOUN	_	_	_	Gloss=francs|SpaceAfter=No
+20	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - A s' peut, Mergrite, mais n'o 
+# longtemps
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	A	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+3	s'	se	PRON	PRONPERS	_	_	_	Gloss=se
+4	peut	povoer	VERB	VERBCONJ	_	_	_	Gloss=peut|SpaceAfter=No
+5	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+6	Mergrite	Mergrite	PROPN	PROPN	_	_	_	Gloss=Mergrite|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	mais	mais	CCONJ	CCONJ	_	_	_	Gloss=mais
+9	n'	y	PRON	PRONPERS	_	_	_	Gloss=y|SpaceAfter=No
+10	o	avoer	VERB	VERBCONJ	_	_	_	Gloss=a
+11	longtemps	longtemps	ADV	ADV	_	_	_	Gloss=longtemps
+
+# text = - V'lo sept, huit ans, pet-être.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	V'lo	v'lo	ADV	ADV	_	_	_	Gloss=voilà
+3	sept	sept	NUM	NUM	_	_	_	Gloss=sept|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+5	huit	huit	NUM	NUM	_	_	_	Gloss=huit
+6	ans	an	NOUN	NOUN	_	_	_	Gloss=ans|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	pet-être	pet-être	ADV	ADV	_	_	_	Gloss=peut-être|SpaceAfter=No
+9	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - A n' m'étonne 
+# point, Mergrite.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	A	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+3	n'	n	PART	PART	_	_	_	Gloss=n'
+4	m'	me	PRON	PRONPERS	_	_	_	Gloss=m'|SpaceAfter=No
+5	étonne	étonner	VERB	VERBCONJ	_	_	_	Gloss=étonne
+6	point	point	ADV	ADV	_	_	_	Gloss=point|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	Mergrite	Mergrite	PROPN	PROPN	_	_	_	Gloss=Mergrite|SpaceAfter=No
+9	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = L' sou dé ch' momeint d' lo voloait l' franc 
+# d'einhui.
+1	L'	le	DET	DET	_	_	_	Gloss=le
+2	sou	sou	NOUN	NOUN	_	_	_	Gloss=sou
+3	dé	de	ADP	ADP	_	_	_	Gloss=de
+4	ch'	ech	DET	DET	_	_	_	Gloss=le
+5	momeint	momeint	NOUN	NOUN	_	_	_	Gloss=moment
+6	d'	de	ADP	ADP	_	_	_	Gloss=de
+7	lo	lo	ADV	ADV	_	_	_	Gloss=là
+8	voloait	voloer	VERB	VERBCONJ	_	_	_	Gloss=valait
+9	l'	le	DET	DET	_	_	_	Gloss=le
+10	franc	franc	NOUN	NOUN	_	_	_	Gloss=franc
+11	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+12	einhui	einhui	ADV	ADV	_	_	_	Gloss=aujourd'hui|SpaceAfter=No
+13	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - L' sou, franc... -
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	L'	le	DET	DET	_	_	_	Gloss=le
+3	sou	sou	NOUN	NOUN	_	_	_	Gloss=sou|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+5	franc	franc	NOUN	NOUN	_	_	_	Gloss=franc|SpaceAfter=No
+6	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+7	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+
+# text = Oui, Mergrite, l'est bien 
+# souffrant no pore franc.
+1	Oui	oui	ADV	ADV	_	_	_	Gloss=oui|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	Mergrite	Mergrite	PROPN	PROPN	_	_	_	Gloss=Mergrite|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+5	l'	il	PRON	PRONPERS	_	_	_	Gloss=il|SpaceAfter=No
+6	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+7	bien	bien	ADV	ADV	_	_	_	Gloss=bien
+8	souffrant	souffrant	ADJ	ADJ	_	_	_	Gloss=souffrant
+9	no	no	ADJ	ADJPOSS	_	_	_	Gloss=notre
+10	pore	pore	ADJ	ADJ	_	_	_	Gloss=pauvre
+11	franc	franc	ADJ	ADJ	_	_	_	Gloss=franc|SpaceAfter=No
+12	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Meume èque Monsieu Pinâ l'est ein
+# route à l' sogner.
+1	Meume	Meume	ADV	ADV	_	_	_	Gloss=même
+2	èque	èque	SCONJ	SCONJ	_	_	_	Gloss=que
+3	Monsieu	monsieu	NOUN	NOUN	_	_	_	Gloss=monsieur
+4	Pinâ	Pinâ	PROPN	PROPN	_	_	_	Gloss=Pinâ
+5	l'	il	PRON	PRONPERS	_	_	_	Gloss=il|SpaceAfter=No
+6	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+7	ein	ein	ADP	ADP	_	_	_	Gloss=en
+8	route	route	NOUN	NOUN	_	_	_	Gloss=route
+9	à	à	ADP	ADP	_	_	_	Gloss=à
+10	l'	le	PRON	PRONPERS	_	_	_	Gloss=le
+11	sogner	sogner	VERB	VERBINF	_	_	_	Gloss=soigner|SpaceAfter=No
+12	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Tout o Zabeth, ch'est des contes.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Tout	tout	ADJ	ADJIND	_	_	_	Gloss=tout
+3	o	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+4	Zabeth	Zabeth	PROPN	PROPN	_	_	_	Gloss=Zabeth|SpaceAfter=No
+5	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+6	ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+7	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+8	des	un	DET	DET	_	_	_	Gloss=des
+9	contes	conte	NOUN	NOUN	_	_	_	Gloss=contes|SpaceAfter=No
+10	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = V'lo 
+# cheint francs ; tu n'éros point eine centime ède plus.
+1	V'lo	v'lo	ADV	ADV	_	_	_	Gloss=voilà
+2	cheint	cheint	NUM	NUM	_	_	_	Gloss=cent
+3	francs	franc	NOUN	NOUN	_	_	_	Gloss=francs
+4	;	;	PUNCT	PUNCT	_	_	_	Gloss=;
+5	tu	tu	PRON	PRONPERS	_	_	_	Gloss=tu
+6	n'	n	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+7	éros	avoer	VERB	VERBCONJ	_	_	_	Gloss=auras
+8	point	point	ADV	ADV	_	_	_	Gloss=point
+9	eine	un	DET	DET	_	_	_	Gloss=un
+10	centime	centime	NOUN	NOUN	_	_	_	Gloss=centime
+11	ède	de	ADP	ADP	_	_	_	Gloss=de
+12	plus	plus	ADV	ADV	_	_	_	Gloss=plus|SpaceAfter=No
+13	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - O
+# z'êtes eine voleuse, Mergrite !
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	O	vous	PRON	PRONPERS	_	_	_	Gloss=vous
+3	z'	z	PART	EPE	_	_	_	Gloss=z'|SpaceAfter=No
+4	êtes	être	VERB	VERBCONJ	_	_	_	Gloss=êtes
+5	eine	un	DET	DET	_	_	_	Gloss=une
+6	voleuse	voleur	NOUN	NOUN	_	_	_	Gloss=voleuse|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	Mergrite	Mergrite	PROPN	PROPN	_	_	_	Gloss=Mergrite
+9	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = - Eine voleuse, mi, méchante 
+# métqueinne !...
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Eine	un	DET	DET	_	_	_	Gloss=une
+3	voleuse	voleur	NOUN	NOUN	_	_	_	Gloss=voleuse|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+5	mi	mi	PRON	PRONPERS	_	_	_	Gloss=moi|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	méchante	méchant	ADJ	ADJ	_	_	_	Gloss=méchante
+8	métqueinne	métqueinne	NOUN	NOUN	_	_	_	Gloss=mégère
+9	!	!	PUNCT	PUNCT	_	_	_	Gloss=!|SpaceAfter=No
+10	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+
+# text = Atteinds, tu vos l' vir si j' sus teine voleuse.
+1	Atteinds	atteinde	VERB	VERBCONJ	_	_	_	Gloss=attens|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	tu	tu	PRON	PRONPERS	_	_	_	Gloss=tu
+4	vos	aller	VERB	VERBCONJ	_	_	_	Gloss=vas
+5	l'	le	PRON	PRONPERS	_	_	_	Gloss=le
+6	vir	vir	VERB	VERBINF	_	_	_	Gloss=voir
+7	si	si	SCONJ	SCONJ	_	_	_	Gloss=si
+8	j'	je	PRON	PRONPERS	_	_	_	Gloss=je
+9	sus	être	VERB	VERBCONJ	_	_	_	Gloss=suis
+10	teine	un	DET	DET	_	_	_	Gloss=une
+11	voleuse	voleur	NOUN	NOUN	_	_	_	Gloss=voleuse|SpaceAfter=No
+12	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = " Alorsse, Monsieu ch' juge, j' l'ai attrapée par sin 
+# chignon pis j' l'ai heuché comme un progner ".
+1	"	"	PUNCT	PUNCT	_	_	_	Gloss="
+2	Alorsse	alorsse	ADV	ADV	_	_	_	Gloss=alors|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	Monsieu	monsieu	NOUN	NOUN	_	_	_	Gloss=monsieur
+5	ch'	ech	DET	DET	_	_	_	Gloss=le
+6	juge	juge	NOUN	NOUN	_	_	_	Gloss=juge|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	j'	je	PRON	PRONPERS	_	_	_	Gloss=je
+9	l'	le	PRON	PRONPERS	_	_	_	Gloss=l'|SpaceAfter=No
+10	ai	avoer	VERB	VERBCONJ	_	_	_	Gloss=ai
+11	attrapée	attrapeu	VERB	VERBPP	_	_	_	Gloss=attrapée
+12	par	par	ADP	ADP	_	_	_	Gloss=par
+13	sin	sin	ADJ	ADJPOSS	_	_	_	Gloss=son
+14	chignon	chignon	NOUN	NOUN	_	_	_	Gloss=chignon
+15	pis	pis	ADV	ADV	_	_	_	Gloss=puis
+16	j'	je	PRON	PRONPERS	_	_	_	Gloss=je
+17	l'	le	PRON	PRONPERS	_	_	_	Gloss=l'|SpaceAfter=No
+18	ai	avoer	VERB	VERBCONJ	_	_	_	Gloss=ai
+19	heuché	heucher	VERB	VERBPP	_	_	_	Gloss=secoué
+20	comme	comme	SCONJ	SCONJ	_	_	_	Gloss=comme
+21	un	un	DET	DET	_	_	_	Gloss=un
+22	progner	progner	NOUN	NOUN	_	_	_	Gloss=prunier
+23	"	"	PUNCT	PUNCT	_	_	_	Gloss="|SpaceAfter=No
+24	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - O n'eu point ieu raison, Mergrite.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	O	on	PRON	PRONPERS	_	_	_	Gloss=on
+3	n'	n	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+4	eu	avoer	VERB	VERBCONJ	_	_	_	Gloss=eut
+5	point	point	ADV	ADV	_	_	_	Gloss=point
+6	ieu	avoer	VERB	VERBPP	_	_	_	Gloss=eu
+7	raison	raison	NOUN	NOUN	_	_	_	Gloss=raison|SpaceAfter=No
+8	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+9	Mergrite	Mergrite	PROPN	PROPN	_	_	_	Gloss=Mergrite|SpaceAfter=No
+10	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Itou, j' vos 
+# condamne à chon mille francs d'ameinde.
+1	Itou	itou	ADV	ADV	_	_	_	Gloss=Alors|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	j'	je	PRON	PRONPERS	_	_	_	Gloss=je
+4	vos	vos	PRON	PRONPERS	_	_	_	Gloss=vous
+5	condamne	condamner	VERB	VERBCONJ	_	_	_	Gloss=condamne
+6	à	à	ADP	ADP	_	_	_	Gloss=à
+7	chon	chon	NUM	NUM	_	_	_	Gloss=cent
+8	mille	mille	NUM	NUM	_	_	_	Gloss=mille
+9	francs	franc	NOUN	NOUN	_	_	_	Gloss=francs
+10	d'	de	ADP	ADP	_	_	_	Gloss=d'|SpaceAfter=No
+11	ameinde	ameinde	NOUN	NOUN	_	_	_	Gloss=amende|SpaceAfter=No
+12	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Chon mille francs pour un méchant caraco d' pilou ?...
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Chon	chon	NUM	NUM	_	_	_	Gloss=cent
+3	mille	mille	NUM	NUM	_	_	_	Gloss=mille
+4	francs	franc	NOUN	NOUN	_	_	_	Gloss=francs
+5	pour	pour	ADP	ADP	_	_	_	Gloss=pour
+6	un	un	DET	DET	_	_	_	Gloss=un
+7	méchant	méchant	ADJ	ADJ	_	_	_	Gloss=méchant
+8	caraco	caraco	NOUN	NOUN	_	_	_	Gloss=caraco
+9	d'	de	ADP	ADP	_	_	_	Gloss=de
+10	pilou	pilou	NOUN	NOUN	_	_	_	Gloss=pilou
+11	?	?	PUNCT	PUNCT	_	_	_	Gloss=?|SpaceAfter=No
+12	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+
+# text = J'aime miux li r'donner, aveuc min cotron par-dessus.
+1	J'	je	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+2	aime	aimer	VERB	VERBCONJ	_	_	_	Gloss=aime
+3	miux	miux	ADV	ADV	_	_	_	Gloss=mieux
+4	li	li	PRON	PRONPERS	_	_	_	Gloss=lui
+5	r'donner	r'donner	VERB	VERBINF	_	_	_	Gloss=redonner|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	aveuc	aveuc	ADP	ADP	_	_	_	Gloss=avec
+8	min	min	ADJ	ADJPOSS	_	_	_	Gloss=min
+9	cotron	cotron	NOUN	NOUN	_	_	_	Gloss=cotron
+10	par-dessus	par-dessus	ADP	ADP	_	_	_	Gloss=par-dessus|SpaceAfter=No
+11	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Et pis l' v'lo ein route à s' déblutquer.
+1	Et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+2	pis	pis	ADV	ADV	_	_	_	Gloss=IDEM-1
+3	l'	le	PRON	PRONPERS	_	_	_	Gloss=le
+4	v'lo	v'lo	ADV	ADV	_	_	_	Gloss=voilà
+5	ein	ein	ADP	ADP	_	_	_	Gloss=en
+6	route	route	NOUN	NOUN	_	_	_	Gloss=route
+7	à	à	ADP	ADP	_	_	_	Gloss=à
+8	s'	se	PRON	PRONPERS	_	_	_	Gloss=se
+9	déblutquer	déblutquer	VERB	VERBINF	_	_	_	Gloss=sortir|SpaceAfter=No
+10	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Non mais o n'alleu point vo débiller tout nue ichi, 
+# pet-être.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Non	non	INTJ	INTJ	_	_	_	Gloss=non
+3	mais	mais	INTJ	INTJ	_	_	_	Gloss=mais
+4	o	on	PRON	PRONPERS	_	_	_	Gloss=on
+5	n'	n	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+6	alleu	aller	VERB	VERBCONJ	_	_	_	Gloss=allait
+7	point	point	ADV	ADV	_	_	_	Gloss=point
+8	vo	vous	PRON	PRONPERS	_	_	_	Gloss=vous
+9	débiller	débiller	VERB	VERBINF	_	_	_	Gloss=déshabiller
+10	tout	tout	ADJ	ADJIND	_	_	_	Gloss=toute
+11	nue	nu	ADJ	ADJ	_	_	_	Gloss=nue
+12	ichi	ichi	ADV	ADV	_	_	_	Gloss=ici|SpaceAfter=No
+13	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+14	pet-être	pet-être	ADV	ADV	_	_	_	Gloss=peut-être|SpaceAfter=No
+15	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Ch'est-i qu'eine belle feume a vos foait peur,
+# Monsieu ch'juge ?
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Ch'est-i	ch'est-i	PRON	PRONINT	_	_	_	Gloss=est-ce
+3	qu'	que	PRON	PRONINT	_	_	_	Gloss=qu'|SpaceAfter=No
+4	eine	un	DET	DET	_	_	_	Gloss=une
+5	belle	bieu	ADJ	ADJ	_	_	_	Gloss=belle
+6	feume	feume	NOUN	NOUN	_	_	_	Gloss=femme
+7	a	il	PRON	PRONPERS	_	_	_	Gloss=elle
+8	vos	vous	PRON	PRONPERS	_	_	_	Gloss=vous
+9	foait	foaire	VERB	VERBCONJ	_	_	_	Gloss=fait
+10	peur	peur	NOUN	NOUN	_	_	_	Gloss=peur|SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+12	Monsieu	monsieu	NOUN	NOUN	_	_	_	Gloss=monsieur
+13	ch'	ech	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+14	juge	juge	NOUN	NOUN	_	_	_	Gloss=juge
+15	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+
+# text = - Ben anne n'o un d' toupet ch' blanc-bonnet-lo, qui
+# crie ch' juge rouge comme eine pionne.
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Ben	ben	INTJ	INTJ	_	_	_	Gloss=ben
+3	anne	il	PRON	PRONPERS	_	_	_	Gloss=elle
+4	n'	n	PART	EPE	_	_	_	Gloss=n'|SpaceAfter=No
+5	o	avoer	VERB	VERBCONJ	_	_	_	Gloss=a
+6	un	un	DET	DET	_	_	_	Gloss=un
+7	d'	de	ADP	ADP	_	_	_	Gloss=de
+8	toupet	toupet	NOUN	NOUN	_	_	_	Gloss=toupet
+9	ch'	ech	DET	DET	_	_	_	Gloss=le
+10	blanc-bonnet	blanc-bonnet	NOUN	NOUNCCOMP	_	_	_	Gloss=blanc-bonnet|SpaceAfter=No
+11	-	-	PUNCT	PUNCT	_	_	_	Gloss=-|SpaceAfter=No
+12	lo	lo	ADV	ADV	_	_	_	Gloss=là|SpaceAfter=No
+13	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+14	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+15	crie	crier	VERB	VERBCONJ	_	_	_	Gloss=crie
+16	ch'	ech	DET	DET	_	_	_	Gloss=le
+17	juge	juge	NOUN	NOUN	_	_	_	Gloss=juge
+18	rouge	rouge	ADJ	ADJ	_	_	_	Gloss=rouge
+19	comme	comme	SCONJ	SCONJ	_	_	_	Gloss=comme
+20	eine	un	DET	DET	_	_	_	Gloss=une
+21	pionne	pionne	NOUN	NOUN	_	_	_	Gloss=pomme|SpaceAfter=No
+22	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Gendarmes,
+# conduisez-l'lé à ch' carabosto. Cha li rapur'ro les sangs...
+1	Gendarmes	gendarme	NOUN	NOUN	_	_	_	Gloss=gendarmes|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	conduisez	conduire	VERB	VERBCONJ	_	_	_	Gloss=conduisez|SpaceAfter=No
+4	-	-	PUNCT	PUNCT	_	_	_	Gloss=-|SpaceAfter=No
+5	l'lé	le	PRON	PRONPERS	_	_	_	Gloss=le
+6	à	à	ADP	ADP	_	_	_	Gloss=à
+7	ch'	ech	DET	DET	_	_	_	Gloss=le
+8	carabosto	carabosto	NOUN	NOUN	_	_	_	Gloss=poste|SpaceAfter=No
+9	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+10	Cha	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+11	li	li	PRON	PRONPERS	_	_	_	Gloss=lui
+12	rapur'ro	rapurer	VERB	VERBCONJ	_	_	_	Gloss=apaisera
+13	les	le	DET	DET	_	_	_	Gloss=les
+14	sangs	sang	NOUN	NOUN	_	_	_	Gloss=sangs|SpaceAfter=No
+15	...	…	PUNCT	PUNCT	_	_	_	Gloss=…

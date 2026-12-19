@@ -39,6 +39,15 @@ scripts below make the transformations reproducible.
 | `data/bible/lects/{lect}[-variety].tsv` | Bible text in the lects, one verse per row: 34 texts for 20 lects | `data/bible/lects/fetch_italy.py`, `fetch_west_balkan.py`; read by `scripts/align_bible.py` | [`sources_bible_lexicon.md`](sources_bible_lexicon.md) |
 | `data/bible/lexicon/anchor_keys.tsv`, `aligned/{lect}.tsv` | Each Latin word's counterpart in the five modern Bibles and in the lects' own texts | `scripts/align_bible.py` | derived |
 | `data/sources/glossaries/{lect}/*.tsv` | Dictionaries and glossaries of the lects as headword, gloss, gloss language, part of speech; each with its parser | read by `scripts/bible_coverage.py` | [`sources_bible_lexicon.md`](sources_bible_lexicon.md) |
+| `data/sources/ais_reloaded/` | *AIS, reloaded* 2.0.0: every form of the Italian and Swiss dialect atlas (1928-40), with an IPA conversion, 407 points, 3,970 maps; plus new recordings of Southern Switzerland and Lombardy | none yet; see [`sources_leads.md`](sources_leads.md) | Zenodo 19832160, CC BY-NC-SA 4.0 |
+| `data/sources/tppsr/` | *Tableaux phonétiques des patois suisses romands* (1925): 58 Franco-Provençal and 4 Franc-Comtois localities, 480 concepts, phonetic | none yet | lexibank/tppsr v1.1.3, CC-BY-4.0 |
+| `data/sources/rvid/` | The whole Romance Verbal Inflection Dataset 2.0.4 (74 varieties, IPA, keyed by Latin etymon); `rvid_megleno/` is its Megleno-Romanian part | none yet | gitlab sbeniamine/Romance_Verbal_Inflection_Dataset, GPL-3.0 |
+| `data/sources/frwikt_kaikki/frp.jsonl` | Kaikki extract of the French Wiktionary's Francoprovençal entries: 6,841 rows, 2,356 with IPA, variety tags, conjugated forms | none yet | kaikki.org, CC BY-SA |
+| `data/sources/restaure_picard/` | Annotated Corpus for Picard: 25 texts, 1862–2012, CoNLL-U with lemma, part of speech and French gloss per token (~12,600 lines) | none yet | Zenodo 1484398, CC BY-SA 4.0 |
+| `data/sources/aromanian_tales/` | Aromanian tales, sentence-aligned with Romanian, English, French, Spanish; Aromanian in four spellings | none yet | github senisioi/aromanian, GPL-3.0 |
+| `data/sources/glossaries/wa/raw/haust-1933_djvu.txt` | Haust, *Dictionnaire liégeois* (1933), archive.org OCR | none yet | public domain in Belgium (Haust d. 1946) |
+| `data/sources/glossaries/sc/raw/spano-2004_djvu.txt` | Spano, *Vocabolariu sardu-italianu* (1851) in the Ilisso 2004 re-edition, archive.org OCR | none yet | text public domain; edition not republished |
+| `data/sources/etym/raw/` | OCR text of four etymological dictionaries keyed by Latin etymon: Meyer-Lübke's REW (1911 and 1935), Pușcariu 1905, Candrea and Densusianu 1907-14 | none yet | archive.org; see `data/sources/LICENSES.md` |
 | `docs/assets/reference-screenshot.png` | Project reference image | documentation only | formerly a root-level screenshot |
 | `data/sources/apprendeneolatino/` | The Neolatin lesson site, 187 pages as HTML: the model for the layout and lesson tree of `site/` | `scripts/scrape_apprendeneolatino.py` (structure only; see `site/README.md`) | apprendeneolatino.com, fetched with Scrapling on 7 October 2026; all rights with its authors |
 

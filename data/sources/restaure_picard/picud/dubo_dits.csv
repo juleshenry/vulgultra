@@ -1,0 +1,396 @@
+# text = EL DRACHE
+1	EL	el	DET	DET	_	_	_	Gloss=La
+2	DRACHE	drache	NOUN	NOUN	_	_	_	Gloss=pluie
+
+# text = I' fait caud.
+1	I'	il	PRON	PRONPERS	_	_	_	Gloss=il
+2	fait	faire	VERB	VERBCONJ	_	_	_	Gloss=fait
+3	caud	caud	ADJ	ADJ	_	_	_	Gloss=chaud|SpaceAfter=No
+4	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Ch'est l'été et dins les camps roussis,
+# Les infants fin bénaches arvettent leu dragon,
+# Qui armonte et déquind, épantant les coulons.
+1	Ch'	cha	PRON	PRONDEM	_	_	_	Gloss=C'|SpaceAfter=No
+2	est	ête	VERB	VERBCONJ	_	_	_	Gloss=est
+3	l'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+4	été	été	NOUN	NOUN	_	_	_	Gloss=été
+5	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+6	dins	dins	ADP	ADP	_	_	_	Gloss=dans
+7	les	le	DET	DET	_	_	_	Gloss=les
+8	camps	camp	NOUN	NOUN	_	_	_	Gloss=champs
+9	roussis	roussi	ADJ	ADJ	_	_	_	Gloss=roussis|SpaceAfter=No
+10	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+11	Les	le	DET	DET	_	_	_	Gloss=les
+12	infants	infant	NOUN	NOUN	_	_	_	Gloss=enfants
+13	fin	fin	ADV	ADV	_	_	_	Gloss=fin
+14	bénaches	bénache	ADJ	ADJ	_	_	_	Gloss=heureux
+15	arvettent	arwettier	VERB	VERBCONJ	_	_	_	Gloss=regardent
+16	leu	leur	ADJ	ADJPOSS	_	_	_	Gloss=leur
+17	dragon	dragon	NOUN	NOUN	_	_	_	Gloss=dragon|SpaceAfter=No
+18	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+19	Qui	qui	PRON	PRONPERS	_	_	_	Gloss=qui
+20	armonte	armonter	VERB	VERBCONJ	_	_	_	Gloss=remonte
+21	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+22	déquind	déquindre	VERB	VERBCONJ	_	_	_	Gloss=descend|SpaceAfter=No
+23	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+24	épantant	épanter	VERB	VERBPPR	_	_	_	Gloss=effrayant
+25	les	le	DET	DET	_	_	_	Gloss=les
+26	coulons	coulon	NOUN	NOUN	_	_	_	Gloss=pigeons|SpaceAfter=No
+27	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = I' fait caud ch'est juillet et l'août i'est fini.
+1	I'	il	PRON	PRONPERS	_	_	_	Gloss=il
+2	fait	faire	VERB	VERBCONJ	_	_	_	Gloss=fait
+3	caud	caud	ADJ	ADJ	_	_	_	Gloss=chaud
+4	ch'	cha	PRON	PRONDEM	_	_	_	Gloss=C'|SpaceAfter=No
+5	est	ête	VERB	VERBCONJ	_	_	_	Gloss=est
+6	juillet	juillet	NOUN	NOUN	_	_	_	Gloss=juillet
+7	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+8	l'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+9	août	août	NOUN	NOUN	_	_	_	Gloss=août
+10	i'	il	PRON	PRONPERS	_	_	_	Gloss=il|SpaceAfter=No
+11	est	ête	VERB	VERBCONJ	_	_	_	Gloss=est
+12	fini	finir	VERB	VERBPP	_	_	_	Gloss=fini|SpaceAfter=No
+13	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = I'fait caud et in vot, à travers les z'hahures,
+# Escouant leu grosse tiéte, pou incacher les mouques,
+# Les vaques qui reuminent, maclotant dins leu bouque,
+# Attindant qué l'cinsier, les arcange ed pâture.
+1	I'	il	PRON	PRONPERS	_	_	_	Gloss=il|SpaceAfter=No
+2	fait	faire	VERB	VERBCONJ	_	_	_	Gloss=fait
+3	caud	caud	ADJ	ADJ	_	_	_	Gloss=chaud
+4	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+5	in	on	PRON	PRONPERS	_	_	_	Gloss=on
+6	vot	vir	VERB	VERBCONJ	_	_	_	Gloss=voit|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	à	à	ADP	ADP	_	_	_	Gloss=à
+9	travers	travers	ADP	ADP	_	_	_	Gloss=travers
+10	les	la	DET	DET	_	_	_	Gloss=les
+11	z'	z	PART	EPE	_	_	_	Gloss=z'|SpaceAfter=No
+12	hahures	hahure	NOUN	NOUN	_	_	_	Gloss=azurs|SpaceAfter=No
+13	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+14	Escouant	escoeute	VERB	VERBPPR	_	_	_	Gloss=secouant
+15	leu	leur	ADJ	ADJPOSS	_	_	_	Gloss=leur
+16	grosse	gros	ADJ	ADJ	_	_	_	Gloss=grosse
+17	tiéte	tiéte	NOUN	NOUN	_	_	_	Gloss=tête|SpaceAfter=No
+18	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+19	pou	pour	ADP	ADP	_	_	_	Gloss=pour
+20	incacher	incacher	VERB	VERBINF	_	_	_	Gloss=chasser
+21	les	la	DET	DET	_	_	_	Gloss=les
+22	mouques	mouque	NOUN	NOUN	_	_	_	Gloss=mouches|SpaceAfter=No
+23	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+24	Les	la	DET	DET	_	_	_	Gloss=les
+25	vaques	vaque	NOUN	NOUN	_	_	_	Gloss=vaches
+26	qui	qui	ADP	ADP	_	_	_	Gloss=qui
+27	reuminent	ruminer	VERB	VERBCONJ	_	_	_	Gloss=ruminent|SpaceAfter=No
+28	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+29	maclotant	macloter	VERB	VERBPPR	_	_	_	Gloss=mastiquant
+30	dins	dins	ADP	ADP	_	_	_	Gloss=dans
+31	leu	leur	ADJ	ADJPOSS	_	_	_	Gloss=leur
+32	bouque	bouque	NOUN	NOUN	_	_	_	Gloss=bouche|SpaceAfter=No
+33	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+34	Attindant	attène	VERB	VERBPPR	_	_	_	Gloss=attendant
+35	qué	que	SCONJ	SCONJ	_	_	_	Gloss=que
+36	l'	le	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+37	cinsier	cinsier	NOUN	NOUN	_	_	_	Gloss=fermier|SpaceAfter=No
+38	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+39	les	les	PRON	PRONPERS	_	_	_	Gloss=les
+40	arcange	arcanger	VERB	VERBCONJ	_	_	_	Gloss=change
+41	ed	de	ADP	ADP	_	_	_	Gloss=de
+42	pâture	pâture	NOUN	NOUN	_	_	_	Gloss=pâture|SpaceAfter=No
+43	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Dins les z'apes el biébos, qui cache à michorelles,
+# Ardréche sin bec pointu et moute el bout dé s'tiéte.
+1	Dins	Dins	ADP	ADP	_	_	_	Gloss=dans
+2	les	le	DET	DET	_	_	_	Gloss=les
+3	z'	z	PART	EPE	_	_	_	Gloss=z'|SpaceAfter=No
+4	apes	ape	NOUN	NOUN	_	_	_	Gloss=arbres
+5	el	el	DET	DET	_	_	_	Gloss=la
+6	biébos	biébos	NOUN	NOUN	_	_	_	Gloss=feuille|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+9	cache	cacher	VERB	VERBCONJ	_	_	_	Gloss=cache
+10	à	à	ADP	ADP	_	_	_	Gloss=à
+11	michorelles	michorelles	NOUN	NOUN	_	_	_	Gloss=perce-oreilles|SpaceAfter=No
+12	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+13	Ardréche	adercher	VERB	VERBCONJ	_	_	_	Gloss=tourne
+14	sin	sin	ADJ	ADJPOSS	_	_	_	Gloss=son
+15	bec	bec	NOUN	NOUN	_	_	_	Gloss=bec
+16	pointu	pointu	ADJ	ADJ	_	_	_	Gloss=pointu
+17	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+18	moute	moutrer	VERB	VERBCONJ	_	_	_	Gloss=montre
+19	el	le	DET	DET	_	_	_	Gloss=le
+20	bout	bout	NOUN	NOUN	_	_	_	Gloss=bout
+21	dé	de	ADP	ADP	_	_	_	Gloss=de
+22	s'	sin	ADJ	ADJPOSS	_	_	_	Gloss=sa|SpaceAfter=No
+23	tiéte	tiéte	NOUN	NOUN	_	_	_	Gloss=tête|SpaceAfter=No
+24	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Mais l'invie est pus forte, l'arv'là qui tape à biéte,
+# Pindant qu'à ras dé l'iau, jutent les arondielles.
+1	Mais	mais	CCONJ	CCONJ	_	_	_	Gloss=Mais
+2	l'	la	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+3	invie	invie	NOUN	NOUN	_	_	_	Gloss=envie
+4	est	ête	VERB	VERBCONJ	_	_	_	Gloss=est
+5	pus	pus	ADV	ADV	_	_	_	Gloss=plus
+6	forte	fort	ADJ	ADJ	_	_	_	Gloss=forte|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	l'	la	PRON	PRONPERS	_	_	_	Gloss=la |SpaceAfter=No
+9	arv'là	arv'là	ADP	ADP	_	_	_	Gloss=revoilà
+10	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+11	tape	taper	VERB	VERBCONJ	_	_	_	Gloss=tape
+12	à	à	ADP	ADP	_	_	_	Gloss=à
+13	biéte	biéte	NOUN	NOUN	_	_	_	Gloss=bête|SpaceAfter=No
+14	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+15	Pindant	pindant	ADP	ADP	_	_	_	Gloss=pendant
+16	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+17	à	à	ADP	ADP	_	_	_	Gloss=à
+18	ras	ras	NOUN	NOUN	_	_	_	Gloss=ras
+19	dé	de 	ADP	ADP	_	_	_	Gloss=de
+20	l'	le 	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+21	iau	iau	NOUN	NOUN	_	_	_	Gloss=eau|SpaceAfter=No
+22	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+23	jutent	juer	VERB	VERBCONJ	_	_	_	Gloss=jouent
+24	les	la	DET	DET	_	_	_	Gloss=les
+25	arondielles	arondielle	NOUN	NOUN	_	_	_	Gloss=hirondelles|SpaceAfter=No
+26	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = El tchien saque à collier, sintant grouler l'orache.
+1	El	el	DET	DET	_	_	_	Gloss=le
+2	tchien	tchien	NOUN	NOUN	_	_	_	Gloss=chien
+3	saque	saquer	VERB	VERBCONJ	_	_	_	Gloss=retire
+4	à	à	ADP	ADP	_	_	_	Gloss=à
+5	collier	collier	NOUN	NOUN	_	_	_	Gloss=collier|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	sintant	sintir	VERB	VERBPPR	_	_	_	Gloss=sentant
+8	grouler	grouler	VERB	VERBINF	_	_	_	Gloss=gronder
+9	l'	le 	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+10	orache	orache	NOUN	NOUN	_	_	_	Gloss=orage|SpaceAfter=No
+11	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = D'un seul cop i' s'infile, bin au fond dé s'tonniau,
+# Muchant intre ses pattes, s'z'orelles et pis s'musiau
+1	D'	de	ADP	ADP	_	_	_	Gloss=d'|SpaceAfter=No
+2	un	un	DET	DET	_	_	_	Gloss=un
+3	seul	seul	ADJ	ADJ	_	_	_	Gloss=seul
+4	cop	cop	NOUN	NOUN	_	_	_	Gloss=coup
+5	i'	il	PRON	PRONPERS	_	_	_	Gloss=il
+6	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+7	infile	infiler	VERB	VERBCONJ	_	_	_	Gloss=enfile|SpaceAfter=No
+8	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+9	bin	bin	ADV	ADV	_	_	_	Gloss=bien
+10	au	au	ADP	ADPDET	_	_	_	Gloss=au
+11	fond	fond	NOUN	NOUN	_	_	_	Gloss=fond
+12	dé	de 	ADP	ADP	_	_	_	Gloss=de
+13	s'	sin	ADJ	ADJPOSS	_	_	_	Gloss=son|SpaceAfter=No
+14	tonniau	tonniau	NOUN	NOUN	_	_	_	Gloss=tonneau|SpaceAfter=No
+15	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+16	Muchant	mucher	VERB	VERBPPR	_	_	_	Gloss=cacher
+17	intre	intre	ADP	ADP	_	_	_	Gloss=entre
+18	ses	sin	ADJ	ADJPOSS	_	_	_	Gloss=ses
+19	pattes	patte	NOUN	NOUN	_	_	_	Gloss=pattes|SpaceAfter=No
+20	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+21	s'	sin	ADJ	ADJPOSS	_	_	_	Gloss=ses|SpaceAfter=No
+22	z'	z	PART	EPE	_	_	_	Gloss=z'|SpaceAfter=No
+23	orelles	orelle	NOUN	NOUN	_	_	_	Gloss=oreilles
+24	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+25	pis	pis	CCONJ	CCONJ	_	_	_	Gloss=puis
+26	s'	sin	ADJ	ADJPOSS	_	_	_	Gloss=son|SpaceAfter=No
+27	musiau	musiau	NOUN	NOUN	_	_	_	Gloss=museau
+
+# text = Berdouf !
+1	Berdouf	berdouf	INTJ	INTJ	_	_	_	Gloss=patatras
+2	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = V'là qu'cha buque, in dirot l'bombardache.
+1	V'là	V'là	ADP	ADP	_	_	_	Gloss=Voilà
+2	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+3	cha	cha	PART	PART	_	_	_	Gloss=ça
+4	buque	buquer	VERB	VERBCONJ	_	_	_	Gloss=tape à la porte|SpaceAfter=No
+5	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+6	in	in	PRON	PRONPERS	_	_	_	Gloss=on
+7	dirot	dire	VERB	VERBCONJ	_	_	_	Gloss=dirait
+8	l'	le 	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+9	bombardache	bombardache	NOUN	NOUN	_	_	_	Gloss=bombardement|SpaceAfter=No
+10	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Ah que déroute mes gins !
+1	Ah	Ah	INTJ	INTJ	_	_	_	Gloss=Ah
+2	que	que	ADJ	ADJEXCL	_	_	_	Gloss=quelle
+3	déroute	déroute	NOUN	NOUN	_	_	_	Gloss=déroute
+4	mes	mon	ADJ	ADJPOSS	_	_	_	Gloss=mes
+5	gins	gins	NOUN	NOUN	_	_	_	Gloss=gens
+6	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = Faut vir comme cha détale.
+1	Faut	falloir	VERB	VERBCONJ	_	_	_	Gloss=faut
+2	vir	vir	VERB	VERBINF	_	_	_	Gloss=voir
+3	comme	comme	ADV	ADV	_	_	_	Gloss=comme
+4	cha	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+5	détale	détaler	VERB	VERBCONJ	_	_	_	Gloss=détale|SpaceAfter=No
+6	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Co, glaines, pintards, osons s'infutent pa l'tro del porte.
+1	Co	Co	NOUN	NOUN	_	_	_	Gloss=coqs|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	glaines	glaine	NOUN	NOUN	_	_	_	Gloss=poules|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+5	pintards	pintard	NOUN	NOUN	_	_	_	Gloss=pintades|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	osons	oson	NOUN	NOUN	_	_	_	Gloss=oiseaux
+8	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+9	infutent	infuter	VERB	VERBCONJ	_	_	_	Gloss=enfilent
+10	pa	par	ADP	ADP	_	_	_	Gloss=par
+11	l'	le 	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+12	tro	tro	NOUN	NOUN	_	_	_	Gloss=trou
+13	del	du	ADP	ADPDET	_	_	_	Gloss=de la
+14	porte	porte	NOUN	NOUN	_	_	_	Gloss=porte|SpaceAfter=No
+15	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = L'pleuf c'minche à queïr.
+1	L'	le 	DET	DET	_	_	_	Gloss=La|SpaceAfter=No
+2	pleuf	pleuf	NOUN	NOUN	_	_	_	Gloss=pluie
+3	c'minche	cmincher	VERB	VERBCONJ	_	_	_	Gloss=commence
+4	à	à	ADP	ADP	_	_	_	Gloss=à
+5	queïr	queïr	VERB	VERBINF	_	_	_	Gloss=tomber|SpaceAfter=No
+6	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = El cliquette alle arlote.
+1	El	le 	DET	DET	_	_	_	Gloss=le
+2	cliquette	cliquette	NOUN	NOUN	_	_	_	Gloss=cliquetis
+3	alle	alle	PRON	PRONPERS	_	_	_	Gloss=il
+4	arlote	alloter	VERB	VERBCONJ	_	_	_	Gloss=secoue|SpaceAfter=No
+5	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = I'a d'z'éclairs tout d't'avau.
+1	I'	il	PRON	PRONPERS	_	_	_	Gloss=il|SpaceAfter=No
+2	a	avoir	VERB	VERBCONJ	_	_	_	Gloss=a
+3	d'	un	DET	DET	_	_	_	Gloss=des|SpaceAfter=No
+4	z'	z	PART	EPE	_	_	_	Gloss=z'|SpaceAfter=No
+5	éclairs	éclair	NOUN	NOUN	_	_	_	Gloss=éclairs
+6	tout	tout	ADV	ADV	_	_	_	Gloss=au loin
+7	d't'avau	d't'avau	ADV	ADV	_	_	_	Gloss=IDEM-1|SpaceAfter=No
+8	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = V'là l'quévau qui s'imballe.
+1	V'là	v'là	ADV	ADV	_	_	_	Gloss=Voilà
+2	l'	le 	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+3	quévau	quévau	NOUN	NOUN	_	_	_	Gloss=cheval
+4	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+5	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+6	imballe	imballer	VERB	VERBCONJ	_	_	_	Gloss=emballe|SpaceAfter=No
+7	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Cha buque et cha rabuque.
+1	Cha	cha	PRON	PRONDEM	_	_	_	Gloss=Ca
+2	buque	buquer	VERB	VERBCONJ	_	_	_	Gloss=tape à la porte
+3	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+4	cha	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+5	rabuque	rabuquer	VERB	VERBCONJ	_	_	_	Gloss=retape à la porte|SpaceAfter=No
+6	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = El drache alle quet au siau.
+1	El	le 	DET	DET	_	_	_	Gloss=La
+2	drache	drache	NOUN	NOUN	_	_	_	Gloss=pluis
+3	alle	alle	PRON	PRONPERS	_	_	_	Gloss=elle
+4	quet	queïr	VERB	VERBCONJ	_	_	_	Gloss=tombe
+5	au	au	ADP	ADPDET	_	_	_	Gloss=au
+6	siau	siau	NOUN	NOUN	_	_	_	Gloss=sol|SpaceAfter=No
+7	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Des infants ajouqués pa in d'zous d'eune cariole,
+# Passent el timps à juer aveuque eune caracole,
+# In arvettiant l'mouviar, muché dins eune haleau.
+1	Des	un	DET	DET	_	_	_	Gloss=des
+2	infants	infant	NOUN	NOUN	_	_	_	Gloss=enfants
+3	ajouqués	ajouqué	ADJ	ADJ	_	_	_	Gloss=accroupis
+4	pa	par	ADP	ADP	_	_	_	Gloss=par
+5	in	in	ADP	ADP	_	_	_	Gloss=en
+6	d'zous	d'zous	ADP	ADP	_	_	_	Gloss=dessous
+7	d'	de	ADP	ADP	_	_	_	Gloss=d'|SpaceAfter=No
+8	eune	eune	DET	DET	_	_	_	Gloss=une
+9	cariole	cariole	NOUN	NOUN	_	_	_	Gloss=voiture|SpaceAfter=No
+10	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+11	Passent	passer	VERB	VERBCONJ	_	_	_	Gloss=passent
+12	el	le 	DET	DET	_	_	_	Gloss=le
+13	timps	timps	NOUN	NOUN	_	_	_	Gloss=temps
+14	à	à	ADP	ADP	_	_	_	Gloss=à
+15	juer	juer	VERB	VERBINF	_	_	_	Gloss=jouer
+16	aveuque	aveuque	ADP	ADP	_	_	_	Gloss=avec
+17	eune	eune	DET	DET	_	_	_	Gloss=une
+18	caracole	caracole	NOUN	NOUN	_	_	_	Gloss=caracole|SpaceAfter=No
+19	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+20	In	In	ADP	ADP	_	_	_	Gloss=en
+21	arvettiant	arwettier	VERB	VERBPPR	_	_	_	Gloss=regardant
+22	l'	le 	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+23	mouviar	mouviar	NOUN	NOUN	_	_	_	Gloss=merle|SpaceAfter=No
+24	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+25	muché	mucher	VERB	VERBCONJ	_	_	_	Gloss=caché
+26	dins	dins	ADP	ADP	_	_	_	Gloss=dans
+27	eune	eune	DET	DET	_	_	_	Gloss=un
+28	haleau	haleau	NOUN	NOUN	_	_	_	Gloss=haleau|SpaceAfter=No
+29	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Cha s'arrête d'un seul cop, comme cha étot év'nu.
+1	Cha	cha	PRON	PRONDEM	_	_	_	Gloss=Ca
+2	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+3	arrête	arrêter	VERB	VERBCONJ	_	_	_	Gloss=arrête
+4	d'	de	ADP	ADP	_	_	_	Gloss=d'|SpaceAfter=No
+5	un	un	DET	DET	_	_	_	Gloss=un
+6	seul	seul	ADJ	ADJ	_	_	_	Gloss=seul
+7	cop	cop	NOUN	NOUN	_	_	_	Gloss=coup|SpaceAfter=No
+8	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+9	comme	comme	ADV	ADV	_	_	_	Gloss=comme
+10	cha	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+11	étot	ête	VERB	VERBCONJ	_	_	_	Gloss=était
+12	év'nu	év'nir 	VERB	VERBPP	_	_	_	Gloss=venu|SpaceAfter=No
+13	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = L'solel amoute sin nez.
+1	L'	le 	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+2	solel	solel	NOUN	NOUN	_	_	_	Gloss=soleil
+3	amoute	amoutrer	VERB	VERBCONJ	_	_	_	Gloss=montre
+4	sin	sin	ADJ	ADJPOSS	_	_	_	Gloss=son
+5	nez	nez	NOUN	NOUN	_	_	_	Gloss=nez|SpaceAfter=No
+6	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = L'cardonnette alle s'déhute.
+1	L'	le	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+2	cardonnette	cardonnette	NOUN	NOUN	_	_	_	Gloss=chardonneret
+3	alle	alle	PRON	PRONPERS	_	_	_	Gloss=il
+4	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+5	déhute	déhutter	VERB	VERBCONJ	_	_	_	Gloss=esquive|SpaceAfter=No
+6	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Les gardin-neux, un al fos, sortent té d'leu cahute.
+1	Les	le 	DET	DET	_	_	_	Gloss=les
+2	gardin-neux	gardin-neux	NOUN	NOUN	_	_	_	Gloss=jardiniers|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	un	un	PRON	PRONIND	_	_	_	Gloss=un
+5	al	à	ADP	ADPDET	_	_	_	Gloss=à la
+6	fos	fos	NOUN	NOUN	_	_	_	Gloss=fois|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	sortent	sortir	VERB	VERBCONJ	_	_	_	Gloss=sortent
+9	té	té	PART	EPE	_	_	_	Gloss=té
+10	d'	de 	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+11	leu	leur	ADJ	ADJPOSS	_	_	_	Gloss=leur
+12	cahute	cahute	NOUN	NOUN	_	_	_	Gloss=cahute|SpaceAfter=No
+13	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Et dins l'ciel arbleui, l'dragon i'est arvenu.
+1	Et	Et	CCONJ	CCONJ	_	_	_	Gloss=et
+2	dins	dins	ADP	ADP	_	_	_	Gloss=dans
+3	l'	le	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+4	ciel	ciel	NOUN	NOUN	_	_	_	Gloss=ciel
+5	arbleui	arbleui	ADJ	ADJ	_	_	_	Gloss=bleui|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	l'	le 	DET	DET	_	_	_	Gloss=le|SpaceAfter=No
+8	dragon	dragon	NOUN	NOUN	_	_	_	Gloss=dragon
+9	i'	il	PRON	PRONPERS	_	_	_	Gloss=il|SpaceAfter=No
+10	est	ête	VERB	VERBCONJ	_	_	_	Gloss=est
+11	arvenu	arvénir	VERB	VERBPP	_	_	_	Gloss=revenu|SpaceAfter=No
+12	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+

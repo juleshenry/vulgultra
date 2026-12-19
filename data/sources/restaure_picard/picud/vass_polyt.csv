@@ -1,0 +1,504 @@
+# text = ( 27 mai 1939 )
+1	(	(	PUNCT	PUNCT	_	_	_	Gloss=(
+2	27	27	NUM	NUM	_	_	_	Gloss=27
+3	mai	mai	NOUN	NOUN	_	_	_	Gloss=mai
+4	1939	1939	NUM	NUM	_	_	_	Gloss=1939
+5	)	)	PUNCT	PUNCT	_	_	_	Gloss=)
+
+# text = 26
+1	26	26	NUM	NUM	_	_	_	Gloss=26
+
+# text = Éj viens d' lire un tout piot live qu'il a tè foait par un homme qui rintré d'Italie.
+1	Éj	éj	PRON	PRONPERS	_	_	_	Gloss=je
+2	viens	venir	VERB	VERBCONJ	_	_	_	Gloss=viens
+3	d'	de	ADP	ADP	_	_	_	Gloss=de
+4	lire	lire	VERB	VERBINF	_	_	_	Gloss=lire
+5	un	un	DET	DET	_	_	_	Gloss=un
+6	tout	tout	ADV	ADV	_	_	_	Gloss=tout
+7	piot	piot	ADJ	ADJ	_	_	_	Gloss=petit
+8	live	live	NOUN	NOUN	_	_	_	Gloss=livre
+9	qu'	que	PRON	PRONREL	_	_	_	Gloss=que|SpaceAfter=No
+10	il	il	PRON	PRONPERS	_	_	_	Gloss=il
+11	a	avoér	VERB	VERBCONJ	_	_	_	Gloss=a
+12	tè	éte	VERB	VERBPP	_	_	_	Gloss=été
+13	foait	foaire	VERB	VERBPP	_	_	_	Gloss=fait
+14	par	par	ADP	ADP	_	_	_	Gloss=par
+15	un	un	DET	DET	_	_	_	Gloss=un
+16	homme	homme	NOUN	NOUN	_	_	_	Gloss=homme
+17	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+18	rintré	rintreu	VERB	VERBCONJ	_	_	_	Gloss=rentrait
+19	d'	de	PRON	PRONPERS	_	_	_	Gloss=d'|SpaceAfter=No
+20	Italie	Italie	PROPN	PROPN	_	_	_	Gloss=Italie|NamedType=B-LOC,loc.adm.nat|SpaceAfter=No
+21	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Comme il est écrit in français et pi qu' tu n'arrivrouos point à y comprènne grand chose, éj m'in va t' dire in trouos mots ch qu'i no raconte.
+1	Comme	Comme	ADV	ADV	_	_	_	Gloss=Comme
+2	il	il	PRON	PRONPERS	_	_	_	Gloss=il
+3	est	éte	VERB	VERBCONJ	_	_	_	Gloss=est
+4	écrit	écrire	VERB	VERBPP	_	_	_	Gloss=écrit
+5	in	in	ADP	ADP	_	_	_	Gloss=en
+6	français	français	NOUN	NOUN	_	_	_	Gloss=français
+7	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+8	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=IDEM-1
+9	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que
+10	tu	tu	PRON	PRONPERS	_	_	_	Gloss=tu
+11	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+12	arrivrouos	arriveu	VERB	VERBCONJ	_	_	_	Gloss=arrives
+13	point	point	ADV	ADV	_	_	_	Gloss=point
+14	à	à	ADP	ADP	_	_	_	Gloss=à
+15	y	y	PRON	PRONPERS	_	_	_	Gloss=y
+16	comprènne	comprènne	VERB	VERBCONJ	_	_	_	Gloss=comprendre
+17	grand	grand	ADJ	ADJ	_	_	_	Gloss=grand
+18	chose	chose	NOUN	NOUN	_	_	_	Gloss=chose|SpaceAfter=No
+19	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+20	éj	éj	PRON	PRONPERS	_	_	_	Gloss=je
+21	m'	me	PRON	PRONPERS	_	_	_	Gloss=m'|SpaceAfter=No
+22	in	in	ADV	ADV	_	_	_	Gloss=en
+23	va	alleu	VERB	VERBCONJ	_	_	_	Gloss=vais
+24	t'	te	PRON	PRONPERS	_	_	_	Gloss=te
+25	dire	dire	VERB	VERBINF	_	_	_	Gloss=dire
+26	in	in	ADP	ADP	_	_	_	Gloss=en
+27	trouos	trouos	NUM	NUM	_	_	_	Gloss=trois
+28	mots	mot	NOUN	NOUN	_	_	_	Gloss=mots
+29	ch	ch	PRON	PRONDEM	_	_	_	Gloss=ce
+30	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+31	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+32	no	nous	PRON	PRONPERS	_	_	_	Gloss=nous
+33	raconte	raconteu	VERB	VERBCONJ	_	_	_	Gloss=raconte|SpaceAfter=No
+34	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Est run'mint intéressant et pi, tu sais, Polyte, cht' homme-lo ch'est point un minteux, ni un landjus ; i dit tout juste éch qu'i voèt pi ch qu'il intind.
+1	Est	éte	VERB	VERBCONJ	_	_	_	Gloss=est
+2	run'mint	run'mint	ADV	ADV	_	_	_	Gloss=rudement
+3	intéressant	intéressant	ADJ	ADJ	_	_	_	Gloss=intéressant
+4	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+5	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=IDEM-1|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	tu	tu	PRON	PRONPERS	_	_	_	Gloss=tu
+8	sais	savoér	VERB	VERBCONJ	_	_	_	Gloss=sais|SpaceAfter=No
+9	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+10	Polyte	Polyte	PROPN	PROPN	_	_	_	Gloss=Polyte|SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+12	cht'	écht	PRON	PRONDEM	_	_	_	Gloss=cet
+13	homme	homme	NOUN	NOUN	_	_	_	Gloss=homme|SpaceAfter=No
+14	-	-	PUNCT	PUNCT	_	_	_	Gloss=-|SpaceAfter=No
+15	lo	lo	ADV	ADV	_	_	_	Gloss=là
+16	ch'	ché	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+17	est	éte	VERB	VERBCONJ	_	_	_	Gloss=est
+18	point	point	ADV	ADV	_	_	_	Gloss=point
+19	un	un	DET	DET	_	_	_	Gloss=un
+20	minteux	minteux	NOUN	NOUN	_	_	_	Gloss=menteur|SpaceAfter=No
+21	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+22	ni	ni	CCONJ	CCONJ	_	_	_	Gloss=ni
+23	un	un	DET	DET	_	_	_	Gloss=un
+24	landjus	landjus	NOUN	NOUN	_	_	_	Gloss=bavard
+25	;	;	PUNCT	PUNCT	_	_	_	Gloss=;
+26	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+27	dit	dire	VERB	VERBCONJ	_	_	_	Gloss=dit
+28	tout	tout	ADV	ADV	_	_	_	Gloss=tout
+29	juste	juste	ADJ	ADJ	_	_	_	Gloss=juste
+30	éch	éch	PRON	PRONDEM	_	_	_	Gloss=ce
+31	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+32	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+33	voèt	vir	VERB	VERBCONJ	_	_	_	Gloss=voit
+34	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+35	ch	éch	PRON	PRONDEM	_	_	_	Gloss=ce
+36	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+37	il	il	PRON	PRONPERS	_	_	_	Gloss=il
+38	intind	intinde	VERB	VERBCONJ	_	_	_	Gloss=entend|SpaceAfter=No
+39	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = In Italie, i n-n ont jusqu'à leu co d' leu Bénito pi d' leu Ciano.
+1	In	In	ADP	ADP	_	_	_	Gloss=en
+2	Italie	Italie	PROPN	PROPN	_	_	_	Gloss=Italie|NamedType=B-LOC,loc.adm.nat|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	i	i	PRON	PRONPERS	_	_	_	Gloss=ils
+5	n-n	en	PRON	PRONIND	_	_	_	Gloss=en
+6	ont	avoér	VERB	VERBCONJ	_	_	_	Gloss=ont
+7	jusqu'à	jusqu'à	ADP	ADPLOC	_	_	_	Gloss=jusqu'à
+8	leu	leu	ADJ	ADJPOSS	_	_	_	Gloss=leur
+9	co	co	NOUN	NOUN	_	_	_	Gloss=cou
+10	d'	de	ADP	ADP	_	_	_	Gloss=de
+11	leu	leu	ADJ	ADJPOSS	_	_	_	Gloss=leur
+12	Bénito	Bénito	PROPN	PROPN	_	_	_	Gloss=Bénito
+13	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+14	d'	de	ADP	ADP	_	_	_	Gloss=de
+15	leu	leu	ADJ	ADJPOSS	_	_	_	Gloss=leur
+16	Ciano	Ciano	PROPN	PROPN	_	_	_	Gloss=Ciano|SpaceAfter=No
+17	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = I cminch't à romioneu dins tous les coins.
+1	I	i	PRON	PRONPERS	_	_	_	Gloss=ils
+2	cminch't	cmincheu	VERB	VERBCONJ	_	_	_	Gloss=commencent
+3	à	à	ADP	ADP	_	_	_	Gloss=à
+4	romioneu	romionneu	VERB	VERBINF	_	_	_	Gloss=ronchonner
+5	dins	dins	ADP	ADP	_	_	_	Gloss=dans
+6	tous	tout	ADJ	ADJIND	_	_	_	Gloss=tous
+7	les	le	DET	DET	_	_	_	Gloss=les
+8	coins	coin	NOUN	NOUN	_	_	_	Gloss=coins|SpaceAfter=No
+9	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Édpi qu'o z-z invoè rouleu d' Judas Pilate, in Espagne, in Estropie, in Albanie, i n in sont éstchintès, usès.
+1	Édpi	édpi	SCONJ	CONJLOC	_	_	_	Gloss=Et depuis
+2	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+3	o	o	PRON	PRONPERS	_	_	_	Gloss=on
+4	z-z	z-z	PART	EPE	_	_	_	Gloss=z-z
+5	invoè	invouéyeu	VERB	VERBCONJ	_	_	_	Gloss=envoie
+6	rouleu	rouleu	VERB	VERBINF	_	_	_	Gloss=balader
+7	d'	de	ADP	ADP	_	_	_	Gloss=de
+8	Judas	Judas	PROPN	PROPN	_	_	_	Gloss=Judas
+9	Pilate	Pilate	PROPN	PROPN	_	_	_	Gloss=Pilate|SpaceAfter=No
+10	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+11	in	in	ADP	ADP	_	_	_	Gloss=en
+12	Espagne	Espagne	PROPN	PROPN	_	_	_	Gloss=Espagne|NamedType=B-LOC,loc.adm.nat|SpaceAfter=No
+13	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+14	in	in	ADP	ADP	_	_	_	Gloss=en
+15	Estropie	Estropie	PROPN	PROPN	_	_	_	Gloss=Estropie|NamedType=B-LOC,loc.adm.nat|SpaceAfter=No
+16	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+17	in	in	ADP	ADP	_	_	_	Gloss=en
+18	Albanie	Albanie	PROPN	PROPN	_	_	_	Gloss=Albanie|NamedType=B-LOC,loc.adm.nat|SpaceAfter=No
+19	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+20	i	i	PRON	PRONPERS	_	_	_	Gloss=ils
+21	n	n	PART	EPE	_	_	_	Gloss=n
+22	in	in	ADP	ADP	_	_	_	Gloss=en
+23	sont	éte	VERB	VERBCONJ	_	_	_	Gloss=sont
+24	éstchintès	éstchintè	ADJ	ADJ	_	_	_	Gloss=esquintés|SpaceAfter=No
+25	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+26	usès	usè	ADJ	ADJ	_	_	_	Gloss=usés|SpaceAfter=No
+27	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = I n' veut'té pu rien savoér.
+1	I	I	PRON	PRONPERS	_	_	_	Gloss=ils
+2	n'	ne	PART	PART	_	_	_	Gloss=ne
+3	veut'té	voloér	VERB	VERBCONJ	_	_	_	Gloss=veulent
+4	pu	pu	ADV	ADV	_	_	_	Gloss=plus
+5	rien	rien	ADV	ADV	_	_	_	Gloss=rien
+6	savoér	savoér	VERB	VERBINF	_	_	_	Gloss=savoir|SpaceAfter=No
+7	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Chés piots pi chés gros, tout l' monne én-n est ahuri d' vir éq Mussolini i n' sait meume point d'où qu'i s'in vo.
+1	Chés	Chés	DET	DET	_	_	_	Gloss=les
+2	piots	piot	NOUN	NOUN	_	_	_	Gloss=petits
+3	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+4	chés	chés	DET	DET	_	_	_	Gloss=les
+5	gros	gros	NOUN	NOUN	_	_	_	Gloss=gros|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	tout	tout	ADJ	ADJ	_	_	_	Gloss=tout
+8	l'	le	DET	DET	_	_	_	Gloss=le
+9	monne	monne	NOUN	NOUN	_	_	_	Gloss=monde
+10	én-n	Én-n	PRON	PRONIND	_	_	_	Gloss=en
+11	est	éte	VERB	VERBCONJ	_	_	_	Gloss=est
+12	ahuri	ahuri	ADJ	ADJ	_	_	_	Gloss=ahuri
+13	d'	de	ADP	ADP	_	_	_	Gloss=de
+14	vir	vir	VERB	VERBINF	_	_	_	Gloss=voir
+15	éq	éq	SCONJ	SCONJ	_	_	_	Gloss=que
+16	Mussolini	Mussolini	PROPN	PROPN	_	_	_	Gloss=Mussolini
+17	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+18	n'	ne	PART	PART	_	_	_	Gloss=ne
+19	sait	savoér	VERB	VERBINF	_	_	_	Gloss=sait
+20	meume	meume	ADV	ADV	_	_	_	Gloss=même
+21	point	point	ADV	ADV	_	_	_	Gloss=point
+22	d'	de	ADP	ADP	_	_	_	Gloss=d'|SpaceAfter=No
+23	où	où	PRON	PRONREL	_	_	_	Gloss=où
+24	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+25	i	il	PRON	PRONPERS	_	_	_	Gloss=ils
+26	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+27	in	in	PRON	PRONIND	_	_	_	Gloss=en
+28	vo	alleu	VERB	VERBCONJ	_	_	_	Gloss=vont|SpaceAfter=No
+29	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = O s'apercheut un peu tout partout qu'Adof i prind l'Italie pour és chavate et pi qu'un d' ces jours i li fra foaire des bétises aussi grosses qu'él minton d' Bénito.
+1	O	O	PRON	PRONPERS	_	_	_	Gloss=on
+2	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+3	apercheut	aperchuvouér	VERB	VERBCONJ	_	_	_	Gloss=aperçoit
+4	un	un	DET	DET	_	_	_	Gloss=un
+5	peu	peu	ADV	ADV	_	_	_	Gloss=peu
+6	tout	tout	ADV	ADV	_	_	_	Gloss=tout
+7	partout	partout	ADV	ADV	_	_	_	Gloss=partout
+8	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+9	Adof	Adof	PROPN	PROPN	_	_	_	Gloss=Adolf
+10	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+11	prind	prinde	VERB	VERBCONJ	_	_	_	Gloss=prend
+12	l'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+13	Italie	Italie	PROPN	PROPN	_	_	_	Gloss=Italie|NamedType=B-LOC,loc.adm.nat
+14	pour	pour	ADP	ADP	_	_	_	Gloss=pour
+15	és	és	DET	DET	_	_	_	Gloss=la
+16	chavate	chavate	NOUN	NOUN	_	_	_	Gloss=savate
+17	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+18	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=IDEM-1
+19	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=IDEM-2|SpaceAfter=No
+20	un	un	DET	DET	_	_	_	Gloss=un
+21	d'	de	ADP	ADP	_	_	_	Gloss=de
+22	ces	ces	PRON	PRONDEM	_	_	_	Gloss=ces
+23	jours	jour	NOUN	NOUN	_	_	_	Gloss=jours
+24	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+25	li	li	PRON	PRONPERS	_	_	_	Gloss=lui
+26	fra	foaire	VERB	VERBCONJ	_	_	_	Gloss=fera
+27	foaire	foaire	VERB	VERBINF	_	_	_	Gloss=faire
+28	des	un	DET	DET	_	_	_	Gloss=des
+29	bétises	bétise	NOUN	NOUN	_	_	_	Gloss=bêtises
+30	aussi	aussi	ADV	ADV	_	_	_	Gloss=aussi
+31	grosses	gros	ADJ	ADJ	_	_	_	Gloss=grosses
+32	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+33	él	él	DET	DET	_	_	_	Gloss=le
+34	minton	minton	NOUN	NOUN	_	_	_	Gloss=menton
+35	d'	de	ADP	ADP	_	_	_	Gloss=de
+36	Bénito	Bénito	PROPN	PROPN	_	_	_	Gloss=Bénito|SpaceAfter=No
+37	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Chés soldats, pi chés chefs, eux, i voét'té clair édpi longtemps.
+1	Chés	le	DET	DET	_	_	_	Gloss=les
+2	soldats	soldat	NOUN	NOUN	_	_	_	Gloss=soldats|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+5	chés	le	DET	DET	_	_	_	Gloss=les
+6	chefs	chef	NOUN	NOUN	_	_	_	Gloss=chefs|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	eux	eux	PRON	PRONPERS	_	_	_	Gloss=eux|SpaceAfter=No
+9	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+10	i	i	PRON	PRONPERS	_	_	_	Gloss=ils
+11	voét'té	vir	VERB	VERBCONJ	_	_	_	Gloss=voient
+12	clair	clair	ADJ	ADJ	_	_	_	Gloss=clair
+13	édpi	édpi	ADP	ADP	_	_	_	Gloss=depuis
+14	longtemps	longtemps	ADV	ADV	_	_	_	Gloss=longtemps|SpaceAfter=No
+15	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = O s'édmanne meume cmint qu'a irouot si l'Italie ad- déclarouot la djerre à la France pi à l'Ingléterre.
+1	O	O	PRON	PRONPERS	_	_	_	Gloss=on
+2	s'	se	PRON	PRONPERS	_	_	_	Gloss=se|SpaceAfter=No
+3	édmanne	dmandeu	VERB	VERBCONJ	_	_	_	Gloss=demande
+4	meume	meume	ADV	ADV	_	_	_	Gloss=même
+5	cmint	cmint	NOUN	NOUN	_	_	_	Gloss=comment
+6	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+7	a	a	PRON	PRONPERS	_	_	_	Gloss=elle
+8	irouot	alleu	VERB	VERBCONJ	_	_	_	Gloss=irait
+9	si	si	PRON	PRONINT	_	_	_	Gloss=si
+10	l'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+11	Italie	Italie	PROPN	PROPN	_	_	_	Gloss=Italie|NamedType=B-ORG,org.adm,B-LOC,loc.adm.nat
+12	ad-	ad-	PRON	PRONPERS	_	_	_	Gloss=elle
+13	déclarouot	décléreu	VERB	VERBCONJ	_	_	_	Gloss=déclarait
+14	la	le	DET	DET	_	_	_	Gloss=la
+15	djerre	djerre	NOUN	NOUN	_	_	_	Gloss=guerre
+16	à	à	ADP	ADP	_	_	_	Gloss=à
+17	la	le	DET	DET	_	_	_	Gloss=la
+18	France	France	PROPN	PROPN	_	_	_	Gloss=France|NamedType=B-ORG,org.adm,B-LOC,loc.adm.nat
+19	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+20	à	à	ADP	ADP	_	_	_	Gloss=à
+21	l'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+22	Ingléterre	Ingléterre	PROPN	PROPN	_	_	_	Gloss=Angleterre|NamedType=B-ORG,org.adm,B-LOC,loc.adm.nat|SpaceAfter=No
+23	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Cht' homme qui no raconte tout o, il a intindu des gins qui i ont dit :
+1	Cht'	écht	PRON	PRONDEM	_	_	_	Gloss=cet
+2	homme	homme	NOUN	NOUN	_	_	_	Gloss=homme
+3	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+4	no	nous	PRON	PRONPERS	_	_	_	Gloss=nous
+5	raconte	raconteu	VERB	VERBCONJ	_	_	_	Gloss=raconte
+6	tout	tout	ADV	ADV	_	_	_	Gloss=tout
+7	o	o	PRON	PRONDEM	_	_	_	Gloss=ça|SpaceAfter=No
+8	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+9	il	il	PRON	PRONPERS	_	_	_	Gloss=il
+10	a	avoér	VERB	VERBCONJ	_	_	_	Gloss=a
+11	intindu	intinde	VERB	VERBPP	_	_	_	Gloss=entendu
+12	des	un	DET	DET	_	_	_	Gloss=des
+13	gins	gins	NOUN	NOUN	_	_	_	Gloss=gens
+14	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+15	i	,	PUNCT	PUNCT	_	_	_	Gloss=lui
+16	ont	avoér	VERB	VERBCONJ	_	_	_	Gloss=ont
+17	dit	dire	VERB	VERBPP	_	_	_	Gloss=dit
+18	:	 :	PUNCT	PUNCT	_	_	_	Gloss=:
+
+# text = «Apreu Mussolini o frons la révolution, pacequé o n' volons point no batte aveuc la France ; o n' volons mie éte amis aveuc chés Boches.
+1	«	«	PUNCT	PUNCT	_	_	_	Gloss=«|SpaceAfter=No
+2	Apreu	Apreu	ADP	ADP	_	_	_	Gloss=Après
+3	Mussolini	Mussolini	PROPN	PROPN	_	_	_	Gloss=Mussolini
+4	o	o	PRON	PRONPERS	_	_	_	Gloss=nous
+5	frons	foaire	VERB	VERBCONJ	_	_	_	Gloss=ferons
+6	la	le	DET	DET	_	_	_	Gloss=la
+7	révolution	révolution	NOUN	NOUN	_	_	_	Gloss=révolution|SpaceAfter=No
+8	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+9	pacequé	pacequé	SCONJ	SCONJ	_	_	_	Gloss=parce que
+10	o	o	PRON	PRONPERS	_	_	_	Gloss=nous
+11	n'	ne	PART	PART	_	_	_	Gloss=ne
+12	volons	voloér	VERB	VERBCONJ	_	_	_	Gloss=voulons
+13	point	point	ADV	ADV	_	_	_	Gloss=point
+14	no	nous	PRON	PRONPERS	_	_	_	Gloss=nous
+15	batte	batte	VERB	VERBINF	_	_	_	Gloss=battre
+16	aveuc	aveuc	ADP	ADP	_	_	_	Gloss=avec
+17	la	le	DET	DET	_	_	_	Gloss=la
+18	France	France	PROPN	PROPN	_	_	_	Gloss=France|NamedType=B-ORG,org.adm,B-LOC,loc.adm.nat
+19	;	;	PUNCT	PUNCT	_	_	_	Gloss=;
+20	o	o	PRON	PRONPERS	_	_	_	Gloss=nous
+21	n'	ne	PART	PART	_	_	_	Gloss=ne
+22	volons	voloér	VERB	VERBCONJ	_	_	_	Gloss=voulons
+23	mie	mie	ADV	ADV	_	_	_	Gloss=pas
+24	éte	éte	VERB	VERBINF	_	_	_	Gloss=être
+25	amis	ami	NOUN	NOUN	_	_	_	Gloss=ami
+26	aveuc	aveuc	ADP	ADP	_	_	_	Gloss=avec
+27	chés	le	DET	DET	_	_	_	Gloss=les
+28	Boches	Boche	PROPN	PROPN	_	_	_	Gloss=Boches|SpaceAfter=No
+29	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = I no dégout't.»
+1	I	I	PRON	PRONPERS	_	_	_	Gloss=ils
+2	no	nous	PRON	PRONPERS	_	_	_	Gloss=nous
+3	dégout't	dégouteu	VERB	VERBCONJ	_	_	_	Gloss=dégoutent|SpaceAfter=No
+4	.	.	PUNCT	PUNCT	_	_	_	Gloss=.|SpaceAfter=No
+5	»	»	PUNCT	PUNCT	_	_	_	Gloss=»
+
+# text = Ah !
+1	Ah	Ah	INTJ	INTJ	_	_	_	Gloss=Ah
+2	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = mi j'ai tojours ieu confiance à l'Italie et pi j'ai tojours pinsè qu' Bénito i n'érouot qu'un temps.
+1	mi	mi	PRON	PRONPERS	_	_	_	Gloss=moi
+2	j'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+3	ai	avoér	VERB	VERBCONJ	_	_	_	Gloss=ai
+4	tojours	tojours	ADV	ADV	_	_	_	Gloss=toujours
+5	ieu	avoér	VERB	VERBPP	_	_	_	Gloss=eu
+6	confiance	confiance	NOUN	NOUN	_	_	_	Gloss=confiance
+7	à	à	ADP	ADP	_	_	_	Gloss=à
+8	l'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+9	Italie	Italie	PROPN	PROPN	_	_	_	Gloss=Italie|NamedType=B-ORG,org.adm,B-LOC,loc.adm.nat
+10	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+11	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=IDEM-1
+12	j'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+13	ai	avoér	VERB	VERBCONJ	_	_	_	Gloss=ai
+14	tojours	tojours	ADV	ADV	_	_	_	Gloss=toujours
+15	pinsè	pinseu	VERB	VERBPP	_	_	_	Gloss=pensé
+16	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que
+17	Bénito	Bénito	PROPN	PROPN	_	_	_	Gloss=Bénito
+18	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+19	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+20	érouot	avoér	VERB	VERBCONJ	_	_	_	Gloss=aurait
+21	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+22	un	un	DET	DET	_	_	_	Gloss=un
+23	temps	temps	NOUN	NOUN	_	_	_	Gloss=temps|SpaceAfter=No
+24	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = L'eute jour j'ai rincontrè un Italien dins ch train.
+1	L'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+2	eute	eute	ADJ	ADJ	_	_	_	Gloss=autre
+3	jour	jour	NOUN	NOUN	_	_	_	Gloss=jour
+4	j'	éj	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+5	ai	avoér	VERB	VERBCONJ	_	_	_	Gloss=ai
+6	rincontrè	rincontreu	VERB	VERBPP	_	_	_	Gloss=rencontré
+7	un	un	DET	DET	_	_	_	Gloss=un
+8	Italien	Italien	NOUN	NOUN	_	_	_	Gloss=Italien
+9	dins	dins	ADP	ADP	_	_	_	Gloss=dans
+10	ch	ch	DET	DET	_	_	_	Gloss=le
+11	train	train	NOUN	NOUN	_	_	_	Gloss=train|SpaceAfter=No
+12	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = I m'a posè eune advinette qu'al est jolimint bien trouvèe :
+1	I	il	PRON	PRONPERS	_	_	_	Gloss=il
+2	m'	me	PRON	PRONPERS	_	_	_	Gloss=m'|SpaceAfter=No
+3	a	avoér	VERB	VERBCONJ	_	_	_	Gloss=a
+4	posè	poseu	VERB	VERBPP	_	_	_	Gloss=posé
+5	eune	un	DET	DET	_	_	_	Gloss=une
+6	advinette	advinette	NOUN	NOUN	_	_	_	Gloss=devinette
+7	qu'	que	PRON	PRONREL	_	_	_	Gloss=que|SpaceAfter=No
+8	al	al	PRON	PRONPERS	_	_	_	Gloss=elle
+9	est	éte	VERB	VERBCONJ	_	_	_	Gloss=es
+10	jolimint	jolimint	ADV	ADV	_	_	_	Gloss=joliment
+11	bien	bien	ADV	ADV	_	_	_	Gloss=bien
+12	trouvèe	trouvè	ADJ	ADJ	_	_	_	Gloss=trouvée
+13	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+
+# text = Qué différince qu'i n o, qu'i m' dit, intré Hitler, mi, pi Bénito ?
+1	Qué	Qué	PRON	PRONINT	_	_	_	Gloss=Quelle
+2	différince	différince	NOUN	NOUN	_	_	_	Gloss=différence
+3	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+4	i	i	PRON	PRONPERS	_	_	_	Gloss=il
+5	n	n	PART	EPE	_	_	_	Gloss=n
+6	o	avoér	VERB	VERBCONJ	_	_	_	Gloss=a|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+9	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+10	m'	me	PRON	PRONPERS	_	_	_	Gloss=me
+11	dit	dire	VERB	VERBCONJ	_	_	_	Gloss=dit|SpaceAfter=No
+12	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+13	intré	intré	ADP	ADP	_	_	_	Gloss=entre
+14	Hitler	Hitler	PROPN	PROPN	_	_	_	Gloss=Hitler|SpaceAfter=No
+15	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+16	mi	mi	PRON	PRONPERS	_	_	_	Gloss=moi|SpaceAfter=No
+17	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+18	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+19	Bénito	Bénito	PROPN	PROPN	_	_	_	Gloss=Bénito
+20	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+
+# text = J' n'ai poè seu ; pi ti, Polyte, tu n' sairas point non pu, sans doute ?
+1	J'	éj	PRON	PRONPERS	_	_	_	Gloss=je
+2	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+3	ai	avoér	VERB	VERBCONJ	_	_	_	Gloss=ai
+4	poè	poè	ADV	ADV	_	_	_	Gloss=pas
+5	seu	savoér	VERB	VERBPP	_	_	_	Gloss=su
+6	;	;	PUNCT	PUNCT	_	_	_	Gloss=;
+7	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+8	ti	ti	PRON	PRONPERS	_	_	_	Gloss=toi|SpaceAfter=No
+9	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+10	Polyte	Polyte	PROPN	PROPN	_	_	_	Gloss=Polyte|SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+12	tu	tu	PRON	PRONPERS	_	_	_	Gloss=tu
+13	n'	ne	PART	PART	_	_	_	Gloss=ne
+14	sairas	savoér	VERB	VERBCONJ	_	_	_	Gloss=saurais
+15	point	point	ADV	ADV	_	_	_	Gloss=point
+16	non	non	PART	PART	_	_	_	Gloss=non
+17	pu	pu	ADV	ADV	_	_	_	Gloss=plus|SpaceAfter=No
+18	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+19	sans	sans	ADP	ADP	_	_	_	Gloss=sans
+20	doute	doute	NOUN	NOUN	_	_	_	Gloss=doute
+21	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+
+# text = Eh !
+1	Eh	Eh	INTJ	INTJ	_	_	_	Gloss=Eh
+2	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = ben, acoute bien ch qu'il a répondu :
+1	ben	ben	INTJ	INTJ	_	_	_	Gloss=ben|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	acoute	acouteu	VERB	VERBCONJ	_	_	_	Gloss=écoute
+4	bien	bien	ADV	ADV	_	_	_	Gloss=bien
+5	ch	ch	PRON	PRONDEM	_	_	_	Gloss=ce
+6	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+7	il	li	PRON	PRONPERS	_	_	_	Gloss=lui
+8	a	avoér	VERB	VERBCONJ	_	_	_	Gloss=a
+9	répondu	réponne	VERB	VERBPP	_	_	_	Gloss=répondu
+10	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+
+# text = Hitler, i s' fout d' nous, mi, jé m' fous d' li, pi Bénito il est foutu...
+1	Hitler	Hitler	PROPN	PROPN	_	_	_	Gloss=Hitler|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	i	il	PRON	PRONPERS	_	_	_	Gloss=il
+4	s'	se	PRON	PRONPERS	_	_	_	Gloss=se
+5	fout	foute	VERB	VERBCONJ	_	_	_	Gloss=fout
+6	d'	de	ADP	ADP	_	_	_	Gloss=de
+7	nous	nous	PRON	PRONPERS	_	_	_	Gloss=nous|SpaceAfter=No
+8	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+9	mi	mi	PRON	PRONPERS	_	_	_	Gloss=moi|SpaceAfter=No
+10	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+11	jé	éj	PRON	PRONPERS	_	_	_	Gloss=je
+12	m'	me	PRON	PRONPERS	_	_	_	Gloss=le
+13	fous	foute	VERB	VERBCONJ	_	_	_	Gloss=fous
+14	d'	de	ADP	ADP	_	_	_	Gloss=de
+15	li	li	VERB	VERBPP	_	_	_	Gloss=lui|SpaceAfter=No
+16	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+17	pi	pi	CCONJ	CCONJ	_	_	_	Gloss=et
+18	Bénito	Bénito	PROPN	PROPN	_	_	_	Gloss=Bénito
+19	il	il	PRON	PRONPERS	_	_	_	Gloss=il
+20	est	éte	VERB	VERBCONJ	_	_	_	Gloss=est
+21	foutu	foutu	ADJ	ADJ	_	_	_	Gloss=foutu|SpaceAfter=No
+22	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+
+# text = Tin cousin pour la vie,
+1	Tin	Tin	ADJ	ADJPOSS	_	_	_	Gloss=Ton
+2	cousin	cousin	NOUN	NOUN	_	_	_	Gloss=cousin
+3	pour	pour	ADP	ADP	_	_	_	Gloss=pour
+4	la	le	DET	DET	_	_	_	Gloss=la
+5	vie	vie	NOUN	NOUN	_	_	_	Gloss=vie|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+
+# text = Robert MONONQUE.
+1	Robert	Robert	PROPN	PROPN	_	_	_	Gloss=Robert
+2	MONONQUE	MONONQUE	PROPN	PROPN	_	_	_	Gloss=MONONQUE|SpaceAfter=No
+3	.	.	PUNCT	PUNCT	_	_	_	Gloss=.

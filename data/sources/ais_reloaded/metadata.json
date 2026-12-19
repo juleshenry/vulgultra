@@ -1,0 +1,109 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "dc:title": "AIS, reloaded: A Complete, Searchable Edition with a New Dialect Atlas of Southern Switzerland and Lombardy",
+  "dc:creator": "Loporcaro Michele, Donzelli Giulia, Gasner Lisa, Idone Alice, Negrinelli Stefano, Pescarini Diego, Salvi Adriano, Schmid Stephan, Tisato Graziano, Zanini Chiara",
+  "dc:publisher": "University of Zurich",
+  "dc:issued": "2026",
+  "dc:license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "tables": [
+    {
+      "url": "ais_aisipaconversiondict.csv",
+      "tableSchema": {
+        "columns": [
+          { "name": "ais", "datatype": "string", "required": true },
+          { "name": "ipa", "datatype": "string" },
+          { "name": "type", "datatype": "string" }
+        ],
+        "primaryKey": "ais"
+      }
+    },
+    {
+      "url": "ais_aismap.csv",
+      "tableSchema": {
+        "columns": [
+          { "name": "map_id", "datatype": "string", "required": true },
+          { "name": "map_int_id", "datatype": "integer" },
+          { "name": "type", "datatype": "string" },
+          { "name": "page", "datatype": "string" },
+          { "name": "position", "datatype": "string" },
+          { "name": "name_it", "datatype": "string" },
+          { "name": "name_de", "datatype": "string" },
+          { "name": "name_fr", "datatype": "string" }
+        ],
+        "primaryKey": ["map_id", "page", "position"]
+      }
+    },
+    {
+      "url": "ais_aislocation.csv",
+      "tableSchema": {
+        "columns": [
+          { "name": "ais_id", "datatype": "integer", "required": true },
+          { "name": "name", "datatype": "string" },
+          { "name": "latitude", "datatype": "number" },
+          { "name": "longitude", "datatype": "number" }
+        ],
+        "primaryKey": "ais_id"
+      }
+    },
+    {
+      "url": "ais_lexicalvariant_past.csv",
+      "tableSchema": {
+        "columns": [
+          { "name": "ais", "datatype": "string" },
+          { "name": "ipa", "datatype": "string" },
+          { "name": "audio", "datatype": "string" },
+          { "name": "period", "datatype": "string" },
+          { "name": "map_id", "datatype": "string" },
+          { "name": "location_ais_id", "datatype": "integer" }
+        ],
+        "primaryKey": ["ais", "period", "location_ais_id", "map_id"],
+        "foreignKeys": [
+          {
+            "columnReference": "map_id",
+            "reference": {
+              "resource": "ais_aismap.csv",
+              "columnReference": "map_id"
+            }
+          },
+          {
+            "columnReference": "location_ais_id",
+            "reference": {
+              "resource": "ais_aislocation.csv",
+              "columnReference": "ais_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "url": "ais_lexicalvariant_present.csv",
+      "tableSchema": {
+        "columns": [
+          { "name": "ais", "datatype": "string" },
+          { "name": "ipa", "datatype": "string" },
+          { "name": "audio", "datatype": "string" },
+          { "name": "period", "datatype": "string" },
+          { "name": "map_id", "datatype": "string" },
+          { "name": "location_ais_id", "datatype": "integer" }
+        ],
+        "primaryKey": ["ais", "period", "location_ais_id", "map_id"],
+        "foreignKeys": [
+          {
+            "columnReference": "map_id",
+            "reference": {
+              "resource": "ais_aismap.csv",
+              "columnReference": "map_id"
+            }
+          },
+          {
+            "columnReference": "location_ais_id",
+            "reference": {
+              "resource": "ais_aislocation.csv",
+              "columnReference": "ais_id"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

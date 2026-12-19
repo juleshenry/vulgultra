@@ -1,0 +1,471 @@
+# text = OUTRAGE INNOCHINT
+1	OUTRAGE	outrage	NOUN	NOUN	_	_	_	Gloss=outrage
+2	INNOCHINT	innochint	ADJ	ADJ	_	_	_	Gloss=innocent
+
+# text = Cafougnette est un homm' comme i faut.
+1	Cafougnette	Cafougnette	PROPN	PROPN	_	_	_	Gloss=Cafougnette
+2	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+3	un	un	DET	DET	_	_	_	Gloss=un
+4	homm'	homme	NOUN	NOUN	_	_	_	Gloss=homme
+5	comme	comme	SCONJ	SCONJ	_	_	_	Gloss=comme
+6	i	i	PRON	PRONPERS	_	_	_	Gloss=il
+7	faut	falloir	VERB	VERBCONJ	_	_	_	Gloss=faut|SpaceAfter=No
+8	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = I fait rir', ch'est lon d' nous déplaire ;
+# Mais, vraimint, i va fort quèqu'fos,
+# Et ch' n'est pas biau d' rire au cim'tière.
+1	I	i	PRON	PRONPERS	_	_	_	Gloss=il
+2	fait	faire	VERB	VERBCONJ	_	_	_	Gloss=fait
+3	rir'	rire	VERB	VERBINF	_	_	_	Gloss=rire|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+5	ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+6	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+7	lon	lon	ADV	ADV	_	_	_	Gloss=loin
+8	d'	de	ADP	ADP	_	_	_	Gloss=de
+9	nous	nous	PRON	PRONPERS	_	_	_	Gloss=nous
+10	déplaire	déplaire	VERB	VERBINF	_	_	_	Gloss=déplaire
+11	;	;	PUNCT	PUNCT	_	_	_	Gloss=;
+12	Mais	mais	CCONJ	CCONJ	_	_	_	Gloss=mais|SpaceAfter=No
+13	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+14	vraimint	vraimint	ADV	ADV	_	_	_	Gloss=vraiment|SpaceAfter=No
+15	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+16	i	i	PRON	PRONPERS	_	_	_	Gloss=il
+17	va	aller	VERB	VERBCONJ	_	_	_	Gloss=va
+18	fort	fort	ADV	ADV	_	_	_	Gloss=fort
+19	quèqu'	quèque	DET	DET	_	_	_	Gloss=quelque|SpaceAfter=No
+20	fos	fos	NOUN	NOUN	_	_	_	Gloss=fois|SpaceAfter=No
+21	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+22	Et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+23	ch'	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+24	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+25	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+26	pas	pas	ADV	ADV	_	_	_	Gloss=pas
+27	biau	biau	ADJ	ADJ	_	_	_	Gloss=beau
+28	d'	de	ADP	ADP	_	_	_	Gloss=de
+29	rire	rire	VERB	VERBINF	_	_	_	Gloss=rire
+30	au	au	ADP	ADPDET	_	_	_	Gloss=au
+31	cim'tière	cim'tière	NOUN	NOUN	_	_	_	Gloss=cimetière|SpaceAfter=No
+32	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = A l'interr'mint du Roux, d' Bavard,
+# In r'vénant, in r'vêttiot les tompes,
+# Cheull's des pauv's et cheull's des richards,
+# In constatot qu' souvint in s' trompe.
+1	A	à	ADP	ADP	_	_	_	Gloss=à
+2	l'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+3	interr'mint	interr'mint	NOUN	NOUN	_	_	_	Gloss=enterrement
+4	du	du	ADP	ADPDET	_	_	_	Gloss=du
+5	Roux	Roux	PROPN	PROPN	_	_	_	Gloss=Roux|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	d'	de	ADP	ADP	_	_	_	Gloss=de
+8	Bavard	Bavard	PROPN	PROPN	_	_	_	Gloss=Bavard|SpaceAfter=No
+9	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+10	In	in	ADP	ADP	_	_	_	Gloss=en
+11	r'vénant	r'vénant	VERB	VERBPPR	_	_	_	Gloss=revenant|SpaceAfter=No
+12	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+13	in	in	PRON	PRONPERS	_	_	_	Gloss=on
+14	r'vêttiot	revettier	VERB	VERBCONJ	_	_	_	Gloss=regardait
+15	les	le	DET	DET	_	_	_	Gloss=les
+16	tompes	tompe	NOUN	NOUN	_	_	_	Gloss=tombes|SpaceAfter=No
+17	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+18	Cheull's	ch' ti	PRON	PRONDEM	_	_	_	Gloss=celles
+19	des	un	DET	DET	_	_	_	Gloss=des
+20	pauv's	pauve	NOUN	NOUN	_	_	_	Gloss=pauvres
+21	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+22	cheull's	ch' ti	PRON	PRONDEM	_	_	_	Gloss=celles
+23	des	un	DET	DET	_	_	_	Gloss=des
+24	richards	richard	NOUN	NOUN	_	_	_	Gloss=riches|SpaceAfter=No
+25	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+26	In	in	PRON	PRONPERS	_	_	_	Gloss=on
+27	constatot	constater	VERB	VERBCONJ	_	_	_	Gloss=constatait
+28	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que
+29	souvint	souvint	ADV	ADV	_	_	_	Gloss=souvent
+30	in	in	PRON	PRONPERS	_	_	_	Gloss=on
+31	s'	se	PRON	PRONPERS	_	_	_	Gloss=se
+32	trompe	tromper	VERB	VERBCONJ	_	_	_	Gloss=trompe|SpaceAfter=No
+33	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Car el cuit' des morts est tell'mint
+# Observé jusqu'au luxe, à ch' t'heure,
+# Qu' des gins minap's, morts pauvermint,
+# N'ont jamais eu d' si bell' demeure.
+1	Car	car	CCONJ	CCONJ	_	_	_	Gloss=car
+2	el	le	DET	DET	_	_	_	Gloss=la
+3	cuit'	cuite	NOUN	NOUN	_	_	_	Gloss=crémation
+4	des	du	ADP	ADPDET	_	_	_	Gloss=des
+5	morts	mort	NOUN	NOUN	_	_	_	Gloss=morts
+6	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+7	tell'mint	tell'mint	ADV	ADV	_	_	_	Gloss=tellement
+8	Observé	observer	VERB	VERBPP	_	_	_	Gloss=observé
+9	jusqu'au	jusqu'au	ADP	ADP	_	_	_	Gloss=jusqu'au
+10	luxe	luxe	NOUN	NOUN	_	_	_	Gloss=luxe|SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+12	à	à	ADP	ADP	_	_	_	Gloss=maintenant
+13	ch' t'	ch't	DET	DET	_	_	_	Gloss=IDEM-1|SpaceAfter=No
+14	heure	heure	NOUN	NOUN	_	_	_	Gloss=IDEM-2|SpaceAfter=No
+15	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+16	Qu'	que	ADV	ADV	_	_	_	Gloss=que
+17	des	un	DET	DET	_	_	_	Gloss=des
+18	gins	gin	NOUN	NOUN	_	_	_	Gloss=gins
+19	minap's	minap	ADJ	ADJ	_	_	_	Gloss=minables|SpaceAfter=No
+20	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+21	morts	mort	VERB	VERBPP	_	_	_	Gloss=morts
+22	pauvermint	pauvermint	ADV	ADV	_	_	_	Gloss=pauvrement|SpaceAfter=No
+23	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+24	N'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+25	ont	avoir	VERB	VERBCONJ	_	_	_	Gloss=ont
+26	jamais	jamais	ADV	ADV	_	_	_	Gloss=jamais
+27	eu	avoir	VERB	VERBCONJ	_	_	_	Gloss=eu
+28	d'	de	ADP	ADP	_	_	_	Gloss=de
+29	si	si	ADV	ADV	_	_	_	Gloss=si
+30	bell'	biau	ADJ	ADJ	_	_	_	Gloss=belle
+31	demeure	demeure	NOUN	NOUN	_	_	_	Gloss=demeure|SpaceAfter=No
+32	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Not group' s'arrête aux noms connus.
+1	Not	not	ADJ	ADJPOSS	_	_	_	Gloss=notre
+2	group'	groupe	NOUN	NOUN	_	_	_	Gloss=groupe
+3	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+4	arrête	arrêter	VERB	VERBCONJ	_	_	_	Gloss=arrête
+5	aux	au	ADP	ADPDET	_	_	_	Gloss=aux
+6	noms	nom	NOUN	NOUN	_	_	_	Gloss=noms
+7	connus	connaître	VERB	VERBPP	_	_	_	Gloss=connus|SpaceAfter=No
+8	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = In vot l' bell' tomp' du marchand d' loques :
+# S' femme alle el gât', parc' qu'all' n' peut pus
+# L' torturer des piqu's et des poques
+1	In	in	PRON	PRONPERS	_	_	_	Gloss=on
+2	vot	voir	VERB	VERBCONJ	_	_	_	Gloss=voit
+3	l'	le	DET	DET	_	_	_	Gloss=la
+4	bell'	biau	ADJ	ADJ	_	_	_	Gloss=belle
+5	tomp'	tompe	NOUN	NOUN	_	_	_	Gloss=tombe
+6	du	du	ADP	ADPDET	_	_	_	Gloss=du
+7	marchand	marchand	NOUN	NOUN	_	_	_	Gloss=marchand
+8	d'	de	ADP	ADP	_	_	_	Gloss=de
+9	loques	loque	NOUN	NOUN	_	_	_	Gloss=loques
+10	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+11	S'	sin	ADJ	ADJPOSS	_	_	_	Gloss=sa
+12	femme	femme	NOUN	NOUN	_	_	_	Gloss=femme
+13	alle	i	PRON	PRONPERS	_	_	_	Gloss=elle
+14	el	le	PRON	PRONPERS	_	_	_	Gloss=le
+15	gât'	gâter	VERB	VERBCONJ	_	_	_	Gloss=gâte|SpaceAfter=No
+16	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+17	parc' qu'	parce que	SCONJ	SCONJ	_	_	_	Gloss=parce que|SpaceAfter=No
+18	all'	i	PRON	PRONPERS	_	_	_	Gloss=elle
+19	n'	ne	PART	PART	_	_	_	Gloss=ne
+20	peut	pouvoir	VERB	VERBCONJ	_	_	_	Gloss=peut
+21	pus	pus	ADV	ADV	_	_	_	Gloss=plus
+22	L'	le	PRON	PRONPERS	_	_	_	Gloss=le
+23	torturer	torturer	VERB	VERBINF	_	_	_	Gloss=torturer
+24	des	un	DET	DET	_	_	_	Gloss=des
+25	piqu's	pique	NOUN	NOUN	_	_	_	Gloss=piques
+26	et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+27	des	un	DET	DET	_	_	_	Gloss=des
+28	poques	poque	NOUN	NOUN	_	_	_	Gloss=poques
+
+# text = All' l'a mis d'zous ç' caillau si gros
+# Qu'eun' gardé-rop', craint' qu'i s'écappe.
+1	All'	i	PRON	PRONPERS	_	_	_	Gloss=elle
+2	l'	le	PRON	PRONPERS	_	_	_	Gloss=l'|SpaceAfter=No
+3	a	avoir	VERB	VERBCONJ	_	_	_	Gloss=a
+4	mis	mettre	VERB	VERBPP	_	_	_	Gloss=mis
+5	d'zous	d'zous	ADP	ADP	_	_	_	Gloss=sous
+6	ç'	sin	ADJ	ADJPOSS	_	_	_	Gloss=son
+7	caillau	caillau	NOUN	NOUN	_	_	_	Gloss=caillou
+8	si	si	ADV	ADV	_	_	_	Gloss=aussi
+9	gros	gros	ADJ	ADJ	_	_	_	Gloss=gros
+10	Qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+11	eun'	un	DET	DET	_	_	_	Gloss=une
+12	gardé-rop'	gardé-rope	NOUN	NOUNCCOMP	_	_	_	Gloss=garde-robe|SpaceAfter=No
+13	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+14	craint'	craindre	VERB	VERBPPR	_	_	_	Gloss=craignant
+15	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+16	i	i	PRON	PRONPERS	_	_	_	Gloss=il
+17	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+18	écappe	écapper	VERB	VERBCONJ	_	_	_	Gloss=échappe|SpaceAfter=No
+19	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Mais n'y a point d' danger qui s' sauv'rot :
+# Il est là trop bln, l' pauver diape !
+1	Mais	mais	CCONJ	CCONJ	_	_	_	Gloss=mais
+2	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+3	y	y	ADV	ADV	_	_	_	Gloss=y
+4	a	avoir	VERB	VERBCONJ	_	_	_	Gloss=a
+5	point	point	ADV	ADV	_	_	_	Gloss=point
+6	d'	de	ADP	ADP	_	_	_	Gloss=de
+7	danger	danger	NOUN	NOUN	_	_	_	Gloss=danger
+8	qui	qui	PRON	PRONPERS	_	_	_	Gloss=qu'il
+9	s'	se	PRON	PRONPERS	_	_	_	Gloss=se
+10	sauv'rot	sauver	VERB	VERBCONJ	_	_	_	Gloss=sauverait
+11	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+12	Il	il	PRON	PRONPERS	_	_	_	Gloss=il
+13	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+14	là	là	ADV	ADV	_	_	_	Gloss=là
+15	trop	trop	ADV	ADV	_	_	_	Gloss=trop
+16	bln	bin	ADV	ADV	_	_	_	Gloss=bien|SpaceAfter=No
+17	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+18	l'	le	DET	DET	_	_	_	Gloss=le
+19	pauver	pauver	ADJ	ADJ	_	_	_	Gloss=pauvre
+20	diape	diape	NOUN	NOUN	_	_	_	Gloss=diable
+21	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = Nous r'marquons, à l' tomp' d'un aut' mort,
+# Un livre in map' blanc su l' pierr' noire.
+1	Nous	nous	PRON	PRONPERS	_	_	_	Gloss=nous
+2	r'marquons	remarquer	VERB	VERBCONJ	_	_	_	Gloss=remarquons|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	à	à	ADP	ADP	_	_	_	Gloss=à
+5	l'	le	DET	DET	_	_	_	Gloss=la
+6	tomp'	tompe	NOUN	NOUN	_	_	_	Gloss=tombe
+7	d'	de	ADP	ADP	_	_	_	Gloss=d'|SpaceAfter=No
+8	un	un	DET	DET	_	_	_	Gloss=un
+9	aut'	aute	ADJ	ADJ	_	_	_	Gloss=autre
+10	mort	mort	NOUN	NOUN	_	_	_	Gloss=mort|SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+12	Un	un	DET	DET	_	_	_	Gloss=un
+13	livre	livre	NOUN	NOUN	_	_	_	Gloss=livre
+14	in	in	ADP	ADP	_	_	_	Gloss=en
+15	map'	mape	NOUN	NOUN	_	_	_	Gloss=marbre
+16	blanc	blanc	ADJ	ADJ	_	_	_	Gloss=blanc
+17	su	su	ADP	ADP	_	_	_	Gloss=sur
+18	l'	le	DET	DET	_	_	_	Gloss=la
+19	pierr'	pierre	NOUN	NOUN	_	_	_	Gloss=pierre
+20	noire	noir	ADJ	ADJ	_	_	_	Gloss=noire|SpaceAfter=No
+21	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Su ç' livre ouvert, y-a des lettr's d'or :
+# Des écrits in latin, faut croire :
+1	Su	su	ADP	ADP	_	_	_	Gloss=sur
+2	ç'	sin	ADJ	ADJPOSS	_	_	_	Gloss=son
+3	livre	livre	NOUN	NOUN	_	_	_	Gloss=livre
+4	ouvert	ouvert	ADJ	ADJ	_	_	_	Gloss=ouvert|SpaceAfter=No
+5	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+6	y	y	PRON	PRONPERS	_	_	_	Gloss=y|SpaceAfter=No
+7	-	-	PUNCT	PUNCT	_	_	_	Gloss=-|SpaceAfter=No
+8	a	avoir	VERB	VERBCONJ	_	_	_	Gloss=a
+9	des	un	DET	DET	_	_	_	Gloss=des
+10	lettr's	lettre	NOUN	NOUN	_	_	_	Gloss=lettres
+11	d'	de	ADP	ADP	_	_	_	Gloss=d'|SpaceAfter=No
+12	or	or	NOUN	NOUN	_	_	_	Gloss=or
+13	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+14	Des	un	DET	DET	_	_	_	Gloss=des
+15	écrits	écrit	NOUN	NOUN	_	_	_	Gloss=écrits
+16	in	in	ADP	ADP	_	_	_	Gloss=en
+17	latin	latin	NOUN	NOUN	_	_	_	Gloss=latin|SpaceAfter=No
+18	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+19	faut	falloir	VERB	VERBCONJ	_	_	_	Gloss=faut
+20	croire	croire	VERB	VERBINF	_	_	_	Gloss=croire
+21	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+
+# text = " Qu'est-ç' qué ch'est bin dé ç' gros livr'là ? "
+1	"	"	PUNCT	PUNCT	_	_	_	Gloss="
+2	Qu'est-ç' qué	qu'est- ç'qué	PRON	PRONINT	_	_	_	Gloss=qu'est-ce que
+3	ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+4	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+5	bin	bin	ADV	ADV	_	_	_	Gloss=bien
+6	dé	de	ADP	ADP	_	_	_	Gloss=de
+7	ç'	sin	ADJ	ADJPOSS	_	_	_	Gloss=son
+8	gros	gros	ADJ	ADJ	_	_	_	Gloss=gros
+9	livr'	livre	NOUN	NOUN	_	_	_	Gloss=livre|SpaceAfter=No
+10	là	là	ADV	ADV	_	_	_	Gloss=là
+11	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+12	"	"	PUNCT	PUNCT	_	_	_	Gloss="
+
+# text = Dit l'un d' nous aut's, qui n' sait point lire :
+1	Dit	dire	VERB	VERBCONJ	_	_	_	Gloss=dit
+2	l'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+3	un	un	DET	DET	_	_	_	Gloss=un
+4	d'	de	ADP	ADP	_	_	_	Gloss=de
+5	nous	nous	PRON	PRONPERS	_	_	_	Gloss=nous
+6	aut's				_	_	_	Gloss=|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+9	n'	ne	PART	PART	_	_	_	Gloss=ne
+10	sait	savoir	VERB	VERBCONJ	_	_	_	Gloss=sait
+11	point	point	ADV	ADV	_	_	_	Gloss=point
+12	lire	lire	VERB	VERBCONJ	_	_	_	Gloss=lire
+13	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+
+# text = " J' n'ai jamais vu d' gros livr' comm' cha
+# Ch's'rot l'Evangil', qué cha veut dire ? "
+1	"	"	PUNCT	PUNCT	_	_	_	Gloss="
+2	J'	je	PRON	PRONPERS	_	_	_	Gloss=je
+3	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+4	ai	avoir	VERB	VERBCONJ	_	_	_	Gloss=ai
+5	jamais	jamais	ADV	ADV	_	_	_	Gloss=jamais
+6	vu	voir	VERB	VERBPP	_	_	_	Gloss=vu
+7	d'	de	ADP	ADP	_	_	_	Gloss=de
+8	gros	gros	ADJ	ADJ	_	_	_	Gloss=gros
+9	livr'	livre	NOUN	NOUN	_	_	_	Gloss=livre
+10	comm'	comme	SCONJ	SCONJ	_	_	_	Gloss=comme
+11	cha	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+12	Ch'	cha	PRON	PRONDEM	_	_	_	Gloss=ça|SpaceAfter=No
+13	s'rot	être	VERB	VERBCONJ	_	_	_	Gloss=serait
+14	l'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+15	Evangil'	Evangile	PROPN	PROPN	_	_	_	Gloss=Évangile|SpaceAfter=No
+16	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+17	qué	que	SCONJ	SCONJ	_	_	_	Gloss=que
+18	cha	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+19	veut	vouloir	VERB	VERBCONJ	_	_	_	Gloss=veut
+20	dire	dire	VERB	VERBINF	_	_	_	Gloss=dire
+21	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+22	"	"	PUNCT	PUNCT	_	_	_	Gloss="
+
+# text = - " Té n'y-es point !
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	"	"	PUNCT	PUNCT	_	_	_	Gloss="
+3	Té	tu	PRON	PRONPERS	_	_	_	Gloss=tu
+4	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+5	y	y	ADV	ADV	_	_	_	Gloss=y|SpaceAfter=No
+6	-	-	PUNCT	PUNCT	_	_	_	Gloss=-|SpaceAfter=No
+7	es	être	VERB	VERBCONJ	_	_	_	Gloss=es
+8	point	point	ADV	ADV	_	_	_	Gloss=point
+9	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = Bé, cha saute aux yeux,
+# Qu'i li répond Zeph Cafougnette,
+# Cha ch'est l' tomp' d'un mauvais payeux
+# Et ç' gros livr'-là, ch'est s' livre ed' dettes. "
+1	Bé	bé	INTJ	INTJ	_	_	_	Gloss=bé|SpaceAfter=No
+2	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+3	cha	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+4	saute	sauter	VERB	VERBCONJ	_	_	_	Gloss=saute
+5	aux	au	ADP	ADPDET	_	_	_	Gloss=aux
+6	yeux	œil	NOUN	NOUN	_	_	_	Gloss=yeux|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	Qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+9	i	i	PRON	PRONPERS	_	_	_	Gloss=i
+10	li	li	PRON	PRONPERS	_	_	_	Gloss=lui
+11	répond	réponde	VERB	VERBCONJ	_	_	_	Gloss=répond
+12	Zeph	Zeph	PROPN	PROPN	_	_	_	Gloss=Zeph
+13	Cafougnette	Cafougnette	PROPN	PROPN	_	_	_	Gloss=Cafougnette|SpaceAfter=No
+14	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+15	Cha	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+16	ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+17	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+18	l'	le	DET	DET	_	_	_	Gloss=la
+19	tomp'	tompe	NOUN	NOUN	_	_	_	Gloss=tombe
+20	d'	de	ADP	ADP	_	_	_	Gloss=d'|SpaceAfter=No
+21	un	un	DET	DET	_	_	_	Gloss=un
+22	mauvais	mauvais	ADJ	ADJ	_	_	_	Gloss=mauvais
+23	payeux	payeux	NOUN	NOUN	_	_	_	Gloss=payeur
+24	Et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+25	ç'	sin	ADJ	ADJPOSS	_	_	_	Gloss=ce
+26	gros	gros	ADJ	ADJ	_	_	_	Gloss=gros
+27	livr'	livre	NOUN	NOUN	_	_	_	Gloss=livre|SpaceAfter=No
+28	-	-	PUNCT	PUNCT	_	_	_	Gloss=-|SpaceAfter=No
+29	là	là	ADV	ADV	_	_	_	Gloss=là|SpaceAfter=No
+30	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+31	ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+32	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+33	s'	son	ADJ	ADJPOSS	_	_	_	Gloss=son
+34	livre	livre	NOUN	NOUN	_	_	_	Gloss=livre
+35	ed'	de	ADP	ADP	_	_	_	Gloss=de
+36	dettes	dette	NOUN	NOUN	_	_	_	Gloss=dettes|SpaceAfter=No
+37	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+38	"	"	PUNCT	PUNCT	_	_	_	Gloss="
+
+# text = IN FAVEUR DU VOTE DES FEMMES
+1	IN	in	ADP	ADP	_	_	_	Gloss=en
+2	FAVEUR	faveur	NOUN	NOUN	_	_	_	Gloss=faveur
+3	DU	de	ADP	ADP	_	_	_	Gloss=du
+4	VOTE	vote	NOUN	NOUN	_	_	_	Gloss=vote
+5	DES	un	ADP	ADPDET	_	_	_	Gloss=des
+6	FEMMES	femme	NOUN	NOUN	_	_	_	Gloss=femmes
+
+# text = " La femm' doit suivre son mari "
+# Ch' n'est point mi qui l'invite à m' mote ;
+# Ch'est la Loi qui l'ordonne.
+1	"	"	PUNCT	PUNCT	_	_	_	Gloss="
+2	La	la	DET	DET	_	_	_	Gloss=la
+3	femm'	femme	NOUN	NOUN	_	_	_	Gloss=femme
+4	doit	devoir	VERB	VERBCONJ	_	_	_	Gloss=doit
+5	suivre	suivre	VERB	VERBINF	_	_	_	Gloss=suivre
+6	son	son	ADJ	ADJPOSS	_	_	_	Gloss=son
+7	mari	mari	NOUN	NOUN	_	_	_	Gloss=mari
+8	"	"	PUNCT	PUNCT	_	_	_	Gloss="
+9	Ch'	cha	PRON	PRONDEM	_	_	_	Gloss=ce
+10	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+11	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+12	point	point	ADV	ADV	_	_	_	Gloss=point
+13	mi	mi	PRON	PRONPERS	_	_	_	Gloss=moi
+14	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+15	l'	le	PRON	PRONPERS	_	_	_	Gloss=l'|SpaceAfter=No
+16	invite	inviter	VERB	VERBCONJ	_	_	_	Gloss=invite
+17	à	à	ADP	ADP	_	_	_	Gloss=à
+18	m'	min	ADJ	ADJPOSS	_	_	_	Gloss=ma
+19	mote	mote	NOUN	NOUN	_	_	_	Gloss=motte
+20	;	;	PUNCT	PUNCT	_	_	_	Gloss=;
+21	Ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+22	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+23	la	le	DET	DET	_	_	_	Gloss=la
+24	Loi	Loi	PROPN	PROPN	_	_	_	Gloss=Loi
+25	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+26	l'	le	PRON	PRONPERS	_	_	_	Gloss=l'|SpaceAfter=No
+27	ordonne	ordonner	VERB	VERBCONJ	_	_	_	Gloss=ordonne|SpaceAfter=No
+28	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = - Ainsi,
+# Pourquoi l' femm' n' suit point s' n'homme au vote ?
+1	-	-	PUNCT	PUNCT	_	_	_	Gloss=-
+2	Ainsi	ainsi	ADV	ADV	_	_	_	Gloss=ainsi|SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+4	Pourquoi	Pourquoi	PRON	PRONINT	_	_	_	Gloss=Pourquoi
+5	l'	le	DET	DET	_	_	_	Gloss=la
+6	femm'	femme	NOUN	NOUN	_	_	_	Gloss=femme
+7	n'	ne	PART	PART	_	_	_	Gloss=ne
+8	suit	suivre	VERB	VERBCONJ	_	_	_	Gloss=suit
+9	point	point	ADV	ADV	_	_	_	Gloss=point
+10	s' n'	sin	ADJ	ADJPOSS	_	_	_	Gloss=son|SpaceAfter=No
+11	homme	homme	NOUN	NOUN	_	_	_	Gloss=homme
+12	au	au	ADP	ADPDET	_	_	_	Gloss=au
+13	vote	vote	NOUN	NOUN	_	_	_	Gloss=vote
+14	?	?	PUNCT	PUNCT	_	_	_	Gloss=?
+
+# text = All' met au mond' des électeurs,
+# Et l'in trouv' qué l' femm' n'est point digne
+# Ed' voter !
+1	All'	i	PRON	PRONPERS	_	_	_	Gloss=elle
+2	met	mettre	VERB	VERBCONJ	_	_	_	Gloss=met
+3	au	au	ADP	ADPDET	_	_	_	Gloss=au
+4	mond'	monde	NOUN	NOUN	_	_	_	Gloss=monde
+5	des	un	DET	DET	_	_	_	Gloss=des
+6	électeurs	électeur	NOUN	NOUN	_	_	_	Gloss=électeurs|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	Et	et	CCONJ	CCONJ	_	_	_	Gloss=et
+9	l'	le	PRON	PRONPERS	_	_	_	Gloss=l'|SpaceAfter=No
+10	in	in	PRON	PRONPERS	_	_	_	Gloss=on
+11	trouv'	trouver	VERB	VERBCONJ	_	_	_	Gloss=trouve
+12	qué	que	SCONJ	SCONJ	_	_	_	Gloss=que
+13	l'	le	DET	DET	_	_	_	Gloss=la
+14	femm'	femme	NOUN	NOUN	_	_	_	Gloss=femme
+15	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+16	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+17	point	point	ADV	ADV	_	_	_	Gloss=point
+18	digne	digne	ADJ	ADJ	_	_	_	Gloss=digne
+19	Ed'	de	ADP	ADP	_	_	_	Gloss=de
+20	voter	voter	VERB	VERBINF	_	_	_	Gloss=voter
+21	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = Ch'est eun' grave erreur,
+# Car ch'est ell' qui-est bin l' pus maligne.
+1	Ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+2	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+3	eun'	un	DET	DET	_	_	_	Gloss=une
+4	grave	grave	ADJ	ADJ	_	_	_	Gloss=grave
+5	erreur	erreur	NOUN	NOUN	_	_	_	Gloss=erreur|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	Car	car	CCONJ	CCONJ	_	_	_	Gloss=car
+8	ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+9	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+10	ell'	i	PRON	PRONPERS	_	_	_	Gloss=elle
+11	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui|SpaceAfter=No
+12	-	-	PUNCT	PUNCT	_	_	_	Gloss=-|SpaceAfter=No
+13	est	être	VERB	VERBCONJ	_	_	_	Gloss=est
+14	bin	bin	ADV	ADV	_	_	_	Gloss=bien
+15	l'	le	DET	DET	_	_	_	Gloss=la
+16	pus	pus	ADV	ADV	_	_	_	Gloss=plus
+17	maligne	maligne	ADJ	ADJ	_	_	_	Gloss=maligne|SpaceAfter=No
+18	.	.	PUNCT	PUNCT	_	_	_	Gloss=.

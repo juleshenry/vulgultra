@@ -1,0 +1,222 @@
+# text = L' TCHOT' SOURCE
+1	L'	le	DET	DET	_	_	_	Gloss=la
+2	TCHOT'	tchot	ADJ	ADJ	_	_	_	Gloss=petite
+3	SOURCE	source	NOUN	NOUN	_	_	_	Gloss=source
+
+# text = Ch'était par du côté d'Savnïye,
+# Tout ein heùt, driére Monbeinnâ.
+1	Ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+2	était	être	VERB	VERBCONJ	_	_	_	Gloss=était
+3	par	par	ADP	ADP	_	_	_	Gloss=par
+4	du	du	ADP	ADPDET	_	_	_	Gloss=du
+5	côté	côté	NOUN	NOUN	_	_	_	Gloss=côté
+6	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+7	Savnïye	Savnïye	PROPN	PROPN	_	_	_	Gloss=Savnïye|NamedType=B-LOC,loc.adm.town|SpaceAfter=No
+8	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+9	Tout	tout	ADV	ADV	_	_	_	Gloss=tout
+10	ein	ein	PRON	PRONPERS	_	_	_	Gloss=en
+11	heùt	heùt	NOUN	NOUN	_	_	_	Gloss=haut|SpaceAfter=No
+12	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+13	driére	driére	ADV	ADV	_	_	_	Gloss=derrière
+14	Monbeinnâ	Monbeinnâ	PROPN	PROPN	_	_	_	Gloss=Monbeinnâ|NamedType=B-LOC,loc.adm.town|SpaceAfter=No
+15	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Dins ch' pied-seint' plein d'mousse, oû qu'ein na
+# Un'n bell' tchot' source qu'all' s'einnuiye.
+1	Dins	dins	ADP	ADP	_	_	_	Gloss=dans
+2	ch'	ch	DET	DET	_	_	_	Gloss=le
+3	pied-seint'	pied-seint	NOUN	NOUNCCOMP	_	_	_	Gloss=pied-saint
+4	plein	plein	ADJ	ADJ	_	_	_	Gloss=plein
+5	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+6	mousse	mousse	NOUN	NOUN	_	_	_	Gloss=mousse|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	oû	oû	PRON	PRONREL	_	_	_	Gloss=où
+9	qu'	que	PRON	PRONREL	_	_	_	Gloss=que|SpaceAfter=No
+10	ein	ein	ADP	ADP	_	_	_	Gloss=en
+11	na	awèr	VERB	VERBCONJ	_	_	_	Gloss=a
+12	Un'n	un	DET	DET	_	_	_	Gloss=une
+13	bell'	beau	ADJ	ADJ	_	_	_	Gloss=belle
+14	tchot'	tchot	ADJ	ADJ	_	_	_	Gloss=petite
+15	source	source	NOUN	NOUN	_	_	_	Gloss=source
+16	qu'	que	PRON	PRONREL	_	_	_	Gloss=qu'|SpaceAfter=No
+17	all'	alle	PRON	PRONPERS	_	_	_	Gloss=elle
+18	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+19	einnuiye	einnuyer	VERB	VERBCONJ	_	_	_	Gloss=ennuie|SpaceAfter=No
+20	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = I f'sait clér ed' lun-n' cheull' nuit-là.
+1	I	il	PRON	PRONPERS	_	_	_	Gloss=Il
+2	f'sait	faire	VERB	VERBCONJ	_	_	_	Gloss=faisait
+3	clér	clér	NOUN	NOUN	_	_	_	Gloss=clair
+4	ed'	ed'	ADP	ADP	_	_	_	Gloss=de
+5	lun-n'	lun-n	NOUN	NOUN	_	_	_	Gloss=lune
+6	cheull'	ch	PRON	PRONDEM	_	_	_	Gloss=cette
+7	nuit	nuit	NOUN	NOUN	_	_	_	Gloss=nuit|SpaceAfter=No
+8	-	-	PUNCT	PUNCT	_	_	_	Gloss=-|SpaceAfter=No
+9	là	là	ADV	ADV	_	_	_	Gloss=là|SpaceAfter=No
+10	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Unhn' nuit d'mois d'août, je m'rappéle ;
+# Ein nos milant d'ins hl'yeùye si béle,
+# Os nos sons dit ch' qui n's'obliye pas.
+1	Unhn'	un	DET	DET	_	_	_	Gloss=une
+2	nuit	nuit	NOUN	NOUN	_	_	_	Gloss=nuit
+3	d'	du	ADP	ADPDET	_	_	_	Gloss=du|SpaceAfter=No
+4	mois	mois	NOUN	NOUN	_	_	_	Gloss=mois
+5	d'	de	ADP	ADP	_	_	_	Gloss=d'|SpaceAfter=No
+6	août	août	NOUN	NOUN	_	_	_	Gloss=août|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	je	je	PRON	PRONPERS	_	_	_	Gloss=je
+9	m'	me	PRON	PRONPERS	_	_	_	Gloss=me|SpaceAfter=No
+10	rappéle	rappeler	VERB	VERBCONJ	_	_	_	Gloss=rappelle
+11	;	;	PUNCT	PUNCT	_	_	_	Gloss=;
+12	Ein	ein	ADP	ADP	_	_	_	Gloss=en
+13	nos	nos	PRON	PRONPERS	_	_	_	Gloss=nous
+14	milant	miler	VERB	VERBPPR	_	_	_	Gloss=mouillant
+15	d'ins	dins	ADP	ADP	_	_	_	Gloss=dans
+16	hl'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+17	yeùye	yeùye	NOUN	NOUN	_	_	_	Gloss=eau
+18	si	si	INTJ	INTJ	_	_	_	Gloss=si
+19	béle	béle	ADJ	ADJ	_	_	_	Gloss=belle|SpaceAfter=No
+20	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+21	Os	os	PRON	PRONPERS	_	_	_	Gloss=nous
+22	nos	nos	PRON	PRONPERS	_	_	_	Gloss=nous
+23	sons	être	VERB	VERBCONJ	_	_	_	Gloss=sommes
+24	dit	dire	VERB	VERBPP	_	_	_	Gloss=dit
+25	ch'	ch	PRON	PRONDEM	_	_	_	Gloss=ce
+26	qui	qui	PRON	PRONREL	_	_	_	Gloss=qui
+27	n'	ne	PART	PART	_	_	_	Gloss=ne|SpaceAfter=No
+28	s'	se	PRON	PRONDEM	_	_	_	Gloss=s'|SpaceAfter=No
+29	obliye	obliyer	VERB	VERBCONJ	_	_	_	Gloss=oublie
+30	pas	pas	ADV	ADV	_	_	_	Gloss=pas|SpaceAfter=No
+31	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Tout hlâ ch'est loin !
+1	Tout	tout	PRON	PRONIND	_	_	_	Gloss=tout
+2	hlâ	hlâ	PRON	PRONDEM	_	_	_	Gloss=ça
+3	ch'	cha	PRON	PRONDEM	_	_	_	Gloss=c'|SpaceAfter=No
+4	est	être	PRON	PRONDEM	_	_	_	Gloss=est
+5	loin	loin	ADV	ADV	_	_	_	Gloss=loin
+6	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = Je n'nai des leàrmes,
+# Comm' si j't'avais mort' dins mes bras,
+# Quand ej' nos r'weis einsan-n' là-bas :
+# Os creyions qu'cha n'érait pas d'teàrme.
+1	Je	je	PRON	PRONPERS	_	_	_	Gloss=je
+2	n'	en	PRON	PRONPERS	_	_	_	Gloss=en|SpaceAfter=No
+3	nai	awèr	VERB	VERBCONJ	_	_	_	Gloss=ai
+4	des	du	ADP	ADPDET	_	_	_	Gloss=des
+5	leàrmes	leàrme	NOUN	NOUN	_	_	_	Gloss=larmes|SpaceAfter=No
+6	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+7	Comm'	comme	ADV	ADV	_	_	_	Gloss=comme
+8	si	si	ADV	ADV	_	_	_	Gloss=si
+9	j'	je	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+10	t'	te	PRON	PRONPERS	_	_	_	Gloss=t'|SpaceAfter=No
+11	avais	awèr	VERB	VERBCONJ	_	_	_	Gloss=avais
+12	mort'	mort	ADJ	ADJ	_	_	_	Gloss=morte
+13	dins	dins	ADP	ADP	_	_	_	Gloss=dans
+14	mes	mon	ADJ	ADJPOSS	_	_	_	Gloss=mes
+15	bras	bras	NOUN	NOUN	_	_	_	Gloss=bras|SpaceAfter=No
+16	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+17	Quand	quand	SCONJ	SCONJ	_	_	_	Gloss=quand
+18	ej'	je	PRON	PRONPERS	_	_	_	Gloss=je
+19	nos	nous	PRON	PRONPERS	_	_	_	Gloss=nous
+20	r'weis	r'weir	VERB	VERBCONJ	_	_	_	Gloss=revois
+21	einsan-n'	einsan-ne	ADV	ADV	_	_	_	Gloss=ensemble
+22	là-bas	là-bas	ADV	ADV	_	_	_	Gloss=Là-bas
+23	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+24	Os	os	PRON	PRONPERS	_	_	_	Gloss=nous
+25	creyions	croire	VERB	VERBCONJ	_	_	_	Gloss=croyons
+26	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+27	cha	cha	PRON	PRONDEM	_	_	_	Gloss=ça
+28	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+29	érait	awèr	VERB	VERBCONJ	_	_	_	Gloss=avait
+30	pas	pas	ADV	ADV	_	_	_	Gloss=pas
+31	d'	un	DET	DET	_	_	_	Gloss=de|SpaceAfter=No
+32	teàrme	teàrme	NOUN	NOUN	_	_	_	Gloss=terme|SpaceAfter=No
+33	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = El' veint il a balyé tout hlâ :
+# Ein n'a qu'des feuill's mortes sus hl'yeûye.
+1	El'	el	DET	DET	_	_	_	Gloss=le
+2	veint	veint	NOUN	NOUN	_	_	_	Gloss=vent
+3	il	il	PRON	PRONPERS	_	_	_	Gloss=Il
+4	a	awèr	VERB	VERBCONJ	_	_	_	Gloss=a
+5	balyé	balyer	VERB	VERBPP	_	_	_	Gloss=balayé
+6	tout	tout	PRON	PRONIND	_	_	_	Gloss=tout
+7	hlâ	hlâ	PRON	PRONDEM	_	_	_	Gloss=ça
+8	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+9	Ein	ein	PRON	PRONPERS	_	_	_	Gloss=Il
+10	n'	ne	PART	PART	_	_	_	Gloss=n'|SpaceAfter=No
+11	a	awèr	VERB	VERBCONJ	_	_	_	Gloss=a
+12	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=que|SpaceAfter=No
+13	des	un	DET	DET	_	_	_	Gloss=des
+14	feuill's	feuille	NOUN	NOUN	_	_	_	Gloss=feuilles
+15	mortes	mort	ADJ	ADJ	_	_	_	Gloss=mortes
+16	sus	sus	ADP	ADP	_	_	_	Gloss=sur
+17	hl'	le	DET	DET	_	_	_	Gloss=l'|SpaceAfter=No
+18	yeûye	yeûye	NOUN	NOUN	_	_	_	Gloss=eau|SpaceAfter=No
+19	.	.	PUNCT	PUNCT	_	_	_	Gloss=.
+
+# text = Chés jornéyes i sont comm' chés feuilles :
+# Comm' nos bél's parol's, tout s'ein vâ...
+1	Chés	ch	DET	DET	_	_	_	Gloss=Les
+2	jornéyes	jornéye	NOUN	NOUN	_	_	_	Gloss=journées
+3	i	il	PRON	PRONPERS	_	_	_	Gloss=ils
+4	sont	être	VERB	VERBCONJ	_	_	_	Gloss=sont
+5	comm'	comme	ADV	ADV	_	_	_	Gloss=comme
+6	chés	ch	DET	DET	_	_	_	Gloss=les
+7	feuilles	feuille	NOUN	NOUN	_	_	_	Gloss=feuilles
+8	:	:	PUNCT	PUNCT	_	_	_	Gloss=:
+9	Comm'	comme	ADV	ADV	_	_	_	Gloss=comme
+10	nos	nos	ADJ	ADJPOSS	_	_	_	Gloss=nos
+11	bél's	béle	ADJ	ADJ	_	_	_	Gloss=belles
+12	parol's	parole	NOUN	NOUN	_	_	_	Gloss=paroles|SpaceAfter=No
+13	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+14	tout	tout	PRON	PRONIND	_	_	_	Gloss=tout
+15	s'	se	PRON	PRONPERS	_	_	_	Gloss=s'|SpaceAfter=No
+16	ein	ein	PRON	PRONPERS	_	_	_	Gloss=en
+17	vâ	aller	VERB	VERBCONJ	_	_	_	Gloss=va|SpaceAfter=No
+18	...	…	PUNCT	PUNCT	_	_	_	Gloss=…
+
+# text = Paure p'chot' source d'mes foliyes,
+# Tout ein heùt driér' Monbeinnâ !
+1	Paure	paure	ADJ	ADJ	_	_	_	Gloss=Pauvre
+2	p'chot'	p'tchot	ADJ	ADJ	_	_	_	Gloss=petite
+3	source	source	NOUN	NOUN	_	_	_	Gloss=source
+4	d'	de	ADP	ADP	_	_	_	Gloss=de|SpaceAfter=No
+5	mes	mon	ADJ	ADJPOSS	_	_	_	Gloss=mes
+6	foliyes	foliye	NOUN	NOUN	_	_	_	Gloss=folies|SpaceAfter=No
+7	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+8	Tout	Tout	ADV	ADV	_	_	_	Gloss=tout
+9	ein	ein	ADP	ADP	_	_	_	Gloss=en
+10	heùt	heùt	ADV	ADV	_	_	_	Gloss=haut
+11	driér'	driére	ADV	ADV	_	_	_	Gloss=derrière
+12	Monbeinnâ	Monbeinnâ	PROPN	PROPN	_	_	_	Gloss=Monbeinnâ|NamedType=B-LOC,loc.adm.town
+13	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
+
+# text = Quant ej' sus sûr qu'o n'me weit pas,
+# J'm'accouv' pour boér' tant que j'm'einnuiye !
+1	Quant	quant	SCONJ	SCONJ	_	_	_	Gloss=quand
+2	ej'	je	PRON	PRONPERS	_	_	_	Gloss=je
+3	sus	être	VERB	VERBCONJ	_	_	_	Gloss=suis
+4	sûr	sûr	ADJ	ADJ	_	_	_	Gloss=sûr
+5	qu'	que	SCONJ	SCONJ	_	_	_	Gloss=qu'|SpaceAfter=No
+6	o	os	PRON	PRONPERS	_	_	_	Gloss=on
+7	n'	ne	PART	PART	_	_	_	Gloss=ne|SpaceAfter=No
+8	me	me	PRON	PRONPERS	_	_	_	Gloss=me
+9	weit	weir	VERB	VERBCONJ	_	_	_	Gloss=voit
+10	pas	pas	ADV	ADV	_	_	_	Gloss=pas|SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	_	_	Gloss=,
+12	J'	je	PRON	PRONPERS	_	_	_	Gloss=j'|SpaceAfter=No
+13	m'	me	PRON	PRONPERS	_	_	_	Gloss=me|SpaceAfter=No
+14	accouv'	accouver	VERB	VERBCONJ	_	_	_	Gloss=cache
+15	pour	pour	ADP	ADP	_	_	_	Gloss=pour
+16	boér'	boére	VERB	VERBINF	_	_	_	Gloss=boire
+17	tant	tant	SCONJ	SCONJ	_	_	_	Gloss=tant
+18	que	que	SCONJ	SCONJ	_	_	_	Gloss=que
+19	j'	je	PRON	PRONPERS	_	_	_	Gloss=je|SpaceAfter=No
+20	m'	me	PRON	PRONPERS	_	_	_	Gloss=m'|SpaceAfter=No
+21	einnuiye	einnuyer	VERB	VERBCONJ	_	_	_	Gloss=ennuie
+22	!	!	PUNCT	PUNCT	_	_	_	Gloss=!
