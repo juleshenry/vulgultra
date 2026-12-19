@@ -91,11 +91,6 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   (*dominus* gives Portuguese *Dom*, a title). The five are lined up with the Latin verse by verse,
   so each Latin word shows the word every Bible uses for it
   ([`eval/bible_anchor_words.md`](eval/bible_anchor_words.md)).
-- **6.2 The Romanian text.** No public-domain Romanian Bible in Latin script could be verified. The
-  one on disk is Cornilescu from a repository that calls it public domain; another source says the
-  1924 copyright still holds. It stays on your machine and is never committed. Keep it as a working
-  text, or leave Romanian out until a clean edition turns up?
-  ([`bible_sources.md`](bible_sources.md))
 - **6.3 What counts as a daughter's form.** Sourcing the thin lects turned up four kinds of
   material I have set aside rather than count, pending your word
   ([`sources_bible_lexicon.md`](sources_bible_lexicon.md)):
@@ -107,11 +102,6 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   - *"shared" Occitan* from Apertium, which I count for Gascon as the earlier audit did.
 
   *Suggestion: keep all four out of root-picking; the first two are yours to rule on.*
-- **6.4 Soft licence footing.** Six sources are used locally and rest on an argument rather than a
-  stated licence: Cunia's Aromanian dictionary, Dalla Zonca's Istriot dictionary, the Piedmontese
-  Bible's Old Testament, the Walloon Matthew and Mark, the e-text of Mistral's Genesis, and
-  Capidan's Megleno-Romanian dictionary. Nothing is committed or published. Use them, or drop any?
-  A seventh, the Société Jersiaise's Jèrriais vocabulary, states no licence at all and is not read.
 - **6.5 Paying for page readings.** Istro-Romanian and Megleno-Romanian are the two lects whose
   dictionaries exist only as printed pages that a machine misreads. Reading them from the page
   images works (Pușcariu's glossary is read in full, and was right on the column I compared) and
@@ -120,4 +110,60 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
 
 ## Picked so far
 
-Nothing yet.
+- **19 December 2026, the sound inventory (bears on 0.1 and 0.2): simple, and as realistic as any
+  daughter.** In your words: "superhumanly simple", "not ridiculously small", "use the norms of the
+  source langs", "perfectly average". So:
+  - Vulgultra uses the sounds that more than half the daughters use.
+  - Any other sound is smoothed onto one of those on philological grounds.
+  - Each sound should be about as frequent as in the average daughter.
+
+  This overturns grammar.tex §2.4's "a segment that some daughter uses to tell two words apart is kept,
+  however rare it is", and with it axiom 4's "maximize root contrast".
+
+  The measured norm is 26 sounds against a median daughter's 27: the 23 that already have letters,
+  plus ɛ, ɔ and d͡ʒ ([`eval/sound_norms.md`](eval/sound_norms.md)).
+
+  *Still yours:* the smoothing table, row by row (`scripts/smoothing.py`), and where the sound-share
+  tier sits in the order ([`eval/root_selection.md`](eval/root_selection.md)). Nothing in the
+  transcriber or the spec is changed until then.
+
+- **19 December 2026, follow-ups on the same day.**
+  - **Nasal vowels stay nasal, written with a tilde as in Portuguese** (ã ẽ ĩ õ ũ), but only at the end
+    of a word or before a glide (*bõ, ũ, kãw, omẽy*). Before a consonant a nasal is a consonant, as said:
+    Portuguese *grande* is "grahn-djee", not *grãde*.
+    - The Portuguese reader now keeps the n the voice says (*grande, kantar, tempu*).
+    - Smoothing restores it in the northern lects that no longer say it (French *monde* → *mond*).
+  - **Transcriber fixes, at your request:**
+    - **Hiatus is kept.** Spanish *fría* is 2 syllables, not *frya*; *veo* is not *veyo*. Where a voice
+      reads the word, its stress tells a hiatus from a diphthong. Elsewhere an accented í/ú does
+      (Galician *día*, Asturian *ríu*). Lects with neither, such as Romanian *ziua*, are unchanged.
+    - **One-letter words** are read as words, not letter names (*é* is [ɛ], not "é agudo"). This was
+      the other session's change.
+  - **Diphthongs and triphthongs count as one sound** in the norm and the sound-share tier
+    (`scripts/syllable_units.py`).
+  - **Grammar comes from the sources.** Articles, verb endings, pronouns, adjective and adverb
+    formation are all taken from the daughters, never from the spec's placeholders. So:
+    - The sample sentences take each word whole, inflected as its source language inflects it.
+    - The root anneal no longer checks homophones against the spec's placeholder article and copula.
+      The grid's own article and copula are meanings like any other.
+  - **Tier order starts homophones › fewer sounds.** Where recognisability and sound shares go after
+    that is still open.
+  - **0.1 is too strict as framed.** No Romance spelling has one letter per sound: Spanish *c* in
+    *comer* and in *vicios* are two sounds. Context rules, digraphs and how to write diphthongs are
+    all open, so "39 sounds need a letter" is not the right framing.
+  - *Smoothing is for you to comb by hand:* [`eval/smoothing.md`](eval/smoothing.md) lists every rule,
+    the lects and words it changes, and the assumptions in question first.
+
+- **19 December 2026, licences (6.2 and 6.4): every source is used freely.** In your words: "use all
+  freely", "remove caring". A licence, or the lack of one, is no longer a reason to set a source
+  aside or to keep its words out of a report.
+  - The six sources 6.4 asked about are used as before: Cunia's Aromanian dictionary, Dalla Zonca's
+    Istriot dictionary, the Piedmontese Old Testament, the Walloon Matthew and Mark, Mistral's
+    Genesis, and Capidan's Megleno-Romanian dictionary.
+  - The Société Jersiaise's Jèrriais vocabulary (6,841 rows) has moved out of `nrf/pending-licence/`
+    and is read with the other Norman tables.
+  - Cornilescu stays the Romanian Bible (6.2), and [`eval/bible_anchor_words.md`](eval/bible_anchor_words.md)
+    now prints its words.
+
+  What goes into git is unchanged: downloads are still listed in `sources.toml` rather than
+  committed (`CONTRIBUTING.md`).

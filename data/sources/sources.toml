@@ -996,7 +996,7 @@ licence = "Apache-2.0 (Tesseract)"
 note = "Tesseract model, tessdata_best"
 
 [[file]]
-path = "data/sources/glossaries/nrf/pending-licence/raw/vocab.txt"
+path = "data/sources/glossaries/nrf/raw/sdllj_vocab.txt"
 url = "https://members.societe-jersiaise.org/sdllj/vocab.txt"
 stable = false
 size = 158284
@@ -1277,9 +1277,9 @@ command = ".venv/bin/python3 scripts/bible_lects/fetch_west_balkan.py oc-provenc
 licence = "Mistral 1910 is public domain, but this is the CIEL d'Oc e-text, 'Tous droits réservés'; not republished"
 
 [[derived]]
-path = "data/sources/glossaries/nrf/pending-licence/sdllj-vocabulaithe-jerriais.tsv"
+path = "data/sources/glossaries/nrf/sdllj-vocabulaithe-jerriais.tsv"
 size = 189018
-command = ".venv/bin/python3 data/sources/glossaries/nrf/pending-licence/parse_sdllj-vocabulaithe-jerriais.py"
+command = ".venv/bin/python3 data/sources/glossaries/nrf/parse_sdllj-vocabulaithe-jerriais.py"
 licence = "Société Jersiaise: no licence stated; not republished"
 
 [[derived]]

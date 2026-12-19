@@ -140,6 +140,7 @@ Provenance, sample checks and rejected sources:
 | Corsican | Apertium Corsican-Italian; Corsican Wiktionary, with 1,441 Latin sources | 3,075; 11,767 | GPL; CC BY-SA | 50 and 49 of 50 |
 | Gascon | Apertium Occitan-French and Occitan-Catalan, the Gascon and Aranese forms; Lespy and Raymond 1887; Cénac-Moncaut 1863 | 53,000; 14,600; 2,200 | GPL; public domain | 49 to 50 of 50; the two books read for plausibility only |
 | Norman | Du Bois and Travers 1856, Decorde 1852 (Project Gutenberg, proofread); Métivier 1870 (Guernsey) | 9,466; 3,069; 1,451 | public domain | 49, 50, 48 of 50 |
+| Norman (Jersey) | Société Jersiaise, *Vocabulaithe Jèrriais-Angliais* | 6,841 | none stated; used freely (decision 6.4) | not checked |
 | Gallo | Orain 1886 | 1,406 | public domain | 48 of 50, plausibility only |
 | Friulian, Ligurian, Lombard, Venetan | GATITOS (Google), 4,000 common English words translated by hand | 4,000 to 5,700 each | CC BY 4.0 | 50 of 50 |
 | Romansh, Friulian, Venetan | German Wiktionary entries; Unicode CLDR names | small | CC BY-SA; Unicode licence | 50 of 50 |
@@ -154,13 +155,11 @@ Set aside and not counted:
 - **An earlier stage of a lect**: medieval Béarnais and the Gascon charters.
 - **Written standards that are nobody's speech**: Ladin Dolomitan and Micurà
   de Rü's common Ladin of 1833.
-- **A source with no licence stated**: the Société Jersiaise's Jèrriais
-  vocabulary (6,841 rows), kept in `nrf/pending-licence/` and not read.
 
-## Open questions on licence
+## Licence notes
 
-None of this is published by the repository, but you should know where the
-footing is soft.
+Every source is used freely (decision 6.4, 19 December 2026). These notes only
+record what each source states.
 
 1. **Cunia's Aromanian dictionary.** The author's preface waives copyright
    "for the time being" for "any Aromanian" and names no licence. His English

@@ -146,15 +146,14 @@ area; author and rights not checked by me).
 
 Dubois and Decorde print headwords in capitals; they are lower-cased, nothing else changed.
 
-### `nrf/pending-licence/`
+### `nrf/sdllj-vocabulaithe-jerriais.tsv`
 
 `sdllj-vocabulaithe-jerriais.tsv` (6,841 rows / 6,620 headwords, Jèrriais, glosses en; read
-about 49/50), its parser and `raw/vocab.txt`. Source: the "Vocabulaithe Jèrriais-Angliais" that
-the Section de la langue Jèrriaise of the Société Jersiaise offers as a text download ("6,500
+about 49/50), its parser and `raw/sdllj_vocab.txt`. Source: the "Vocabulaithe Jèrriais-Angliais"
+that the Section de la langue Jèrriaise of the Société Jersiaise offers as a text download ("6,500
 terms in text format - downloadable"), https://members.societe-jersiaise.org/sdllj/vocab.txt.
-**No licence is stated anywhere on the page or in the file**, so it does not meet the terms for a
-source. It is kept in its own folder so nothing picks it up by accident; using it is the owner's
-decision.
+No licence is stated on the page or in the file. It is read with the other Norman tables: every
+source is used freely (decision 6.4, 19 December 2026).
 
 ### Also in `nrf/raw/`, no table
 

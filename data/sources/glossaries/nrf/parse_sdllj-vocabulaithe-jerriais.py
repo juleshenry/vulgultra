@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Vocabulaithe Jèrriais-Angliais (Société Jersiaise, Section de la langue Jèrriaise) -> table.
 
-PENDING A LICENCE DECISION: the Section offers raw/vocab.txt as a download
-("6,500 terms in text format - downloadable") but states no licence.
+The Section offers the list as a download ("6,500 terms in text format -
+downloadable"), saved as raw/sdllj_vocab.txt. It states no licence; every source
+is used freely (decision 6.4, 19 December 2026).
 
 The file is Latin-1, one `Jèrriais<TAB>English` pair per line. Headword cells
 that list variants with commas (`Âbréhan, Âbra-am, Bram`) are split into one
@@ -16,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 rows, seen = [], set()
-for line in (HERE / "raw" / "vocab.txt").read_text(encoding="latin-1").split("\n"):
+for line in (HERE / "raw" / "sdllj_vocab.txt").read_text(encoding="latin-1").split("\n"):
     cells = [" ".join(cell.split()) for cell in line.split("\t")]
     if len(cells) != 2 or not all(cells):
         continue

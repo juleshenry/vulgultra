@@ -56,8 +56,7 @@ KEYS = LEXICON / "anchor_keys.tsv"
 ALIGNED = LEXICON / "aligned"
 REPORT = ROOT / "docs" / "eval" / "bible_anchor_words.md"
 SHOWN = 500
-# The Romanian text's licence is not settled (docs/bible_sources.md): its words stay in data/.
-PRINTED = {"fr": "French", "es": "Spanish", "pt": "Portuguese", "it": "Italian"}
+PRINTED = {"fr": "French", "es": "Spanish", "pt": "Portuguese", "it": "Italian", "ro": "Romanian"}
 POOL = LEXICON / "forms"
 ANCHORS = ("fr", "es", "pt", "it", "ro")
 # Psalms the Vulgate joins or splits (Hebrew 9-10, 114-116, 147): no verse-for-verse match, so left out.
@@ -299,8 +298,7 @@ def anchors() -> None:
         "that left no descendant (*autem*, *enim*, *numquid*), and which of a word's descendants a "
         "translator actually reaches for (*dominus*: *seigneur*, *señor*, not *dom*). These headwords "
         "are also the keys through which the small lects' dictionaries are read "
-        "([`bible_coverage.md`](bible_coverage.md)). Romanian is aligned too and used the same way; its "
-        "words are not printed here because that text's licence is not settled.", "",
+        "([`bible_coverage.md`](bible_coverage.md)).", "",
         "Known faults: a headword spelt like a form of another word takes that word's place (Spanish "
         "*vino* is read as *venir*, so *vinum* shows no Spanish word); the modern Bibles follow the "
         "Hebrew and Greek, not the Vulgate, so a verse may simply say something else; and a Latin word "

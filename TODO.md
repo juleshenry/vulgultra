@@ -245,8 +245,7 @@ Sourcing, done:
 - [x] Six Bibles on disk, one verse per row (`scripts/fetch_bible_texts.py`,
       [`docs/bible_sources.md`](docs/bible_sources.md)): the Clementine
       Vulgate, Segond 1910, Reina-Valera 1909, Bíblia Livre, Riveduta 1927
-      and Cornilescu. The Romanian licence is not settled; the text is local
-      only.
+      and Cornilescu. Every source is used freely (decision 6.4).
 - [x] Latin as the word list (decision 6.1, to confirm): the Vulgate's
       612,000 words traced to 8,069 dictionary words, each with the daughter
       forms Wiktionary lists as its reflexes (`scripts/build_bible_lexicon.py`,
