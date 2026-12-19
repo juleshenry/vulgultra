@@ -17,8 +17,8 @@ What a pair does differently from the 36-lect pipeline:
 1. Its sound set (pair_sound_set). It starts from the sounds both lects have
    (scripts/sound_norms.py). A sound outside it is rewritten by the draft
    table of scripts/smoothing.py, except that
-   - nasal vowels are kept as ã ẽ ĩ õ ũ and written with a tilde (the table's
-     own NASAL_VOWELS);
+   - a nasal vowel is handled by the table's own rule (a tilde only where
+     the source writes one, as Portuguese cão; elsewhere vowel + n);
    - a rewrite may land on a sound only one of the two lects has, provided
      that sound itself stays: French ʒ goes to Italian d͡ʒ, where the shared
      set alone would send it on to j;
@@ -49,6 +49,7 @@ import argparse
 import hashlib
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -199,7 +200,9 @@ def bracket(text: str) -> str:
 # --- one pair -----------------------------------------------------------------
 
 def mix_dir(tag: str) -> Path:
-    return ROOT / "data" / "mix" / tag
+    """MIX_VARIANT (say ".fixed") puts a build beside the real one, to compare
+    a build made with an experimental transcriber."""
+    return ROOT / "data" / "mix" / (tag + os.environ.get("MIX_VARIANT", ""))
 
 
 @dataclass
@@ -372,25 +375,34 @@ def run(cmd: list[str], cwd: Path = ROOT) -> None:
         raise SystemExit(f"{' '.join(cmd)}\n{done.stdout[-2000:]}\n{done.stderr[-2000:]}")
 
 
-# The shared table's one rule that looks at the next sound; absent in older tables.
-_denasalize = getattr(_smoothing, "denasalize", lambda seq: list(seq))
-_NASAL_RULE = getattr(_smoothing, "NASAL_BEFORE_CONSONANT", None)
+# The shared table's rule for a nasal vowel, whatever it is called this week.
+_NASAL_RULE = getattr(_smoothing, "NASAL_AS_SPELLED", getattr(_smoothing, "NASAL_BEFORE_CONSONANT", None))
 
 
 def in_context(seq: list[str], lang: str, sounds: set[str]) -> list[list[str]]:
     """What the pair's rules make of each sound of a word, one list per sound,
-    so that the lists joined are ``smooth(seq, lang, sounds)``. Each sound is
-    rewritten on its own; the one rule that looks at the next sound (a nasal
-    vowel before a consonant, smoothing.denasalize) is then applied to each
-    with the sound after it. If the shared table gains a rule this does not
-    follow, the whole word is given as one change on its first sound, so a
-    rewrite is never missed."""
+    so that the lists joined are ``smooth(seq, lang, sounds)``.
+
+    smooth() is used as a black box, since the shared table changes. A rule
+    may look at the next sound (a nasal vowel before p is am, before t an), so
+    each sound is smoothed together with the one after it, and what that next
+    sound gives on its own is taken off the end. If the result does not add up
+    to the whole word smoothed, the table has a rule this does not follow, and
+    the whole word is given as one change on its first sound: a rewrite is
+    never missed."""
+    seq = list(seq)
     alone = [smooth([p], lang, sounds) for p in seq]
-    out = []
-    for k, after in enumerate(alone):
-        nxt = next((later[0] for later in alone[k + 1:] if later), None)
-        out.append(after if nxt is None or not after else _denasalize(after + [nxt])[:-1])
-    whole = smooth(list(seq), lang, sounds)
+    out: list[list[str]] = []
+    for k, p in enumerate(seq):
+        if k + 1 == len(seq):
+            out.append(alone[k])
+            continue
+        both, tail = smooth([p, seq[k + 1]], lang, sounds), alone[k + 1]
+        if tail and both[len(both) - len(tail):] != tail:
+            out = []
+            break
+        out.append(both[:len(both) - len(tail)])
+    whole = smooth(seq, lang, sounds)
     if [x for after in out for x in after] != whole:
         return [whole] + [[] for _ in seq[1:]]
     return out
@@ -600,8 +612,8 @@ class Piece:
     @property
     def why(self) -> str:
         rule = rule_for(self.before, self.lang)
-        if _NASAL_RULE is not None and len(self.after) == 2 and self.after[1] in ("n", "m") \
-                and chr(0x303) in nfd(self.before):
+        if _NASAL_RULE is not None and chr(0x303) in nfd(self.before) \
+                and not (len(self.after) == 1 and self.after[0] in NASAL_VOWELS):
             rule = _NASAL_RULE
         return self.note + (f" ({rule.ground})" if rule else "")
 
@@ -772,7 +784,8 @@ def report(pair: Pair, output: Path) -> None:
         w(f"- Still outside the set: {' '.join(sounds['left_outside'])}.")
     w(f"- A sound is kept apart when its rewrite would land more than {sounds['far']:g} away (PanPhon "
       "weighted feature distance), unless that is the first choice of a rule the table labels *reverse VL*. "
-      "Nasal vowels are always kept, as ã ẽ ĩ õ ũ.")
+      "A nasal vowel follows the shared table's rule: ã ẽ ĩ õ ũ only where the source writes a tilde "
+      "(Portuguese *cão*), vowel + n or m everywhere else (French *bon* → *bon*).")
     w("")
     w("## The pair's small words")
     w("")
@@ -994,7 +1007,7 @@ def samples(pairs: list[Pair], output: Path, ids: list[str] | None) -> None:
       "it is taken from; a word both lects give alike is black over a bar in both colours. The article and "
       "the copula are the pair's own. The endings the realizer adds are the spec's placeholders and are "
       "grey. A wavy underline marks a sound that was rewritten: hover for the rule, or read it in the gloss "
-      "below the line. A nasal vowel is kept and takes a tilde; an r too far from the pair's other r is kept "
+      "below the line. A nasal vowel takes a tilde only where the source writes one (Portuguese cão); elsewhere it is vowel + n. An r too far from the pair's other r is kept "
       f"as ř. Provisional letters: "
       f"{esc(', '.join(LETTERS[nfd(p)] + ' for ' + p.replace(chr(0x361), '') for p in PROVISIONAL))}.</p>")
     for pair in pairs:
