@@ -31,7 +31,15 @@ What a pair does differently from the 36-lect pipeline:
    the two lects' forms (SMALL_WORDS), where the spec's placeholders o/a and e
    were printed before for every pair. They are also the forms the anneal's
    homophone tier reserves.
-3. Its letters. Sounds the orthography has no letter for yet (decision 0.1)
+3. Its tie-break. Between the form closer to the other language and the
+   form with fewer sounds comes a tier of its own: the form attested as it
+   stands, that is, with the fewest rewritten sounds. With "fewer sounds"
+   alone, Portugespanhol was 71 Spanish roots to 107 Portuguese and 68 roots
+   had a rewritten sound; with this tier it is 91 to 87, and 37. Without
+   "fewer sounds" at all, the sound-share tier decides over a hundred roots
+   and the anneal no longer finds the same lexicon twice. The tier is folded
+   into the support number (ATTESTED), so the Rust anneal is unchanged.
+4. Its letters. Sounds the orthography has no letter for yet (decision 0.1)
    are written with the letters of LETTERS on these pages only.
 """
 
@@ -54,6 +62,7 @@ for p in (ROOT, ROOT / "scripts"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
+import smoothing as _smoothing  # noqa: E402
 from smoothing import NASAL_VOWELS, norm_inventory, rule_for, smooth  # noqa: E402
 from vulgultra.g2p import transcribe_and_repair  # noqa: E402
 from vulgultra.morphology_constants import ARTICLES, COPULA_PRS  # noqa: E402
@@ -75,6 +84,9 @@ COLOURS = {"es": "#c0392b", "pt": "#1e8449", "it": "#1f6fb2", "fr": "#8e44ad",
 # fricative (ʒ→d͡ʒ, t͡ʃ→ʃ) at 1.5 and t͡ɕ→k, x→ʃ at 1.9; then ʀ→r at 2.1, ʁ→r at
 # 4.6, x→j at 4.8, ʒ→j at 5.4.
 FAR = 2.0
+# "Attested as it stands", as a tier right under support: an option's support
+# is written support × ATTESTED + (ATTESTED − 1 − its rewritten sounds).
+ATTESTED = 100
 # A variant by position, not a sound of its own: never kept apart.
 POSITIONAL = {"ŋ"}
 TILDE_LETTERS = "ãẽĩõũ"
@@ -109,6 +121,7 @@ DECIDED = {
     "only shortest form": "shorter, or the same in both",
     "hom": "avoids a homophone",
     "support": "closer to the other language",
+    "attested": "attested as it stands",
     "phones": "fewer sounds",
     "inv": "closer to the average sound shares",
     "last": "alphabet (free choice)",
@@ -240,6 +253,14 @@ def load_pair(spec: str) -> Pair:
                 read(measures) if measures.is_file() else {})
 
 
+def settled_by(root: dict) -> str:
+    """The tier that settled a root, telling the attested tier from support."""
+    sel = root["selection"]
+    if sel["decided_by"] == "support" and abs((sel.get("runner_up_delta") or {}).get("support", ATTESTED)) < ATTESTED:
+        return "attested"
+    return sel["decided_by"]
+
+
 def origin_of(pair: Pair, langs: list[str]) -> str:
     if {pair.a, pair.b} <= set(langs):
         return f"{pair.a} = {pair.b}"
@@ -351,15 +372,39 @@ def run(cmd: list[str], cwd: Path = ROOT) -> None:
         raise SystemExit(f"{' '.join(cmd)}\n{done.stdout[-2000:]}\n{done.stderr[-2000:]}")
 
 
+# The shared table's one rule that looks at the next sound; absent in older tables.
+_denasalize = getattr(_smoothing, "denasalize", lambda seq: list(seq))
+_NASAL_RULE = getattr(_smoothing, "NASAL_BEFORE_CONSONANT", None)
+
+
+def in_context(seq: list[str], lang: str, sounds: set[str]) -> list[list[str]]:
+    """What the pair's rules make of each sound of a word, one list per sound,
+    so that the lists joined are ``smooth(seq, lang, sounds)``. Each sound is
+    rewritten on its own; the one rule that looks at the next sound (a nasal
+    vowel before a consonant, smoothing.denasalize) is then applied to each
+    with the sound after it. If the shared table gains a rule this does not
+    follow, the whole word is given as one change on its first sound, so a
+    rewrite is never missed."""
+    alone = [smooth([p], lang, sounds) for p in seq]
+    out = []
+    for k, after in enumerate(alone):
+        nxt = next((later[0] for later in alone[k + 1:] if later), None)
+        out.append(after if nxt is None or not after else _denasalize(after + [nxt])[:-1])
+    whole = smooth(list(seq), lang, sounds)
+    if [x for after in out for x in after] != whole:
+        return [whole] + [[] for _ in seq[1:]]
+    return out
+
+
 def pick_small_word(kind: str, a: str, b: str, sounds: set[str]) -> dict | None:
     """The pair's own feminine article or copula, by the rule for roots:
-    fewest syllables, then the form closer to the other lect's, then fewer
-    sounds, then the alphabet."""
+    fewest syllables, then the form closer to the other lect's, then the form
+    attested as it stands, then fewer sounds, then the alphabet."""
     rows = []
     for lect in (a, b):
         for word in SMALL_WORDS.get(lect, {}).get(kind, []):
             ipa, seq = transcribe_and_repair(word, lect, "det" if kind == "f_sg" else "verb")
-            after = [smooth([p], lect, sounds) for p in seq]
+            after = in_context(seq, lect, sounds)
             rows.append({"lang": lect, "word": word, "ipa": ipa, "pieces": [[p, x] for p, x in zip(seq, after)],
                          "phonemes": [x for xs in after for x in xs]})
     if not rows:
@@ -369,12 +414,14 @@ def pick_small_word(kind: str, a: str, b: str, sounds: set[str]) -> dict | None:
         r["support"] = len({o["lang"] for o in rows
                             if phonemic_edit_distance(r["phonemes"], o["phonemes"]) <= 1})
         r["form"] = to_orthography(r["phonemes"])
-    key = lambda r: (r["syllables"], -r["support"], len(r["phonemes"]), show(r["form"]))  # noqa: E731
+        r["rewrites"] = sum(Piece("", before, after, r["lang"]).rewritten for before, after in r["pieces"])
+    key = lambda r: (r["syllables"], -r["support"], r["rewrites"], len(r["phonemes"]), show(r["form"]))  # noqa: E731
     best = min(rows, key=key)
-    tiers = ("fewer syllables", "closer to the other language", "fewer sounds", "alphabet")
+    tiers = ("fewer syllables", "closer to the other language", "attested as it stands", "fewer sounds",
+             "alphabet")
     rivals = [r for r in rows if r["phonemes"] != best["phonemes"]]
     decided = "the only form" if not rivals else next(
-        (tiers[i] for i in range(4) if any(key(r)[i] != key(best)[i] for r in rivals)
+        (tiers[i] for i in range(5) if any(key(r)[i] != key(best)[i] for r in rivals)
          and all(key(r)[:i] == key(best)[:i] for r in rivals if key(r)[i] != key(best)[i])), "alphabet")
     return {"form": best["form"], "phonemes": best["phonemes"], "decided_by": decided,
             "sources": [r for r in rows if r["phonemes"] == best["phonemes"]],
@@ -439,6 +486,25 @@ def build(spec: str) -> None:
          "--norms", rel(d / "norms.json"), "--candidates", rel(d / "candidates.json"),
          "--output", rel(d / "ranked.json")])
     ranked = json.loads((d / "ranked.json").read_text(encoding="utf-8"))
+    shortlisted = json.loads((d / "candidates.json").read_text(encoding="utf-8"))["concepts"]
+    for cid, concept in ranked["concepts"].items():
+        for opt in concept["options"]:
+            counts = []
+            for src in opt["sources"]:
+                for row in shortlisted.get(cid, []):
+                    if (row["source_lang"], row["source_word"]) != (src["lang"], src["word"]):
+                        continue
+                    pieces = [Piece("", p, after, src["lang"])
+                              for p, after in zip(row["vulgultra_phonemes"],
+                                                  in_context(row["vulgultra_phonemes"], src["lang"], current))]
+                    if [x for pc in pieces for x in pc.after] == opt["phonemes"]:
+                        counts.append(sum(pc.rewritten for pc in pieces))
+            if not counts:
+                raise SystemExit(f"{cid}: no shortlisted row gives {''.join(opt['phonemes'])}; "
+                                 "the attested tier cannot count its rewrites")
+            opt["rewrites"] = min(counts)
+            opt["lects_in_support"] = opt["support"]
+            opt["support"] = opt["support"] * ATTESTED + (ATTESTED - 1 - min(opt["rewrites"], ATTESTED - 1))
     small = {kind: sw for kind in SMALL_LABEL if (sw := pick_small_word(kind, a, b, current))}
     ranked["small_words"] = small
     ranked["reserved_before"] = ranked.get("reserved", [])
@@ -485,6 +551,10 @@ def build(spec: str) -> None:
     changed = sum(any(pc.rewritten for pc in e.pieces) for cid in roots if (e := etymology(pair, cid)))
     sent_mix = sum(sum(form_syllables(x["form"]) for x in words)
                    for s in SENTENCES if (words := realize(pair, s)))
+    # The same sentences with every word left as its bare root: what the endings add.
+    sent_bare = sum(sum(roots[x["concept"]]["syllables"] if x["kind"] == "root" else form_syllables(x["form"])
+                        for x in words)
+                    for s in SENTENCES if (words := realize(pair, s)))
     sent_ref = {}
     for lect in (a, b):
         counts = [reference_syllables(lect, reference(lect, s)) for s in SENTENCES]
@@ -497,6 +567,7 @@ def build(spec: str) -> None:
         "roots_rewritten": changed,
         "monosyllables": sum(r["syllables"] == 1 for r in roots.values()),
         "sentence_syllables": {"mixture": sent_mix, **sent_ref},
+        "sentence_syllables_bare_roots": sent_bare,
     }
     (d / "measures.json").write_text(json.dumps(measures, ensure_ascii=False, indent=1), encoding="utf-8")
     homs = pair.lex["ranked_selection"]["homophones"]
@@ -529,6 +600,9 @@ class Piece:
     @property
     def why(self) -> str:
         rule = rule_for(self.before, self.lang)
+        if _NASAL_RULE is not None and len(self.after) == 2 and self.after[1] in ("n", "m") \
+                and chr(0x303) in nfd(self.before):
+            rule = _NASAL_RULE
         return self.note + (f" ({rule.ground})" if rule else "")
 
 
@@ -542,8 +616,8 @@ class Etym:
 
 def etymology(pair: Pair, cid: str) -> Etym | None:
     """Align a root with the shortlisted row(s) it came from, one sound at a
-    time. smooth() is context-free, so each sound maps on its own. A root that
-    some source gives unchanged is not marked as rewritten."""
+    time (in_context). A root that some source gives unchanged is not marked
+    as rewritten."""
     root = pair.roots[cid]
     rows = pair.raw["concepts"].get(cid, [])
     sounds = pair.sound_set
@@ -553,8 +627,8 @@ def etymology(pair: Pair, cid: str) -> Etym | None:
             if row["source_lang"] != src["lang"] or row["source_word"] != src["word"]:
                 continue
             pieces = [Piece(to_orthography(after), p, after, src["lang"])
-                      for p in row["vulgultra_phonemes"]
-                      for after in [smooth([p], src["lang"], sounds)]]
+                      for p, after in zip(row["vulgultra_phonemes"],
+                                          in_context(row["vulgultra_phonemes"], src["lang"], sounds))]
             if [x for pc in pieces for x in pc.after] == list(root["ipa"]):
                 found.append(Etym(pieces, src["lang"], src["word"], row.get("ipa", "")))
     if not found:
@@ -661,7 +735,7 @@ def report(pair: Pair, output: Path) -> None:
     sig = {lang: sum(ranked["concepts"][c]["lect_syllables"][lang] for c in both) for lang in (a, b)}
     mix_both = sum(roots[c]["syllables"] for c in both)
     org = Counter(origin(pair, roots[c]) for c in ids)
-    decided = Counter(roots[c]["selection"]["decided_by"] for c in ids)
+    decided = Counter(settled_by(roots[c]) for c in ids)
     homs = pair.lex["ranked_selection"]["homophones"]
     sounds = pair.norms["two_lect"]
     na, nb = NAMES.get(a, a), NAMES.get(b, b)
@@ -677,9 +751,11 @@ def report(pair: Pair, output: Path) -> None:
     w("")
     w(f"Vulgultra's root method run on two lects only, {na} and {nb}. For each of the {n} Swadesh "
       "meanings, the shorter of the two forms in phonemic syllables; where both are equally short and "
-      "differ, the ranked tie-break of decision 0.2 (no homophones, then the form closer to the other "
-      "language, then fewer sounds, then the sound shares closest to the average of the two languages, "
-      "then the alphabet). The article and the copula are the pair's own, picked by the same rule.")
+      "differ, the ranked tie-break of decision 0.2 with one tier added (no homophones, then the form "
+      "closer to the other language, then the form attested as it stands, that is, with the fewest "
+      "rewritten sounds, then fewer sounds, then the sound shares closest to the average of the two "
+      "languages, then the alphabet). The article and the copula are the pair's own, picked by the same "
+      "rule.")
     w("")
     w("## The pair's sounds")
     w("")
@@ -704,7 +780,7 @@ def report(pair: Pair, output: Path) -> None:
         r = roots["def_art"]
         w(f"- Article, masculine: **{show(r['orthography'])}** "
           f"({', '.join(s['lang'] + ' *' + s['word'] + '*' for s in r['sources'])}; the `def_art` root, "
-          f"{DECIDED.get(r['selection']['decided_by'], r['selection']['decided_by'])}).")
+          f"{DECIDED.get(settled_by(r), settled_by(r))}).")
     for kind, label in (("f_sg", "Article, feminine"), ("cop_3sg", "Copula, 3sg")):
         sw = pair.small.get(kind)
         if sw:
@@ -773,7 +849,11 @@ def report(pair: Pair, output: Path) -> None:
         w(f"- The ten sample sentences below: {pair.name} **{s['mixture']}** syllables"
           + (f"; the reference sentences, read by the same transcriber: {refs}" if refs else "")
           + ". The roots are the shortest the pair has; the words are not, since the spec's noun, "
-            "adjective and verb endings (placeholders) each add to them.")
+            "adjective and verb endings (placeholders) each add to them"
+          + (f": with every word left as its bare root the same sentences are "
+             f"**{m['sentence_syllables_bare_roots']}** syllables, so the endings add "
+             f"{s['mixture'] - m['sentence_syllables_bare_roots']}."
+             if m.get("sentence_syllables_bare_roots") is not None else "."))
     w(f"- Noun table: `{pair.lex['metadata']['noun_theme']}`; verb rows: "
       f"`{pair.lex['metadata']['verb_lect'].split(',')[0]}` and the rest from the same tables. "
       "These are the spec's current placeholders (grammar.tex §3), not picked yet.")
@@ -807,7 +887,7 @@ def report(pair: Pair, output: Path) -> None:
         g = gold.get(c, {})
         s = r["selection"]
         w(f"| {c.replace('_', ' ')} | {g.get(a) or '—'} | {g.get(b) or '—'} | **{show(r['orthography'])}** | "
-          f"{r['syllables']} | {origin(pair, r)} | {DECIDED.get(s['decided_by'], s['decided_by'])} | "
+          f"{r['syllables']} | {origin(pair, r)} | {DECIDED.get(settled_by(r), settled_by(r))} | "
           f"{show(bracket(s['runner_up'])) if s['runner_up'] else '—'} |")
     w("")
     w("A sound still in brackets has no letter yet (decision 0.1).")
@@ -951,7 +1031,9 @@ def samples(pairs: list[Pair], output: Path, ids: list[str] | None) -> None:
               f"{round(100 * pl[pair.b] / have[pair.b])}%, both {round(100 * pl['both'] / len(roots))}%. "
               f"Ten sentences: {m['sentence_syllables']['mixture']} syllables, against "
               + ", ".join(f"{NAMES[x]} {m['sentence_syllables'][x]}" for x in (pair.a, pair.b)
-                          if m["sentence_syllables"].get(x) is not None) + ".</p>")
+                          if m["sentence_syllables"].get(x) is not None)
+              + (f"; {m['sentence_syllables_bare_roots']} with every word left as its bare root"
+                 if m.get("sentence_syllables_bare_roots") is not None else "") + ".</p>")
         w('<div class="legend">'
           f'<span><i class="sw" style="background:{ca}"></i>{na}</span>'
           f'<span><i class="sw" style="background:{cb}"></i>{nb}</span>'
