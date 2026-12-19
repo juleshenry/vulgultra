@@ -127,17 +127,44 @@ def _espeak() -> str | None:
     return shutil.which("espeak-ng")
 
 
+def _espeak_ipa(text: str, voice: str) -> str | None:
+    try:
+        return subprocess.run([_espeak(), "-q", "--ipa", "-v", voice, "--", text],
+                              capture_output=True, text=True, timeout=20).stdout.strip() or None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _one_sound(reading: str) -> bool:
+    letters = [ch for ch in unicodedata.normalize("NFD", reading)
+               if ch not in "ˈˌː" and not unicodedata.combining(ch)]
+    return len(letters) == 1
+
+
+def _lone_letter(word: str, voice: str) -> str | None:
+    """A one-letter word. Given a letter alone, espeak-ng may say the letter's
+    name: Portuguese é comes back as *e agudo*, Aragonese y as *ye*, l as *ele*.
+    In a phrase it reads the word. An unaccented one is a function word and is
+    read before a carrier word, unstressed (Portuguese o is [u], e is [i]); an
+    accented one is read alone first. A reading of more than one sound is a
+    name, and is refused."""
+    carried = _espeak_ipa(f"{word} tata", voice)
+    in_phrase = carried.split(" ")[0] if carried and " " in carried else None
+    alone = _espeak_ipa(word, voice)
+    accented = unicodedata.normalize("NFD", word) != word
+    for reading in ((alone, in_phrase) if accented else (in_phrase, alone)):
+        if reading and _one_sound(reading):
+            return reading
+    return None
+
+
 @functools.cache
 def espeak_reading(word: str, lang: str) -> str | None:
     """The word as espeak-ng reads it, in the grid's notation; None if it cannot."""
     voice = ESPEAK_VOICES.get(lang)
     if not voice or not _espeak():
         return None
-    try:
-        spoken = subprocess.run([_espeak(), "-q", "--ipa", "-v", voice, "--", word],
-                                capture_output=True, text=True, timeout=20).stdout.strip()
-    except (OSError, subprocess.SubprocessError):
-        return None
+    spoken = _lone_letter(word, voice) if len(word) == 1 else _espeak_ipa(word, voice)
     # A word the voice takes for another language comes back as (en)…(fr).
     if not spoken or "(" in spoken or " " in spoken:
         return None

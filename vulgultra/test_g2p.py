@@ -159,6 +159,16 @@ class BoundaryFixtures(unittest.TestCase):
             with self.subTest(word=word):
                 self.assertEqual(unicodedata.normalize("NFC", word_to_ipa(word, lang)), ipa)
 
+    @unittest.skipUnless(shutil.which("espeak-ng"), "espeak-ng is not installed")
+    def test_a_one_letter_word_is_read_as_a_word_not_named(self) -> None:
+        # Alone, espeak-ng says pt é as "e agudo", an y as "ye", mwl l as "ele".
+        for lang, word, ipa in (
+            ("pt", "é", "ɛ"), ("pt", "o", "u"), ("pt", "e", "i"), ("an", "y", "i"), ("mwl", "l", "l"),
+            ("es", "y", "i"), ("it", "è", "ɛ"), ("fr", "à", "a"), ("ca", "a", "ə"),
+        ):
+            with self.subTest(lang=lang, word=word):
+                self.assertEqual(unicodedata.normalize("NFC", word_to_ipa(word, lang)), ipa)
+
     def test_without_the_second_reader_the_backend_reads(self) -> None:
         with patch("vulgultra.phonology._espeak", return_value=None):
             espeak_reading.cache_clear()
