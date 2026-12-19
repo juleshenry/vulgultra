@@ -81,7 +81,8 @@ class BoundaryFixtures(unittest.TestCase):
 
     def test_variant_is_merged_only_in_the_lects_where_it_is_one(self) -> None:
         with patch("vulgultra.g2p.word_to_ipa", return_value="luɐ"):
-            self.assertEqual(transcribe_and_repair("lua", "pt")[1], ["l", "w", "a"])
+            # lu.a: the voice stresses the u, so the hiatus is kept (test_hiatus_nasal.py).
+            self.assertEqual(transcribe_and_repair("lua", "pt")[1], ["l", "u", "a"])
         with patch("vulgultra.g2p.word_to_ipa", return_value="krɐp"):
             self.assertEqual(transcribe_and_repair("crëp", "lld")[1], ["k", "r", "ɐ", "p"])
 

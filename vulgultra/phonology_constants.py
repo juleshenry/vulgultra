@@ -207,6 +207,7 @@ BACKEND_RESPELL: dict[str, tuple[tuple[str, str], ...]] = {
 # vowel as vowel + ŋ and a nasal diphthong as two nasal vowels, puts a schwa
 # after ɾ before a consonant, and writes ɹ ʊ ɪ ɑ for ɾ u j a.
 _VOWEL = "[aeiouyɐɑɛɔœøəɨ]"
+_PT_CONSONANT = "[pbtdkɡgfvszʃʒlʎɾʁrmnɲx]"
 _ESPEAK_COMMON = ((r"[ˈˌː\-]", ""), ("tʃ", "t͡ʃ"), ("dʒ", "d͡ʒ"))
 # Iberian b d ɡ are written as the approximants they become between vowels,
 # and n as ŋ before a velar and ɱ before f; a falling diphthong ends in ɪ
@@ -219,7 +220,20 @@ _TIED = (("ts", "t͡s"), ("dz", "d͡z"))
 ESPEAK_NOTATION: dict[str, tuple[tuple[str, str], ...]] = {
     "fr-fr": (*_ESPEAK_COMMON, ("ʁ", "ʀ"), (rf"y(?={_VOWEL})", "ɥ")),
     "pt-pt": (*_ESPEAK_COMMON, ("ɹ", "ɾ"), ("ʊ", "u"), ("ɪ", "j"), ("ɑ", "a"), ("ɾə", "ɾ"),
-              ("ejŋ(?=.)", "e\u0303"), ("ejm(?=[pb])", "e\u0303"),  # nasal e inside a word, a diphthong only at its end
+              # A nasal the word is written with, m or n, is a consonant, as the
+              # voice says it (grande [ɡɾɐ̃ŋdɨ], "grahn-djee"; bom [boŋ], "bohm"):
+              # n before a consonant, m before p and b and at the end (Portuguese
+              # writes a final nasal m), after the plain vowel, whose nasal colour
+              # it carries. The voice writes nasal e as eɪ there. Only where
+              # Portuguese writes a tilde (cão, mãe, irmã, põe) is the nasal a
+              # vowel of its own; the voice gives those no ŋ.
+              ("mwiŋt", "mujt"),  # muito: nasal only by its m, as ano and cama are
+              ("ej[ŋnm](?=[pb])", "em"), (rf"ej[ŋn](?={_PT_CONSONANT})", "en"),
+              (rf"({_VOWEL})\u0303?[ŋnm](?=[pb])", "\\1m"), (rf"({_VOWEL})\u0303?ŋ(?={_PT_CONSONANT})", "\\1n"),
+              (rf"({_VOWEL})\u0303(?=[mnɲ])", "\\1"),  # ano, cama, campo: nasal only by its consonant
+              ("ejŋ$", "em"), (rf"({_VOWEL})\u0303?ŋ$", "\\1m"),  # homem, bem; bom, um, sim
+              ("(\u0303)ɨ(?![aeiouɐ])", "\\1j"),  # cães [kɐ̃jʃ]: the voice writes ãe's glide as ɨ
+              ("ejŋ(?=.)", "e\u0303"), ("ejm(?=[pb])", "e\u0303"),
               (rf"({_VOWEL})\u0303?([jw]?)ŋ", "\\1\u0303\\2"),
               ("(\u0303)u\u0303", "\\1w\u0303"), ("(\u0303)[ij]\u0303", "\\1j\u0303"),
               (rf"(?<!{_VOWEL})(?<!\u0303)w$", "u"),

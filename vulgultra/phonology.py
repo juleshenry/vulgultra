@@ -174,6 +174,43 @@ def espeak_reading(word: str, lang: str) -> str | None:
     return ipa
 
 
+@functools.cache
+def _stressed_reading(word: str, lang: str) -> str | None:
+    """espeak_reading with the voice's primary stress marks kept (ˈ, just before
+    the stressed vowel); None if keeping them changes what a notation rule does."""
+    voice = ESPEAK_VOICES.get(lang)
+    if not voice or not _espeak() or len(word) == 1:
+        return None
+    spoken = _espeak_ipa(word, voice)
+    if not spoken or "(" in spoken or " " in spoken:
+        return None
+    ipa = unicodedata.normalize("NFD", spoken)
+    for pattern, replacement in ESPEAK_NOTATION[voice]:
+        if pattern == r"[ˈˌː\-]":
+            pattern = r"[ˌː\-]"
+        ipa = re.sub(pattern, replacement, ipa)
+    plain = espeak_reading(word, lang)
+    return ipa if plain is not None and ipa.replace("ˈ", "") == plain else None
+
+
+def stressed_segments(word: str, lang: str, pos: str = "") -> frozenset[int] | None:
+    """Indices, in the segment sequence ``word_to_ipa`` then ``ipa_to_vulgultra``
+    give, of the vowels the voice stresses; None if the word is not read by a
+    voice (a rule reader or the backend), whose readings carry no stress."""
+    word = unicodedata.normalize("NFC", word.lower().strip())
+    reading = respelled(word, lang, pos)
+    if "⟨" in reading or rule_reading(reading, lang) is not None:
+        return None
+    marked = _stressed_reading(reading, lang)
+    if marked is None:
+        return None
+    out = set()
+    for k, ch in enumerate(marked):
+        if ch == "ˈ":
+            out.add(len(ipa_to_vulgultra(marked[:k].replace("ˈ", ""), lang)))
+    return frozenset(out)
+
+
 def respelled(word: str, lang: str, pos: str = "") -> str:
     """The word with the lect's own spellings rewritten for its reader."""
     for written, reading in RESPELL.get(f"{lang}:{pos}", RESPELL.get(lang, ())):
@@ -208,6 +245,9 @@ def rule_reading(word: str, lang: str) -> str | None:
 
 
 _KEPT_SOUND = re.compile("⟨([^⟩]*)⟩")
+_HIATUS_VOWEL = {"í": "i", "ì": "i", "ï": "i", "ú": "u", "ù": "u"}
+_VOWEL_LETTER = "[aeiouyàáâãäèéêëìíîïòóôõöùúûüăâ]"
+_ACCENTED_HIATUS = re.compile(f"(?<={_VOWEL_LETTER})[íìïúù]|[íìïúù](?={_VOWEL_LETTER})")
 
 
 def word_to_ipa(word: str, lang: str, pos: str = "") -> str:
@@ -219,6 +259,9 @@ def word_to_ipa(word: str, lang: str, pos: str = "") -> str:
         return spoken
     for written, sound in BACKEND_RESPELL.get(LANG_CODES.get(lang, ""), ()):
         reading = re.sub(written, sound, reading)
+    # An accented i or u next to a vowel is a syllable of its own (Asturian ríu,
+    # día); a borrowed backend would make it a glide, so it is kept as a sound.
+    reading = _ACCENTED_HIATUS.sub(lambda m: f"⟨{_HIATUS_VOWEL[m.group(0)]}⟩", reading)
     # A sound the respelling already gives stands in the word as a private
     # character while the backend reads the letters around it.
     sounds: list[str] = []
@@ -526,7 +569,8 @@ def count_violations(phoneme_seq: list[str]) -> int:
     return violations
 
 
-def repair(phoneme_seq: list[str]) -> list[str]:
+def repair(phoneme_seq: list[str], stressed: frozenset[int] | None = None,
+           keep_high: frozenset[int] = frozenset()) -> list[str]:
     """Repair-or-keep. Prefer operations that do not add a syllable.
 
     Order (reverse Vulgar Latin, then shorten):
@@ -535,10 +579,27 @@ def repair(phoneme_seq: list[str]) -> list[str]:
       2. collapse identical vowels (cîine /t͡ʃiine/ → /t͡ʃine/)
       3. if still illegal, epenthesize /e/ in the leftover cluster
     Geminates are not degeminated.
+
+    ``stressed``: where the reading comes from a voice, the indices of its
+    stressed vowels (see ``stressed_segments``). A voice writes a diphthong
+    with a glide already (bueno [bweno], acqua [akkwa]), so two vowels it
+    leaves side by side are a hiatus, which is legal and is kept: Spanish
+    fría [fɾi.a] and veo [be.o], Portuguese rua [ʁu.ɐ], Spanish leer [le.eɾ].
+    Only an unstressed i or u still becomes a glide (Italian mai). With no
+    voice (None), steps 1 and 2 apply as above, except that an i or u in
+    ``keep_high`` (one the spelling accents: Galician día, Catalan raïm) stays
+    a vowel, with nothing put between it and the next.
     """
+    if any(not p for p in phoneme_seq):
+        kept = [i for i, p in enumerate(phoneme_seq) if p]
+        if stressed is not None:
+            stressed = frozenset(kept.index(i) for i in stressed if i in kept)
+        keep_high = frozenset(kept.index(i) for i in keep_high if i in kept)
     seq = [p for p in phoneme_seq if p]
     if not seq:
         return seq
+    voiced = stressed is not None
+    stressed = stressed or frozenset()
 
     # Glide formation + identical-vowel collapse (may reduce σ)
     out: list[str] = []
@@ -546,6 +607,22 @@ def repair(phoneme_seq: list[str]) -> list[str]:
     while i < len(seq):
         a = seq[i]
         b = seq[i + 1] if i + 1 < len(seq) else None
+        if b is not None and is_vowel(a) and is_vowel(b) and voiced:
+            c = seq[i + 2] if i + 2 < len(seq) else None
+            if a in {"i", "u"} and i not in stressed:
+                out.append("j" if a == "i" else "w")  # rising: unstressed high vowel before a vowel
+            elif b in {"i", "u"} and i + 1 not in stressed and (c is None or not is_vowel(c)):
+                out.append(a)  # falling: the unstressed high vowel is the offglide
+                out.append("j" if b == "i" else "w")
+                i += 1
+            else:
+                out.append(a)  # hiatus, kept
+            i += 1
+            continue
+        if b is not None and is_vowel(a) and is_vowel(b) and (i in keep_high or i + 1 in keep_high):
+            out.append(a)  # an accented high vowel: hiatus, kept
+            i += 1
+            continue
         if b is not None and is_vowel(a) and is_vowel(b):
             if a == b:
                 out.append(a)
