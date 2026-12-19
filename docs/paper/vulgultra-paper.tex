@@ -1,0 +1,413 @@
+% Vulgultra research paper: technical write-up of how the language is built,
+% with the experiments (two-lect mixture, corpus ablation, source-language
+% ablation, tie-break stability).
+%
+% Build: ./build.sh  (LuaLaTeX + BibTeX; see that file)
+%
+% Figures in the Experiments section are copied by hand from the generated
+% reports under docs/eval/ as they stood on 2026-12-19. Each table names its
+% report and the input hash the report records. Regenerate the reports and
+% recheck every number before this goes anywhere.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\IfFontExistsTF{Libertinus Serif}
+  {\setmainfont{Libertinus Serif}}
+  {\setmainfont{Times New Roman}}% has the IPA block on macOS and Windows
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em % long \texttt paths in the TODO notes
+
+% --- conventions ------------------------------------------------------------
+\newcommand{\ipa}[1]{/#1/}               % a phonemic form
+\newcommand{\form}[1]{\emph{#1}}          % a written form
+\newcommand{\lect}[1]{\texttt{#1}}        % an ISO 639-3 (or project) lect code
+\newcommand{\Phiroot}{|\Phi_{\mathrm{root}}|}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\src}[1]{\par\smallskip\noindent{\footnotesize\textcolor{gray}{Source: \texttt{#1}}}}
+
+\title{Vulgultra: Reversing Vulgar Latin as Shortest-Form Selection\\
+       over Thirty-Six Romance Daughters}
+\author{The Vulgultra Project}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{Write last.} Vulgultra is a constructed Romance language built by
+rule from attested forms. Every meaning takes one of the shortest legal
+forms its 36 daughter lects attest, measured in phonemic syllables. A
+tie-break chooses among equally short forms. Latin is the process being
+reversed, never a source. This paper sets out the data, the transcription
+and repair steps, the two-stage selection and its exact check. It then
+reports four experiments: a two-lect mixture of Spanish and Portuguese
+(\emph{Portugespanhol}); corpus ablations that ask whether the lexicon
+converges as the word list grows; leave-one-lect-out and
+leave-one-branch-out ablations of the sources; and the stability of the
+tie-break across seeds.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\todo{Motivation: what a ``reverse Vulgar Latin'' means; why shortest
+attested forms; why daughters only.}
+
+The design axioms, in priority order, are those of the specification
+(\texttt{docs/grammar/grammar.tex}, ch.~1):
+\begin{enumerate}
+  \item minimise the phonemic syllable count $\sigma$;
+  \item daughters only: Latin and English are reserved tables, never sources;
+  \item attested only: no stem is made by clipping, and a thin lect is never
+        padded from a sister.
+\end{enumerate}
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item A meaning-aligned grid of 36 Romance lects in nine branches, built
+        only from licensed sources, with a transcription and repair step
+        that puts every form on one syllable count
+        (\S\ref{sec:data}, \S\ref{sec:prep}).
+  \item A two-stage selection: first a hard shortlist of each meaning's
+        shortest legal forms, then a ranked tie-break, checked exactly with
+        CP-SAT (\S\ref{sec:selection}).
+  \item Four experiments on what drives the result
+        (\S\ref{sec:experiments}).
+\end{itemize}
+
+% ============================================================================
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Naturalistic auxiliary languages.}
+Interlingua \citep{gode1951interlingua} draws its vocabulary from a small
+set of control languages by prototype. \todo{Other Romance zonal languages
+(Lingua Franca Nova, Romanova, Neolatino, \ldots): check sources and
+dates before citing.} Vulgultra differs in three ways: the selection is
+fully mechanical, the criterion is length rather than prototype, and every
+form is taken whole from a daughter.
+
+\paragraph{Computational historical linguistics.}
+Proto-form reconstruction \citep{bouchardcote2013} and automatic cognate
+detection \citep{list2012lexstat} model the daughters' history. Vulgultra
+does not reconstruct anything; it picks among attested reflexes.
+\todo{Position against reconstruction work more carefully.}
+
+\paragraph{Resources.}
+Segments are handled with PanPhon \citep{mortensen2016panphon}; grapheme to
+phoneme conversion \todo{confirm what \texttt{vulgultra.g2p} uses, e.g.\
+Epitran \citep{mortensen2018epitran}, and for which lects}. Many lexical rows
+come from Wiktionary through Wiktextract and Kaikki \citep{ylonen2022wiktextract}.
+
+% ============================================================================
+\section{Data}
+\label{sec:data}
+
+\subsection{Lects}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Branch & Lects \\
+\midrule
+Ibero           & es pt gl an ast ext lad mwl \\
+Occitano        & oc ca gsc \\
+Oïl             & fr wa pcd nrf gallo \\
+Arpitan         & frp \\
+Gallo-Italian   & lmo pms lij eml rgn \\
+Italo-Dalmatian & it scn vec co ist dlm \\
+Rhaeto          & rm fur lld \\
+Sardinian       & sc \\
+Eastern         & ro rup ruo ruq \\
+\bottomrule
+\end{tabular}
+\caption{The 36 daughter lects by branch. Romagnol \lect{rgn} is split
+from Emilian \lect{eml}; \lect{gallo} is a project code.}
+\label{tab:lects}
+\end{table}
+
+\todo{Per-lect source counts and licences, from \texttt{docs/corpus.md} and
+\path{docs/sources_manifest.md}.}
+
+\subsection{Word lists}
+
+\paragraph{Swadesh grid.} 213 meanings (\texttt{data/concept\_grid.json}),
+7,185 rows over the 36 lects \citep{swadesh1955}.
+
+\paragraph{Bible lexicon.} The open-class words of the Vulgate (noun, verb,
+adjective, adverb), each labelled by its Latin headword and ranked by its
+count in the Vulgate; the Latin form itself is never a candidate. On the
+vetted routes this gives 172,030 legal rows and 6,910 words with a legal
+form in at least one lect.
+
+\paragraph{Routes.} A row reaches a lect by one of five vetted routes:
+\emph{reflex}, \emph{etymology}, \emph{cognate}, \emph{translation} and
+\emph{bible}. Gloss, scan and two-step (bridge) rows wait on the sense check
+(\texttt{TODO.md} step 6) and are left out of every figure here.
+\todo{Define each route precisely.}
+
+\subsection{Licensing}
+\todo{Policy: licence checked per source; unsettled terms kept out of git;
+the never-scrape list.}
+
+% ============================================================================
+\section{Transcription and repair}
+\label{sec:prep}
+
+\todo{Expand from \texttt{grammar.tex} ch.~2 and \texttt{docs/architecture.md}.}
+Each row is transcribed by \texttt{vulgultra.g2p}, segmented with PanPhon,
+and repaired \emph{before} scoring:
+glide formation on both sides of a vowel (so \form{ai} and \form{eu} are
+$1\sigma$), collapse of identical vowels, and epenthesis as a last resort.
+Forms that cannot be repaired are discarded. The segment inventory is not
+fixed in advance; it is the set of segments the grid uses, after the
+merges listed in \texttt{grammar.tex} \S2.4.
+
+% ============================================================================
+\section{Selection}
+\label{sec:selection}
+
+\subsection{Stage 1: the shortest legal forms}
+
+Let $x_{c,\ell}\in\{0,1\}$ say that meaning $c$ takes the repaired form from
+lect $\ell$. Stage one solves
+\begin{equation}
+  \min \sum_{c}\sum_{\ell} \sigma(c,\ell)\,x_{c,\ell}
+  \quad\text{s.t.}\quad \sum_{\ell} x_{c,\ell}=1,\qquad
+  x_{c,\ell}=0 \text{ if } (c,\ell) \text{ is unrepairable},
+\end{equation}
+which separates by meaning: each meaning keeps all of its legal forms of
+minimum $\sigma$. That set is a hard shortlist, so no later term can buy a
+shorter word with extra sounds.
+
+\subsection{Stage 2: choosing among equally short forms}
+
+\paragraph{The original tie-break.} Simulated annealing
+\citep{kirkpatrick1983} over the shortlist with energy
+$E_{\mathrm{root}} = -\Phiroot$, the number of distinct segments the chosen
+roots use. \S\ref{sec:exp-seeds} shows that this term saturates, so that
+the result is decided by the seed.
+
+\paragraph{The ranked tie-break (decision 0.2).} Tiers in strict priority,
+each outweighing every change in all the tiers below it:
+\begin{enumerate}
+  \item \emph{homophones}: two roots with one form, or a root equal to an
+        article or copula form;
+  \item \emph{recognisability}: the number of lects with a form, of any
+        length, within one sound of the pick;
+  \item \emph{fewer sounds} among forms of the same $\sigma$;
+  \item \emph{inventory}: sound shares closest to the average daughter;
+  \item \emph{alphabet}: a fixed last resort, so nothing is left to chance.
+\end{enumerate}
+Before any tier, segments outside the daughters' consensus inventory (the
+26 sounds that more than half the lects use) can be smoothed onto one
+inside it. \todo{Smoothing table.}
+
+\paragraph{Exact check.} Each ranked variant is also solved exactly, tier by
+tier, with CP-SAT \citep{ortools}, to confirm that the anneal reaches the
+optimum.
+
+\subsection{Endings and verbs}
+\todo{Nominal table (gender $\times$ case $\times$ number), the verb table,
+and the pure-AI verb build: each tense taken whole from one daughter,
+solved with CP-SAT (\texttt{scripts/build\_pure\_ai\_verbs.py}).}
+
+% ============================================================================
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{A two-lect mixture: Portugespanhol}
+\label{sec:exp-espt}
+
+\paragraph{Setup.} The root method run on Spanish and Portuguese only.
+Every sound is first smoothed onto the 20 sounds the two share (Castilian
+\ipa{θ}$\to$\ipa{s}, the jota and Portuguese \form{j}$\to$\ipa{j}, nasal
+vowel $\to$ vowel $+$ \ipa{n}, \ldots). For each of the 213 Swadesh meanings
+the shorter form wins; ties go to the ranked tie-break (no homophones, then
+closer to the other language, then fewer sounds, then sound shares closer
+to the average of the two, then the alphabet).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Roots from Spanish only    & 69 \\
+Roots from Portuguese only & 101 \\
+Roots the same in both     & 43 \\
+\midrule
+Syllables, Portugespanhol  & 411 \\
+Syllables, always Spanish  & 446 \\
+Syllables, always Portuguese & 428 \\
+\midrule
+Distance of sound shares from the es--pt average: mixture & 0.126 \\
+\hphantom{Distance of sound shares from the es--pt average:} es, pt & 0.150 each \\
+\midrule
+Homophones left & 1 (\form{a}: `at'; feminine article) \\
+\bottomrule
+\end{tabular}
+\caption{Portugespanhol over 213 Swadesh meanings.}
+\label{tab:espt}
+\src{docs/eval/portugespanhol.md; lexicon sha256 befc8f03a1cc3cb2}
+\end{table}
+
+What settled each root: shorter, or the same in both, 94; fewer sounds 62;
+closer to the average sound shares 41; alphabet (a free choice) 14; avoids
+a homophone 2.
+
+\todo{Two or three of the sample sentences with sources tagged, e.g.\
+\form{O kanwo e grando} (es \form{El perro es grande}, pt \form{O cão é
+grande}). The tap has no letter yet.}
+
+\todo{Discussion: the mixture is 7.8\% shorter than Spanish and 4.0\%
+shorter than Portuguese; Portuguese gives more roots. Is a two-lect mixture
+a fair small-scale model of the 36-lect method?}
+
+\subsection{Corpus ablation: does the lexicon converge?}
+\label{sec:exp-corpus}
+
+\paragraph{The model.} Once every sound reachable in the shortlist is used,
+$-\Phiroot$ accepts every swap that keeps them all, so a meaning's form is
+drawn with odds proportional to the number of rows that give it, except
+where the meaning alone carries some sound. Every figure below is computed
+from those odds; the anneal is run only to check them.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rlrrrrrr@{}}
+\toprule
+$N$ & list & $|\Phi|$ & left to chance & bits/meaning & seed pairs differ & homophone pairs & mean $\sigma$ \\
+\midrule
+100   & commonest & 68.0 & 89\% & 2.92 & 75\% & 3.7     & 1.02 \\
+100   & random    & 56.8 & 63\% & 1.25 & 44\% & 0.3     & 1.89 \\
+1,000 & commonest & 79.0 & 85\% & 2.19 & 66\% & 184.3   & 1.25 \\
+1,000 & random    & 75.0 & 68\% & 1.46 & 49\% & 36.0    & 1.89 \\
+4,000 & commonest & 89.0 & 74\% & 1.67 & 54\% & 1,018.5 & 1.60 \\
+4,000 & random    & 85.2 & 69\% & 1.47 & 49\% & 577.5   & 1.89 \\
+6,910 & all       & 89.0 & 69\% & 1.48 & 50\% & 1,714.8 & 1.89 \\
+\bottomrule
+\end{tabular}
+\caption{Growth of the Bible word list: the commonest $N$ words and $N$
+words at random (5 draws, mean). Full table in the source.}
+\label{tab:growth}
+\src{docs/eval/ablation\_convergence.md; pool sha256 ecec4c4ba9c92feb}
+\end{table}
+
+\paragraph{Incrementality.} The commonest 100 words were drawn alone and
+inside lists of 250 to 6,910 words. The number of the 100 whose form
+differs (79.4--82.2) never exceeds the floor set by reseeding (79.0--81.6)
+by more than 0.6, and at most 8 words change their odds. Adding words
+changes these roots no more than a new seed does.
+
+\paragraph{Routes.} \todo{Cumulative and leave-one-route-out tables. Headline:
+\emph{translation} and \emph{bible} rows each bring about 3,000 changes
+of odds, and bring most of the homophones (85 pairs on reflex rows alone,
+1,715 on all five routes).}
+
+\todo{Discussion: on the commonest words most choices are left to chance
+(89\% at $N=100$). Recognisability and the other ranked tiers are what
+make the result stable, not more data.}
+
+\subsection{Source-language ablation}
+\label{sec:exp-lects}
+
+\paragraph{Leave one lect out.} \todo{Table from the source, sorted by roots
+changed beyond seed noise.} French changes the most: without it 3,462
+words change their odds and 487 roots change beyond seed noise. Next come
+Piedmontese and Romanian (194 each), Walloon (149) and Galician (105).
+Romanian alone carries 15 sounds of $|\Phi|$. Italian has the most words
+with a form (5,970) but attests only 6\% of the picks, and dropping it
+changes 27 roots.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+branch left out & $|\Phi|$ & words lost & odds change & mean $\sigma$ \\
+\midrule
+none (all 36)   & 89 & 0   & 0     & 1.89 \\
+Ibero           & 85 & 156 & 2,874 & 1.91 \\
+Occitano        & 89 & 16  & 2,233 & 1.90 \\
+Oïl             & 90 & 63  & 4,354 & 2.02 \\
+Arpitan         & 89 & 0   & 387   & 1.89 \\
+Gallo-Italian   & 85 & 49  & 2,439 & 1.92 \\
+Italo-Dalmatian & 89 & 126 & 1,542 & 1.86 \\
+Rhaeto          & 85 & 6   & 1,647 & 1.90 \\
+Sardinian       & 87 & 3   & 271   & 1.89 \\
+Eastern         & 72 & 27  & 2,473 & 1.93 \\
+\bottomrule
+\end{tabular}
+\caption{Leave one branch out, over the Bible pool.}
+\label{tab:branches}
+\src{docs/eval/ablation\_convergence.md; pool sha256 ecec4c4ba9c92feb}
+\end{table}
+
+\todo{Check: $|\Phi|$ rises to 90 without Oïl, which the report does not
+explain. Is a sound pinned out of the shortlist by an Oïl form?}
+
+\todo{Discussion: the Eastern branch alone carries 17 sounds; Oïl most
+shapes the choices and keeps words short (mean $\sigma$ 1.89$\to$2.02
+without it); Ibero and Italo-Dalmatian give the most words that no other
+branch has.}
+
+\subsection{Stability of the tie-break}
+\label{sec:exp-seeds}
+
+On the Swadesh grid, prep keeps 2,618 shortest legal forms; 190 of the 213
+meanings have more than one distinct form. Under $-\Phiroot$ alone, all 62
+reachable sounds are used, so the term is saturated: 86\% of single swaps
+from the final state leave the energy unchanged, and seed 43 instead of 42
+gives 138 different roots of 213.
+
+\todo{Table of the ranked variants S1, S2, S3, R1, R0 and today's run, from
+\path{docs/eval/root_selection.md}: restarts at best, exact optimum
+reached, distance from the average daughter, homophone pairs, mean
+recognisability.}
+
+% ============================================================================
+\section{Discussion}
+\label{sec:discussion}
+\todo{}
+
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+  \item Transcription is rule-based and not proofread for every lect.
+  \item Gloss, scan and bridge rows wait on a sense check; every figure
+        here uses vetted routes only.
+  \item The Swadesh list is small, and the Bible's vocabulary is not
+        everyday vocabulary.
+  \item \todo{Thin lects (\lect{ist}, \lect{dlm}, \lect{rgn}, \lect{ruo},
+        \lect{ruq}) compete on attested cells only.}
+\end{itemize}
+
+\section{Conclusion}
+\todo{}
+
+\appendix
+\section{Reproducing the figures}
+\label{app:repro}
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Figure & Script (report under \texttt{docs/eval/}) \\
+\midrule
+Table~\ref{tab:espt}     & \texttt{scripts/portugespanhol.py} \\
+Tables~\ref{tab:growth}, \ref{tab:branches} & \texttt{scripts/ablation\_convergence.py} \\
+\S\ref{sec:exp-seeds}    & \texttt{scripts/anneal\_measure.py}, \texttt{scripts/anneal\_exact.py} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
