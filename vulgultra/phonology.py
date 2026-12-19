@@ -399,8 +399,23 @@ def legal_onset_cluster(c1: str, c2: str) -> bool:
     return False
 
 
+def _is_liquid(segment: str) -> bool:
+    return segment in RHOTICS or _segment_features(segment).get("lat") == "+"
+
+
+def _is_glide(segment: str) -> bool:
+    features = _segment_features(segment)
+    return features.get("cons") == "-" and features.get("syl") == "-" and features.get("son") == "+"
+
+
 def legal_onset_triple(c1: str, c2: str, c3: str) -> bool:
-    return _is_s_like(c1) and legal_onset_cluster(c2, c3)
+    """s + a legal cluster (Latin stra), or obstruent + liquid + glide, which
+    the daughters' diphthongs made: Spanish grueso, French trois and pluie,
+    Romanian ploaie, Romansh plievgia. Without the second, only f passed
+    (froid), by being s-like, and grueso was repaired to gerweso."""
+    if _is_s_like(c1) and legal_onset_cluster(c2, c3):
+        return True
+    return _is_obstruent(c1) and _is_liquid(c2) and _is_glide(c3)
 
 
 def legal_coda_cluster(c1: str, c2: str) -> bool:
@@ -563,6 +578,15 @@ def repair(phoneme_seq: list[str]) -> list[str]:
 
     if count_violations(seq) == 0:
         return seq
+
+    # A final obstruent + liquid takes its e after the cluster, where the
+    # spelling and the sister lects have a vowel: French quatre [katʀ] > katʀe,
+    # not kateʀ; cendre, sable; mordre and arbre, which no e inside mends.
+    if (len(seq) >= 2 and _is_obstruent(seq[-2]) and _is_liquid(seq[-1])
+            and count_violations(seq + ["e"]) < count_violations(seq)):
+        seq = seq + ["e"]
+        if count_violations(seq) == 0:
+            return seq
 
     # Epenthesis /e/ at the first illegal cluster (adds σ; last resort)
     repaired: list[str] = []

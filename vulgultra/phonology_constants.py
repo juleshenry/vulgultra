@@ -229,7 +229,9 @@ ESPEAK_NOTATION: dict[str, tuple[tuple[str, str], ...]] = {
     "ca": (*_ESPEAK_COMMON, *_TIED, *_IBERIAN),
     # The Italian voice writes an unstressed u as ʊ and a final i as ɪ, and
     # a long consonant double where it does not use the length mark.
-    "it": (*_ESPEAK_COMMON, *_TIED, ("ʊ", "u"), ("ɪ", "i"), ("ŋ", "n"), (r"([^\W\d_])\1", "\\1")),
+    # The voice writes rr as rɾ (terra [tˈɛrɾa]): one long r, not two sounds.
+    "it": (*_ESPEAK_COMMON, *_TIED, ("ʊ", "u"), ("ɪ", "i"), ("ŋ", "n"), ("rɾ", "rr"),
+           (r"([^\W\d_])\1", "\\1")),
 }
 
 
