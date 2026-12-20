@@ -8,9 +8,10 @@ sources; and what needs a person to ask or log in. Nothing here has a parser
 yet, and nothing feeds the grid or the Bible lexicon.
 
 "Verified" means the file or page was fetched in this pass and looked at.
-Licence verdicts follow [`CONTRIBUTING.md`](../CONTRIBUTING.md): **git** (may be
-committed), **download** (open, but pinned in `sources.toml` rather than
-committed), **local** (free to read, may not be republished).
+Since 20 December 2026 every lead here is taken, whatever its licence, and
+the never-scrape list is gone ([`decisions.md`](decisions.md), *Picked so
+far*). The licence column below is a record of what each source says, not a
+reason to skip it; the word tables from all of them go in git.
 
 ## 1. Fetched in this pass
 

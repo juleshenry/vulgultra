@@ -106,7 +106,7 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   dictionaries exist only as printed pages that a machine misreads. Reading them from the page
   images works (Pușcariu's glossary is read in full, and was right on the column I compared) and
   costs usage: ten pages took about 240,000 tokens. Popovici is 72 pages, Byhan 224, and Capidan
-  has 951 entries to re-read. Say how far to go.
+  has 951 entries to re-read. *Settled on 20 December: as far as it takes (see* Picked so far*).*
 - **6.6 The modern word list.** The Bible's list has no car, hospital or computer, so modern words
   come as a second set of rows, keyed by sense rather than by a Latin word. Which list, and how
   far? Candidates: GATITOS's 4,000 common English words, already translated by hand into four of
@@ -196,6 +196,19 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
 
   What goes into git is unchanged: downloads are still listed in `sources.toml` rather than
   committed (`CONTRIBUTING.md`).
+
+- **20 December 2026, sources: every word, at all costs (6.5).** In your words: "acquire all words
+  at all costs", "remove never-scrape rule. remove open source license rule", "we'll use pdf's if
+  we have to; it's open source KNOWLEDGE. There is no copyright on the word for salamander in
+  Asturian". So:
+  - No source is set aside for its licence or for having none: in-copyright dictionaries, PDFs
+    given away or not, scans, and dictionary websites are all read. Words are facts; the tables
+    of words drawn from any of them go into git.
+  - The never-scrape list (Pledari, DRG, TalkBank, Verbix site-wide, vlaski-zejanski) is gone.
+    Sites are fetched one request at a time with a pause between, and a login stops a script:
+    an export behind one waits for you.
+  - Pages a machine misreads are read from the images, as far as it takes (6.5).
+  - The books themselves (a PDF, a scan, its OCR, a site's pages) stay downloads, out of git.
 
 - **19 December 2026, a phrase agrees with its words.** In your words: "we get 'solar' from the
   bible sweep. then solar panel must also agree and so on." A term that the daughters say as a

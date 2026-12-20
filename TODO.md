@@ -76,10 +76,10 @@ paradigm or a closed set.
 - **Work is committed on `main`.** No branch per step.
 - **Axioms hold.** Daughters only, attested only, no padding a thin lect from
   a sister. A lect with no data for a class gets an empty page.
-- **Sources.** Open sources are fetched as needed. Never scraped: Pledari,
-  DRG, TalkBank, Verbix site-wide, vlaski-zejanski. A text whose licence is
-  not settled stays under `data/` and is never committed. Reading scanned
-  pages by eye costs usage and is asked first.
+- **Sources.** Every word is acquired, whatever the source's licence:
+  in-copyright dictionaries, PDFs, scans and dictionary websites (decisions,
+  20 December). Sites are fetched one request at a time; a login stops a
+  script. Pages a machine misreads are read from the images.
 
 ## What the code does today
 

@@ -47,19 +47,17 @@ extracts in git stay the record of what was read.
 2. **Note.** Add the source to the `SOURCES-*.md` of its region: full
    reference, URL, the licence as the source states it, and a sample: 50
    random rows read against the source, with the count that were right.
-3. **Licence.** The repository is public, so a file in git is republished.
-   It may go in when the work is in the public domain or under a licence that
-   allows redistribution: CC0, CC BY, CC BY-SA, CC BY-NC (the project is
-   non-commercial), GPL, the Unicode licence, Licence Ouverte. A table drawn
-   from a share-alike source carries that licence. "All rights reserved", no
-   licence at all, or a dictionary still in copyright stays out of git: add it
-   to `sources.toml` as `[[local]]`, with the reason and where it came from.
+3. **Rights.** Words are facts: every source is used, whatever its licence or
+   lack of one (`docs/decisions.md`, 20 December 2026), and the table of words
+   drawn from it goes in git. The book itself (a PDF, a scan, its OCR text, a
+   website's pages) stays out of git: `[[file]]` in `sources.toml` when a
+   pinned URL serves it, `[[local]]` with where it came from otherwise.
 4. **Git or download.** Decide for each file:
 
    | File | Where |
    |---|---|
    | Your own work: tables, OCR output, page readings, parsers, notes | git |
-   | A download under 5 MB that may be redistributed | git |
+   | A dataset or word list under 5 MB (not a book or a website's pages) | git |
    | A download of 5 MB or more, with a URL that will keep serving the same file | `[[file]]` in `sources.toml` |
    | Page images archive.org renders one by one | `[[pages]]` |
    | A git repository | `[[git]]`, at a commit |
