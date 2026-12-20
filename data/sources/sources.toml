@@ -1119,6 +1119,318 @@ note = "G. Spano, Vocabolariu sardu-italianu (1851), Ilisso 2004 re-edition: arc
 
 # ---- Page images archive.org renders one by one
 
+[[file]]
+path = "data/sources/ids/forms.csv"
+url = "https://raw.githubusercontent.com/lexibank/ids/ef486e1656bf623e3f767b26b27c546a0a24efb4/cldf/forms.csv"
+size = 38616151
+sha256 = "1ff6caa439d27d05c0ce7e72b656bfae5595bc5d12ae57b494e481e90e4e9968"
+licence = "CC BY 4.0 (Lexibank CLDF)"
+note = "IDS (Key and Comrie, eds.), lexibank/ids v4.4: forms of 1,310 concepts; languages.csv and parameters.csv are in git"
+
+[[file]]
+path = "data/sources/northeuralex/forms.csv"
+url = "https://raw.githubusercontent.com/lexibank/northeuralex/e9a8119f25cf6078299132d8c4e7db338d46ff23/cldf/forms.csv"
+size = 13373712
+sha256 = "30601828761662c5bf8a3f1e4d8f07aa7de485a48ce2e165dd5e8f4017f21565"
+licence = "CC BY 4.0 (Lexibank CLDF)"
+note = "NorthEuraLex (Dellert et al.), lexibank/northeuralex v4.1: forms of 1,016 concepts; languages.csv and parameters.csv are in git"
+
+[[file]]
+path = "data/sources/panlex/raw/arg.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/arg.tsv"
+size = 2559397
+sha256 = "96d0776396b9c0b04951c724a6e10455da42c0adb72adb66d8c65458b37198a0"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 arg"
+
+[[file]]
+path = "data/sources/panlex/raw/ast.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/ast.tsv"
+size = 4410171
+sha256 = "1eeef3e3922e2ef24aaa53f5c6c748224e40aee58dfc55ba652a64a436f44e6e"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 ast"
+
+[[file]]
+path = "data/sources/panlex/raw/cat.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/cat.tsv"
+size = 22059857
+sha256 = "506f40dca325810fc1dce0c45ef625b38c7983eb75b82855374ff66163d5685c"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 cat"
+
+[[file]]
+path = "data/sources/panlex/raw/cos.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/cos.tsv"
+size = 465016
+sha256 = "b5f06d3ff82c916f350ba858814a52f6bc57c5420fc4bb21a2c13bce58a81596"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 cos"
+
+[[file]]
+path = "data/sources/panlex/raw/dlm.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/dlm.tsv"
+size = 45487
+sha256 = "23fa921b4249311bf7fa50384e412e758e14acb5e2210bf2cf127f5a93f90db0"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 dlm"
+
+[[file]]
+path = "data/sources/panlex/raw/egl.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/egl.tsv"
+size = 26194
+sha256 = "953a0af9fc05744fcc40e8a65df203d8466b1c7ee7d669e1e21c521219d6eba1"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 egl"
+
+[[file]]
+path = "data/sources/panlex/raw/eng.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/eng.tsv"
+size = 786478093
+sha256 = "aa9d475e0fe317b4414daa315ab478c7c36c7e5c2a9c9ae507238c7b49112dcb"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: English, to join the daughters' meanings to"
+
+[[file]]
+path = "data/sources/panlex/raw/ext.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/ext.tsv"
+size = 27286
+sha256 = "f3e0657e2d54460f4cfe5698c5be5115333aa244fb9182cb13d648fb28c56513"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 ext"
+
+[[file]]
+path = "data/sources/panlex/raw/fra.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/fra.tsv"
+size = 169643963
+sha256 = "98fe1487694c66f5a2f40a66e828aba3e4f866298bc670d069c1b5e20889b2dc"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 fra"
+
+[[file]]
+path = "data/sources/panlex/raw/frp.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/frp.tsv"
+size = 529575
+sha256 = "b524800ac90a510d713047ac59da9b0fb372c579168e90550d992dcc1903b73c"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 frp"
+
+[[file]]
+path = "data/sources/panlex/raw/fur.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/fur.tsv"
+size = 487334
+sha256 = "59edebf86dc136efa04738688d09b3dbc2762da5db15d036441e64430477f3d8"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 fur"
+
+[[file]]
+path = "data/sources/panlex/raw/glg.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/glg.tsv"
+size = 9492502
+sha256 = "dcf955513889fc68ea053f543b4489a3c7d709ed8e7146a36f618d3bca959afc"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 glg"
+
+[[file]]
+path = "data/sources/panlex/raw/ist.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/ist.tsv"
+size = 18413
+sha256 = "d5864796b8dac4967aa49db30364439b8ce86a2dbce466246e7f94185449800c"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 ist"
+
+[[file]]
+path = "data/sources/panlex/raw/ita.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/ita.tsv"
+size = 123809098
+sha256 = "223da2b629520890b92908a3ef96e65526f1775dff4e48a2db7a724397254946"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 ita"
+
+[[file]]
+path = "data/sources/panlex/raw/lad.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/lad.tsv"
+size = 610684
+sha256 = "acefcb34910bf4a5518f020c5239d9e349d708c26e0fe3fe6ad21279b2a83fd2"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 lad"
+
+[[file]]
+path = "data/sources/panlex/raw/lij.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/lij.tsv"
+size = 1948803
+sha256 = "3e9fff174edfab0b0b8390575b3881357db02d1164c04a4a4ddc24b0ff78cb3a"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 lij"
+
+[[file]]
+path = "data/sources/panlex/raw/lld.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/lld.tsv"
+size = 1001895
+sha256 = "8d40e6cb22a108520605ade4383a627f7e32f8e9c0bb56374ae89de79be26494"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 lld"
+
+[[file]]
+path = "data/sources/panlex/raw/lmo.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/lmo.tsv"
+size = 1876631
+sha256 = "8c2b152f35f6ca0b5edc5f1c0d2401b3a6b99bb548d92c023902ad4c85a9f213"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 lmo"
+
+[[file]]
+path = "data/sources/panlex/raw/mwl.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/mwl.tsv"
+size = 40245
+sha256 = "5cccc8abf94c0218d3b4e984ab2049a327a44dcb78a49838f4efc0ca1e33431e"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 mwl"
+
+[[file]]
+path = "data/sources/panlex/raw/nrf.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/nrf.tsv"
+size = 7326
+sha256 = "3a724c402b18119869d044e24a4c940d26ed0d6ac21193391c9410f5e5a3119d"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 nrf"
+
+[[file]]
+path = "data/sources/panlex/raw/oci.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/oci.tsv"
+size = 6022053
+sha256 = "5209a057f47dd5fbcaaf695bf1bc1d6680fdcca1a307a64657cfd57c2b4bae92"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 oci"
+
+[[file]]
+path = "data/sources/panlex/raw/pcd.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/pcd.tsv"
+size = 1569154
+sha256 = "be0d2c89e841e0f17996b18909193343ea14088d2e06239100921802b367b2e2"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 pcd"
+
+[[file]]
+path = "data/sources/panlex/raw/pms.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/pms.tsv"
+size = 1338740
+sha256 = "f9bfdd446f042ddb9b0f7660f5867dcbdb8419dcc2f6447eff36b967cfd08118"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 pms"
+
+[[file]]
+path = "data/sources/panlex/raw/por.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/por.tsv"
+size = 47828892
+sha256 = "abe0c7e8c104c84d131368864615565acf774fe665f12aeaca2e06d4e3fb59ce"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 por"
+
+[[file]]
+path = "data/sources/panlex/raw/rgn.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/rgn.tsv"
+size = 283
+sha256 = "c948d93b85a22f87b3ac9cc6aa294bb83f3d9431429b3efd788d3b90efcd1999"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 rgn"
+
+[[file]]
+path = "data/sources/panlex/raw/roh.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/roh.tsv"
+size = 671156
+sha256 = "c57a695c24a6ed0cc83c2d9782368959e5c0b0ecff1d6a57df36c39c0bb199cf"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 roh"
+
+[[file]]
+path = "data/sources/panlex/raw/ron.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/ron.tsv"
+size = 12708890
+sha256 = "5ad0b0b8c28b6d388c28608b2da325fd7ff8624cea0c2aa38e3f8955a9cf2634"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 ron"
+
+[[file]]
+path = "data/sources/panlex/raw/ruo.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/ruo.tsv"
+size = 12707
+sha256 = "aaa1c491ae180ba1c9f07c52308d05d53e66a3a9d971706245ee0f72f771a860"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 ruo"
+
+[[file]]
+path = "data/sources/panlex/raw/rup.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/rup.tsv"
+size = 191896
+sha256 = "45b263fdc15bebf7fa42d93a323478fa9200fe6d4a5e4288c88888eb112c2548"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 rup"
+
+[[file]]
+path = "data/sources/panlex/raw/ruq.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/ruq.tsv"
+size = 17755
+sha256 = "3e7998f82078e715d0b1d2943f95cdb5264b0b0c158d40dc07ec32d6aa7a5f3d"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 ruq"
+
+[[file]]
+path = "data/sources/panlex/raw/scn.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/scn.tsv"
+size = 2663177
+sha256 = "97f512597408c1153047f17ebed4c7da14ffc430e2181023da8194ae541b80c8"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 scn"
+
+[[file]]
+path = "data/sources/panlex/raw/spa.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/spa.tsv"
+size = 122823251
+sha256 = "476aa4367176109da71f465347c0ab0eb351efadce9eef1658c4f794db6411bd"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 spa"
+
+[[file]]
+path = "data/sources/panlex/raw/src.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/src.tsv"
+size = 328925
+sha256 = "624f287470fcec1cc9ee08d3935d03c63e0d1186841c1fd5c6d841707f8e4cea"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 src"
+
+[[file]]
+path = "data/sources/panlex/raw/srd.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/srd.tsv"
+size = 482604
+sha256 = "78d9b76fb624c3587e9833aa9f7d201fe2b43f38fba2fe09ea15272bce8b472d"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 srd"
+
+[[file]]
+path = "data/sources/panlex/raw/sro.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/sro.tsv"
+size = 37086
+sha256 = "696598bce332d41bac317fcc2e7d979dc08360e56660f7734e144f030bec9836"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 sro"
+
+[[file]]
+path = "data/sources/panlex/raw/vec.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/vec.tsv"
+size = 648584
+sha256 = "f47d8078767e97e93f3d3cea1b5c91a2f74543bd78b007e1ef491738cd0b29ae"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 vec"
+
+[[file]]
+path = "data/sources/panlex/raw/wln.tsv"
+url = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/wln.tsv"
+size = 403583
+sha256 = "ea95c75d4fab35687d9b86e45791b618f43e80f3c69275356c3ed3ff7a75aac6"
+licence = "CC0 (PanLex)"
+note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 wln"
+
 [[pages]]
 dir = "data/bible/lects/raw/ia_paraboledelenfan00favr_pages"
 name = "leaf_{n}.jpg"
@@ -1357,6 +1669,11 @@ licence = "Chés Diseux d'Achteure word list: no licence stated; not republished
 path = "data/sources/glottosphere/"
 command = ".venv/bin/python3 scripts/gather_glottosphere.py"
 licence = "Wiktionary via Kaikki and Wikipedia, CC BY-SA 4.0; Wikidata and PanLex, CC0; gathered from the glottosphere project's native-cache, which must be on disk"
+
+[[derived]]
+path = "data/sources/panlex/words/"
+command = ".venv/bin/python3 scripts/fetch_modern_sources.py panlex"
+licence = "CC0 (PanLex)"
 
 [[derived]]
 path = "data/words/ext_words.json"

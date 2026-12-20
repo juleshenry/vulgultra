@@ -17,8 +17,8 @@ vulgultra's lect codes, so that nothing here depends on that checkout staying on
                               Istro- and Megleno-Romanian): headword, gloss.
   sentences/{code}.txt.gz     Wikipedia sentences in 16 small daughters, one a line: present-day
                               running text, for frequencies and for whether a form is in use.
-  wiktionary/{code}.jsonl.gz  The small daughters' own Wiktionaries: each headword and its
-                              definitions in the lect itself.
+  wiktionary/{code}.jsonl.gz  18 daughters' own Wiktionaries, the six large lects' among them:
+                              each headword and its definitions in the lect itself.
 
 Neapolitan, which glottosphere also has, is not one of the 36 and is left out.
 
@@ -49,7 +49,6 @@ CODES = CODES | {
     "vec": "vec", "wln": "wa", "nrf": "nrf", "oci": "oc", "glg": "gl", "arg": "an", "srd": "sc",
 }
 KEEP = set(SOURCE_LANGS) | {"la"}
-LARGE = {"fr", "es", "pt", "it", "ro", "ca"}
 # Files glottosphere names by ISO 639-3, and Wikidata's lexemes, take this stricter table: there
 # nrm is Narom, a language of Sarawak, though the Wiktionary editions write Norman nrm.
 ISO3 = {
@@ -152,7 +151,7 @@ def main() -> None:
     lexemes(cache)
     panlex(cache)
     copies(cache / "sentences", "sentences", ".txt.gz", skip=set())
-    copies(cache, "wiktionary", ".jsonl.gz", skip=LARGE | {"la"})
+    copies(cache, "wiktionary", ".jsonl.gz", skip={"la"})
 
 
 if __name__ == "__main__":

@@ -116,7 +116,9 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   goes in after the Bible's, with the Bible's roots pinned.*
   Expect fewer lects behind each word: in the English Wiktionary's tables, six large lects
   included, 25,275 senses with no Latin word have forms in five or more daughters, but only 595
-  reach ten.
+  reach ten. All three lists and the subtitle counts are on disk (20 December): GATITOS with forms
+  in nine lects, IDS and NorthEuraLex with forms in the six large lects only, and PanLex beside
+  them for 34 daughters.
   ([`../TODO.md`](../TODO.md), *Then modern words*)
 - **6.7 Loans and learned coinages.** Is a word a daughter took from outside Romance one of its
   forms? Romansh lists the English *computer* beside *calculader*, Norman lists *e-mail*, and a loan

@@ -26,6 +26,8 @@ at <https://creativecommons.org/licenses/>.
 | `wikipedia/` | Wikipedia dumps | CC BY-SA 4.0 | Wikipedia contributors |
 | `wikidata_sitelinks.json` | Wikidata | CC0 | — |
 | `saenkoromance/`, `iecor/` | Lexibank CLDF datasets (Saenko 2015; IE-CoR) | CC BY 4.0 | The datasets' `sources.bib` |
+| `ids/`, `northeuralex/` (`languages.csv`, `parameters.csv` and the `romance.tsv` drawn from them; `forms.csv` is downloaded) | Lexibank CLDF datasets: the Intercontinental Dictionary Series (Key and Comrie, eds.), v4.4; NorthEuraLex (Dellert et al.), v4.1 | CC BY 4.0 | The datasets' `sources.bib` |
+| `frequency/` | Word counts of the OpenSubtitles 2018 corpus, the 50,000 commonest words a language (hermitdave/FrequencyWords) | CC BY-SA 4.0 | Hermit Dave; OpenSubtitles.org |
 | `rvid_megleno/` | Romance Verbal Inflection Dataset 2.0, Megleno-Romanian (Beniamine, Maiden and Round 2020), <https://zenodo.org/records/4039059> | GPL-3.0 | Its `sources.bib` |
 | `ais_reloaded/` (README, metadata and the three small tables; the two form tables are downloaded) | *AIS, reloaded* 2.0.0 (Loporcaro et al., University of Zurich, 2026), <https://zenodo.org/records/19832160> | CC BY-NC-SA 4.0 | Loporcaro, Donzelli, Gasner, Idone, Negrinelli, Pescarini, Salvi, Schmid, Tisato, Zanini |
 | `restaure_picard/` | *Annotated Corpus for Picard* (RESTAURE project, 2018), <https://zenodo.org/records/1484398>: 25 texts, 1862–2012, every token with lemma, part of speech and French gloss | CC BY-SA 4.0 | The RESTAURE project; the authors listed in `liste_textes_distribues.csv` |

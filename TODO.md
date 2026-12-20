@@ -21,7 +21,7 @@ are queued, step by step, in [`docs/decisions.md`](docs/decisions.md).
 | 3 | Nouns and adjectives | plural patterns only | nothing | a harvest that is not built yet |
 | 4 | Numerals | 23 meanings in all 36 lects | nothing | step 3, for the ordinals |
 | 5 | Proper nouns | nothing | nothing | a rule for where a name's form comes from |
-| 6 | Lexicon: the Bible first, then modern words | 8,069 Bible words, with candidate forms in every lect; no modern list yet | nothing | steps 0 to 5 |
+| 6 | Lexicon: the Bible first, then modern words | 8,069 Bible words, with candidate forms in every lect; the modern words' sources gathered, no list yet | nothing | steps 0 to 5 |
 
 After the lexicon: derivation, syntax and a dictionary. With those the
 language is built.
@@ -327,22 +327,41 @@ Wiktionary's translation tables, gathered with the six large lects kept
 So a modern word will usually rest on the large lects and a handful of others
 (*computer*: 16 lects, Romansh *computer* beside *calculader*).
 
+Sourcing, done (`scripts/fetch_modern_sources.py`, every URL pinned;
+[`docs/sources_manifest.md`](docs/sources_manifest.md)):
+
+- [x] **Meaning lists.** GATITOS's 4,000 common English words and phrases
+      (CC BY 4.0), now read for nine lects: Spanish, French, Portuguese,
+      Occitan and Sicilian beside Friulian, Ligurian, Lombard and Venetan
+      (`data/sources/glossaries/{lect}/gatitos.tsv`; no Italian, Romanian,
+      Catalan or Galician in it). The Intercontinental Dictionary Series
+      (1,310 concepts) and NorthEuraLex (1,016), each concept with its
+      Concepticon id and its forms in the six large lects only
+      (`data/sources/{ids,northeuralex}/romance.tsv`, CC BY).
+- [x] **Present-day counts.** The 50,000 commonest words of the OpenSubtitles
+      2018 corpus in English, the six large lects and Galician
+      (`data/sources/frequency/`); Wikipedia sentences for 16 small lects
+      (`data/sources/glottosphere/sentences/`).
+- [x] **Forms.** PanLex joined to English for 34 daughters
+      (`data/sources/panlex/words/`, CC0): Sicilian 15,500 headwords,
+      Asturian 16,000, Occitan 13,100, Lombard 2,100 once its place names are
+      left out; Romagnol has 4 and Norman 88. The six large lects' own
+      Wiktionaries join the small lects' (`data/sources/glottosphere/wiktionary/`).
+
 - [ ] **The word list** (decision 6.6). Rows are keyed by sense, not by a
-      Latin word, since most modern words have none. Candidates: GATITOS's
-      4,000 common English words (CC BY 4.0, already read for four lects);
-      the Intercontinental Dictionary Series and NorthEuraLex (about 1,300 and
-      1,000 concepts, on lexibank, CC BY); ranked by how often the anchors use
-      them today (a subtitle or Wikipedia word count; neither is on disk yet
-      for the large lects, but Wikipedia sentences for 16 small lects are, in
-      `data/sources/glottosphere/sentences/`).
-      A meaning the Bible already has keeps its Bible row.
+      Latin word, since most modern words have none. Built from GATITOS, IDS
+      and NorthEuraLex, ranked by the subtitle counts. A meaning the Bible
+      already has keeps its Bible row.
 - [ ] **Forms.** The English Wiktionary's translation tables, one sense per
       table, the six large lects included
       (`data/sources/glottosphere/translations/english.tsv`); the other 19
-      editions' tables and Wikidata's lexemes beside it; the anchors' own
-      Wiktionaries, GATITOS, Apertium and the lects' own Wiktionaries. Through
-      the same routes and sense checks as the Bible pool: the tables carry
-      noise (Portuguese *baique*, Italian *computiere*).
+      editions' tables and Wikidata's lexemes beside it; GATITOS, IDS,
+      NorthEuraLex and PanLex by their English gloss; the lects' own
+      Wiktionaries and Apertium. Through the same routes and sense checks as
+      the Bible pool: the tables carry noise (Portuguese *baique*, Italian
+      *computiere*), PanLex more (ten English glosses a word at most, from
+      dictionaries it does not name), and IDS's Spanish is partly phonemic
+      (*preɲada* beside *embarazada*).
 - [ ] **Loans and learned coinages** (decision 6.7), settled before any modern
       row competes. A loan is often the shortest form: Romansh lists the
       English *computer* (three syllables) beside *calculader*, and Norman
