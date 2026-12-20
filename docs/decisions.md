@@ -124,6 +124,14 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   like any form; count the coinages but not the loans; or count a loan only where no daughter has
   a native form (*internet*). *Suggestion: the third. Coinages are built from Latin inside the
   daughters, so they count. A loan counts only when no daughter has anything else.*
+- **6.8 One-word derivatives and compounds.** A phrase is built from words already picked (see
+  *Picked so far*, 19 December). Open is the one-word case: must *solar* share the root picked for
+  *sun* (the Bible gives *sol*, rank 632), and *paraguas* the root picked for *water*? Building them
+  overturns "morpheme uniformity is not a goal" in [`../TODO.md`](../TODO.md) (*Derivation*). The
+  daughters do not always agree on the parts: for *umbrella* Asturian *paragües* and Ligurian
+  *pægua* stop water, Norman *parapi*, Occitan *parapluèja* and Romansh *paraplievgia* stop rain.
+  *Suggestion: build a word from the picked parts when most daughters that have it build it from
+  the same parts (sun → solar); otherwise pick it whole, like any word.*
 
 ## Picked so far
 
@@ -185,3 +193,12 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
 
   What goes into git is unchanged: downloads are still listed in `sources.toml` rather than
   committed (`CONTRIBUTING.md`).
+
+- **19 December 2026, a phrase agrees with its words.** In your words: "we get 'solar' from the
+  bible sweep. then solar panel must also agree and so on." A term that the daughters say as a
+  phrase is built from the words already picked, not picked whole: *solar panel* (Asturian and
+  Galician *panel solar*) is the picked *panel* and the picked *solar*. So:
+  - A modern meaning that most daughters say as a phrase gets no shortlist of its own. It records
+    its parts and waits for them.
+  - Its word order comes from the syntax step (noun before adjective, as in every daughter here).
+  - Whether one-word derivatives and compounds are built the same way is still open (6.8).

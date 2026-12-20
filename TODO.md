@@ -335,6 +335,11 @@ Italian, Romanian and Catalan).
       row competes. A loan is often the shortest form: Romansh lists the
       English *computer* (three syllables) beside *calculader*, and Norman
       lists *e-mail*.
+- [ ] **Phrases are built, not picked.** A meaning most daughters say as a
+      phrase (*solar panel*: *panel solar*) records its parts and is built
+      from the picked words once syntax fixes the order. A part with no row
+      yet gets one. One-word derivatives and compounds (*solar* from *sun*,
+      *paraguas*) wait on decision 6.8.
 - [ ] **Rows and pins.** Modern rows get their own project-owned ids and go
       to the optimizer after the Bible slices, with the Bible's roots pinned
       so that modern words cannot move them.
@@ -346,7 +351,10 @@ Italian, Romanian and Catalan).
 - **Derivation.** Adverb formation, comparison, participles used as
   adjectives, numeral composition if step 4 left any, nominalised
   infinitives, by the same method. Kept small: morpheme uniformity is not a
-  goal, so each meaning keeps its own shortest attested form.
+  goal, so each meaning keeps its own shortest attested form. Two limits on
+  that: a phrase is built from its picked words (*solar panel*), and whether
+  a one-word derivative shares its parent's root (*solar*, *sun*) is
+  decision 6.8.
 - **Syntax.** Expand `grammar.tex` ch. 5 into a specification: noun-phrase
   order, how roles are marked, negation, questions, `ke` clauses, pronoun
   placement, coordination, comparison, possession. Sentence realisation takes
@@ -388,6 +396,9 @@ and its files cannot be changed: a later fix is a new version.
       sits in the keychain item `zenodo-token`; the script never publishes.
 - [ ] On zenodo.org, check the draft's metadata (creator with ORCID, licence,
       this repository as a related work), then publish there.
+- [ ] Once the DOI resolves: a DOI badge at the top of `README.md`, and
+      `https://doi.org/10.5281/zenodo.25422260` under Social accounts on the
+      GitHub profile.
 
 ## Elsewhere
 
