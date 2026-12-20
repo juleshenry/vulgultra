@@ -35,7 +35,9 @@ Vulgar Latin \emph{lost} case, merged vowels, dropped final consonants,
 turned $sC$-onsets into $e$-prothesis in the West, and (in French)
 shifted stress onto the last remaining syllable. Vulgultra \emph{undoes}
 those losses where a short attested daughter form still exists, and
-otherwise keeps the short form. It is not a pidgin and not a
+otherwise keeps the short form. Case is the loss that stays lost: no
+daughter marks it on a noun, so there is no attested form to restore it
+from, and Vulgultra has none. It is not a pidgin and not a
 relexification. Latin is the process being reversed, not a competing
 lect.
 
@@ -68,15 +70,17 @@ ties, maximizing the union of IPA segments in the selected roots.
         criteria. Endings are selected separately after roots, so productive
         endings cannot pre-fill the root inventory.
   \item \textbf{One-syllable nominal endings.} Every noun and adjective
-        case cell is $1\sigma$; a $2\sigma$ nominal form
-        ($-\bar{o}rum$) is clipped to its last syllable. Verb cells are
+        ending is $1\sigma$; a $2\sigma$ ending is clipped to its last
+        syllable. Verb cells are
         \emph{not} clipped: an attested person ending is kept whole
         (\texttt{amos} stays \texttt{amos}). Axiom~1 still prefers the
         candidate with fewer syllables for each verb cell.
-  \item \textbf{Restore case; keep gender.} Reverse VL. Nouns and
-        adjectives inflect gender $\times$ case $\times$ number.
-        Inherited Latin verb syncretism is allowed, across tenses and
-        inside a tense row.
+  \item \textbf{No case; keep gender and number.} Nouns and adjectives
+        inflect gender $\times$ number, as every daughter does. No case
+        is restored: a noun is the same word as subject and as object,
+        and no ending is added for its role (no accusative $-n$, no
+        genitive). Inherited Latin verb syncretism is allowed, across
+        tenses and inside a tense row.
   \item \textbf{Phonotactic legality after repair.} Repair first
         (glide formation, identical-vowel collapse, last-resort
         epenthesis). A \emph{glide} is an $i/u$ pronounced as a
@@ -157,9 +161,9 @@ Eastern & $u$ &
 \end{tabular}
 \end{center}
 
-Person cells may mix lects (kept at attested length). The case layer is
-Latin; the theme is the class. Do not mix $-os$ from Spanish with
-$-i$ from Italian inside one noun class.
+Person cells may mix lects (kept at attested length). The theme is the
+class. Do not mix $-os$ from Spanish with $-i$ from Italian inside one
+noun class.
 
 \chapter{Phonology}
 \label{ch:phonology}
@@ -332,10 +336,10 @@ stressed vowel marks it.
 
 The default is calculated, not aesthetic: Classical Latin was (mostly)
 penultimate; VL loss of the final syllable produced French oxytones;
-reverse VL restores a $1\sigma$ nominal ending, so stress lands on the
-last syllable of the stem $=$ penultimate of the word (a $2\sigma$ verb
-ending such as \texttt{amos} carries the penult itself). Consensus of the
-family that still has a final vowel.
+a root attested with its final vowel (\emph{gato}, \emph{grande}) is
+stressed on the syllable before it (a $2\sigma$ verb ending such as
+\texttt{amos} carries the penult itself). Consensus of the family that
+still has a final vowel.
 
 \emph{Not in code yet: transcription drops the source's stress, so no
 word carries an accent. Which accent mark is used is settled with the
@@ -347,42 +351,82 @@ spelling of the kept vowels, since the open vowels may take one too.}
 Word $=$ (prefix) $+$ root $+$ ending: $1\sigma$ for nouns and
 adjectives, attested length for verbs.
 
-\section{Nouns: gender $\times$ case $\times$ number}
+\section{Nouns: gender $\times$ number}
 
-Case is restored (nom / acc / gen). Gender is kept. Number is kept.
-That is $2\times 3\times 2 = 12$ cells, all $1\sigma$:
+A noun has a gender and a number, and that is all. There is no case. No
+daughter marks one on a noun, and none is restored: a noun is the same
+word as subject and as object (\emph{o sol}; \emph{eu veo o sol}), and
+prepositions carry the other roles, as in every daughter. An ending for
+the role (an accusative $-n$, a genitive) would make words that no source
+has (\emph{solon}, \emph{peson}).
+
+That is $2\times 2 = 4$ cells. The singular is the root itself, as
+attested: \emph{omem}, \emph{muher}, \emph{sol}, \emph{gato},
+\emph{grande}. A root is a word, not a stem, and declining it there
+would invent a form no source has (\emph{omemo}, \emph{muhera}). The
+plural adds an ending of at most $1\sigma$:
 
 \begin{center}
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-M / F & NOM & ACC & GEN \\
+ & M & F \\
 \midrule
-SG & $-o$ / $-a$ & $-on$ / $-an$ & $-is$ / $-es$ \\
-PL & $-i$ / $-e$  & $-os$ / $-as$ & $-or$ / $-ar$ \\
+SG & root & root \\
+PL & $-os$ & $-as$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-
-Acc.sg restores Latin $-m$ as $-n$. Gen.sg $-is/-es$ undoes the VL
-merger that made gen.sg $=$ nom.pl. Acc.pl keeps the $-s$ plural.
-Gen.pl clips $-\bar{o}rum / -\bar{a}rum$ to $1\sigma$.
 
 Theme vowel $o/u/e$ is picked as a \emph{block} from the source-inventory
 class (Ibero and Gallo-Italian $o$, Sardinian--Eastern $u$, Occitano and
 Oil $e$). Corsican is $u$ with Sicilian; Megleno-Romanian is $u$ with
 Romanian; Romagnol is $o$ with the other Gallo-Italian lects, not a
-clone of Emilian. The case \emph{layer} is Latin, the theme is the
-class. Verb person cells may mix lects (kept at attested length): that is
-the one place 36 tables are real.
+clone of Emilian. The plural of a block is its lect's own: $-s$ on the
+theme in the West, a vowel of its own in Italian and Romanian
+($-i$ / $-e$). Verb person cells may mix lects (kept at attested
+length): that is the one place 36 tables are real.
+
+\paragraph{A root keeps its own vowel.} Most roots are attested with a
+final vowel of their own (\emph{gato}, \emph{grande}, \emph{d\'ia}). That
+vowel is the root's theme vowel, and no ending rewrites it:
+\emph{grande} is never \emph{grando}. A plural in $-s$ keeps it:
+\emph{gatos, grandes}. A plural with a vowel of its own takes its place:
+\emph{gati}. The vowel gives the class, as in Latin: a root in $a$ takes
+the feminine plural whatever its gender (\emph{dia, dias}), any other the
+masculine one. A root \emph{without} a theme vowel, one that ends in a
+consonant (\emph{sol}) or whose only vowel is its last (\emph{xa}), is
+never given one. Its plural adds only what the block's plural adds to the
+theme: $s$ (\emph{sol, sols}; with the $e$ of repair where the cluster is
+not legal, \emph{gat, gates}), or the plural's own vowel (\emph{lup,
+lupi}).
+
+A final glide is a theme vowel said short where the root's own lect ends
+a noun in that vowel: Portuguese \emph{c\~ao} is \emph{c\~a} $+$ $o$
+(said [u]), Romanian \emph{nou} is \emph{no} $+$ $u$. It stays before a
+plural $s$ (\emph{k\~aws}) and gives way to a plural vowel
+(\emph{k\~ay}). French \emph{feuille} and Catalan \emph{peu} come from
+lects that end a noun in $e$; their glide is a consonant of the root.
+
+\emph{How a noun forms its plural across all 36 lects is still to be
+settled (the daughters split between $-s$, a changed vowel and no change
+at all). The rule above is the one the code follows today.}
 
 \section{Adjectives}
 
-The same 12-cell table. Adjectives agree in gender, case, and number.
+The same four cells. Adjectives agree in gender and number. The
+masculine singular is the root itself (\emph{bom}, \emph{grande},
+\emph{frio}). An adjective changes for gender only where the sources do:
+a root in $o$ or $u$ takes $a$ for the feminine (\emph{frio, fria}); a
+root in $e$ has one form for both (\emph{grande}); a root that ends in a
+consonant adds the feminine vowel only where every lect that attests it
+does (Romansh \emph{grond, gronda}), and elsewhere has one form
+(\emph{bom}, \emph{azul}).
 
 \section{Articles and copula}
 
 Definite articles $o/a/os/as$ are closed-class definiteness markers
-(Portuguese, one vowel). They do not carry case; the noun does.
+(Portuguese, one vowel). They agree in gender and number. Nothing
+carries case.
 Copula is suppletive present: $so, es, e, som, sos, son$.
 
 \section{Verbs}
@@ -398,6 +442,13 @@ Among equal-length legal candidates for a cell, prefer
 the same person across earlier tenses/moods (present 1pl \texttt{ons}
 tips a tied future toward \texttt{erons}). Concordance never spends an
 extra syllable.
+
+A verb keeps its own theme vowel. A table's endings are one
+conjugation's, and its 3sg present is that conjugation's vowel (Spanish
+$a$). An ending that begins with that vowel only repeats it, so a verb of
+another conjugation keeps its own there: \emph{come, comes, comen}, not
+\emph{coma, comas, coman}; \emph{canta} as before. Any other ending
+replaces the theme vowel (\emph{como}) or follows it (\emph{comemos}).
 
 Finite verb cells carry no collision or distinctiveness constraint:
 two persons may share an ending, inside a row or across tenses
@@ -430,7 +481,7 @@ E_{morph} &= -|\Phi_{root}\cup\Phi_{ending}|
 \end{aligned}
 \end{equation}
 
-Here $\mathrm{coll}$ counts identical pairs among the 12 noun cells and
+Here $\mathrm{coll}$ counts identical pairs among the 4 noun cells and
 among the 5 non-finite verb cells. Finite verb cells are not counted and
 there is no distance term.
 
@@ -453,7 +504,8 @@ block.
 
 \chapter{Syntax}
 
-SVO default. Case permits scrambling for focus. Adjectives follow the
+SVO. Word order and prepositions mark the roles, as in the daughters;
+there is no case to free the order. Adjectives follow the
 noun and agree. Pro-drop. Complementizer particle $ke$. Negation: one
 preverbal $1\sigma$ particle. Passive: periphrastic ($e$ $+$
 participle), not 36 more fusional cells. Numerals: decimal, $1\sigma$
@@ -477,14 +529,15 @@ string, never on raw orthography.
 
 \begin{itemize}
   \item Declension classes: a handful of theme blocks ($o/u/e$), not
-        $|L|$ mixed case tables, not an unbounded search.
+        $|L|$ mixed tables, not an unbounded search.
   \item Sources: Romance daughters only. Latin/English reserved.
   \item Articles: yes, definiteness only.
   \item Copula: yes, suppletive.
   \item Relatives: particle $ke$.
   \item Numerals: decimal.
   \item Passive: periphrastic.
-  \item Case: kept (nom/acc/gen).
+  \item Case: none. No daughter has it on a noun, and none is
+        restored.
   \item Gender on nouns and adjectives: kept.
   \item Gemination: kept. Expand $\textipa{E}$ $\textipa{O}$ only if
         $1\sigma$ noun cells still collide.

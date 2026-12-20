@@ -41,6 +41,7 @@ from smoothing import NASAL_VOWELS, norm_inventory, smooth, spell  # noqa: E402
 from syllable_units import units  # noqa: E402
 from vulgultra.pipeline import gold_concepts  # noqa: E402
 from vulgultra.pipeline_constants import LANGUAGES  # noqa: E402
+from vulgultra.word_length import MEASURES, measure as length_measure, words_built  # noqa: E402
 
 SCHEMA = "vulgultra.ranked_candidates.v1"
 
@@ -111,6 +112,8 @@ def build(args: argparse.Namespace) -> dict:
             "units": True,
             "targets_per_mille": {s: round(1000 * v) for s, v in targets.items() if round(1000 * v) > 0},
         }
+    # What "shortest" counts: the bare root, or the words built on it.
+    length = length_measure(args.measure, langs, args.tolerance)
     raw_grid = grid
     if norm_set is not None:
         grid = {cid: {lang: [smooth(s, lang, norm_set) for s in seqs] for lang, seqs in cells.items()}
@@ -135,10 +138,20 @@ def build(args: argparse.Namespace) -> dict:
                 r["orthography"] = spell(seq)
                 r["syllables"] = count_syllables(seq)
                 r["violations"] = count_violations(seq)
-        best = min((r["violations"], r["syllables"]) for r in rows)
+        # The lects that attest a form: they say what its last sound is (inflection.theme).
+        attested: dict[tuple[str, ...], set[str]] = {}
+        for r in rows:
+            attested.setdefault(tuple(r["vulgultra_phonemes"]), set()).add(r["source_lang"])
+        for r in rows:
+            r["length"] = (r["syllables"] if args.measure == "root"
+                           else length(r["vulgultra_phonemes"], r.get("pos", ""), cid,
+                                       attested[tuple(r["vulgultra_phonemes"])]))
+        # A form stays while it is legal as the best and no more than the slack longer.
+        slack = length.slack(rows[0].get("pos", ""), cid)
+        fewest, shortest = min((r["violations"], r["length"]) for r in rows)
         grouped: dict[tuple[str, ...], dict] = {}
         for r in rows:
-            if (r["violations"], r["syllables"]) != best:
+            if r["violations"] != fewest or r["length"] > shortest + slack:
                 continue
             seq = tuple(r["vulgultra_phonemes"])
             opt = grouped.setdefault(seq, {
@@ -148,6 +161,7 @@ def build(args: argparse.Namespace) -> dict:
                 "syllables": r["syllables"],
                 "violations": r["violations"],
                 "sources": [],
+                **({} if args.measure == "root" else {"word_syllables": r["length"]}),
             })
             opt["sources"].append({
                 "lang": r["source_lang"], "word": r["source_word"], "ipa": r["ipa"],
@@ -180,6 +194,15 @@ def build(args: argparse.Namespace) -> dict:
         }
         concepts_out[cid] = {"pos": rows[0].get("pos", ""), "weight": 1, "options": options,
                              "lect_syllables": lect_syllables}
+        if args.measure != "root":
+            # The same comparison in words: each lect's shortest form as this measure counts it.
+            pos = rows[0].get("pos", "")
+            concepts_out[cid]["words_built"] = words_built(pos, cid, langs)
+            concepts_out[cid]["slack"] = slack
+            concepts_out[cid]["lect_word_syllables"] = {
+                lang: min(length(s, pos, cid, (lang,)) for s in seqs)
+                for lang, seqs in sorted(grid.get(cid, {}).items(), key=lambda kv: order.get(kv[0], 99))
+            }
 
     if mismatched:
         print(f"  warning: {mismatched} shortlisted forms differ from this script's transcription")
@@ -209,6 +232,8 @@ def build(args: argparse.Namespace) -> dict:
             "catalog_langs": args.catalog_langs or "all",
             "smoothed_to_norm": bool(args.norms),
             "reserved": args.reserved,
+            "measure": args.measure,
+            "tolerance": length.tolerance,
         },
         "lang_order": [lang for lang in LANGUAGES if lang in langs],
         "reserved": reserved_forms() if args.reserved == "spec" else [],
@@ -231,6 +256,12 @@ def main() -> None:
     parser.add_argument("--reserved", choices=("none", "spec"), default="none",
                         help="small words a root must not equal: none (default; the grid's own article and "
                              "copula are meanings like any other) or the spec's placeholder article and copula")
+    parser.add_argument("--measure", choices=MEASURES, default="root",
+                        help="what the shortlist counts as shortest: the bare root (default), or every "
+                             "word the lects' endings build on it (vulgultra/word_length.py)")
+    parser.add_argument("--tolerance", type=float, default=None,
+                        help="with --measure word: how much longer than the shortest a form's words may "
+                             "be, in syllables a word, and stay (default 0.25; 0 for the exact total)")
     parser.add_argument("--catalog-langs", default=None,
                         help="keep only these lects' ending tables (e.g. es,pt for a two-lect demo)")
     args = parser.parse_args()

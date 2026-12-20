@@ -1,7 +1,8 @@
 """Morphology constants and provenance.
 
 The tables implement the closed choices in grammar.tex chapter 3.  The
-theme is a branch-level class; the case layer is shared and Latin-derived.
+theme is a branch-level class. Nouns and adjectives have gender and number
+and no case: no daughter restores one.
 """
 
 from __future__ import annotations
@@ -21,10 +22,8 @@ THEME_CLASS: dict[str, str] = {
 CLOSED_NOUN_THEMES = ("o", "u", "e")
 
 # grammar.tex §3.1 and §3.3: slots are stable JSON/Rust interchange names.
-NOUN_SLOT_NAMES = [
-    "m_nom_sg", "m_acc_sg", "m_gen_sg", "m_nom_pl", "m_acc_pl", "m_gen_pl",
-    "f_nom_sg", "f_acc_sg", "f_gen_sg", "f_nom_pl", "f_acc_pl", "f_gen_pl",
-]
+# Gender × number, the masculine half first. There is no case.
+NOUN_SLOT_NAMES = ["m_sg", "m_pl", "f_sg", "f_pl"]
 ADJ_SLOT_NAMES = NOUN_SLOT_NAMES
 
 ARTICLES = {"m_sg": "o", "f_sg": "a", "m_pl": "os", "f_pl": "as"}

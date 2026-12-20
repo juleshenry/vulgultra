@@ -390,7 +390,7 @@ fn fuse_cell(theme: &str, person: &str) -> Vec<String> {
         parse_ortho(&cell)
     };
     // Verb cells keep the attested ending whole (amos stays amos). Only
-    // noun/adjective case cells are clipped to 1σ.
+    // noun/adjective cells are clipped to 1σ.
     raw
 }
 
@@ -422,7 +422,7 @@ pub fn verb_templates() -> Vec<Vec<Vec<String>>> {
     ]
 }
 
-fn case_block(m: &str, f: &str, m_acc_pl: &str, f_acc_pl: &str) -> Vec<Vec<String>> {
+fn number_block(m: &str, f: &str, m_pl: &str, f_pl: &str) -> Vec<Vec<String>> {
     let with_vowel = |cell: &str, theme: &str| -> String {
         if cell.chars().any(|ch| "aeiou".contains(ch)) {
             cell.to_string()
@@ -430,33 +430,19 @@ fn case_block(m: &str, f: &str, m_acc_pl: &str, f_acc_pl: &str) -> Vec<Vec<Strin
             format!("{}{}", theme, cell)
         }
     };
-    let acc_sg = |theme: &str| -> String {
-        let last = theme.chars().last().unwrap_or('x');
-        if !"aeiou".contains(last) {
-            let mut cs: String = theme.chars().collect();
-            cs.pop();
-            cs.push('n');
-            cs
-        } else {
-            format!("{theme}n")
-        }
-    };
-    let mpl = with_vowel(m_acc_pl, m);
-    let fpl = with_vowel(f_acc_pl, f);
-    let cells = [
-        m.to_string(), acc_sg(m), "is".into(), "i".into(), mpl, "or".into(),
-        f.to_string(), acc_sg(f), "es".into(), "e".into(), fpl, "ar".into(),
-    ];
+    let mpl = with_vowel(m_pl, m);
+    let fpl = with_vowel(f_pl, f);
+    let cells = [m.to_string(), mpl, f.to_string(), fpl];
     cells.into_iter().map(|c| clip_one_sigma(parse_ortho(&c))).collect()
 }
 
-/// Reverse-VL case on a lect theme: 12 slots (gender × case × number).
+/// A noun table on a lect theme: 4 slots (gender × number), no case.
 pub fn noun_templates() -> Vec<Vec<Vec<String>>> {
     vec![
-        case_block("o", "a", "os", "as"), // es/pt/it
-        case_block("u", "a", "os", "as"), // ast/sc/ro
-        case_block("e", "a", "s", "es"),  // ca/oc
-        case_block("e", "a", "s", "s"),   // fr/oil
+        number_block("o", "a", "os", "as"), // es/pt
+        number_block("u", "a", "os", "as"), // ast/sc
+        number_block("e", "a", "s", "es"),  // ca/oc
+        number_block("e", "a", "s", "s"),   // fr/oil
     ]
 }
 
@@ -991,7 +977,7 @@ pub fn enumerate_endings(
         }
         let ending_bonus = ending_ph.iter().filter(|p| !root_ph.contains(*p)).count();
         let ending_length: usize = ncells.iter().map(|cell| cell.len()).sum();
-        let plural_slots = ["m_nom_pl", "m_acc_pl", "f_nom_pl", "f_acc_pl"];
+        let plural_slots = ["m_pl", "f_pl"];
         let plural_s = catalog.noun_slots.iter().enumerate()
             .filter(|(_, slot)| plural_slots.contains(&slot.as_str()))
             .filter(|(i, _)| ncells.get(*i).and_then(|cell| cell.last()).map(|p| p == "s").unwrap_or(false))
@@ -1319,11 +1305,7 @@ mod tests {
             phon(&["r", "a"]), phon(&["n", "e"]), phon(&["t", "o"]),
             phon(&["a"]), phon(&["e"]),
         ]);
-        let noun = vec![
-            phon(&["o"]), phon(&["o", "n"]), phon(&["i", "s"]), phon(&["i"]),
-            phon(&["o", "s"]), phon(&["o", "r"]), phon(&["a"]), phon(&["a", "n"]),
-            phon(&["e", "s"]), phon(&["e"]), phon(&["a", "s"]), phon(&["a", "r"]),
-        ];
+        let noun = vec![phon(&["o"]), phon(&["o", "s"]), phon(&["a"]), phon(&["a", "s"])];
         let db = CandidateDB {
             by_index: vec![
                 vec![cand("c1", "es", "gat", &["ɡ", "a", "t"], 1)],
@@ -1349,18 +1331,18 @@ mod tests {
         let (genome, db) = fixture_genome();
         let bd = compute_energy(&genome, &db);
         assert_eq!(bd.e_phon, -5.0);
-        assert_eq!(bd.e_end, 10600.0);
+        assert_eq!(bd.e_end, 9000.0); // 41 verb cells and 4 noun cells, one syllable each
         assert_eq!(bd.e_coll, 0.0);
         assert_eq!(bd.e_tact, 0.0, "tact {}", bd.e_tact);
         assert_eq!(bd.e_dist, 0.0, "dist {}", bd.e_dist);
-        assert!((bd.total - 10595.0).abs() < 1e-6, "total {}", bd.total);
+        assert!((bd.total - 8995.0).abs() < 1e-6, "total {}", bd.total);
     }
 
     #[test]
     fn test_verb_cells_not_clipped_noun_cells_clipped() {
         // Verb: attested 2σ `amos` stays whole.
         assert_eq!(fuse_cell("", "amos"), phon(&["a", "m", "o", "s"]));
-        // Noun: a 2σ case cell is still clipped to its last syllable.
+        // Noun: a 2σ cell is still clipped to its last syllable.
         assert_eq!(clip_one_sigma(parse_ortho("orum")), phon(&["r", "u", "m"]));
     }
 

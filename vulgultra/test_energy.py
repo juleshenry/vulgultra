@@ -39,10 +39,7 @@ def _fixture() -> Genome:
     finite = row * 6
     nf = [["r", "a"], ["n", "e"], ["t", "o"], ["a"], ["e"]]
     verb_cells = finite + nf
-    noun_cells = [
-        ["o"], ["o", "n"], ["i", "s"], ["i"], ["o", "s"], ["o", "r"],
-        ["a"], ["a", "n"], ["e", "s"], ["e"], ["a", "s"], ["a", "r"],
-    ]
+    noun_cells = [["o"], ["o", "s"], ["a"], ["a", "s"]]
     assert len(verb_cells) == len(VERB_SLOTS)
     assert len(noun_cells) == len(NOUN_SLOTS)
     noun = {slot: cell[:] for slot, cell in zip(NOUN_SLOTS, noun_cells)}
@@ -65,11 +62,11 @@ class EnergyTests(unittest.TestCase):
     def test_fixture_matches_hand_total(self) -> None:
         total, bd = compute_energy(_fixture())
         self.assertEqual(bd["E_phon"], -5)
-        self.assertEqual(bd["E_end"], 10600)
+        self.assertEqual(bd["E_end"], 9000)     # 41 verb cells and 4 noun cells, one syllable each
         self.assertEqual(bd["E_coll"], 0)
         self.assertEqual(bd["E_tact"], 0)
         self.assertEqual(bd["E_dist"], 0)
-        self.assertAlmostEqual(total, 10595, places=6)
+        self.assertAlmostEqual(total, 8995, places=6)
 
     def test_finite_verb_syncretism_costs_nothing(self) -> None:
         genome = _fixture()
@@ -91,14 +88,15 @@ class EnergyTests(unittest.TestCase):
         self.assertEqual(compute_energy(genome)[1]["E_coll"], W_COLL)
 
     def test_verb_cells_keep_attested_ending_nouns_clip(self) -> None:
-        from vulgultra.paradigms import VERB_TEMPLATES, _case_block, _row
+        from vulgultra.paradigms import NOUN_TEMPLATES, VERB_TEMPLATES, _number_block, _row
         from vulgultra.phonology import from_orthography
         # Aragonese present 1pl is attested `amos` and must not clip to `mos`.
         self.assertEqual(VERB_TEMPLATES["an"][1], from_orthography("amos"))
-        # Noun gen.pl is still 1σ (Latin -ōrum/-ārum reduced to `or`/`ar`).
-        block = _case_block("o", "a", "os", "as")
-        gen_pl = block[NOUN_SLOTS.index("m_gen_pl")]
-        self.assertEqual(count_syllables(gen_pl), 1)
+        # A noun table is gender × number: four cells, each 1σ, and no case.
+        self.assertEqual(NOUN_SLOTS, ["m_sg", "m_pl", "f_sg", "f_pl"])
+        block = _number_block("o", "a", "os", "as")
+        self.assertEqual(block, [["o"], ["o", "s"], ["a"], ["a", "s"]])
+        self.assertTrue(all(len(table) == 4 for table in NOUN_TEMPLATES.values()))
         self.assertTrue(all(count_syllables(cell) == 1 for cell in block))
         # The nominal row builder still clips a 2σ cell to its last σ.
         self.assertEqual(_row("orum")[0], from_orthography("rum"))

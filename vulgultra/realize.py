@@ -1,14 +1,20 @@
-"""Surface realization: case, gender, articles, verbs, copula.
+"""Surface realization: gender, number, articles, verbs, copula.
 
-Nouns inflect gender × case × number (reverse VL nom/acc/gen).
-Adjectives copy that table. Definite articles o/a/os/as mark definiteness
-only (not role). Copula is suppletive (é/e).
+Nouns have gender and number and no case: a noun is the same word as
+subject and as object, as in every daughter. Adjectives agree in gender
+and number. Definite articles o/a/os/as mark definiteness. Copula is
+suppletive (é/e).
 """
 
 from __future__ import annotations
 
+import re
+
 from vulgultra.optimizer import VERB_SLOTS
 from vulgultra.paradigms import PERSONS, VERB_TEMPLATES
+from vulgultra.inflection import SPEC_TABLE, conjugation_vowel, gender_from_theme, nominal, verbal
+from vulgultra.morphology_constants import NOUN_SLOT_NAMES
+from vulgultra.paradigms import NOUN_TEMPLATES
 from vulgultra.phonology import count_syllables, from_orthography, to_orthography
 from vulgultra.romance_swadesh import GENDER_PAIRS, concepts as swadesh_concepts
 from vulgultra.morphology_constants import ARTICLES, COPULA_PRS, PERSON_OF
@@ -36,8 +42,10 @@ def gender_of(concept_id: str) -> str:
 
 
 def add_ending(stem: str, ending: str) -> str:
-    """Attach an ending. Merge same vowels (da+am→dam); replace a theme
-    vowel only if a nucleus remains (kome+a→koma, ve+o→veo)."""
+    """Attach a verb ending. Merge same vowels (da+am→dam); replace a theme
+    vowel only if a nucleus remains (kome+a→koma, ve+o→veo). Nouns and
+    adjectives go through ``inflect_noun`` and ``inflect_adj``, which keep a
+    root's own final vowel (``inflection.nominal``)."""
     if not ending:
         return stem
     if stem and stem[-1] in "aeiou" and ending[0] in "aeiou":
@@ -87,11 +95,60 @@ def inflect_verb(
 ) -> str:
     endings = endings_for_lang(source_lang) if source_lang else verb_endings
     slot = f"{tense}_{person}"
-    stem = verb_stem(infinitive)
     ending = endings.get(slot, "")
-    if ending and stem.endswith(ending):
+    try:
+        # A verb keeps its own theme vowel where the table's ending only
+        # repeats the table's conjugation (come + a = come): inflection.verbal.
+        vowel = conjugation_vowel(from_orthography(endings.get("prs_3sg", "")))
+        said = verbal(from_orthography(infinitive), from_orthography(ending), vowel)
+    except AttributeError:
+        # not sounds: join the letters
+        stem = verb_stem(infinitive)
+        if ending and stem.endswith(ending):
+            return stem
+        return add_ending(stem, ending)
+    return _spell(said, infinitive, ending, *endings.values())
+
+
+_CHUNK = re.compile(r"⟨[^⟩]*⟩|.", re.S)
+
+
+def lects_of(source: str) -> tuple[str, ...]:
+    """The lect codes in a root's source label ("pt", "es = pt", "it/fr")."""
+    return tuple(code for code in re.findall(r"[a-z]+", source or "") if code in NOUN_TEMPLATES)
+
+
+def _spell(said: list[str], *texts: str) -> str:
+    """Each sound written as the caller wrote it; a new one (the glide of an
+    ending's i or u) takes the orthography's letter."""
+    written: dict[str, str] = {}
+    for text in texts:
+        for chunk in _CHUNK.findall(text):
+            for sound in from_orthography(chunk):
+                written.setdefault(sound, chunk)
+    return "".join(written.get(sound) or to_orthography([sound]) for sound in said)
+
+
+def _table(endings: dict[str, str]) -> list[list[str]]:
+    """The four cells as sounds; the grammar's own cell where one is left out."""
+    return [from_orthography(endings[slot]) if endings.get(slot) else list(spec)
+            for slot, spec in zip(NOUN_SLOT_NAMES, SPEC_TABLE)]
+
+
+def _nominal(stem: str, gender: str, number: str, endings: dict[str, str],
+             pos: str, lects: tuple[str, ...]) -> str:
+    name = f"{gender}_{number}"
+    if name not in endings:
+        # A cell the caller's table leaves out: the singular of its gender.
+        name = f"{gender}_sg"
+    slot = NOUN_SLOT_NAMES.index(name)
+    table = _table(endings)
+    try:
+        said = nominal(from_orthography(stem), table, slot, pos, lects)
+    except AttributeError:
+        # not sounds (a meaning with no root is spelled by its id): the word as it is
         return stem
-    return add_ending(stem, ending)
+    return _spell(said, stem, *endings.values())
 
 
 def inflect_noun(
@@ -99,15 +156,12 @@ def inflect_noun(
     gender: str,
     number: str,
     noun_endings: dict[str, str],
-    case: str = "nom",
+    lects: tuple[str, ...] = (),
 ) -> str:
-    slot = f"{gender}_{case}_{number}"
-    fallback = "o" if gender == "m" else "a"
-    if case == "acc":
-        fallback = "on" if gender == "m" else "an"
-    elif case == "gen":
-        fallback = "is" if gender == "m" else "es"
-    return add_ending(stem, noun_endings.get(slot, fallback))
+    """A noun's singular or plural. The singular is the root itself; the
+    plural keeps a root's own final vowel (gato, gatos). There is no case.
+    ``lects``: the lects that attest the root."""
+    return _nominal(stem, gender, number, noun_endings, "noun", lects)
 
 
 def inflect_adj(
@@ -115,10 +169,17 @@ def inflect_adj(
     gender: str,
     number: str,
     adj_endings: dict[str, str],
-    case: str = "nom",
+    lects: tuple[str, ...] = (),
 ) -> str:
-    slot = f"{gender}_{case}_{number}"
-    return add_ending(stem, adj_endings.get(slot, "o" if gender == "m" else "a"))
+    """An adjective agreeing with a noun of ``gender`` and ``number``. A root
+    in o or u takes a for the feminine; a root in e has one form; a root that
+    ends in a consonant changes only where every lect in ``lects`` does."""
+    return _nominal(stem, gender, number, adj_endings, "adj", lects)
+
+
+def noun_gender(concept_id: str, stem: str, lects: tuple[str, ...] = ()) -> str:
+    """A noun's gender: the listed one, else what its own final vowel shows."""
+    return INHERENT_GENDER.get(concept_id) or gender_from_theme(from_orthography(stem), lects)
 
 
 def article(gender: str, number: str = "sg") -> str:
@@ -157,8 +218,6 @@ def realize_sentence(
     out: list[dict[str, str]] = []
     pending_art = False
     np_gender = "m"
-    np_case = "nom"
-    seen_content_verb = False
 
     for i, tok in enumerate(tokens):
         if tok == "def_art":
@@ -180,9 +239,9 @@ def realize_sentence(
             })
             continue
 
+        lects = lects_of(src)
+
         if pos == "noun":
-            np_gender = gender_of(tok)
-            np_case = "acc" if seen_content_verb else "nom"
             closed = set(ARTICLES.values()) | set(COPULA_PRS.values())
             if stem in closed and candidates and tok in candidates:
                 alts = [
@@ -193,6 +252,8 @@ def realize_sentence(
                     alt = min(alts, key=lambda c: (c.syllables, c.source_lang, c.source_word))
                     stem = alt.orthography
                     src = alt.source_lang
+            lects = lects_of(src)
+            np_gender = noun_gender(tok, stem, lects)
             if pending_art:
                 out.append({
                     "form": article(np_gender),
@@ -202,12 +263,12 @@ def realize_sentence(
                 })
                 pending_art = False
             if noun_endings:
-                stem = inflect_noun(stem, np_gender, "sg", noun_endings, case=np_case)
+                stem = inflect_noun(stem, np_gender, "sg", noun_endings, lects=lects)
             out.append({"form": stem, "src": src, "concept": tok, "role": "noun"})
             continue
 
         if pos == "adj":
-            form = inflect_adj(stem, np_gender, "sg", adj_endings, case=np_case)
+            form = inflect_adj(stem, np_gender, "sg", adj_endings, lects=lects)
             out.append({"form": form, "src": src, "concept": tok, "role": "adj"})
             continue
 
@@ -223,7 +284,6 @@ def realize_sentence(
         if pos == "verb":
             # Lexicon paradigm (one present row), not the root's source lect.
             form = inflect_verb(stem, person, "prs", verb_endings)
-            seen_content_verb = True
             out.append({"form": form, "src": src, "concept": tok, "role": "verb"})
             continue
 

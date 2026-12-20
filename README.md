@@ -113,15 +113,15 @@ post-root morphology objective.
 - Any single coda; `CC` if sonorant+C or `s`+stop
 - **Geminates are legal.** IPA vowel qualities remain distinct when they occur
 - Glides `/j w/` are consonants; syllable count = number of vowels
-- Penultimate stress by default: restoring a 1σ ending puts stress on the stem-final σ. A word stressed elsewhere in its source lect keeps that stress, marked with an accent
+- Penultimate stress by default. A word stressed elsewhere in its source lect keeps that stress, marked with an accent
 
 ## Morphology
 
-- **Nouns and adjectives:** gender × case (nom/acc/gen) × number = 12 cells, all 1σ
+- **Nouns and adjectives:** gender × number = 4 cells. The singular is the root itself, as attested; the plural ending is 1σ. There is no case: none is restored, and a noun is the same word as subject and as object
 - **Verbs:** one stem; each finite cell may come from any lect and keeps its attested ending whole (`amos` stays `amos`; only nominal cells are clipped to 1σ). Fewer syllables still win among candidates. Among equal-length ties, prefer concordance (shared person coda across tenses, e.g. present `ons` tips future toward `erons`).
 - No collision or distance rule on finite verb rows: person syncretism (Venetian 3sg = 3pl) is legal. Noun cells and the non-finite verb cells stay distinct.
 - Inchoative infix (Spanish `-zc-` *conocer*, Italian `-isc-` *finire*, Romanian `-ez`/`-esc`, Catalan `-eix-`, Occitan/French `-iss-`) is a stem allomorph: it is stripped into the stem before ending extraction, the verb joins its conjugation class, and regular 1sg is `-o`.
-- Articles `o/a/os/as` mark definiteness only; case marks role
+- Articles `o/a/os/as` mark definiteness; word order and prepositions mark role
 - Copula is suppletive (`so / es / e / som / sos / son`)
 
 ## Project structure
@@ -137,7 +137,7 @@ vulgultra/                  Python package
   optimizer.py          Python SA (testing/reference)
   serialization.py      Python↔Rust JSON boundary
   pipeline.py           CLI/orchestration facade
-  realize.py            case, gender, articles, copula
+  realize.py            gender, number, articles, copula
 
 vulgultra-cli/         Rust SA (root ties; endings enumerated from catalog)
 scripts/               fetch, harvest, audit and report scripts

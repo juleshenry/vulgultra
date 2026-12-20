@@ -581,7 +581,7 @@ SENTENCES: tuple[dict[str, object], ...] = (
     },
     {
         "id": "woman_eats_fish",
-        "es": "La mujer come pez.",
+        "es": "La mujer come pescado.",
         "pt": "A mulher come peixe.",
         "tokens": ["def_art", "woman", "eat", "fish"],
     },

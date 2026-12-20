@@ -26,8 +26,6 @@ pub const W_TACT: f64 = 2_000.0;
 pub const W_DIST: f64 = 500.0;
 pub const DIST_THRESHOLD: u32 = 2;
 
-pub const NOUN_SLOTS: &[&str] = &[
-    "m_nom_sg", "m_acc_sg", "m_gen_sg", "m_nom_pl", "m_acc_pl", "m_gen_pl",
-    "f_nom_sg", "f_acc_sg", "f_gen_sg", "f_nom_pl", "f_acc_pl", "f_gen_pl",
-];
+// Gender × number, the masculine half first. There is no case.
+pub const NOUN_SLOTS: &[&str] = &["m_sg", "m_pl", "f_sg", "f_pl"];
 pub const ADJ_SLOTS: &[&str] = NOUN_SLOTS;

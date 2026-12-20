@@ -6,11 +6,15 @@ Portuguese. This script builds any pair, with three corrections that the
 first three pairs showed were needed, and draws their sample sentences.
 
     build a,b           the whole pipeline for the pair, into data/mix/<ab>/
+                        (--measure word: the shortlist counts the words the
+                        endings build on a root, not the bare root; that
+                        build goes to data/mix/<ab>.word/ and the report sets
+                        it beside the other)
     report a,b          docs/eval/mix_<ab>.md: the rules applied, numbers,
                         measures, sample sentences, every root
     samples a,b c,d ... docs/eval/two_lect_samples.html: each mixture's sample
                         sentences, every word coloured by the lect it comes
-                        from, endings grey, rewritten sounds underlined
+                        from, rewritten sounds underlined
 
 What a pair does differently from the 36-lect pipeline:
 
@@ -40,7 +44,14 @@ What a pair does differently from the 36-lect pipeline:
    and the anneal no longer finds the same lexicon twice. The tier is folded
    into the support number (ATTESTED), so the Rust anneal is unchanged.
 4. Its letters. Sounds the orthography has no letter for yet (decision 0.1)
-   are written with the letters of LETTERS on these pages only.
+   are written with the letters of LETTERS on these pages only. A glide is
+   written u or i, as the lects write it (agua, not agwa; y between two
+   vowels, oyes), and an i or u that is a syllable of its own beside another
+   vowel takes an acute (fría).
+5. Its sentences. Every word is whole: a root as it stands, or the word as
+   the root's own lect inflects it (INFLECTED). No ending is added for a
+   noun's role, since Vulgultra has no case, and the shared sentence printer
+   with its one verb table is not used.
 """
 
 from __future__ import annotations
@@ -66,9 +77,11 @@ for p in (ROOT, ROOT / "scripts"):
 import smoothing as _smoothing  # noqa: E402
 from smoothing import NASAL_VOWELS, norm_inventory, rule_for, smooth  # noqa: E402
 from vulgultra.g2p import transcribe_and_repair  # noqa: E402
-from vulgultra.morphology_constants import ARTICLES, COPULA_PRS  # noqa: E402
-from vulgultra.phonology import count_syllables, phonemic_edit_distance, to_orthography  # noqa: E402
-from vulgultra.realize import form_syllables, realize_sentence  # noqa: E402
+from syllable_units import is_glide, is_vowel  # noqa: E402
+from vulgultra.phonology import (  # noqa: E402
+    count_syllables, from_orthography, phonemic_edit_distance, to_orthography,
+)
+from vulgultra.realize import INHERENT_GENDER  # noqa: E402
 from vulgultra.romance_swadesh import SENTENCES, concepts as swadesh_concepts  # noqa: E402
 
 NAMES = {"es": "Spanish", "pt": "Portuguese", "it": "Italian", "fr": "French",
@@ -167,6 +180,56 @@ REFERENCE: dict[str, dict[str, str]] = {
 }
 UNCHECKED_REFERENCE = {"rm"}
 
+# Where a lect's own sentence uses a word the 213-meaning list does not hold.
+# The list has one meaning *fish*, and Spanish *pez* is its word; fish as food
+# is Spanish *pescado*, so the Spanish line and the root differ there.
+REFERENCE_NOTES: dict[str, dict[str, str]] = {
+    "woman_eats_fish": {"es": "Spanish says pescado for fish as food. The word list has the one meaning "
+                              "fish, and its Spanish word is pez, which is where pes comes from."},
+}
+
+
+def reference_note(pair_langs: tuple[str, str], sent: dict) -> str:
+    notes = REFERENCE_NOTES.get(str(sent["id"]), {})
+    return " ".join(notes[x] for x in pair_langs if x in notes)
+
+# How each lect itself inflects its grid word in the sample sentences: the verb
+# persons they use, and each adjective's feminine singular. A noun and a
+# masculine adjective stand in their dictionary form, which is the root. No
+# ending is added anywhere (the user, 19 December 2026: grammar comes from
+# the sources; 20 December: "i dont want to restore cases"). The Romansh forms are to be checked
+# with the reference lines.
+INFLECTED: dict[str, dict[str, dict[str, str]]] = {
+    "es": {"sonreír": {"3sg": "sonríe"}, "ver": {"1sg": "veo"}, "comer": {"3sg": "come"},
+           "dar": {"1pl": "damos"}, "oír": {"2sg": "oyes"},
+           "frío": {"f": "fría"}, "negro": {"f": "negra"}, "rojo": {"f": "roja"},
+           "grande": {"f": "grande"}, "bueno": {"f": "buena"}},
+    "pt": {"sorrir": {"3sg": "sorri"}, "ver": {"1sg": "vejo"}, "comer": {"3sg": "come"},
+           "dar": {"1pl": "damos"}, "ouvir": {"2sg": "ouves"},
+           "frio": {"f": "fria"}, "preto": {"f": "preta"}, "vermelho": {"f": "vermelha"},
+           "grande": {"f": "grande"}, "bom": {"f": "boa"}},
+    "it": {"sorridere": {"3sg": "sorride"}, "vedere": {"1sg": "vedo"}, "mangiare": {"3sg": "mangia"},
+           "dare": {"1pl": "diamo"}, "sentire": {"2sg": "senti"},
+           "freddo": {"f": "fredda"}, "nero": {"f": "nera"}, "rosso": {"f": "rossa"},
+           "grande": {"f": "grande"}, "buono": {"f": "buona"}},
+    "fr": {"sourire": {"3sg": "sourit"}, "voir": {"1sg": "vois"}, "manger": {"3sg": "mange"},
+           "donner": {"1pl": "donnons"}, "entendre": {"2sg": "entends"},
+           "froid": {"f": "froide"}, "noir": {"f": "noire"}, "rouge": {"f": "rouge"},
+           "grand": {"f": "grande"}, "bon": {"f": "bonne"}},
+    "ro": {"zâmbi": {"3sg": "zâmbește"}, "vedea": {"1sg": "văd"}, "mânca": {"3sg": "mănâncă"},
+           "da": {"1pl": "dăm"}, "auzi": {"2sg": "auzi"},
+           "rece": {"f": "rece"}, "negru": {"f": "neagră"}, "roșu": {"f": "roșie"},
+           "mare": {"f": "mare"}, "bun": {"f": "bună"}},
+    "rm": {"smilegiar": {"3sg": "smilegia"}, "vesair": {"1sg": "ves"}, "magliar": {"3sg": "maglia"},
+           "dar": {"1pl": "dain"}, "udir": {"2sg": "audas"},
+           "freid": {"f": "freida"}, "nair": {"f": "naira"}, "cotschen": {"f": "cotschna"},
+           "grond": {"f": "gronda"}, "bun": {"f": "buna"}},
+}
+# The person a subject pronoun asks of its verb; any other subject, the third.
+SUBJECTS = {"i": "1sg", "we": "1pl", "you_sg": "2sg"}
+# A grid word whose gender is not its meaning's usual one (realize.INHERENT_GENDER).
+LECT_GENDER = {("ro", "pisică"): "f"}
+
 
 def reference(lang: str, sent: dict) -> str:
     return str(sent.get(lang) or REFERENCE.get(lang, {}).get(str(sent["id"]), ""))
@@ -176,14 +239,62 @@ def nfd(text: str) -> str:
     return unicodedata.normalize("NFD", text)
 
 
+# A glide is written with its vowel's letter, as each of these lects writes it
+# (agua, eu; chien > xien; Romansh aua): the user, 19 December 2026, "agua
+# should not be agwa". After a tilde vowel it is Portuguese's o or e (cão, mãe).
+# Between two vowels [j] stays y, as Spanish and French write it (oyes, essuyer).
+GLIDE_LETTERS = {"w": "u", "j": "i"}
+NASAL_GLIDE_LETTERS = {"w": "o", "j": "e"}
+# So that a word's syllables can still be read off the page, an i or u that is
+# a vowel of its own beside another vowel takes an acute, as in Spanish (fría,
+# oír, against agua). This script's rule, for these pages.
+HIATUS_LETTERS = {"i": "í", "u": "ú"}
+
+
+def _vowel(p: str | None) -> bool:
+    if p is None or is_glide(p):
+        return False
+    try:
+        return is_vowel(p)
+    except AttributeError:      # not a sound
+        return False
+
+
+def letters(seq: list[str]) -> list[str]:
+    """A word's letters on these pages, one text for each sound."""
+    seq = list(seq)
+    out: list[str] = []
+    for k, p in enumerate(seq):
+        prev = seq[k - 1] if k else None
+        nxt = seq[k + 1] if k + 1 < len(seq) else None
+        between = p == "j" and _vowel(prev) and _vowel(nxt)
+        if between:
+            out.append("y")
+        elif p in GLIDE_LETTERS:
+            nasal = prev is not None and chr(0x303) in nfd(prev)
+            out.append((NASAL_GLIDE_LETTERS if nasal else GLIDE_LETTERS)[p])
+        elif p in HIATUS_LETTERS and (
+                _vowel(nxt) or (nxt in GLIDE_LETTERS and not (nxt == "j" and k + 2 < len(seq) and _vowel(seq[k + 2])))
+                or (_vowel(prev) and prev not in HIATUS_LETTERS)):
+            out.append(HIATUS_LETTERS[p])
+        else:
+            out.append(LETTERS.get(nfd(p)) or to_orthography([p]))
+    return out
+
+
+def spell(seq: list[str]) -> str:
+    return "".join(letters(seq))
+
+
 def show(text: str) -> str:
-    """Bracketed sounds as letters, where LETTERS has one."""
-    return re.sub(r"⟨([^⟩]+)⟩", lambda m: LETTERS.get(nfd(m.group(1)), m.group(0)), text)
+    """A spelling in the lexicon's notation (a letter a sound, other sounds in
+    brackets), in these pages' letters."""
+    return spell(from_orthography(bracket(text)))
 
 
 def letter(p: str) -> str:
     """The letter a sound is written with on these pages."""
-    return show(to_orthography([p]))
+    return spell([p])
 
 
 def cap(text: str) -> str:
@@ -199,10 +310,13 @@ def bracket(text: str) -> str:
 
 # --- one pair -----------------------------------------------------------------
 
-def mix_dir(tag: str) -> Path:
-    """MIX_VARIANT (say ".fixed") puts a build beside the real one, to compare
-    a build made with an experimental transcriber."""
-    return ROOT / "data" / "mix" / (tag + os.environ.get("MIX_VARIANT", ""))
+def mix_dir(tag: str, measure: str = "root") -> Path:
+    """A build that counts words (build --measure word) lies beside the one
+    that counts bare roots, in data/mix/<ab>.word/. MIX_VARIANT (say ".fixed")
+    puts a build beside the real one, to compare a build made with an
+    experimental transcriber."""
+    return ROOT / "data" / "mix" / (tag + os.environ.get("MIX_VARIANT", "")
+                                    + ("" if measure == "root" else "." + measure))
 
 
 @dataclass
@@ -214,6 +328,7 @@ class Pair:
     raw: dict        # candidates.json: the shortlisted rows before any rewrite
     norms: dict
     measures: dict = field(default_factory=dict)
+    measure: str = "root"   # what stage 1 counted: the bare root, or the words built on it
 
     @property
     def tag(self) -> str:
@@ -236,14 +351,15 @@ class Pair:
         return self.ranked.get("small_words", {})
 
 
-def load_pair(spec: str) -> Pair:
+def load_pair(spec: str, measure: str = "root") -> Pair:
     a, b = spec.split(",")
-    d = mix_dir(a + b)
+    d = mix_dir(a + b, measure)
     need = {k: d / f"{k}.json" for k in ("ranked", "lexicon", "candidates", "norms")}
     missing = [str(p.relative_to(ROOT)) for p in need.values() if not p.is_file()]
     if missing:
         raise SystemExit(f"{a}+{b} is not built yet ({', '.join(missing)}): "
-                         f"scripts/two_lect_mix.py build {a},{b}")
+                         f"scripts/two_lect_mix.py build {a},{b}"
+                         + ("" if measure == "root" else f" --measure {measure}"))
     read = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
     ranked = read(need["ranked"])
     if ranked["source"]["langs"] != [a, b]:
@@ -253,7 +369,7 @@ def load_pair(spec: str) -> Pair:
     for root in lex["roots"].values():
         root["orthography"] = bracket(root["orthography"])
     return Pair(a, b, ranked, lex, read(need["candidates"]), read(need["norms"]),
-                read(measures) if measures.is_file() else {})
+                read(measures) if measures.is_file() else {}, measure)
 
 
 def settled_by(root: dict) -> str:
@@ -272,17 +388,6 @@ def origin_of(pair: Pair, langs: list[str]) -> str:
 
 def origin(pair: Pair, root: dict) -> str:
     return origin_of(pair, [s["lang"] for s in root["sources"]])
-
-
-def infinitive(root: dict) -> str:
-    """realize.verb_stem strips a written -r. An r with no letter in the
-    orthography yet is written r for the realizer only."""
-    o = root["orthography"]
-    if root.get("pos") == "verb":
-        for r in ("⟨ɾ⟩", "⟨ʀ⟩", "⟨ʁ⟩"):
-            if o.endswith(r):
-                return o[: -len(r)] + "r"
-    return o
 
 
 # --- the pair's sound set ---------------------------------------------------------
@@ -455,19 +560,20 @@ def reference_syllables(lang: str, sentence: str) -> int | None:
     return total
 
 
-def build(spec: str) -> None:
+def build(spec: str, measure: str = "root") -> None:
     from rank_features import transcribe_grid  # heavy imports, and a file still in flux
     from vulgultra.pipeline import gold_concepts
 
     a, b = spec.split(",")
     tag = a + b
-    d = mix_dir(tag)
+    d = mix_dir(tag, measure)
     d.mkdir(parents=True, exist_ok=True)
     py = sys.executable
     rel = lambda p: str(p.relative_to(ROOT))  # noqa: E731
     print(f"[{tag}] candidates…", flush=True)
+    how = [] if measure == "root" else ["--measure", measure]
     run([py, "-m", "vulgultra.pipeline", "prep", "--langs", spec,
-         "--output", rel(d / "candidates.json"), "--grid-output", rel(d / "grid.json")])
+         "--output", rel(d / "candidates.json"), "--grid-output", rel(d / "grid.json"), *how])
     run([py, "scripts/sound_norms.py", "--langs", spec, "--json", rel(d / "norms_shared.json"),
          "--report", "/dev/null", "--smoothing-report", "/dev/null"])
     base = json.loads((d / "norms_shared.json").read_text(encoding="utf-8"))
@@ -496,7 +602,7 @@ def build(spec: str) -> None:
     print(f"[{tag}] ranking…", flush=True)
     run([py, "scripts/rank_features.py", "--langs", spec, "--catalog-langs", spec,
          "--norms", rel(d / "norms.json"), "--candidates", rel(d / "candidates.json"),
-         "--output", rel(d / "ranked.json")])
+         "--output", rel(d / "ranked.json"), *how])
     ranked = json.loads((d / "ranked.json").read_text(encoding="utf-8"))
     shortlisted = json.loads((d / "candidates.json").read_text(encoding="utf-8"))["concepts"]
     for cid, concept in ranked["concepts"].items():
@@ -528,7 +634,7 @@ def build(spec: str) -> None:
     run(["cargo", "run", "-q", "--release", "--example", "anneal_ranked", "--", "--inventory", "average",
          "-i", str(d / "ranked.json"), "-o", str(d / "lexicon.json")], cwd=ROOT / "vulgultra-cli")
 
-    pair = load_pair(spec)
+    pair = load_pair(spec, measure)
     roots = pair.roots
 
     def plain(seq: list[str], lect: str) -> list[str]:
@@ -561,10 +667,9 @@ def build(spec: str) -> None:
         near["both"] += len(ok) == 2 and all(ok.values())
         near_plain["both"] += len(ok_plain) == 2 and all(ok_plain.values())
     changed = sum(any(pc.rewritten for pc in e.pieces) for cid in roots if (e := etymology(pair, cid)))
-    sent_mix = sum(sum(form_syllables(x["form"]) for x in words)
-                   for s in SENTENCES if (words := realize(pair, s)))
-    # The same sentences with every word left as its bare root: what the endings add.
-    sent_bare = sum(sum(roots[x["concept"]]["syllables"] if x["kind"] == "root" else form_syllables(x["form"])
+    sent_mix = sum(sum(x["syllables"] for x in words) for s in SENTENCES if (words := realize(pair, s)))
+    # The same sentences with every verb and adjective left in its dictionary form.
+    sent_bare = sum(sum(roots[x["concept"]]["syllables"] if x["kind"] == "word" else x["syllables"]
                         for x in words)
                     for s in SENTENCES if (words := realize(pair, s)))
     sent_ref = {}
@@ -665,74 +770,211 @@ def rewrite_counts(pair: Pair) -> Counter[str]:
 
 # --- sentences --------------------------------------------------------------------
 
+def gender_of(pair: Pair, cid: str) -> str:
+    """A noun's gender in the lect its root comes from."""
+    for src in pair.roots[cid]["sources"]:
+        if (src["lang"], src["word"]) in LECT_GENDER:
+            return LECT_GENDER[(src["lang"], src["word"])]
+    return INHERENT_GENDER.get(cid, "m")
+
+
+def root_word(pair: Pair, cid: str) -> dict:
+    """A root as a word: it is one."""
+    root = pair.roots[cid]
+    e = etymology(pair, cid)
+    return {"concept": cid, "kind": "root", "seq": list(root["ipa"]),
+            "pieces": list(e.pieces) if e else [Piece("", x, [x], "") for x in root["ipa"]],
+            "src": origin(pair, root), "ipa": e.ipa if e else "",
+            "sources": [{"lang": x["lang"], "word": x["word"]} for x in root["sources"]]}
+
+
+def small_word(pair: Pair, kind: str) -> dict:
+    sw = pair.small[kind]
+    e = small_etymology(sw)
+    return {"concept": "def_art" if kind == "f_sg" else "copula", "kind": "small", "small": kind,
+            "seq": list(sw["phonemes"]), "pieces": list(e.pieces), "ipa": e.ipa,
+            "src": origin_of(pair, [x["lang"] for x in sw["sources"]]),
+            "sources": [{"lang": x["lang"], "word": x["word"]} for x in sw["sources"]]}
+
+
+def inflected_word(pair: Pair, cid: str, slot: str) -> dict:
+    """A root's word in the form a sentence asks for (INFLECTED), whole, as the
+    lect the root comes from says it, rewritten by the pair's rules as the
+    roots are. Where both lects give the root and their forms differ: fewer
+    syllables, then the form attested as it stands, then fewer sounds, then
+    the alphabet. A form not listed leaves the root as it is, and is marked."""
+    root = pair.roots[cid]
+    rows = []
+    for src in root["sources"]:
+        form = INFLECTED.get(src["lang"], {}).get(src["word"], {}).get(slot)
+        if form is None:
+            continue
+        if form == src["word"]:      # the lect does not change the word here (grande)
+            return root_word(pair, cid)
+        ipa, seq = transcribe_and_repair(form, src["lang"], root.get("pos", ""))
+        after = in_context(seq, src["lang"], pair.sound_set)
+        rows.append({"lang": src["lang"], "word": form, "ipa": ipa, "seq": [x for xs in after for x in xs],
+                     "pieces": [Piece("", x, xs, src["lang"]) for x, xs in zip(seq, after)]})
+    if not rows:
+        return {**root_word(pair, cid), "unlisted": slot}
+    best = min(rows, key=lambda r: (count_syllables(r["seq"]), sum(pc.rewritten for pc in r["pieces"]),
+                                    len(r["seq"]), spell(r["seq"])))
+    same = [r for r in rows if r["seq"] == best["seq"]]
+    return {"concept": cid, "kind": "word", "slot": slot, "seq": best["seq"], "pieces": best["pieces"],
+            "ipa": best["ipa"], "src": origin_of(pair, [r["lang"] for r in same]),
+            "sources": [{"lang": r["lang"], "word": r["word"]} for r in same]}
+
+
 def realize(pair: Pair, sent: dict) -> list[dict] | None:
-    """The sentence by the spec's realizer, with the pair's own article and
-    copula in place of the spec's placeholders."""
+    """The sentence, each word whole. A noun, a pronoun and a masculine
+    adjective are their roots; a verb and a feminine adjective are the word as
+    the root's own lect inflects it (inflected_word); the article and the
+    copula are the pair's own (SMALL_WORDS). Nothing is added to any of them."""
     roots = pair.roots
     toks = list(sent["tokens"])
-    if any(t not in roots for t in toks if t not in ("def_art", "copula")):
+    if any(t not in roots for t in toks if t != "copula"):
         return None
-    lex = pair.lex
-    verb_endings = {s: bracket(o) for cls in lex["verb_endings"].values() for s, o in cls.items()}
-    noun_endings = {s: bracket(o) for cls in lex["noun_endings"].values() for s, o in cls.items()}
-    adj_endings = {s: bracket(o) for s, o in lex["adj_endings"].items()}
-    flat = {c: {"orthography": infinitive(r), "source_lang": origin(pair, r), "pos": r.get("pos", "")}
-            for c, r in roots.items()}
-    words = realize_sentence(toks, flat, verb_endings, adj_endings, noun_endings=noun_endings)
+    if "copula" in toks and "cop_3sg" not in pair.small:
+        return None
+    person = next((SUBJECTS[t] for t in toks if t in SUBJECTS), "3sg")
+    gender = "m"
     out = []
-    for x in words:
-        x = dict(x)
-        if x["concept"] == "def_art":
-            if x["form"] == ARTICLES["f_sg"] and "f_sg" in pair.small:
-                x.update(kind="small", small="f_sg", form=pair.small["f_sg"]["form"])
-            elif x["form"] == ARTICLES["m_sg"] and "def_art" in roots:
-                x.update(kind="root", form=roots["def_art"]["orthography"], src=origin(pair, roots["def_art"]))
-            else:
-                x["kind"] = "spec"
-        elif x["concept"] == "copula":
-            if x["form"] == COPULA_PRS["3sg"] and "cop_3sg" in pair.small:
-                x.update(kind="small", small="cop_3sg", form=pair.small["cop_3sg"]["form"])
-            else:
-                x["kind"] = "spec"
+    for k, t in enumerate(toks):
+        pos = roots[t].get("pos", "") if t in roots else ""
+        if t == "def_art":
+            noun = next((x for x in toks[k + 1:] if roots.get(x, {}).get("pos") == "noun"), None)
+            feminine = noun is not None and gender_of(pair, noun) == "f" and "f_sg" in pair.small
+            word = small_word(pair, "f_sg") if feminine else root_word(pair, t)
+        elif t == "copula":
+            word = small_word(pair, "cop_3sg")
+        elif pos == "verb":
+            word = inflected_word(pair, t, person)
+        elif pos == "adj" and gender == "f":
+            word = inflected_word(pair, t, "f")
         else:
-            x["kind"] = "root"
-        if x["kind"] == "small":
-            x["src"] = origin_of(pair, [s["lang"] for s in pair.small[x["small"]]["sources"]])
-        out.append(x)
+            if pos == "noun":
+                gender = gender_of(pair, t)
+            word = root_word(pair, t)
+        word["form"] = spell(word["seq"])
+        word["syllables"] = count_syllables(word["seq"])
+        out.append(word)
     return out
 
 
-def split_word(pair: Pair, word: dict) -> tuple[list[Piece] | None, str, Etym | None]:
-    """(the root's sounds shown in the word, the ending added, its source)."""
-    if word["kind"] == "spec":
-        return None, word["form"], None
-    if word["kind"] == "small":
-        e = small_etymology(pair.small[word["small"]])
-        return list(e.pieces), "", e
-    root = pair.roots[word["concept"]]
-    spelled = infinitive(root)
-    e = etymology(pair, word["concept"])
-    pieces = list(e.pieces) if e else [Piece(root["orthography"], "", [], "")]
-    as_read = [pc.text for pc in pieces]
-    if spelled != root["orthography"] and as_read:
-        as_read[-1] = "r"
-    form = word["form"]
-    k = 0
-    while k < min(len(form), len(spelled)) and form[k].lower() == spelled[k].lower():
-        k += 1
-    shown: list[Piece] = []
-    used = 0
-    for pc, read in zip(pieces, as_read):
-        if used >= k:
-            break
-        take = min(len(read), k - used)
-        shown.append(Piece(pc.text if take == len(read) else read[:take], pc.before, pc.after, pc.lang))
-        used += take
-    return shown, form[k:], e
+def piece_texts(pieces: list[Piece]) -> list[str]:
+    """Each piece's letters, spelled in its word (letters)."""
+    spelled = letters([x for pc in pieces for x in pc.after])
+    out, k = [], 0
+    for pc in pieces:
+        out.append("".join(spelled[k:k + len(pc.after)]))
+        k += len(pc.after)
+    return out
 
 
 def sentence_text(words: list[dict]) -> str:
-    return cap(" ".join(show(x["form"]) for x in words))
+    return cap(" ".join(x["form"] for x in words))
+
+
+# --- counted as words -------------------------------------------------------------
+
+def counted_as_words(pair: Pair, w) -> None:
+    """The same pair with stage 1 counting words (build --measure word), set
+    beside this build, which counts bare roots. Nothing if it is not built."""
+    if pair.measure != "root" or not (mix_dir(pair.tag, "word") / "lexicon.json").is_file():
+        return
+    from vulgultra.word_length import word_syllables
+
+    other = load_pair(f"{pair.a},{pair.b}", "word")
+    a, b = pair.a, pair.b
+    na, nb = NAMES.get(a, a), NAMES.get(b, b)
+    rc, wc = pair.ranked["concepts"], other.ranked["concepts"]
+    ids = sorted(set(pair.roots) & set(other.roots))
+    both = [c for c in ids if {a, b} <= set(wc[c]["lect_word_syllables"])]
+
+    def per_word(length: dict[str, int]) -> float:
+        """Syllables per word, every meaning counted once, whatever its number of cells."""
+        return sum(length[c] / wc[c]["words_built"] for c in both) / len(both)
+
+    def as_words(p: Pair) -> dict[str, int]:
+        return {c: word_syllables(p.roots[c]["ipa"], wc[c]["pos"], c, (a, b),
+                                  [src["lang"] for src in p.roots[c]["sources"]]) for c in both}
+
+    def row(p: Pair) -> dict:
+        org = Counter(origin(p, p.roots[c]) for c in ids)
+        cs = p.ranked["concepts"]
+        return {
+            "from": f"{org[a]} / {org[b]} / {org[f'{a} = {b}']}",
+            "choice": sum(len(cs[c]["options"]) > 1 for c in ids),
+            "homs": len(p.lex["ranked_selection"]["homophones"]),
+            "rewritten": p.measures.get("roots_rewritten", "?"),
+            "per_word": per_word(as_words(p)),
+        }
+
+    old, new = row(pair), row(other)
+    def shorter(cs: dict, key: str) -> str:
+        """In how many meanings each lect's shortest form is the shorter, and where they are level.
+        Counted as words, level is within the tolerance."""
+        def side(c: str) -> int:
+            gap = cs[c][key][a] - cs[c][key][b]
+            slack = cs[c].get("slack", 0) if key == "lect_word_syllables" else 0
+            return 0 if abs(gap) <= slack else (gap > 0) - (gap < 0)
+        n = Counter(side(c) for c in both)
+        return f"{n[-1]} / {n[1]} / {n[0]}"
+
+    lect = {x: per_word({c: wc[c]["lect_word_syllables"][x] for c in both}) for x in (a, b)}
+    built = sum(wc[c]["words_built"] for c in both)
+    changed = [c for c in ids if pair.roots[c]["ipa"] != other.roots[c]["ipa"]]
+    # the meanings the two lects differ in, by no more than the tolerance
+    tolerance = other.ranked["source"].get("tolerance", 0)
+    close = [c for c in both
+             if 0 < abs(wc[c]["lect_word_syllables"][a] - wc[c]["lect_word_syllables"][b]) <= wc[c].get("slack", 0)]
+
+    w("")
+    w("## Counted as words, not as bare roots")
+    w("")
+    w("A root is a word as it stands: the singular of a noun, the masculine of an adjective, the "
+      "infinitive of a verb. It is not the only word it gives. Spanish *sol* is one syllable and *soles* "
+      "two, where French *soleil* and *soleils* are said alike; Romansh *grond* takes a syllable for the "
+      "feminine *gronda*, where Spanish *grande* takes none. The build below counts, for each form, the "
+      "words a daughter builds on it, by each of the two lects' own habit: a noun's singular and plural, "
+      "an adjective's two genders in both numbers, a verb's 41 forms; other words as they stand. It keeps "
+      f"the forms whose words are shortest (`build {a},{b} --measure word`, `vulgultra/word_length.py`, "
+      "`vulgultra/inflection.py`). No sentence and no frequency enters, and there is no case form to "
+      "count: Vulgultra restores no case. "
+      + (f"A form stays while its words are on average no more than {tolerance:g} of a syllable longer "
+         "than the shortest form's. "
+         if tolerance else "")
+      + f"Over the {len(both)} meanings both lects have, that is {built} words.")
+    w("")
+    w("| | shortest bare root (this report) | shortest words |")
+    w("|---|---:|---:|")
+    w(f"| roots from {na} / {nb} / the same in both | {old['from']} | {new['from']} |")
+    w(f"| meanings where {na} is shorter / {nb} is shorter / level | {shorter(rc, 'lect_syllables')} | "
+      f"{shorter(wc, 'lect_word_syllables')} |")
+    w(f"| meanings left with a choice between forms | {old['choice']} | {new['choice']} |")
+    w(f"| homophone groups | {old['homs']} | {new['homs']} |")
+    w(f"| roots with a rewritten sound | {old['rewritten']} | {new['rewritten']} |")
+    w(f"| syllables per word built | {old['per_word']:.3f} | {new['per_word']:.3f} |")
+    w("")
+    w(f"Syllables per word count every meaning once. With always the {na} form they are "
+      f"{lect[a]:.3f}, with always the {nb} form {lect[b]:.3f}.")
+    if changed:
+        w("")
+        w(f"{len(changed)} roots differ: " + "; ".join(
+            f"{c.replace('_', ' ')} *{show(pair.roots[c]['orthography'])}* → "
+            f"*{show(other.roots[c]['orthography'])}* ({origin(other, other.roots[c])})"
+            for c in changed) + ".")
+    if close:
+        w("")
+        w(f"Level within the tolerance, {len(close)} meanings whose forms differ by less than it: " + "; ".join(
+            f"{c.replace('_', ' ')} ({na} {wc[c]['lect_word_syllables'][a]}, {nb} "
+            f"{wc[c]['lect_word_syllables'][b]} syllables over {wc[c]['words_built']} words)"
+            for c in close[:12]) + ("; …" if len(close) > 12 else "") + ".")
+    shown = [s for s in SENTENCES if realize(other, s)][:4]
+    if shown:
+        w("")
+        w("The first sample sentences in that build: "
+          + " ".join(f"**{sentence_text(realize(other, s))}.**" for s in shown))
 
 
 # --- markdown report ---------------------------------------------------------------
@@ -756,7 +998,7 @@ def report(pair: Pair, output: Path) -> None:
     L: list[str] = []
     w = L.append
     w("<!-- GENERATED by scripts/two_lect_mix.py; do not edit by hand. -->")
-    lex_path = mix_dir(pair.tag) / "lexicon.json"
+    lex_path = mix_dir(pair.tag, pair.measure) / "lexicon.json"
     w(f"<!-- lexicon data/mix/{pair.tag}/lexicon.json sha256 "
       f"{hashlib.sha256(lex_path.read_bytes()).hexdigest()[:16]} -->")
     w(f"# {pair.name}")
@@ -861,22 +1103,23 @@ def report(pair: Pair, output: Path) -> None:
         refs = ", ".join(f"{NAMES[x]} {s[x]}" for x in (a, b) if s.get(x) is not None)
         w(f"- The ten sample sentences below: {pair.name} **{s['mixture']}** syllables"
           + (f"; the reference sentences, read by the same transcriber: {refs}" if refs else "")
-          + ". The roots are the shortest the pair has; the words are not, since the spec's noun, "
-            "adjective and verb endings (placeholders) each add to them"
-          + (f": with every word left as its bare root the same sentences are "
-             f"**{m['sentence_syllables_bare_roots']}** syllables, so the endings add "
-             f"{s['mixture'] - m['sentence_syllables_bare_roots']}."
+          + ". Every word is whole: a root as it stands, or the word as its own lect inflects it"
+          + (f"; with every verb and adjective in its dictionary form the same sentences are "
+             f"**{m['sentence_syllables_bare_roots']}** syllables."
              if m.get("sentence_syllables_bare_roots") is not None else "."))
-    w(f"- Noun table: `{pair.lex['metadata']['noun_theme']}`; verb rows: "
-      f"`{pair.lex['metadata']['verb_lect'].split(',')[0]}` and the rest from the same tables. "
-      "These are the spec's current placeholders (grammar.tex §3), not picked yet.")
+    w("- Grammar: none is invented. The article and the copula are the pair's own, a verb takes its "
+      "person and an adjective its feminine as the lect its root comes from says them, and nothing "
+      "else is added. There is no case, so a noun is the same word as subject and as object.")
+    counted_as_words(pair, w)
     w("")
     w("## Sample translations")
     w("")
     w("Each word is tagged with where it comes from. Coloured, with the rewrites marked: "
       "[two_lect_samples.html](two_lect_samples.html). Letters for sounds the orthography has none for "
       f"yet are this script's: tilde for a nasal vowel, ř for the kept r, and provisionally "
-      f"{', '.join(LETTERS[nfd(p)] + ' for ' + p for p in PROVISIONAL)}.")
+      f"{', '.join(LETTERS[nfd(p)] + ' for ' + p for p in PROVISIONAL)}. A glide is written *u* or *i* "
+      "(*agua*, *eu*); an *i* or *u* that is a syllable of its own beside another vowel takes an acute "
+      "(*fría*).")
     if UNCHECKED_REFERENCE & {a, b}:
         w(f"The {' and '.join(NAMES[x] for x in sorted(UNCHECKED_REFERENCE & {a, b}))} reference lines "
           "were written for this report and are still to be checked.")
@@ -886,10 +1129,12 @@ def report(pair: Pair, output: Path) -> None:
         if words is None:
             w(f"- *{sent['es']}*: meanings missing")
             continue
-        tags = " ".join(f"{show(x['form'])}[{'spec' if x['kind'] == 'spec' else x['src']}]" for x in words)
+        tags = " ".join(f"{x['form']}[{x['src']}{', form not listed' if x.get('unlisted') else ''}]"
+                        for x in words)
         w(f"**{sentence_text(words)}.**  ")
         w(f"{a} *{reference(a, sent)}* · {b} *{reference(b, sent)}*  ")
-        w(f"<small>{tags} · {sum(form_syllables(x['form']) for x in words)}σ</small>")
+        note = reference_note((a, b), sent)
+        w(f"<small>{tags} · {sum(x['syllables'] for x in words)}σ{'. ' + note if note else ''}</small>")
         w("")
     w("## Every root")
     w("")
@@ -906,7 +1151,7 @@ def report(pair: Pair, output: Path) -> None:
     w("A sound still in brackets has no letter yet (decision 0.1).")
     w("")
     output.write_text("\n".join(L), encoding="utf-8")
-    print(f"wrote {output.relative_to(ROOT)}: {a} {org[a]}, {b} {org[b]}, both {org[f'{a} = {b}']}; "
+    print(f"wrote {os.path.relpath(output, ROOT)}: {a} {org[a]}, {b} {org[b]}, both {org[f'{a} = {b}']}; "
           f"σ {mix_both} vs {a} {sig[a]} / {b} {sig[b]}; {len(homs)} homophone groups")
 
 
@@ -959,33 +1204,24 @@ def lect_style(pair: Pair, src: str) -> tuple[str, str]:
 
 def word_html(pair: Pair, word: dict, first: bool) -> tuple[str, str]:
     """(the word in the sentence line, its gloss column)."""
-    pieces, ending, e = split_word(pair, word)
-    up = cap if first else (lambda s: s)
     esc = html.escape
-    if pieces is None:
-        return (f'<span class="w spec">{esc(up(show(ending)))}</span>',
-                f'<span class="g"><b>{esc(show(word["form"]))}</b><span>spec placeholder</span></span>')
+    pieces = word["pieces"]
     cls, style = lect_style(pair, word["src"])
     parts: list[str] = []
-    for i, pc in enumerate(pieces):
-        text = show(pc.text)
-        text = up(text) if i == 0 else text
+    for i, (pc, text) in enumerate(zip(pieces, piece_texts(pieces))):
+        text = cap(text) if first and i == 0 else text
         parts.append(f'<span class="sm" title="{esc(pc.why)}">{esc(text)}</span>' if pc.rewritten else esc(text))
-    end = f'<span class="end">{esc(show(ending))}</span>' if ending else ""
-    line = f'<span class="w"><span class="{cls}" style="{style}">{"".join(parts)}</span>{end}</span>'
-
-    sources = (pair.small[word["small"]]["sources"] if word["kind"] == "small"
-               else pair.roots[word["concept"]]["sources"])
-    src_bits = [f'<span class="src" style="color:{COLOURS.get(s["lang"], "#333")}">{esc(s["lang"])}</span> '
-                f'{esc(s["word"])}' for s in sources]
+    line = f'<span class="w"><span class="{cls}" style="{style}">{"".join(parts)}</span></span>'
+    src_bits = [f'<span class="src" style="color:{COLOURS.get(x["lang"], "#333")}">{esc(x["lang"])}</span> '
+                f'{esc(x["word"])}' for x in word["sources"]]
     notes = [pc.note for pc in pieces if pc.rewritten]
     role = {"f_sg": "article", "cop_3sg": "copula"}.get(word.get("small", ""),
                                                         "article" if word["concept"] == "def_art" else "")
-    gloss = (f'<span class="g"><b>{esc(show(word["form"]))}</b>'
+    gloss = (f'<span class="g"><b>{esc(word["form"])}</b>'
              f'<span>{" · ".join(src_bits)}</span>'
-             + (f'<span>/{esc(e.ipa)}/</span>' if e and e.ipa else "")
+             + (f'<span>/{esc(word["ipa"])}/</span>' if word["ipa"] else "")
              + (f'<span class="smn">rewritten: {esc(", ".join(notes))}</span>' if notes else "")
-             + (f'<span>ending: -{esc(show(ending))}</span>' if ending else "")
+             + (f'<span class="smn">form not listed: left as the root</span>' if word.get("unlisted") else "")
              + (f'<span>{role}</span>' if role else "")
              + "</span>")
     return line, gloss
@@ -1005,10 +1241,11 @@ def samples(pairs: list[Pair], output: Path, ids: list[str] | None) -> None:
     w("<h1>Two-lect mixtures: sample sentences</h1>")
     w('<p class="lede">Vulgultra\'s root method run on two lects at a time. Each word is coloured by the lect '
       "it is taken from; a word both lects give alike is black over a bar in both colours. The article and "
-      "the copula are the pair's own. The endings the realizer adds are the spec's placeholders and are "
-      "grey. A wavy underline marks a sound that was rewritten: hover for the rule, or read it in the gloss "
+      "the copula are the pair's own. Every word is whole, as its own lect says it: a verb in its "
+      "person, an adjective in its gender, and no ending added. A wavy underline marks a sound that was rewritten: hover for the rule, or read it in the gloss "
       "below the line. A nasal vowel takes a tilde only where the source writes one (Portuguese cão); elsewhere it is vowel + n. An r too far from the pair's other r is kept "
-      f"as ř. Provisional letters: "
+      "as ř. A glide is written u or i (agua, eu); an i or u that is a syllable of its own beside another "
+      f"vowel takes an acute (fría). Provisional letters: "
       f"{esc(', '.join(LETTERS[nfd(p)] + ' for ' + p.replace(chr(0x361), '') for p in PROVISIONAL))}.</p>")
     for pair in pairs:
         roots = pair.roots
@@ -1045,20 +1282,19 @@ def samples(pairs: list[Pair], output: Path, ids: list[str] | None) -> None:
               f"Ten sentences: {m['sentence_syllables']['mixture']} syllables, against "
               + ", ".join(f"{NAMES[x]} {m['sentence_syllables'][x]}" for x in (pair.a, pair.b)
                           if m["sentence_syllables"].get(x) is not None)
-              + (f"; {m['sentence_syllables_bare_roots']} with every word left as its bare root"
+              + (f"; {m['sentence_syllables_bare_roots']} with every verb and adjective in its dictionary form"
                  if m.get("sentence_syllables_bare_roots") is not None else "") + ".</p>")
         w('<div class="legend">'
           f'<span><i class="sw" style="background:{ca}"></i>{na}</span>'
           f'<span><i class="sw" style="background:{cb}"></i>{nb}</span>'
           f'<span><span class="root both" style="--c1:{ca};--c2:{cb}">ab</span>&nbsp;same in both</span>'
-          '<span><i class="sw" style="background:#8a939c"></i>ending (placeholder)</span>'
           '<span><span class="sm">x</span>&nbsp;rewritten sound</span></div>')
         for sent in sents:
             words = realize(pair, sent)
             if words is None:
                 continue
             lines, glosses = zip(*(word_html(pair, x, i == 0) for i, x in enumerate(words)))
-            sig_line = sum(form_syllables(x["form"]) for x in words)
+            sig_line = sum(x["syllables"] for x in words)
             last = lines[-1].removesuffix("</span>") + '<span class="spec">.</span></span>'
             w('<div class="sent">')
             w(f'<p class="line">{"".join(lines[:-1]) + last}<span class="syl">{sig_line}σ</span></p>')
@@ -1069,6 +1305,9 @@ def samples(pairs: list[Pair], output: Path, ids: list[str] | None) -> None:
                 refs.append(f'<span class="tag" style="background:{c}">{x}</span>'
                             f'<i>{esc(reference(x, sent))}</i>{flag}')
             w(f'<p class="refs">{" &nbsp; ".join(refs)}</p>')
+            note = reference_note((pair.a, pair.b), sent)
+            if note:
+                w(f'<p class="refs">{esc(note)}</p>')
             w("</div>")
     hashes = ", ".join(
         f"{p.tag} {hashlib.sha256((mix_dir(p.tag) / 'lexicon.json').read_bytes()).hexdigest()[:16]}"
@@ -1085,6 +1324,9 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     bl = sub.add_parser("build", help="run the pipeline for one pair into data/mix/<ab>/")
     bl.add_argument("pair", help="two lect codes, e.g. it,fr")
+    bl.add_argument("--measure", choices=("root", "word"), default="root",
+                    help="what the shortlist counts as shortest: the bare root (default), or the "
+                         "words the two lects themselves build on it (vulgultra/word_length.py)")
     r = sub.add_parser("report", help="the Markdown report of one pair")
     r.add_argument("pair", help="two lect codes, e.g. it,fr")
     r.add_argument("--output", default=None, help="default docs/eval/mix_<ab>.md")
@@ -1094,7 +1336,7 @@ def main() -> None:
     s.add_argument("--output", default="docs/eval/two_lect_samples.html")
     args = ap.parse_args()
     if args.cmd == "build":
-        build(args.pair)
+        build(args.pair, args.measure)
     elif args.cmd == "report":
         pair = load_pair(args.pair)
         report(pair, ROOT / (args.output or f"docs/eval/mix_{pair.tag}.md"))

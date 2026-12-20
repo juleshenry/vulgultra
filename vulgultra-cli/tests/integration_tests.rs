@@ -8,12 +8,10 @@ use vulgultra_cli::{
 };
 
 fn tiny_catalog() -> EndingCatalog {
-    let noun_slots = vec![
-        "m_nom_sg", "m_acc_sg", "m_gen_sg", "m_nom_pl", "m_acc_pl", "m_gen_pl",
-        "f_nom_sg", "f_acc_sg", "f_gen_sg", "f_nom_pl", "f_acc_pl", "f_gen_pl",
-    ].into_iter().map(String::from).collect::<Vec<_>>();
+    let noun_slots = vec!["m_sg", "m_pl", "f_sg", "f_pl"]
+        .into_iter().map(String::from).collect::<Vec<_>>();
     let verb_slots = vulgultra_cli::verb_slots();
-    let noun = vec![vec!["a".to_string()]; 12];
+    let noun = vec![vec!["a".to_string()]; 4];
     let verb = vec![vec!["a".to_string()]; 41];
     EndingCatalog {
         noun_slots,

@@ -44,7 +44,7 @@ edition/license metadata within a language file.
 
 Use `pos=proper_noun` (or `character`) for names. These rows remain in the
 grid and candidate shortlist, but realization keeps the winning name
-invariant rather than applying noun case/number endings.
+invariant rather than applying noun number endings.
 
 ```sh
 python3 scripts/build_bible_grid.py

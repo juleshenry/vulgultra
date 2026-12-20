@@ -320,9 +320,10 @@ def _normalize_for_matching(word: str) -> str:
 
 def build_candidates(
     concepts: dict[str, dict[str, object]],
+    length=None,
 ) -> dict[str, list[Candidate]]:
     """Compatibility facade for the separated candidate-preparation stage."""
-    return prepare_candidates(concepts)
+    return prepare_candidates(concepts, length=length)
 
 
 # ---------------------------------------------------------------------------
@@ -718,10 +719,14 @@ def run_prep(
     concepts_source: str = "grid",
     grid_output_path: str = "data/concept_grid.json",
     bible_grid_path: str | Path | None = None,
+    measure: str = "root",
+    tolerance: float | None = None,
 ):
     """
     Python-only prep stage: get word lists, build candidates, export JSON
-    for the Rust SA optimizer.
+    for the Rust SA optimizer. ``measure`` is what the shortlist counts as
+    shortest: the bare root, or the words the lects' endings build on it
+    (vulgultra/word_length.py), within ``tolerance`` of a syllable a word.
     """
     langs = _parse_langs(langs)
     print("=" * 70)
@@ -738,7 +743,11 @@ def run_prep(
 
     print(f"\n[build] Building candidates (IPA → Vulgultra adaptation)...")
     t0 = time.time()
-    candidates = build_candidates(concepts)
+    length = None
+    if measure != "root":
+        from vulgultra.word_length import measure as length_measure
+        length = length_measure(measure, langs, tolerance)
+    candidates = build_candidates(concepts, length=length)
     total_cands = sum(len(v) for v in candidates.values())
     legal = sum(1 for cands in candidates.values() for c in cands if c.is_legal)
     print(f"  {len(candidates)} concepts with {total_cands} total candidates")
@@ -777,6 +786,12 @@ if __name__ == "__main__":
                         help="Write the full aligned grid before minimum-σ filtering")
     prep_p.add_argument("--bible-grid", type=str, default=None,
                         help="Optional Bible lexicon grid; default data/bible/concept_grid.json")
+    prep_p.add_argument("--measure", choices=("root", "word"), default="root",
+                        help="What the shortlist counts as shortest: the bare root (default), "
+                             "or every word the lects' endings build on it")
+    prep_p.add_argument("--tolerance", type=float, default=None,
+                        help="With --measure word: how much longer than the shortest a form's words "
+                             "may be, in syllables a word, and stay on the shortlist (default 0.25)")
 
     # run subcommand — full Python pipeline (slower, for testing)
     run_p = sub.add_parser("run", help="Full Python pipeline (slow, for testing)")
@@ -806,6 +821,8 @@ if __name__ == "__main__":
             concepts_source=args.concepts,
             grid_output_path=args.grid_output,
             bible_grid_path=args.bible_grid,
+            measure=args.measure,
+            tolerance=args.tolerance,
         )
     elif args.command == "run":
         run_pipeline(

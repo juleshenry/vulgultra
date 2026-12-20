@@ -1,7 +1,7 @@
 """Attested lect paradigms plus productive, grid-segment ending proposals.
 
 Attested verb person cells keep the lect's whole ending (amos stays amos);
-noun/adjective case cells are clipped to 1σ. The optimizer
+noun/adjective cells are clipped to 1σ. The optimizer
 may mix lects across cells and uses concordance (shared person coda across
 tenses) only as a length tie-breaker. Productive alternatives are assembled
 separately from the observed shortlisted segment inventory. Realization
@@ -30,73 +30,67 @@ def _row(*cells: str) -> list[list[str]]:
     return [from_orthography(_one_sigma(c)) for c in cells]
 
 
-# Reverse Vulgar Latin case on a lect theme vowel.
-# Slots: m_nom_sg m_acc_sg m_gen_sg m_nom_pl m_acc_pl m_gen_pl
-#        f_nom_sg f_acc_sg f_gen_sg f_nom_pl f_acc_pl f_gen_pl
-# Acc.sg restores -m as -n; gen.sg -is/-es undoes the VL gen=nom.pl merger;
-# acc.pl keeps the lect's -s plural; gen.pl clips Latin -ōrum/-ārum.
-def _case_block(m: str, f: str, m_acc_pl: str, f_acc_pl: str) -> list[list[str]]:
+# A lect's noun endings: gender × number on its theme vowel, and nothing
+# else. No daughter has case on a noun, so no cell restores one.
+# Slots: m_sg m_pl f_sg f_pl
+def _number_block(m: str, f: str, m_pl: str, f_pl: str) -> list[list[str]]:
     def with_vowel(cell: str, theme: str) -> str:
         if any(ch in "aeiou" for ch in cell):
             return cell
         return theme + cell
 
-    def acc_sg(theme: str) -> str:
-        if theme[-1] not in "aeiou":
-            return theme[:-1] + "n"  # us → un, el → en
-        return theme + "n"
-
-    return _row(
-        m, acc_sg(m), "is", "i", with_vowel(m_acc_pl, m), "or",
-        f, acc_sg(f), "es", "e", with_vowel(f_acc_pl, f), "ar",
-    )
+    return _row(m, with_vowel(m_pl, m), f, with_vowel(f_pl, f))
 
 
 def closed_noun_blocks() -> dict[str, list[list[str]]]:
-    """Spec table on each theme. Adjectives use the same cells."""
+    """The four cells on each theme. Adjectives use the same cells."""
     return {
-        theme: _case_block(theme, "a", theme + "s", "as")
+        theme: _number_block(theme, "a", theme + "s", "as")
         for theme in CLOSED_NOUN_THEMES
     }
 
 
+# The plural is the lect's own (Spanish -s, Italian -i/-e). The Gallo-Italian
+# lmo, pms, eml, rgn and Dalmatian dlm still hold the -os/-as they were given
+# when the plural was Latin's accusative: they have no -s plural, and which
+# cell stands for a plural that mostly changes nothing is decision 3.1.
 NOUN_TEMPLATES: dict[str, list[list[str]]] = {
-    "es": _case_block("o", "a", "os", "as"),
-    "pt": _case_block("o", "a", "os", "as"),
-    "gl": _case_block("o", "a", "os", "as"),
-    "an": _case_block("o", "a", "os", "as"),
-    "ext": _case_block("u", "a", "us", "as"),
-    "lad": _case_block("o", "a", "os", "as"),
-    "mwl": _case_block("o", "a", "os", "as"),
-    "ast": _case_block("u", "a", "os", "es"),
-    "it": _case_block("o", "a", "os", "as"),
-    "scn": _case_block("u", "a", "os", "as"),
-    "vec": _case_block("o", "a", "os", "as"),
-    "lmo": _case_block("o", "a", "os", "as"),
-    "pms": _case_block("o", "a", "os", "as"),
-    "lij": _case_block("o", "a", "os", "as"),
-    "fur": _case_block("i", "e", "s", "is"),
-    "eml": _case_block("o", "a", "os", "as"),
-    "rgn": _case_block("o", "a", "os", "as"),
-    "lld": _case_block("e", "a", "es", "es"),
-    "ist": _case_block("o", "a", "os", "as"),
-    "co": _case_block("u", "a", "i", "e"),
-    "ca": _case_block("e", "a", "s", "es"),
-    "oc": _case_block("e", "a", "s", "es"),
-    "gsc": _case_block("e", "a", "s", "es"),
-    "fr": _case_block("e", "a", "s", "s"),
-    "wa": _case_block("e", "a", "s", "s"),
-    "pcd": _case_block("e", "a", "s", "s"),
-    "nrf": _case_block("e", "a", "s", "s"),
-    "frp": _case_block("o", "a", "s", "s"),
-    "gallo": _case_block("e", "a", "s", "s"),
-    "ro": _case_block("u", "a", "i", "e"),
-    "rup": _case_block("u", "a", "i", "e"),
-    "ruo": _case_block("u", "a", "i", "e"),
-    "ruq": _case_block("u", "a", "i", "e"),
-    "sc": _case_block("u", "a", "os", "as"),
-    "rm": _case_block("el", "a", "s", "s"),
-    "dlm": _case_block("o", "a", "os", "as"),
+    "es": _number_block("o", "a", "os", "as"),
+    "pt": _number_block("o", "a", "os", "as"),
+    "gl": _number_block("o", "a", "os", "as"),
+    "an": _number_block("o", "a", "os", "as"),
+    "ext": _number_block("u", "a", "us", "as"),
+    "lad": _number_block("o", "a", "os", "as"),
+    "mwl": _number_block("o", "a", "os", "as"),
+    "ast": _number_block("u", "a", "os", "es"),
+    "it": _number_block("o", "a", "i", "e"),          # gatto, gatti; casa, case
+    "scn": _number_block("u", "a", "i", "i"),         # lippu, lippi
+    "vec": _number_block("o", "a", "i", "e"),         # fero, feri
+    "lmo": _number_block("o", "a", "os", "as"),
+    "pms": _number_block("o", "a", "os", "as"),
+    "lij": _number_block("o", "a", "i", "e"),
+    "fur": _number_block("i", "e", "s", "is"),
+    "eml": _number_block("o", "a", "os", "as"),
+    "rgn": _number_block("o", "a", "os", "as"),
+    "lld": _number_block("e", "a", "es", "es"),
+    "ist": _number_block("o", "a", "i", "e"),
+    "co": _number_block("u", "a", "i", "e"),
+    "ca": _number_block("e", "a", "s", "es"),
+    "oc": _number_block("e", "a", "s", "es"),
+    "gsc": _number_block("e", "a", "s", "es"),
+    "fr": _number_block("e", "a", "s", "s"),
+    "wa": _number_block("e", "a", "s", "s"),
+    "pcd": _number_block("e", "a", "s", "s"),
+    "nrf": _number_block("e", "a", "s", "s"),
+    "frp": _number_block("o", "a", "s", "s"),
+    "gallo": _number_block("e", "a", "s", "s"),
+    "ro": _number_block("u", "a", "i", "e"),
+    "rup": _number_block("u", "a", "i", "e"),
+    "ruo": _number_block("u", "a", "i", "e"),
+    "ruq": _number_block("u", "a", "i", "e"),
+    "sc": _number_block("u", "a", "os", "as"),
+    "rm": _number_block("el", "a", "s", "s"),
+    "dlm": _number_block("o", "a", "os", "as"),
 }
 
 ADJ_TEMPLATES = NOUN_TEMPLATES
@@ -167,7 +161,7 @@ def _verb_block(persons: tuple[str, ...], pst: str, fut: str, subj: str) -> list
 
     Verb cells keep the attested ending whole (amos stays amos, no 1σ
     clipping); the optimizer's syllable term still prefers shorter cells
-    among candidates. Only noun/adjective case cells are clipped.
+    among candidates. Only noun/adjective cells are clipped.
     """
     out: list[list[str]] = []
     for theme, series in (
@@ -243,9 +237,9 @@ def productive_grid_blocks(
             covered.update(form)
         return [list(form) for form in chosen]
 
-    # Noun/adjective table has 12 gender × case × number cells. The verb
+    # Noun/adjective table has four gender × number cells. The verb
     # block has six 6-person rows followed by five non-finite cells.
-    return choose_block(12), choose_block(41)
+    return choose_block(len(NOUN_SLOT_NAMES)), choose_block(41)
 
 # No donor map. Missing lect = bug.
 CONJUGATION_DONOR: dict[str, str] = {}

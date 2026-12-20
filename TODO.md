@@ -17,7 +17,7 @@ are queued, step by step, in [`docs/decisions.md`](docs/decisions.md).
 |---:|---|---|---|---|
 | 0 | Spelling, and choosing among equally short forms | the evidence is in | nothing | two decisions |
 | 1 | Verbs | per-lect pages and a shortlist | by hand, outside this roadmap | — |
-| 2 | Small words: prepositions, conjunctions, pronouns, articles | 162 meanings in all 36 lects | nothing | the case decision; person labels from the verbs |
+| 2 | Small words: prepositions, conjunctions, pronouns, articles | 162 meanings in all 36 lects | nothing | person labels from the verbs (case is decided: nouns have none) |
 | 3 | Nouns and adjectives | plural patterns only | nothing | a harvest that is not built yet |
 | 4 | Numerals | 23 meanings in all 36 lects | nothing | step 3, for the ordinals |
 | 5 | Proper nouns | nothing | nothing | a rule for where a name's form comes from |
@@ -87,8 +87,8 @@ paradigm or a closed set.
 |---|---|
 | Spelling | 62 sounds are in use among the shortlisted forms; 39 have no letter and print in `⟨IPA⟩` brackets. |
 | Roots | 213 Swadesh meanings, Σσ 224, all under the ignored `data/` folder. Not stable: another random seed changes 138 of them. |
-| Noun table | One 12-ending table from the spec (`grammar.tex` §3.1), chosen as a block by the optimizer. No per-noun gender, stem or class. |
-| Noun realisation | `vulgultra/realize.py` only produces singulars, assigns case by word position, and takes gender from a 25-noun hand list (everything else is masculine). |
+| Noun table | One 4-ending table (gender × number, `grammar.tex` §3.1), chosen as a block by the optimizer. No case: the restored nominative, accusative and genitive were removed on 20 December 2026. No per-noun gender, stem or class. |
+| Noun realisation | `vulgultra/realize.py` only produces singulars and takes gender from a 25-noun hand list (everything else is masculine). |
 | Root + ending junction | Endings are glued onto spelling strings with an ASCII vowel test. Every noun ending starts with a vowel, and many roots end in one. |
 | Small words in code | Six subject pronouns, numerals 1–5, three prepositions, three conjunctions, `o/a/os/as`, a present-only copula. No object or possessive pronouns, no `ke`. |
 | Proper nouns | None. |
@@ -173,9 +173,9 @@ not, also, only, very, more, already, still). One paradigm at a time.
       with an existing root, ending, article or copula form (today `o`
       water/article, `e` wing/copula, `a` at/article).
 
-**Gate G2** (decisions 2.1 to 2.7). First whether a noun or pronoun changes by
-role: if nouns have no case, prepositions do that work, as in every daughter;
-if they keep one, each preposition needs a case to govern. Then articles
+**Gate G2** (decisions 2.1 to 2.7). A noun does not change by role (decided on
+20 December 2026: no case is restored), so prepositions do that work, as in
+every daughter. Still open is which role forms the pronouns keep. Then articles
 (both, one or none), then the words themselves, each paradigm picked by hand.
 
 - [ ] **Encode** the picks in a `*_constants.py` table; update `grammar.tex`.
@@ -195,7 +195,7 @@ if they keep one, each preposition needs a case to govern. Then articles
 - [ ] **Pages.** `scripts/build_declension_pages.py` → `docs/declensions/{lect}.md`.
 - [ ] **Shortlist.** `scripts/noun_ending_candidates.py` →
       `docs/eval/noun_ending_candidates.html`. Also marks, for each of the
-      spec's 12 cells, whether any daughter attests it.
+      table's 4 cells, whether any daughter attests it.
 - [ ] **Junction table.** What hiatus, a glide, dropping the root's final
       vowel, or a linking consonant each do to syllable count and homophones.
 
@@ -203,8 +203,8 @@ if they keep one, each preposition needs a case to govern. Then articles
 exists). How the plural is formed; two genders or three (Aromanian and
 Romanian have a neuter); one table or several classes; whether a zero ending
 is allowed (it contradicts axiom 5 and the stress rule); the junction rule;
-how a noun gets its gender; whether adjectives share the table. The case
-question is settled at step 2.
+how a noun gets its gender; whether adjectives share the table. There is no
+case (step 2).
 
 - [ ] **Encode** the picks in `vulgultra/morphology_constants.py`; noun
       selection reads that table instead of searching; update `grammar.tex` §3.1–3.3.
