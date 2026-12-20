@@ -34,7 +34,19 @@ pub use constants::{
 // and the small standalone helper API; they do not cap the root inventory.
 
 // ── IPA → orthography ───────────────────────────────────────────────────
+// The rule of vulgultra/phonology.py `spelling`, which reads the result back
+// with `from_orthography`:
+//   - a glide takes its vowel's letter, as the daughters write their
+//     diphthongs (agua, noi, eu);
+//   - [j] between two vowels is y (oyes);
+//   - an i or u that is a vowel of its own beside another vowel takes an
+//     acute (fría, país), since bare it would be read as the glide;
+//   - two of i/u side by side with no other vowel beside them: bare, the
+//     first is the glide (nui); an acute on the first makes the second its
+//     glide (múitu); an acute on the second keeps them two vowels (ruído);
+//   - a glide with no vowel beside it keeps y or w, so that nothing is lost.
 
+/// A sound's letter on its own. A glide's is the one it has beside a vowel.
 pub fn ipa_to_ortho(phoneme: &str) -> &str {
     match phoneme {
         "p" => "p", "b" => "b", "t" => "t", "d" => "d", "k" => "k", "ɡ" => "g",
@@ -42,7 +54,7 @@ pub fn ipa_to_ortho(phoneme: &str) -> &str {
         "f" => "f", "v" => "v", "s" => "s", "z" => "z",
         "ʃ" => "x", "t͡ʃ" => "c",
         "l" => "l", "r" => "r",
-        "j" => "y", "w" => "w",
+        "j" => "i", "w" => "u",
         "a" => "a", "e" => "e", "i" => "i", "o" => "o", "u" => "u",
         other => other,
     }
@@ -51,17 +63,144 @@ pub fn ipa_to_ortho(phoneme: &str) -> &str {
 fn ipa_segment_to_ortho(phoneme: &str) -> String {
     match phoneme {
         "p" | "b" | "t" | "d" | "k" | "m" | "n" | "f" | "v" | "s" | "z"
-        | "l" | "r" | "a" | "e" | "i" | "o" | "u" | "w" => phoneme.to_string(),
+        | "l" | "r" | "a" | "e" | "i" | "o" | "u" => phoneme.to_string(),
         "ɡ" => "g".to_string(),
         "ʃ" => "x".to_string(),
         "t͡ʃ" => "c".to_string(),
-        "j" => "y".to_string(),
         other => format!("⟨{other}⟩"),
     }
 }
 
+/// The first letter of every vowel sound (phonology_constants.VOWEL_LETTERS).
+const VOWEL_LETTERS: &str = "aeiouyøœɶɑɒæɐəɘɵɛɜɞɔʌɤɯɨʉɪʏʊ";
+
+/// Whether a sound is a vowel, by the letter its transcription starts with.
+/// Sounds arrive decomposed (a vowel, then its tilde); a vowel written as one
+/// character with its mark is read by its letter all the same.
+fn spelt_vowel(segment: &str) -> bool {
+    let Some(first) = segment.chars().next() else { return false };
+    let base = match first {
+        'ã' | 'á' | 'à' | 'â' | 'ä' => 'a',
+        'ẽ' | 'é' | 'è' | 'ê' | 'ë' => 'e',
+        'ĩ' | 'í' | 'ì' | 'î' | 'ï' => 'i',
+        'õ' | 'ó' | 'ò' | 'ô' | 'ö' => 'o',
+        'ũ' | 'ú' | 'ù' | 'û' | 'ü' => 'u',
+        other => other,
+    };
+    VOWEL_LETTERS.contains(base)
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Letter {
+    /// a vowel other than i and u
+    Vowel,
+    /// í or ú: always a vowel
+    Acute,
+    /// a bare i or u: a glide or a vowel by what stands beside it
+    High,
+    Other,
+}
+
+/// Which bare i/u of a spelling are read as glides.
+fn read_as_glides(kinds: &[Letter]) -> Vec<bool> {
+    let n = kinds.len();
+    let at = |k: isize| if k >= 0 && (k as usize) < n { kinds[k as usize] } else { Letter::Other };
+    let mut glide = vec![false; n];
+    let mut free = vec![false; n]; // bare i/u with no vowel and no acute beside them
+    for k in 0..n {
+        if kinds[k] != Letter::High {
+            continue;
+        }
+        let (before, after) = (at(k as isize - 1), at(k as isize + 1));
+        if before == Letter::Vowel || after == Letter::Vowel {
+            glide[k] = true; // beside another vowel (agua, noi)
+        } else if after == Letter::Acute {
+            // before an acute: a vowel of its own (ruído)
+        } else if before == Letter::Acute {
+            glide[k] = true; // after an acute: its glide (múitu)
+        } else {
+            free[k] = true;
+        }
+    }
+    for k in 0..n {
+        // of a bare run, all but the last (nui)
+        if free[k] && k + 1 < n && free[k + 1] {
+            glide[k] = true;
+        }
+    }
+    glide
+}
+
+/// The longest run of i/u sounds whose marks are tried one way after another.
+const LONGEST_RUN: usize = 8;
+
 pub fn phonemes_to_ortho(seq: &[String]) -> String {
-    seq.iter().map(|p| ipa_segment_to_ortho(p)).collect()
+    let is_glide = |p: &str| p == "j" || p == "w";
+    let is_high = |p: &str| p == "i" || p == "u";
+    let vowel = |k: usize| k < seq.len() && !is_glide(&seq[k]) && spelt_vowel(&seq[k]);
+    let mut texts: Vec<String> = Vec::with_capacity(seq.len());
+    let mut kinds: Vec<Letter> = Vec::with_capacity(seq.len());
+    for (k, p) in seq.iter().enumerate() {
+        let p = p.as_str();
+        if p == "j" && k > 0 && vowel(k - 1) && vowel(k + 1) {
+            texts.push("y".to_string());
+            kinds.push(Letter::Other);
+        } else if is_glide(p) || is_high(p) {
+            texts.push(ipa_to_ortho(p).to_string());
+            kinds.push(Letter::High);
+        } else {
+            texts.push(ipa_segment_to_ortho(p));
+            kinds.push(if spelt_vowel(p) { Letter::Vowel } else { Letter::Other });
+        }
+    }
+    let marked = |p: &str| -> (String, Letter) {
+        match p {
+            "i" => ("í".to_string(), Letter::Acute),
+            "u" => ("ú".to_string(), Letter::Acute),
+            "j" => ("y".to_string(), Letter::Other),
+            _ => ("w".to_string(), Letter::Other),
+        }
+    };
+    // Each run of i/u sounds is read on its own, so each takes the fewest
+    // marks that make it read right: acutes before y or w, the leftmost first.
+    let mut k = 0;
+    while k < seq.len() {
+        if kinds[k] != Letter::High {
+            k += 1;
+            continue;
+        }
+        let mut run = vec![k];
+        while run[run.len() - 1] + 1 < seq.len() && kinds[run[run.len() - 1] + 1] == Letter::High {
+            run.push(run[run.len() - 1] + 1);
+        }
+        k = run[run.len() - 1] + 1;
+        if run.len() > LONGEST_RUN {
+            for &m in &run {
+                let (text, kind) = marked(&seq[m]);
+                texts[m] = text;
+                kinds[m] = kind;
+            }
+            continue;
+        }
+        let bare: Vec<(String, Letter)> = run.iter().map(|&m| (texts[m].clone(), kinds[m])).collect();
+        let mut choices: Vec<u32> = (0..(1u32 << run.len())).collect();
+        choices.sort_by_key(|&bits| {
+            let escapes = run.iter().enumerate().filter(|&(b, &m)| bits >> b & 1 == 1 && is_glide(&seq[m])).count();
+            (bits.count_ones(), escapes, bits)
+        });
+        for bits in choices {
+            for (b, &m) in run.iter().enumerate() {
+                let (text, kind) = if bits >> b & 1 == 1 { marked(&seq[m]) } else { bare[b].clone() };
+                texts[m] = text;
+                kinds[m] = kind;
+            }
+            let read = read_as_glides(&kinds);
+            if run.iter().all(|&m| kinds[m] != Letter::High || read[m] == is_glide(&seq[m])) {
+                break;
+            }
+        }
+    }
+    texts.concat()
 }
 
 // ── Helper predicates ───────────────────────────────────────────────────
@@ -1270,6 +1409,24 @@ mod tests {
     fn test_ortho() {
         let seq: Vec<String> = vec!["t͡ʃ", "a"].into_iter().map(String::from).collect();
         assert_eq!(phonemes_to_ortho(&seq), "ca");
+    }
+
+    #[test]
+    fn a_glide_is_written_with_its_vowels_letter() {
+        // the same words as vulgultra/test_spelling.py: the two spellers must agree
+        for (sounds, written) in [
+            ("a ɡ w a", "agua"), ("e w", "eu"), ("ʃ j e n", "xien"), ("a w a", "aua"), ("n o j", "noi"),
+            ("n w i", "nui"), ("o j e s", "oyes"), ("e s w i j e", "esuiye"), ("f r i a", "fría"),
+            ("o i r", "oír"), ("d i a", "día"), ("p a i s", "país"), ("m u j t u", "múitu"), ("s o l", "sol"),
+            ("k ã w", "k⟨ã⟩u"), ("l u p j", "lupy"), ("j", "y"), ("w", "w"), ("i", "i"), ("u i", "uí"),
+            ("i j", "íi"), ("a j u t o", "ayuto"), ("j o", "io"), ("i o", "ío"), ("k w a t r o", "kuatro"),
+            ("p ɛ j", "p⟨ɛ⟩i"), ("a u", "aú"), ("i a", "ía"), ("j a", "ia"), ("a i s", "aís"), ("a j s", "ais"),
+            ("r u i d o", "ruído"), ("f l u i r", "fluír"), ("f r i u", "friú"), ("v i w", "víu"), ("p j u", "piu"),
+            ("a i u", "aíú"), ("v i u v a", "viúva"),
+        ] {
+            let seq: Vec<String> = sounds.split(' ').map(String::from).collect();
+            assert_eq!(phonemes_to_ortho(&seq), written, "{sounds}");
+        }
     }
 
     fn phon(xs: &[&str]) -> Vec<String> {

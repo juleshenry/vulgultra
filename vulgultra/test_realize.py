@@ -30,11 +30,11 @@ ROOTS = {
     "dog": {"orthography": "kan", "source_lang": "it"},
     "woman": {"orthography": "don", "source_lang": "it"},
     "water": {"orthography": "akw", "source_lang": "it"},
-    "red": {"orthography": "roy", "source_lang": "an"},
+    "red": {"orthography": "roi", "source_lang": "an"},
     "cold": {"orthography": "fred", "source_lang": "ca"},
     "see": {"orthography": "ve", "source_lang": "ast"},
     "smile": {"orthography": "ri", "source_lang": "fr"},
-    "i": {"orthography": "yo", "source_lang": "an"},
+    "i": {"orthography": "io", "source_lang": "an"},
 }
 VERB_ENDINGS = {"prs_1sg": "o", "prs_3sg": "a"}
 
@@ -53,15 +53,18 @@ class JunctionFixtures(unittest.TestCase):
     def test_vowel_final_stem_loses_its_vowel_when_a_nucleus_remains(self) -> None:
         self.assertEqual(add_ending("da", "am"), "dam")
         self.assertEqual(add_ending("kome", "a"), "koma")
-        self.assertEqual(add_ending("dia", "o"), "dio")
+        self.assertEqual(add_ending("día", "o"), "dío")
 
     def test_vowel_final_stem_without_another_nucleus_keeps_its_vowel(self) -> None:
         self.assertEqual(add_ending("ve", "o"), "veo")
         self.assertEqual(add_ending("pe", "o"), "peo")
         self.assertEqual(add_ending("o", "a"), "oa")
 
-    def test_glide_spelled_y_counts_as_a_consonant(self) -> None:
-        self.assertEqual(add_ending("fryo", "a"), "fryoa")
+    def test_a_glide_counts_as_a_consonant(self) -> None:
+        # [frjo]: its i is the glide, so o is its only vowel and stays
+        self.assertEqual(add_ending("frio", "a"), "frioa")
+        self.assertEqual(add_ending("fryo", "a"), "frioa")    # the old spelling is still read
+        self.assertEqual(add_ending("pau", "o"), "pauo")      # [paw]: u is no vowel to give way
 
 
 class NominalFixtures(unittest.TestCase):
@@ -118,14 +121,14 @@ class OwnThemeVowel(unittest.TestCase):
                          ["roho", "rohos", "roha", "rohas"])
 
     def test_a_noun_keeps_the_vowel_it_is_attested_with(self) -> None:
-        for noun in ("gato", "ombre", "dia", "agwa"):
+        for noun in ("gato", "ombre", "día", "agua"):
             self.assertEqual(inflect_noun(noun, "m", "sg", ENDINGS), noun)
         self.assertEqual(inflect_noun("ombre", "m", "pl", ENDINGS), "ombres")
         # a plural with a vowel of its own takes the theme vowel's place
         self.assertEqual(inflect_noun("ombre", "m", "pl", VOWEL_PLURAL), "ombri")
         # a root in a takes the feminine cells whatever its gender (día)
-        self.assertEqual([inflect_noun("dia", "m", n, ENDINGS) for n in ("sg", "pl")], ["dia", "dias"])
-        self.assertEqual(inflect_noun("dia", "m", "pl", VOWEL_PLURAL), "die")
+        self.assertEqual([inflect_noun("día", "m", n, ENDINGS) for n in ("sg", "pl")], ["día", "días"])
+        self.assertEqual(inflect_noun("día", "m", "pl", VOWEL_PLURAL), "díe")
 
     def test_the_singular_is_the_root_whatever_it_ends_in(self) -> None:
         # Portuguese a mulher, o homem é bom: not muhera, omemo, bomo
@@ -146,7 +149,7 @@ class OwnThemeVowel(unittest.TestCase):
 
     def test_no_form_carries_a_case_ending(self) -> None:
         # solon, peson, gaton, muheran: an accusative -n was never the language's
-        for noun, gender in (("sol", "m"), ("pes", "m"), ("gato", "m"), ("muher", "f"), ("agwa", "f")):
+        for noun, gender in (("sol", "m"), ("pes", "m"), ("gato", "m"), ("muher", "f"), ("agua", "f")):
             for table in (ENDINGS, VOWEL_PLURAL, {}):
                 for number in ("sg", "pl"):
                     form = inflect_noun(noun, gender, number, table)
@@ -154,23 +157,23 @@ class OwnThemeVowel(unittest.TestCase):
                     self.assertFalse(form.endswith(("is", "or", "ar")), form)
 
     def test_a_final_glide_is_the_ending_where_its_own_lect_says_so(self) -> None:
-        cao = "k⟨ã⟩w"
+        cao = "k⟨ã⟩u"
         self.assertEqual([inflect_noun(cao, "m", n, ENDINGS, lects=("pt",)) for n in ("sg", "pl")],
-                         ["k⟨ã⟩w", "k⟨ã⟩ws"])
+                         ["k⟨ã⟩u", "k⟨ã⟩us"])
         # the glide gives way to a plural vowel
-        self.assertEqual(inflect_noun(cao, "m", "pl", VOWEL_PLURAL, lects=("pt",)), "k⟨ã⟩y")
+        self.assertEqual(inflect_noun(cao, "m", "pl", VOWEL_PLURAL, lects=("pt",)), "k⟨ã⟩i")
         # Walloon ends a noun in e, so linwe's w is a consonant of the root
-        self.assertEqual(inflect_noun("linw", "m", "pl", VOWEL_PLURAL, lects=("wa",)), "linwi")
-        self.assertEqual(inflect_noun("f⟨œ⟩y", "m", "pl", ENDINGS, lects=("fr",)), "f⟨œ⟩ys")
-        self.assertEqual(inflect_adj("maw", "f", "sg", ENDINGS, lects=("pt",)), "ma")   # Portuguese má
+        self.assertEqual(inflect_noun("linw", "m", "pl", VOWEL_PLURAL, lects=("wa",)), "linui")
+        self.assertEqual(inflect_noun("f⟨œ⟩i", "m", "pl", ENDINGS, lects=("fr",)), "f⟨œ⟩is")
+        self.assertEqual(inflect_adj("mau", "f", "sg", ENDINGS, lects=("pt",)), "ma")   # Portuguese má
 
     def test_the_sentence_the_sources_agree_on_comes_out_as_they_say_it(self) -> None:
-        roots = {"dog": {"orthography": "k⟨ã⟩w", "source_lang": "pt"},
+        roots = {"dog": {"orthography": "k⟨ã⟩u", "source_lang": "pt"},
                  "big": {"orthography": "grande", "source_lang": "es = pt", "pos": "adj"},
                  "leaf": {"orthography": "oxa", "source_lang": "es", "pos": "noun"},
                  "red": {"orthography": "roho", "source_lang": "es"}}
         self.assertEqual(realize(["def_art", "dog", "copula", "big"], roots),
-                         [("o", "art"), ("k⟨ã⟩w", "noun"), ("e", "cop"), ("grande", "adj")])
+                         [("o", "art"), ("k⟨ã⟩u", "noun"), ("e", "cop"), ("grande", "adj")])
         # an unlisted noun in a is feminine, and the adjective follows it
         self.assertEqual(realize(["def_art", "leaf", "copula", "red"], roots),
                          [("a", "art"), ("oxa", "noun"), ("e", "cop"), ("roha", "adj")])
@@ -180,7 +183,7 @@ class SentenceFixtures(unittest.TestCase):
     def test_article_and_adjective_agree_with_the_noun(self) -> None:
         self.assertEqual(
             realize(["def_art", "cat", "red", "smile"])[:3],
-            [("o", "art"), ("gat", "noun"), ("roy", "adj")],
+            [("o", "art"), ("gat", "noun"), ("roi", "adj")],
         )
         self.assertEqual(
             realize(["def_art", "water", "copula", "cold"]),
@@ -205,7 +208,7 @@ class SentenceFixtures(unittest.TestCase):
         self.assertEqual(present("ver"), ["veo", "ves", "ve", "vemos", "ven"])
 
     def test_copula_follows_the_subject_pronoun(self) -> None:
-        self.assertEqual(realize(["i", "copula", "cold"])[:2], [("yo", "pron"), ("so", "cop")])
+        self.assertEqual(realize(["i", "copula", "cold"])[:2], [("io", "pron"), ("so", "cop")])
 
     def test_missing_root_is_inflected_from_its_concept_id(self) -> None:
         self.assertEqual(realize(["def_art", "cat_f"]), [("a", "art"), ("cat_f", "noun")])

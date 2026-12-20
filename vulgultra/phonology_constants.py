@@ -8,14 +8,34 @@ see grammar.tex, chapters 2 and 4.
 from __future__ import annotations
 
 
-# grammar.tex Table 2.5: the conventional spelling of an observed segment.
+# The conventional spelling of an observed segment (grammar.tex, Spelling).
+# A glide is written with its vowel's letter, as the daughters write their
+# diphthongs (agua, noi, eu): the user, 20 December 2026, "dipthongs over 'y'
+# is best". phonology.spelling settles the letter in context, and
+# phonology.from_orthography reads it back.
 IPA_TO_ORTHO: dict[str, str] = {
     "p": "p", "b": "b", "t": "t", "d": "d", "k": "k", "ɡ": "g",
     "m": "m", "n": "n", "f": "f", "v": "v", "s": "s", "z": "z",
-    "ʃ": "x", "t͡ʃ": "c", "l": "l", "r": "r", "j": "y", "w": "w",
+    "ʃ": "x", "t͡ʃ": "c", "l": "l", "r": "r", "j": "i", "w": "u",
     "a": "a", "e": "e", "i": "i", "o": "o", "u": "u",
 }
-ORTHO_TO_IPA: dict[str, str] = {v: k for k, v in IPA_TO_ORTHO.items()}
+# The glides and the vowels that share their letters.
+GLIDE_OF: dict[str, str] = {"i": "j", "u": "w"}
+# A glide where its vowel letter would be read as a vowel: [j] between two
+# vowels (oyes), and a glide with no vowel beside it.
+GLIDE_ALONE: dict[str, str] = {"j": "y", "w": "w"}
+# i or u as a vowel of its own beside another vowel (fría, país, oír): without
+# the acute it would be read as the glide.
+HIATUS: dict[str, str] = {"i": "í", "u": "ú"}
+ORTHO_TO_IPA: dict[str, str] = {
+    **{letter: sound for sound, letter in IPA_TO_ORTHO.items() if sound not in GLIDE_ALONE},
+    **{letter: sound for sound, letter in GLIDE_ALONE.items()},
+    **{letter: sound for sound, letter in HIATUS.items()},
+}
+# The first letter of every vowel sound, for telling a vowel from a consonant
+# in a spelling that puts sounds without a letter in brackets. The Rust build
+# spells the endings with the same list (vulgultra-cli/src/lib.rs).
+VOWEL_LETTERS: str = "aeiouyøœɶɑɒæɐəɘɵɛɜɞɔʌɤɯɨʉɪʏʊ"
 
 
 # grammar.tex §2.4 keeps all four rhotics, and §2.2 lets a liquid follow an

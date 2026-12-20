@@ -14,7 +14,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 
 from vulgultra.phonology import (
-    from_orthography, last_syllable, to_orthography,
+    from_letters, from_orthography, last_syllable, to_orthography,
 )
 from vulgultra.morphology_constants import (
     CLOSED_NOUN_THEMES, NOUN_SLOT_NAMES, ADJ_SLOT_NAMES, THEME_CLASS,
@@ -23,7 +23,7 @@ from vulgultra.morphology_constants import (
 
 def _one_sigma(s: str) -> str:
     """Force a 1σ ending: keep the last syllable of an attested cell."""
-    return to_orthography(last_syllable(from_orthography(s)))
+    return to_orthography(last_syllable(from_letters(s)))
 
 
 def _row(*cells: str) -> list[list[str]]:
@@ -171,14 +171,14 @@ def _verb_block(persons: tuple[str, ...], pst: str, fut: str, subj: str) -> list
     ):
         for p in series:
             cell = p if not theme else (theme + p[-1] if len(p) > 1 else theme + p)
-            out.append(from_orthography(cell))
+            out.append(from_letters(cell))
     for p in persons:
-        out.append(from_orthography(subj + (p[-1] if len(p) > 1 else p)))
+        out.append(from_letters(subj + (p[-1] if len(p) > 1 else p)))
     for p in persons:
-        out.append(from_orthography("i" + (p[-1] if len(p) > 1 else p)))
+        out.append(from_letters("i" + (p[-1] if len(p) > 1 else p)))
     for p in persons:
-        out.append(from_orthography("a" + (p[-1] if len(p) > 1 else p)))
-    out.extend(from_orthography(nf) for nf in ("r", "nt", "t", "a", "e"))
+        out.append(from_letters("a" + (p[-1] if len(p) > 1 else p)))
+    out.extend(from_letters(nf) for nf in ("r", "nt", "t", "a", "e"))
     return out
 
 

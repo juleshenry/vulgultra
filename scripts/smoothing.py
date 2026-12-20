@@ -212,16 +212,16 @@ def spell(seq: list[str], extra: dict[str, str] | None = None) -> str:
     """The present spelling map, with nasal vowels written as their vowel letter
     plus a tilde (ã ẽ ĩ õ ũ). ``extra`` spells further sounds (e.g. ɾ as r where
     it is the only r). Sounds with no letter stay in brackets."""
-    from vulgultra.phonology import to_orthography
+    from vulgultra.phonology import spelling
 
     out: list[str] = []
-    for p in seq:
+    for p, text in zip(seq, spelling(list(seq))):    # the whole word: a glide's letter depends on its neighbours
         if p in NASAL_VOWELS:
             out.append(unicodedata.normalize("NFC", p))
         elif extra and p in extra:
             out.append(extra[p])
         else:
-            out.append(to_orthography([p]))
+            out.append(text)
     return "".join(out)
 
 

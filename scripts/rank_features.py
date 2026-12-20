@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import unicodedata
 import sys
 from collections import Counter
 from pathlib import Path
@@ -35,7 +36,7 @@ from vulgultra.grid import form_records  # noqa: E402
 from vulgultra.morphology_constants import ARTICLES, COPULA_PRS  # noqa: E402
 from vulgultra.phonology import (  # noqa: E402
     IPA_TO_ORTHO, configure_inventory, count_syllables, count_violations, from_orthography,
-    phonemic_edit_distance, to_orthography,
+    phonemic_edit_distance, to_letters, to_orthography,
 )
 from smoothing import NASAL_VOWELS, norm_inventory, smooth, spell  # noqa: E402
 from syllable_units import units  # noqa: E402
@@ -70,6 +71,15 @@ def transcribe_grid(concepts: dict, langs: list[str], words: dict | None = None)
                     if words is not None:
                         words.setdefault(cid, {}).setdefault(lang, []).append(record["form"])
     return out, rejected
+
+
+def alphabet_key(seq: list[str], smoothed: bool) -> str:
+    """Where a form stands among equal forms: its sounds in the tables' notation
+    (a smoothed form's nasal vowels as their tilde letters, as they were spelled
+    when the order was first set)."""
+    if not smoothed:
+        return to_letters(seq)
+    return "".join(unicodedata.normalize("NFC", p) if p in NASAL_VOWELS else to_letters([p]) for p in seq)
 
 
 def reserved_forms() -> list[dict]:
@@ -186,7 +196,10 @@ def build(args: argparse.Namespace) -> dict:
             if norm_set is not None:
                 opt["units"] = units(list(seq))
             options.append(opt)
-        options.sort(key=lambda o: (o["orthography"], order.get(o["sources"][0]["lang"], 99)))
+        # The order of the last tier ("alphabet", a free choice): by the sounds, one
+        # letter each, so that a change of spelling cannot change which form wins.
+        options.sort(key=lambda o: (alphabet_key(o["phonemes"], norm_set is not None),
+                                    order.get(o["sources"][0]["lang"], 99)))
         # Each lect's shortest form, legal or not: for comparisons such as "always Spanish".
         lect_syllables = {
             lang: min(count_syllables(s) for s in seqs)

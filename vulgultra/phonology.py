@@ -19,8 +19,8 @@ import panphon
 from panphon.featuretable import FeatureTable
 from vulgultra.phonology_constants import (
     BACKEND_LEFTOVERS, BACKEND_NATIVE_LETTERS, BACKEND_RESPELL, BACKEND_TYPOS, ESPEAK_NOTATION,
-    ESPEAK_VOICES, IPA_TO_ORTHO, LANG_CODES, LECT_MERGES, ORTHO_TO_IPA, RESPELL, RHOTICS, RULES, RULES_AFTER,
-    SEGMENT_MERGES,
+    ESPEAK_VOICES, GLIDE_ALONE, GLIDE_OF, HIATUS, IPA_TO_ORTHO, LANG_CODES, LECT_MERGES, ORTHO_TO_IPA, RESPELL,
+    RHOTICS, RULES, RULES_AFTER, SEGMENT_MERGES, VOWEL_LETTERS,
 )
 
 # ---------------------------------------------------------------------------
@@ -713,35 +713,179 @@ def is_phonotactically_legal(phoneme_seq: list[str]) -> bool:
 # Orthographic rendering
 # ---------------------------------------------------------------------------
 
+# A word is spelled so that it can be read back sound for sound.
+#
+#   - A glide takes its vowel's letter, as the daughters write their diphthongs:
+#     [w] is u and [j] is i (agua, eu, noi, xien).
+#   - [j] between two vowels is y (oyes).
+#   - i or u that is a vowel of its own beside another vowel takes an acute
+#     (fría, país, oír), since bare it would be read as the glide.
+#   - Two of i/u side by side, with no other vowel beside them: bare, the first
+#     is the glide (nui is [nwi]); an acute on the first makes the second its
+#     glide (múitu is [mujtu]); an acute on the second keeps them two vowels
+#     (ruído, fluír).
+#   - A glide with no vowel beside it keeps y or w, so that nothing is lost.
+
+_VOWEL, _ACUTE, _HIGH, _OTHER = "V", "A", "H", "C"
+# The longest run of i/u sounds whose marks are tried one way after another.
+_LONGEST_RUN = 8
+
+
+def _spelt_vowel(segment: str) -> bool:
+    """Whether a sound is a vowel, by the letter its transcription starts with."""
+    return unicodedata.normalize("NFD", segment)[:1] in VOWEL_LETTERS
+
+
+def _kind(sound: str) -> str:
+    """What a sound with a letter or brackets of its own is to its neighbours."""
+    if sound in HIATUS:
+        return _ACUTE
+    return _VOWEL if sound not in GLIDE_ALONE and _spelt_vowel(sound) else _OTHER
+
+
+def _glides(kinds: list[str]) -> list[bool]:
+    """Which bare i/u of a spelling are glides."""
+    n = len(kinds)
+
+    def at(k: int) -> str:
+        return kinds[k] if 0 <= k < n else _OTHER
+
+    glide = [False] * n
+    free: list[int] = []        # bare i/u with no vowel and no acute beside them
+    for k in range(n):
+        if kinds[k] != _HIGH:
+            continue
+        if _VOWEL in (at(k - 1), at(k + 1)):
+            glide[k] = True                 # beside another vowel (agua, noi)
+        elif at(k + 1) == _ACUTE:
+            pass                            # before an acute: a vowel of its own (ruído)
+        elif at(k - 1) == _ACUTE:
+            glide[k] = True                 # after an acute: its glide (múitu)
+        else:
+            free.append(k)
+    for k in free:                          # of a bare run, all but the last (nui)
+        if k + 1 in free:
+            glide[k] = True
+    return glide
+
+
+def spelling(phoneme_seq: list[str]) -> list[str]:
+    """A word's letters, one text for each sound. A sound with no letter is
+    its IPA in brackets."""
+    seq = list(phoneme_seq)
+
+    def vowel(k: int) -> bool:
+        return 0 <= k < len(seq) and seq[k] not in GLIDE_ALONE and _spelt_vowel(seq[k])
+
+    texts: list[str] = []
+    kinds: list[str] = []
+    for k, p in enumerate(seq):
+        if p in GLIDE_ALONE and p == "j" and vowel(k - 1) and vowel(k + 1):
+            texts.append(GLIDE_ALONE[p])
+            kinds.append(_OTHER)
+        elif p in GLIDE_ALONE or p in HIATUS:
+            texts.append(IPA_TO_ORTHO[p])
+            kinds.append(_HIGH)
+        else:
+            texts.append(IPA_TO_ORTHO[p] if p in IPA_TO_ORTHO else f"⟨{p}⟩")
+            kinds.append(_kind(p))
+
+    def mark(k: int) -> None:
+        if seq[k] in HIATUS:
+            texts[k], kinds[k] = HIATUS[seq[k]], _ACUTE
+        else:
+            texts[k], kinds[k] = GLIDE_ALONE[seq[k]], _OTHER
+
+    # Each run of i/u sounds is read on its own, so each takes the fewest
+    # marks that make it read right: acutes before y or w, the leftmost first.
+    k = 0
+    while k < len(seq):
+        if kinds[k] != _HIGH:
+            k += 1
+            continue
+        run = [k]
+        while run[-1] + 1 < len(seq) and kinds[run[-1] + 1] == _HIGH:
+            run.append(run[-1] + 1)
+        k = run[-1] + 1
+        if len(run) > _LONGEST_RUN:
+            for m in run:
+                mark(m)
+            continue
+        bare = [(texts[m], kinds[m]) for m in run]
+        choices = sorted(range(1 << len(run)), key=lambda bits: (
+            bin(bits).count("1"), sum(1 for b, m in enumerate(run) if bits >> b & 1 and seq[m] in GLIDE_ALONE), bits))
+        for bits in choices:
+            for b, m in enumerate(run):
+                texts[m], kinds[m] = bare[b]
+                if bits >> b & 1:
+                    mark(m)
+            read = _glides(kinds)
+            if all(kinds[m] != _HIGH or read[m] == (seq[m] in GLIDE_ALONE) for m in run):
+                break
+    return texts
+
+
 def to_orthography(phoneme_seq: list[str]) -> str:
-    """Render mapped symbols and visibly delimit IPA without a spelling rule."""
-    return "".join(
-        IPA_TO_ORTHO[p] if p in IPA_TO_ORTHO else f"⟨{p}⟩"
-        for p in phoneme_seq
-    )
+    """A word as it is written. Mapped sounds take their letters, a glide its
+    vowel's letter (agua); a sound without a spelling rule is visibly IPA."""
+    return "".join(spelling(phoneme_seq))
+
+
+def _read(text: str) -> tuple[list[str], list[str]]:
+    """A text's sounds, each bare i/u still a vowel, and what each one is
+    (a vowel, a bare i/u, anything else)."""
+    sounds: list[str] = []
+    kinds: list[str] = []
+    i = 0
+    while i < len(text):
+        if text[i] == "⟨":
+            end = text.find("⟩", i + 1)
+            if end >= 0:
+                segment = text[i + 1:end]
+                if segment:
+                    sounds.append(segment)
+                    kinds.append(_kind(segment))
+                i = end + 1
+                continue
+        ch = text[i].lower()
+        if ch in HIATUS and text[i + 1:i + 2] == "\u0301":    # the acute as a mark of its own
+            ch = HIATUS[ch]
+            i += 1
+        if ch in GLIDE_OF:
+            sounds.append(ch)
+            kinds.append(_HIGH)
+        else:
+            # Do not silently erase a segment when reading a future spelling.
+            sounds.append(ORTHO_TO_IPA.get(ch, ch))
+            kinds.append(_kind(sounds[-1]))     # the sound: the letter y is [j], í is [i]
+        i += 1
+    return sounds, kinds
 
 
 def from_orthography(ortho: str) -> list[str]:
-    """Decode the conventional map plus explicitly delimited IPA segments."""
-    result: list[str] = []
-    i = 0
-    while i < len(ortho):
-        if ortho[i] == "⟨":
-            end = ortho.find("⟩", i + 1)
-            if end >= 0:
-                segment = ortho[i + 1:end]
-                if segment:
-                    result.append(segment)
-                i = end + 1
-                continue
-        ch = ortho[i].lower()
-        if ch in ORTHO_TO_IPA:
-            result.append(ORTHO_TO_IPA[ch])
-        else:
-            # Do not silently erase a segment when reading a future spelling.
-            result.append(ch)
-        i += 1
-    return result
+    """Read a word as it is written back into its sounds: the letters, the
+    glides written i and u, and explicitly delimited IPA segments."""
+    sounds, kinds = _read(ortho)
+    for k, glide in enumerate(_glides(kinds)):
+        if glide:
+            sounds[k] = GLIDE_OF[sounds[k]]
+    return sounds
+
+
+def to_letters(phoneme_seq: list[str]) -> str:
+    """Sounds in the notation of the code's own tables (``from_letters``): one
+    letter a sound, a glide as y or w whatever stands beside it. It is also
+    the order of a free choice among equal forms, which a change of spelling
+    must not change."""
+    return "".join(GLIDE_ALONE.get(p) or IPA_TO_ORTHO.get(p) or f"⟨{p}⟩" for p in phoneme_seq)
+
+
+def from_letters(text: str) -> list[str]:
+    """The notation of the code's own tables, not a spelling: one letter, one
+    sound. i and u are always the vowels, and a glide is y or w (ais is
+    [a i s] until ``repair`` makes it one syllable). A word as it is written
+    is read by ``from_orthography``."""
+    return _read(text)[0]
 
 
 # ---------------------------------------------------------------------------

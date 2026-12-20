@@ -416,7 +416,7 @@ def render_scorecard(
     lines.append("## Frases de demostración")
     lines.append("")
     lines.append("Con conjugación y concordancia. Artículo **o/a**. Copula 3sg **e**.")
-    lines.append("Verbo = tema + la fila de presente elegida. El objeto va en acusativo.")
+    lines.append("Verbo = tema + la fila de presente elegida. No hay caso: el nombre es la misma palabra como sujeto y como objeto.")
     lines.append("")
 
     sa_roots = {cid: {

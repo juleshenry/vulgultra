@@ -12,10 +12,10 @@ import re
 
 from vulgultra.optimizer import VERB_SLOTS
 from vulgultra.paradigms import PERSONS, VERB_TEMPLATES
-from vulgultra.inflection import SPEC_TABLE, conjugation_vowel, gender_from_theme, nominal, verbal
+from vulgultra.inflection import SPEC_TABLE, attach, conjugation_vowel, gender_from_theme, nominal, verbal
 from vulgultra.morphology_constants import NOUN_SLOT_NAMES
 from vulgultra.paradigms import NOUN_TEMPLATES
-from vulgultra.phonology import count_syllables, from_orthography, to_orthography
+from vulgultra.phonology import count_syllables, from_orthography, spelling, to_orthography
 from vulgultra.romance_swadesh import GENDER_PAIRS, concepts as swadesh_concepts
 from vulgultra.morphology_constants import ARTICLES, COPULA_PRS, PERSON_OF
 
@@ -48,6 +48,10 @@ def add_ending(stem: str, ending: str) -> str:
     root's own final vowel (``inflection.nominal``)."""
     if not ending:
         return stem
+    try:
+        return to_orthography(attach(from_orthography(stem), from_orthography(ending)))
+    except AttributeError:
+        pass    # not sounds: join the letters
     if stem and stem[-1] in "aeiou" and ending[0] in "aeiou":
         chopped = stem[:-1]
         if stem[-1] == ending[0] or any(c in "aeiou" for c in chopped):
@@ -119,14 +123,15 @@ def lects_of(source: str) -> tuple[str, ...]:
 
 
 def _spell(said: list[str], *texts: str) -> str:
-    """Each sound written as the caller wrote it; a new one (the glide of an
-    ending's i or u) takes the orthography's letter."""
+    """The word as it is written (a glide as u or i, by what stands beside it).
+    A sound the orthography has no letter for is written as the caller wrote it."""
     written: dict[str, str] = {}
     for text in texts:
         for chunk in _CHUNK.findall(text):
             for sound in from_orthography(chunk):
                 written.setdefault(sound, chunk)
-    return "".join(written.get(sound) or to_orthography([sound]) for sound in said)
+    return "".join(written.get(sound, text) if text.startswith("⟨") else text
+                   for sound, text in zip(said, spelling(said)))
 
 
 def _table(endings: dict[str, str]) -> list[list[str]]:

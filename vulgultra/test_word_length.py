@@ -21,12 +21,14 @@ def said(stem: list[str], ending: list[str]) -> str:
 
 class Attach(unittest.TestCase):
     def test_is_the_realizers_rule(self):
-        for stem, ending in [("gat", "o"), ("sol", "o"), ("gat", ""), ("da", "am"), ("kome", "a"),
-                             ("dia", "o"), ("ve", "o"), ("pe", "o"), ("o", "a"), ("fryo", "a"),
-                             ("gato", "o"), ("pero", "os"), ("paw", "o"), ("pay", "is")]:
+        for stem, ending, joined in [
+                ("gat", "o", "gato"), ("sol", "o", "solo"), ("gat", "", "gat"), ("da", "am", "dam"),
+                ("kome", "a", "koma"), ("día", "o", "dío"), ("ve", "o", "veo"), ("pe", "o", "peo"),
+                ("o", "a", "oa"), ("frio", "a", "frioa"), ("gato", "o", "gato"), ("pero", "os", "peros"),
+                ("pau", "o", "pauo"), ("pai", "is", "payis")]:
             with self.subTest(stem=stem, ending=ending):
-                self.assertEqual(to_orthography(attach(from_orthography(stem), from_orthography(ending))),
-                                 add_ending(stem, ending))
+                self.assertEqual(to_orthography(attach(from_orthography(stem), from_orthography(ending))), joined)
+                self.assertEqual(add_ending(stem, ending), joined)
 
     def test_a_vowel_is_any_vowel_not_a_letter(self):
         # the realizer tests letters, so an open è would never give way
@@ -59,7 +61,7 @@ class OwnThemeVowel(unittest.TestCase):
     grande into grando."""
 
     def test_the_citation_form_of_a_vowel_final_root_is_the_root(self):
-        for root in ("gato", "grande", "dia", "agwa", "ombre", "madre", "kafe"):
+        for root in ("gato", "grande", "día", "agua", "ombre", "madre", "kafe"):
             for lang in ("es", "fr", "ro", "rm"):
                 for pos in ("noun", "adj"):
                     with self.subTest(root=root, lang=lang, pos=pos):
@@ -72,14 +74,14 @@ class OwnThemeVowel(unittest.TestCase):
         self.assertEqual(built("gato", "ro"), ["ɡato", "ɡati"])
 
     def test_a_root_in_a_takes_the_feminine_cells_whatever_its_gender(self):
-        self.assertEqual(built("dia", "es", gender="m"), ["dia", "dias"])
-        self.assertEqual(built("dia", "es", gender="f"), built("dia", "es", gender="m"))
-        self.assertEqual(built("dia", "ro"), ["dia", "die"])
+        self.assertEqual(built("día", "es", gender="m"), ["dia", "dias"])
+        self.assertEqual(built("día", "es", gender="f"), built("día", "es", gender="m"))
+        self.assertEqual(built("día", "ro"), ["dia", "die"])
 
     def test_an_adjective_changes_for_gender_only_where_the_sources_do(self):
         grande = built("grande", "es", "adj")
         self.assertEqual(grande[:HALF], grande[HALF:])
-        self.assertEqual(built("frio", "es", "adj"), ["frio", "frios", "fria", "frias"])
+        self.assertEqual(built("frío", "es", "adj"), ["frio", "frios", "fria", "frias"])
 
     def test_the_singular_is_the_root_whatever_it_ends_in(self):
         for root in ("muher", "omem", "sol", "gat", "bom", "gato", "grande"):
@@ -103,7 +105,7 @@ class OwnThemeVowel(unittest.TestCase):
         # four cells in every lect's table, and no word takes an ending for its role
         for lang, table in NOUN_TEMPLATES.items():
             self.assertEqual(len(table), 2 * HALF, lang)
-        for root in ("sol", "pes", "gato", "muher", "agwa"):
+        for root in ("sol", "pes", "gato", "muher", "agua"):
             for lang in NOUN_TEMPLATES:
                 for gender in "mf":
                     for form in built(root, lang, gender=gender):
@@ -112,7 +114,7 @@ class OwnThemeVowel(unittest.TestCase):
 
     def test_no_table_rewrites_a_theme_vowel(self):
         for lang, table in NOUN_TEMPLATES.items():
-            for root in ("gato", "grande", "agwa"):
+            for root in ("gato", "grande", "agua"):
                 with self.subTest(lang=lang, root=root):
                     sounds = from_orthography(root)
                     self.assertEqual(nominal(sounds, table, 0), sounds)
@@ -189,7 +191,7 @@ class DaughterForms(unittest.TestCase):
         self.assertEqual(count_violations(plural(gat, "rm")), 0)
 
     def test_an_adjective_is_its_two_genders_in_both_numbers(self):
-        self.assertEqual(counted("frio", "es", "adj"), ["frio", "fria", "frios", "frias"])
+        self.assertEqual(counted("frío", "es", "adj"), ["frío", "fría", "fríos", "frías"])
         self.assertEqual(counted("grande", "es", "adj"), ["grande", "grande", "grandes", "grandes"])
         self.assertEqual(counted("grond", "rm", "adj")[:2], ["grond", "gronda"])
         self.assertEqual(counted("bun", "ro", "adj")[:2], ["bun", "buna"])
@@ -284,7 +286,7 @@ class WordSyllables(unittest.TestCase):
     def test_a_word_with_no_ending_is_counted_as_it_stands(self):
         for pos in ("adv", "num", "pron", "conj", "adp", "det", ""):
             with self.subTest(pos=pos):
-                self.assertEqual(word_syllables(from_orthography("kwatro"), pos, "four", PAIR), 2)
+                self.assertEqual(word_syllables(from_orthography("kuatro"), pos, "four", PAIR), 2)
                 self.assertEqual(words_built(pos, "four", PAIR), 1)
 
     def test_cells_counted(self):

@@ -85,11 +85,11 @@ paradigm or a closed set.
 
 | Area | State |
 |---|---|
-| Spelling | 62 sounds are in use among the shortlisted forms; 39 have no letter and print in `⟨IPA⟩` brackets. |
+| Spelling | 62 sounds are in use among the shortlisted forms; 39 have no letter and print in `⟨IPA⟩` brackets. Glides are written *u* and *i* (*agua*), decided 20 December 2026: `phonology.spelling`, read back by `from_orthography`. |
 | Roots | 213 Swadesh meanings, Σσ 224, all under the ignored `data/` folder. Not stable: another random seed changes 138 of them. |
 | Noun table | One 4-ending table (gender × number, `grammar.tex` §3.1), chosen as a block by the optimizer. No case: the restored nominative, accusative and genitive were removed on 20 December 2026. No per-noun gender, stem or class. |
 | Noun realisation | `vulgultra/realize.py` only produces singulars and takes gender from a 25-noun hand list (everything else is masculine). |
-| Root + ending junction | Endings are glued onto spelling strings with an ASCII vowel test. Every noun ending starts with a vowel, and many roots end in one. |
+| Root + ending junction | Endings are joined on sounds (`inflection.py`), not on spelling strings. Every noun ending starts with a vowel, and many roots end in one. |
 | Small words in code | Six subject pronouns, numerals 1–5, three prepositions, three conjunctions, `o/a/os/as`, a present-only copula. No object or possessive pronouns, no `ke`. |
 | Proper nouns | None. |
 | Syntax | One paragraph in the spec (`grammar.tex` ch. 5). |

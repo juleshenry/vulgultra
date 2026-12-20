@@ -36,7 +36,10 @@ collapse; last-resort epenthesis; unrepairable
 forms are discarded). A *glide* is an *i*/*u* said as a consonant (/j/, /w/)
 and adds no syllable; a *diphthong* is a vowel plus a glide in one syllable
 (`ai`, `eu`); a *hiatus* is two neighbouring vowels in separate syllables
-(es *co-mí-a*, 2 syllables for `-ía`). The segment pool is derived from the active Romance
+(es *co-mí-a*, 2 syllables for `-ía`). A glide is written with its vowel's
+letter, as the daughters write their diphthongs (*agua*, *noi*, not *agwa*,
+*noy*); an *i* or *u* that is a vowel of its own beside another vowel takes an
+acute (*fría*), and /j/ between two vowels is *y* (*oyes*). The segment pool is derived from the active Romance
 grid; there is no fixed target-inventory ceiling. The minimum-syllable slice
 is a hard shortlist, so Rust SA cannot buy a shorter word with extra sounds.
 

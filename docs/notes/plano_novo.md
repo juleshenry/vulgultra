@@ -14,13 +14,13 @@ The class is not a label we assign by taste. It falls out of the inputs. A skele
 
 Families join on a reverse-Vulgar-Latin consonant skeleton of the source spelling, before G2P. `ch`/`c`/`qu`/`k` collapse, voiced with voiceless, vowels drop. A skeleton shorter than two consonants merges nothing. English never creates a family. If both sides have glosses and the glosses differ, the bucket splits. Sister epitran never decides membership.
 
-Multiword citations are split before the skeleton. `de`/`di`/`da` mark a genitive object. `se`/`si` mark the one clitic `se`. A separated light verb marks HAVE plus a noun. The particle is not a stem and does not enter the inventory.
+Multiword citations are split before the skeleton. `de`/`di`/`da` mark an object that takes that preposition. `se`/`si` mark the one clitic `se`. A separated light verb marks HAVE plus a noun. The particle is not a stem and does not enter the inventory.
 
 Where a family has two or more lects, anneal: fewest clause syllables, then a smaller inventory, then a lect not yet used, then support.
 
-- direct or oblique verb: stem plus one person cell; accusative and genitive are both one syllable
+- direct or oblique verb: stem plus one person cell
 - reflexive: stem plus person cell plus `se`
-- light noun: HAVE (`a`/`o`) plus the noun plus its case cell
+- light noun: HAVE (`a`/`o`) plus the noun
 
 Grammar is priced once: noun theme `o`/`u`/`e`, each verb tense its own lect, adjectives copy the noun's cell. Gender is the gender on the stem that won. Non-cognates meet only when the inputs say so: matching glosses after the frame is stripped, or the hand list `like` and `need`.
 

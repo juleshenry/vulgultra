@@ -10,11 +10,11 @@ from vulgultra.optimizer import (
     _common_suffix_len,
     assemble_verb_rows,
 )
-from vulgultra.phonology import from_orthography
+from vulgultra.phonology import from_letters
 
 
 def _phones(ortho: str) -> list[str]:
-    return from_orthography(ortho)
+    return from_letters(ortho)
 
 
 class ConcordanceTests(unittest.TestCase):

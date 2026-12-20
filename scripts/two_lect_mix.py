@@ -77,10 +77,10 @@ for p in (ROOT, ROOT / "scripts"):
 import smoothing as _smoothing  # noqa: E402
 from smoothing import NASAL_VOWELS, norm_inventory, rule_for, smooth  # noqa: E402
 from vulgultra.g2p import transcribe_and_repair  # noqa: E402
-from syllable_units import is_glide, is_vowel  # noqa: E402
 from vulgultra.phonology import (  # noqa: E402
-    count_syllables, from_orthography, phonemic_edit_distance, to_orthography,
+    count_syllables, from_orthography, phonemic_edit_distance, spelling, to_orthography,
 )
+from vulgultra.phonology_constants import GLIDE_ALONE, IPA_TO_ORTHO  # noqa: E402
 from vulgultra.realize import INHERENT_GENDER  # noqa: E402
 from vulgultra.romance_swadesh import SENTENCES, concepts as swadesh_concepts  # noqa: E402
 
@@ -239,46 +239,24 @@ def nfd(text: str) -> str:
     return unicodedata.normalize("NFD", text)
 
 
-# A glide is written with its vowel's letter, as each of these lects writes it
-# (agua, eu; chien > xien; Romansh aua): the user, 19 December 2026, "agua
-# should not be agwa". After a tilde vowel it is Portuguese's o or e (cão, mãe).
-# Between two vowels [j] stays y, as Spanish and French write it (oyes, essuyer).
-GLIDE_LETTERS = {"w": "u", "j": "i"}
-NASAL_GLIDE_LETTERS = {"w": "o", "j": "e"}
-# So that a word's syllables can still be read off the page, an i or u that is
-# a vowel of its own beside another vowel takes an acute, as in Spanish (fría,
-# oír, against agua). This script's rule, for these pages.
-HIATUS_LETTERS = {"i": "í", "u": "ú"}
-
-
-def _vowel(p: str | None) -> bool:
-    if p is None or is_glide(p):
-        return False
-    try:
-        return is_vowel(p)
-    except AttributeError:      # not a sound
-        return False
+# The spelling is the shared one (vulgultra.phonology.spelling): a glide is
+# written with its vowel's letter (agua, eu; chien > xien; Romansh aua), [j]
+# between two vowels is y (oyes), and an i or u that is a vowel of its own
+# beside another vowel takes an acute (fría, oír, against agua). These pages
+# add their letters for the sounds it has none for, and after a tilde vowel
+# write the glide as Portuguese does, o or e (cão, mãe).
+NASAL_GLIDE_LETTERS = {"u": "o", "i": "e"}
 
 
 def letters(seq: list[str]) -> list[str]:
     """A word's letters on these pages, one text for each sound."""
     seq = list(seq)
-    out: list[str] = []
+    out = spelling(seq)
     for k, p in enumerate(seq):
-        prev = seq[k - 1] if k else None
-        nxt = seq[k + 1] if k + 1 < len(seq) else None
-        between = p == "j" and _vowel(prev) and _vowel(nxt)
-        if between:
-            out.append("y")
-        elif p in GLIDE_LETTERS:
-            nasal = prev is not None and chr(0x303) in nfd(prev)
-            out.append((NASAL_GLIDE_LETTERS if nasal else GLIDE_LETTERS)[p])
-        elif p in HIATUS_LETTERS and (
-                _vowel(nxt) or (nxt in GLIDE_LETTERS and not (nxt == "j" and k + 2 < len(seq) and _vowel(seq[k + 2])))
-                or (_vowel(prev) and prev not in HIATUS_LETTERS)):
-            out.append(HIATUS_LETTERS[p])
-        else:
-            out.append(LETTERS.get(nfd(p)) or to_orthography([p]))
+        if p in GLIDE_ALONE and k and chr(0x303) in nfd(seq[k - 1]):
+            out[k] = NASAL_GLIDE_LETTERS.get(out[k], out[k])
+        elif nfd(p) in LETTERS:
+            out[k] = LETTERS[nfd(p)]
     return out
 
 
@@ -293,8 +271,9 @@ def show(text: str) -> str:
 
 
 def letter(p: str) -> str:
-    """The letter a sound is written with on these pages."""
-    return spell([p])
+    """The letter a sound is written with on these pages (a glide's: the one
+    it has beside a vowel)."""
+    return IPA_TO_ORTHO[p] if p in GLIDE_ALONE else spell([p])
 
 
 def cap(text: str) -> str:
