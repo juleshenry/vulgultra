@@ -1354,6 +1354,11 @@ command = ".venv/bin/python3 scripts/audit_grid_sources.py fetch"
 licence = "Chés Diseux d'Achteure word list: no licence stated; not republished"
 
 [[derived]]
+path = "data/sources/glottosphere/"
+command = ".venv/bin/python3 scripts/gather_glottosphere.py"
+licence = "Wiktionary via Kaikki and Wikipedia, CC BY-SA 4.0; Wikidata and PanLex, CC0; gathered from the glottosphere project's native-cache, which must be on disk"
+
+[[derived]]
 path = "data/words/ext_words.json"
 size = 3269711
 command = ".venv/bin/python3 scripts/build_ext_corpus.py"

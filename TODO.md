@@ -313,24 +313,36 @@ or a computer. The lexicon is not finished with the Bible. Everyday modern
 words come next, picked by the same rule, as a second set of rows.
 
 Fewer lects stand behind each modern word: no Dalmatian text names a
-microprocessor, and the thin lects' dictionaries are old. In the English
-Wiktionary's translation tables already on disk, 2,949 senses have forms in
-five or more daughters. Only 307 of those have no Latin word, and 12 such
-senses reach ten daughters. Most modern forms will come from the large lects'
-own dictionaries (all word classes, on disk for French, Spanish, Portuguese,
-Italian, Romanian and Catalan).
+microprocessor, and the thin lects' dictionaries are old. The English
+Wiktionary's translation tables, gathered with the six large lects kept
+(`scripts/gather_glottosphere.py`), hold 147,000 senses:
+
+| Daughters with a form | Senses | of which no Latin word |
+|---:|---:|---:|
+| 5 or more | 40,065 | 25,275 |
+| 10 or more | 3,947 | 595 |
+| 20 or more | 440 | 2 |
+| all six large lects | 17,427 | 8,555 |
+
+So a modern word will usually rest on the large lects and a handful of others
+(*computer*: 16 lects, Romansh *computer* beside *calculader*).
 
 - [ ] **The word list** (decision 6.6). Rows are keyed by sense, not by a
       Latin word, since most modern words have none. Candidates: GATITOS's
       4,000 common English words (CC BY 4.0, already read for four lects);
       the Intercontinental Dictionary Series and NorthEuraLex (about 1,300 and
       1,000 concepts, on lexibank, CC BY); ranked by how often the anchors use
-      them today (a subtitle or Wikipedia word count; neither is on disk yet).
+      them today (a subtitle or Wikipedia word count; neither is on disk yet
+      for the large lects, but Wikipedia sentences for 16 small lects are, in
+      `data/sources/glottosphere/sentences/`).
       A meaning the Bible already has keeps its Bible row.
 - [ ] **Forms.** The English Wiktionary's translation tables, one sense per
-      table (`data/sources/wikt_translations/en.tsv`), the anchors' own
-      Wiktionaries, GATITOS, Apertium and the lects' own Wiktionaries, through
-      the same routes and sense checks as the Bible pool.
+      table, the six large lects included
+      (`data/sources/glottosphere/translations/english.tsv`); the other 19
+      editions' tables and Wikidata's lexemes beside it; the anchors' own
+      Wiktionaries, GATITOS, Apertium and the lects' own Wiktionaries. Through
+      the same routes and sense checks as the Bible pool: the tables carry
+      noise (Portuguese *baique*, Italian *computiere*).
 - [ ] **Loans and learned coinages** (decision 6.7), settled before any modern
       row competes. A loan is often the shortest form: Romansh lists the
       English *computer* (three syllables) beside *calculader*, and Norman

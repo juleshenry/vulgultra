@@ -114,8 +114,9 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   concepts); ranked by how often the anchors use each word today. *Suggestion: GATITOS first, since
   it is everyday modern vocabulary, then IDS and NorthEuraLex for what it lacks; each modern row
   goes in after the Bible's, with the Bible's roots pinned.*
-  Expect fewer lects behind each word: of the English Wiktionary's senses with forms in five or
-  more daughters, 307 have no Latin word, and only 12 of those reach ten daughters.
+  Expect fewer lects behind each word: in the English Wiktionary's tables, six large lects
+  included, 25,275 senses with no Latin word have forms in five or more daughters, but only 595
+  reach ten.
   ([`../TODO.md`](../TODO.md), *Then modern words*)
 - **6.7 Loans and learned coinages.** Is a word a daughter took from outside Romance one of its
   forms? Romansh lists the English *computer* beside *calculader*, Norman lists *e-mail*, and a loan
