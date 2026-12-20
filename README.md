@@ -8,6 +8,10 @@ attested forms in a meaning-aligned Romance grid. Each concept is first
 restricted to its shortest legal forms; simulated annealing chooses among
 those ties to maximize the union of IPA segments observed in the grid.
 
+well, let's see - the whole enterprise began when i started french. I realized, in my mind, I can form incredibly terse sentences combining spanish/portuguese and french. I wonder, what would happen if I created a
+  systematic way to formalize a language with the minimal naturalistic romance blend? I envisioned it as a cyberpunk aesthetic in which a new romance nation alliance was formed and efficiency was prized above all
+  else. Then, time was taken to recover all possibilites from all of the daughter langs entirely. In a nutshell, a Romance isolating language. That's the ethos
+
 Canonical spec: [`docs/grammar/grammar.tex`](docs/grammar/grammar.tex).
 The optimizer must follow that document.
 
