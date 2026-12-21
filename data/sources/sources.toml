@@ -1831,6 +1831,142 @@ sha256 = "6b00588cc2683805eb60d8cfeea632df4be4b24f886098fe076659f82101cce3"
 licence = "none stated (archive.org); 1902"
 note = "Pirsoul, Dictionnaire wallon-français (dialecte namurois), 1st ed. 1902; archive.org OCR, not parsed"
 
+[[file]]
+path = "data/sources/glossaries/lad/raw/collectivat-judeo-espanyol-resources/diksionaryo_ladino_espanyol.pdf"
+url = "https://raw.githubusercontent.com/CollectivaT-dev/judeo-espanyol-resources/main/resources/dictionaries/diksionaryo_ladino_espanyol.pdf"
+size = 89424
+sha256 = "7dbb995ebabe8827090cf1f8dfb2fe98dddac1b3c823e4be913cdd7caa79453b"
+licence = "none stated for the dictionary (the repository's code is GPL-3.0)"
+note = "A. Güler, A. Portal, I. Ruiz Tinoco, Diksionaryo de Ladino a Espanyol (Ladinokomunita), 2003 PDF. Parsed via the .txt beside it into lad/guler-portal-tinoco-2003-diksionaryo.tsv."
+
+[[file]]
+path = "data/sources/glossaries/lad/raw/collectivat-judeo-espanyol-resources/diksionaryo_ladino_espanyol.txt"
+url = "https://raw.githubusercontent.com/CollectivaT-dev/judeo-espanyol-resources/main/resources/dictionaries/diksionaryo_ladino_espanyol.txt"
+size = 60817
+sha256 = "251e7d7e2015ba877c5e144dd8d5cec695378e82b73c980ff0dc6f4b1c2f47a2"
+licence = "none stated for the dictionary (the repository's code is GPL-3.0)"
+note = "Text layer of the PDF above, as Col·lectivaT keeps it. Input of parse_guler-portal-tinoco-2003-diksionaryo.py."
+
+[[file]]
+path = "data/sources/glossaries/lad/raw/collectivat-judeo-espanyol-resources/sozlukmetnitamami_process.txt"
+url = "https://raw.githubusercontent.com/CollectivaT-dev/judeo-espanyol-resources/main/resources/dictionaries/sozlukmetnitamami_process.txt"
+size = 1596995
+sha256 = "84583b98ee7deebc1479f46b49e04352f7b65b08ffac6994688bf75ca4ed9b21"
+licence = "none stated for the dictionary text (the repository's code is GPL-3.0)"
+note = "Col·lectivaT's JSON of the text of K. Perahya et al., Diksyonaryo Judeo-Espanyol–Türkçe / Sözlük, Gözlem, İstanbul 1997. Input of parse_perahya-1997-sozluk.py."
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/boletn03acaduoft_djvu.txt"
+url = "https://archive.org/download/boletn03acaduoft/boletn03acaduoft_djvu.txt"
+size = 1840188
+sha256 = "7c8352041698b3f13b17b8d5b3557a4a2d69598724127b84e8ed62bd61fae6f9"
+licence = "none stated (archive.org item; Boletín de la Real Academia Española 3, 1916)"
+note = "archive.org OCR of BRAE vol. 3; Cabrera's 'Voces extremeñas' pp. 653-666. Input of parse_cabrera-1916-voces-extremenas.py."
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/boletn04acaduoft_djvu.txt"
+url = "https://archive.org/download/boletn04acaduoft/boletn04acaduoft_djvu.txt"
+size = 1560544
+sha256 = "5cb44a8cb5ac874afd44fbdfa59fc949ea714a370686ad6f1a84127a8443baf1"
+licence = "none stated (archive.org item; Boletín de la Real Academia Española 4, 1917)"
+note = "archive.org OCR of BRAE vol. 4; Cabrera's 'Voces extremeñas' continued pp. 84-106. Input of parse_cabrera-1916-voces-extremenas.py."
+
+[[file]]
+path = "data/sources/glossaries/mwl/raw/ferreira-dicionario/dicionariomirandes.pdf"
+url = "https://www.radiocb.com/main/ficheiros/pdf/dicionariomirandes.pdf"
+size = 904438
+sha256 = "8d237892498164f678e49baff9bac0f8bf155cce17f3afb5b72dba7eea3bc565"
+licence = "none stated"
+note = "A. Ferreira and J. P. Cardona Ferreira, Dicionário de Mirandês-Português, letter M, 'Edição 0.1 – Fevereiro de 2004', 35 pp., born-digital (PDFMaker from Word). Parsed by parse_ferreira-2004-dicionario-m.py."
+
+[[file]]
+path = "data/sources/glossaries/lad/raw/archive-org/orgun-portal-tinoco-2018-castellano.pdf"
+url = "https://archive.org/download/diksionario-de-djudeo-espanyol-a-castellano-diksionario-de-castellano-a-djudeo-espanyol-pdfdrive-1/Diksionario%20de%20Djudeo-Espanyol%20a%20Castellano%20_%20Diksionario%20de%20Castellano%20a%20Djudeo-Espanyol%20%28%20PDFDrive%20%29%20%281%29.pdf"
+size = 274175
+sha256 = "12eea259db5cae6aaae47d186dc7928f17052a4d46070a79371ab22ee5cad2e9"
+licence = "none stated (archive.org item marked Public Domain Mark 1.0 by its uploader)"
+note = "Güler Orgun, Portal, Ruiz Tinoco, Diksionario de Djudeo-Espanyol a Castellano (Ladinokomunita), 78 pp., FPDF; read by parse_orgun-portal-tinoco-2018-diksionario.py"
+
+[[file]]
+path = "data/sources/glossaries/lad/raw/archive-org/orgun-portal-tinoco-2018-castellano-2.pdf"
+url = "https://archive.org/download/diksionario-djudeo-espanyol-castellano-2/diksionario_djudeo-espanyol_castellano%20%282%29.pdf"
+size = 262981
+sha256 = "9e11fec965488a28c19da65ec87a1e4b92e5f94c0acd9140efa6194433ed05f6"
+licence = "none stated (archive.org item marked Public Domain Mark 1.0 by its uploader)"
+note = "a shorter copy (74 pp.) of the same dictionary; kept, not read"
+
+[[file]]
+path = "data/sources/glossaries/lad/raw/archive-org/orgun-portal-tinoco-2018-inglez.pdf"
+url = "https://archive.org/download/diksionario-de-djudeo-espanyol-a-inglez-diksionario-de-inglez-a-djudeo-espanyol-pdfdrive-1/Diksionario%20de%20Djudeo-Espanyol%20a%20Inglez%20_%20Diksionario%20de%20Inglez%20a%20Djudeo-Espanyol%20%28%20PDFDrive%20%29%20%281%29.pdf"
+size = 281635
+sha256 = "1c5f29bf340623407a68dec2bdd0658541529fc6342b8208af7172a63172cf29"
+licence = "none stated (archive.org item marked Public Domain Mark 1.0 by its uploader)"
+note = "Güler Orgun, Portal, Ruiz Tinoco, Diksionario de Djudeo-Espanyol a Inglez (Ladinokomunita), 78 pp.; read by parse_orgun-portal-tinoco-2018-diksionario.py"
+
+[[file]]
+path = "data/sources/glossaries/lad/raw/archive-org/nehama-1977-dictionnaire_djvu.txt"
+url = "https://archive.org/download/dictionnaire-du-judeo-espagnol-pdfdrive-1/Dictionnaire%20du%20jud%C3%A9o-espagnol%20%28%20PDFDrive%20%29%20%281%29_djvu.txt"
+size = 4874961
+sha256 = "cc20ff27af6d8771c91c0b2e44c7d2d68afbd37ab0141b1af07459a361c12d68"
+licence = "none stated (in copyright: CSIC 1977; archive.org item marked Public Domain Mark 1.0 by its uploader)"
+note = "archive.org OCR of J. Nehama, Dictionnaire du judéo-espagnol (1977); the 147 MB scan PDF was not downloaded; read by parse_nehama-1977-dictionnaire.py"
+
+[[file]]
+path = "data/sources/glossaries/lad/raw/archive-org/kohen-2000-ladino-english_djvu.txt"
+url = "https://archive.org/download/ladino-english-english-ladino-concise-encyclopedic-dictionary-judeo-spanish-pdfdrive/Ladino-English_English-Ladino%20Concise%20Encyclopedic%20Dictionary%20%28Judeo-Spanish%29%20%28%20PDFDrive%20%29_djvu.txt"
+size = 936556
+sha256 = "9bd1d9ea3fa62b92be3fd0f16fd29339932bd5a80534d953b9e96a3352937d81"
+licence = "none stated (in copyright: Hippocrene 2000; archive.org item marked Public Domain Mark 1.0 by its uploader)"
+note = "archive.org OCR of E. Kohen and D. Kohen-Gordon, Ladino-English, English-Ladino Concise Encyclopedic Dictionary (2000); the 69 MB scan PDF was not downloaded; read by parse_kohen-2000-ladino-english.py"
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/rodriguez-plasencia/04-072-073-005-El_habla.pdf"
+url = "https://archivo.dip-caceres.es/wp-content/uploads/2024/01/04-072-073-005-El_habla.pdf"
+size = 140760
+sha256 = "c1d3388fb7893c502976b1762e845fb852994541fc24690fb6cf7b7f0d928290"
+licence = "none stated"
+note = "J. L. Rodríguez Plasencia, El habla de Cilleros, Alcántara 72-73 (2010) 135-168, born-digital; read by parse_rodriguez-plasencia-2010-cilleros.py"
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/rodriguez-plasencia/05-079-003-Vocabulario.pdf"
+url = "https://archivo.dip-caceres.es/wp-content/uploads/2024/01/05-079-003-Vocabulario.pdf"
+size = 1221670
+sha256 = "582364a32aa8cffc6eb99d4e751d1306557d3822015261548edbf69eb1f53dcf"
+licence = "none stated"
+note = "J. L. Rodríguez Plasencia, Vocabulario extremeño de la borrachera, Alcántara 79 (2014) 29-66, born-digital; an essay with the words in running text, not yet parsed"
+
+[[file]]
+path = "data/sources/glossaries/gl/raw/omw-data/mcr-wn-data-glg.tab"
+url = "https://raw.githubusercontent.com/omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/mcr/wn-data-glg.tab"
+size = 2814725
+sha256 = "ff86280838b1ea0bc490cc51a80d9654df1b5602efe97ca4d041167e7fdcb019"
+licence = "CC BY 3.0 (Multilingual Central Repository 3.0)"
+note = "Galnet (Galician wordnet, MCR 3.0) in Open Multilingual Wordnet tab format; fetched from main at commit 406bf83; read by parse_galnet-2026-omw.py"
+
+[[file]]
+path = "data/sources/glossaries/gl/raw/omw-data/eng-wn-data-eng.tab"
+url = "https://raw.githubusercontent.com/omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/eng/wn-data-eng.tab"
+size = 5843130
+sha256 = "d1409d88addcdb890b1606dd280b558cca4258b1f33bd580d54ed949daad1ede"
+licence = "Princeton WordNet licence"
+note = "English lemmas of the Princeton WordNet 3.0 synsets, for the English glosses of Galnet"
+
+[[file]]
+path = "data/sources/glossaries/gl/raw/omw-data/mcr-wn-data-spa.tab"
+url = "https://raw.githubusercontent.com/omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/mcr/wn-data-spa.tab"
+size = 5995146
+sha256 = "0ec37ce94ee2acc63ad6b120e1051f9841d172778cc24adc0023fb8dccf0a7cd"
+licence = "CC BY 3.0 (Multilingual Central Repository 3.0)"
+note = "Spanish wordnet (MCR 3.0) lemmas, for the Spanish glosses of Galnet"
+
+[[file]]
+path = "data/sources/glossaries/gl/raw/omw-data/mcr-LICENSE"
+url = "https://raw.githubusercontent.com/omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/mcr/LICENSE"
+size = 907
+sha256 = "ccbb7b96a812b37a88a9cb8dfda92dc251e61c5fca5225ff23f5fc3d33b32a70"
+licence = "CC BY 3.0"
+note = "MCR licence file; mcr-citation.bib (787 bytes, sha256 566ecd207408493ec0dadb1808290971bac8c84587daa12703a30817a553c862) and mcr-glg-changes.tab (123 bytes, sha256 09fc758b12a90deb4c60f4d5aa4ec2e2ebb4e6adac9b72d4f199ac4fda6a228d) fetched beside it"
+
 [[pages]]
 dir = "data/bible/lects/raw/ia_paraboledelenfan00favr_pages"
 name = "leaf_{n}.jpg"
@@ -2350,3 +2486,33 @@ obtain = "Tesseract 5 (fra, tessdata_best) of the scan listed beside it in this 
 path = "data/sources/glossaries/pcd/raw/sigart-1870_tesseract-fra.txt"
 reason = "OCR text of a scanned book"
 obtain = "Tesseract 5 (fra, tessdata_best) of the scan listed beside it in this file, 20 December 2026"
+
+[[local]]
+path = "data/sources/glossaries/an/raw/scrape-aragonario.aragon.es/"
+reason = "scraped from aragonario.aragon.es"
+obtain = "fetch_aragonario.py: the site's REST API /api/words/?limit=100&offset=N, one request a second, 2026-12-20; all 1,054 pages (105,398 words)"
+
+[[local]]
+path = "data/sources/glossaries/ast/raw/scrape-diccionariu.alladixital.org/"
+reason = "scraped from diccionariu.alladixital.org"
+obtain = "fetch_alla-dalla.py: the DALLA's prefix search (POST tipu=pallabres), split until each answer fits, then each entry the answers list only as a link (index.php?cod=N, saved as cod-N.html.gz), one request a second, 2026-12-20"
+
+[[local]]
+path = "data/sources/glossaries/ast/raw/scrape-mas.lne.es-dgla/"
+reason = "scraped from mas.lne.es"
+obtain = "fetch_mas-lne-dgla.py: the DGLA string search with a space as query, page by page, one request a second, 2026-12-20; pages 1-2255 hold the list (45,089 entries), pages 2256-2402 repeat old entries"
+
+[[local]]
+path = "data/sources/glossaries/mwl/raw/scrape-lhenguabase.wikibase.cloud/"
+reason = "scraped from lhenguabase.wikibase.cloud"
+obtain = "fetch_lhenguabase.py: MediaWiki API allpages + wbgetentities, one request a second, 2026-12-20"
+
+[[local]]
+path = "data/sources/glossaries/mwl/raw/scrape-livingdictionaries.app/"
+reason = "scraped from livingdictionaries.app"
+obtain = "one GET of /api/dictionary/mirandese/first-page?per_page=200, 2026-12-20"
+
+[[local]]
+path = "data/sources/glossaries/mwl/raw/scrape-mirandadodouro.com/"
+reason = "scraped from mirandadodouro.com"
+obtain = "fetch_mirandadodouro.py: the 23 letter lists, then one word page per not-yet-seen word, one request a second, 2026-12-20 (still running at hand-over)"
