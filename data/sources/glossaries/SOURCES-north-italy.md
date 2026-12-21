@@ -86,3 +86,9 @@ The agent stopped at the usage limit. The DEIZE and piemonteis.com crawls had fi
 | `lld/micura-2026.badiot.tsv` | 86478 | 50140 |
 
 - Still crawling at commit: Micura's Gherdëina dictionary (`lld/fetch_micura.py vb gh`; Val Badia is complete). A watcher re-runs `lld/parse_micura.py` when it ends, which then writes `lld/micura-2026.gherdeina.tsv`.
+
+### Micurà de Rü crawl finished (21 December)
+
+Both valleys complete. `lld/micura-2026.badiot.tsv` 86,481 rows / 50,143 headwords;
+`lld/micura-2026.gherdeina.tsv` 63,640 rows / 29,111 headwords (Gherdëina, German glosses; 46 rows
+keep a cut-off HTML character code such as `&#347`).

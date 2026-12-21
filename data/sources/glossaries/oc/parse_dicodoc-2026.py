@@ -30,7 +30,7 @@ Tables by lect and variety:
     oc/dicodoc-2026-vivaroaupenc.tsv  oc-fr rows of Grange (Vivaro-Alpine)
     oc/dicodoc-2026-lemosin.tsv       fr-oc-lemosin (Lexic lemosin, Lo Basic), reversed
     oc/dicodoc-2026-auvernhat.tsv     fr-oc-auvern (Omelhièr, Lo Basic), reversed
-    oc/dicodoc-2026-tdf.tsv           Mistral, Lou Tresor dóu Felibrige (Provençal headwords, Mistral's spelling)
+    oc/dicodoc-2026-tdf.doubtful.tsv  Mistral, Lou Tresor dóu Felibrige (Provençal headwords, Mistral's spelling)
     gsc/dicodoc-2026-gascon.tsv       oc-fr rows of Per Noste and Rei Bèthvéder
     gsc/dicodoc-2026-aranes.tsv       es-oc (Vergés) and ca-oc-aranes, reversed
     gsc/dicodoc-2026-palay.tsv        Palay, Dictionnaire du béarnais et du gascon modernes
@@ -205,6 +205,52 @@ def parse_def_row(term: str, pos: str, definition: str):
     return heads, text(pos), out
 
 
+TDF_POS = re.compile(r"(?:^|[\s,])((?:s\.\s?[mf]\.|adj\.|adv\.|conj\.|prép\.|interj\.|pron\.|art\.|[vVyY]\.\s?(?:a\.|n\.|r\.|intr\.|tr\.))(?:\s?(?:et|des 2 g\.|s\.|n\.|r\.|a\.|pl\.|[mf]\.))*)\s")
+TDF_CAPS = re.compile(r"(?<![\w'’])([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’-]*[A-ZÀ-ÖØ-Þ])(?![\w'’])")
+
+
+def parse_tdf_row(term: str, definition: str):
+    """Mistral's Tresor dóu Felibrige as dicod'Òc gives it, the OCR of the printed page:
+    `MAU, MA MAL, MALE MAR` | `(d.), (1.), (a. lim.), ALO, ARO (rom. mau, mal, ... lat. malus),
+    adj. Mauvais, aise, méchant, ante, violent, ente, v. catiéu, marrit; fort, orte, ...`.
+    Heads: every word in capitals before the part of speech (the head and its variants; the
+    places and the etymology, in brackets, dropped). Glosses: the first three senses (split at
+    `;`), each split at `,`; Mistral's feminine endings (`aise` after `Mauvais`), pointers to other
+    entries (`v. catiéu`) and later words of a pointer are dropped. Names (`n. de l.`, `n. p.`)
+    give none. The OCR garbles some heads, so the table is kept as doubtful."""
+    d = html.unescape(re.sub(r"<[^>]+>", " ", definition.split("</p>")[0]))
+    whole = text(html.unescape(re.sub(r"<[^>]+>", " ", term))) + " " + re.sub(r"\s+", " ", d)
+    flat = whole
+    for _ in range(4):
+        flat = re.sub(r"\([^()]*\)", " ", flat)
+    m = TDF_POS.search(flat)
+    if not m:
+        return [], "", []
+    heads = [h.lower() for h in TDF_CAPS.findall(flat[:m.start()]) if len(h) >= 2]
+    rest = flat[m.end():].strip()
+    if re.match(r"(?:n\.\s?(?:de|p)\b|nom de)", rest):
+        return heads, m.group(1), []
+    out = []
+    for sense in re.split(r";|\.\s(?=[A-Z])", rest)[:3]:
+        keep, prev = [], ""
+        for t in sense.split(","):
+            t = re.sub(r"\s+", " ", t).strip(" .:-")
+            if not t or re.match(r"(?:v|y|R|cf)\.(?:\s|$)", t) or prev.startswith("v."):
+                prev = t if t.startswith(("v.", "y.")) else prev
+                continue
+            single = " " not in t
+            if single and prev and len(t) <= 6 and (t[:2] in prev[-4:] or t[0] == prev[-1]):
+                continue
+            t = t[:1].lower() + t[1:] if t[:1].isupper() and t[1:2].islower() else t
+            place = re.match(r"(?:en|à|dans|la|le|les|l’|l')\s?[A-ZÉ]|.*\bnoms? de fam|en parlant\b|[a-z]\.[a-z]|[a-z]\.$", t)
+            if 0 < len(t.split()) <= 6 and not place and not re.search(r"[0-9()=]", t):
+                keep.append(t)
+            prev = t
+        if keep:
+            out.append(keep)
+    return heads, m.group(1), out
+
+
 def ok_head(h: str) -> bool:
     return bool(h) and not h[0].isupper() and len(h.split()) <= 3 and re.search(r"[^\W\d_]", h) is not None \
         and not re.search(r"[0-9()\[\]=/]", h)
@@ -216,6 +262,7 @@ def main() -> None:
     seen = set()
 
     def add(table, head, gloss, lang, pos):
+        head = re.sub(r"\s*\{.*$", "", head).strip()
         if table not in tables or not ok_head(head) or not gloss:
             return
         key = (table, head, gloss, lang)
@@ -241,7 +288,8 @@ def main() -> None:
                 if (term, definition) in seen_rows:
                     continue
                 seen_rows.add((term, definition))
-                heads, pos, glosses = parse_def_row(term, pos, definition)
+                heads, pos, glosses = parse_tdf_row(term, definition) if conf == "tdf" \
+                    else parse_def_row(term, pos, definition)
                 rows.append(((heads, pos, glosses, [], [], []), text(source)))
         if conf not in REVERSED:
             gl_by_head = {}
@@ -283,7 +331,7 @@ def main() -> None:
     for table, rows in tables.items():
         if not rows:
             continue
-        path = out_dir / f"dicodoc-2026-{table}.tsv"
+        path = out_dir / (f"dicodoc-2026-{table}.doubtful.tsv" if table == "tdf" else f"dicodoc-2026-{table}.tsv")
         with path.open("w", encoding="utf-8", newline="") as fh:
             w = csv.writer(fh, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
             w.writerow(["headword", "gloss", "gloss_lang", "pos"])

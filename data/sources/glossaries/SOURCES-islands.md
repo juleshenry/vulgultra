@@ -133,3 +133,14 @@ The agent stopped at the usage limit after its last note; the coordinator re-ran
 
 - `scn/traina-1868-vocabolario.tsv`: A. Traina, *Nuovo vocabolario siciliano-italiano* (Palermo 1868), archive.org `bub_gb_g3hRYCA1qyYC`, archive.org's OCR and Tesseract read together (`scn/parse_traina-1868-vocabolario.py`, `scn/ocr_traina-1868.py`); written after the agent's last note; 12/12 read right in a spot check.
 - Still crawling at commit: Casu (`sc/raw/scrape-isre-casu/entries.jsonl`, 7,346 of 54,683 entries; the server resets connections) and dicod'Òc (palay, then fr-oc-lemosin, fr-oc-auvern, tdf; the server answers 500 for long stretches). A watcher re-runs `sc/parse_casu-2002-vocabolario.py`, `oc/parse_dicodoc-2026.py` and `gsc/parse_dicodoc-2026.py` when they end.
+
+### dicod'Òc crawl finished (21 December)
+
+All seven configs crawled. Rebuilt: `oc/dicodoc-2026-lengadocian.tsv` 81,520 rows / 47,191 headwords;
+`oc/dicodoc-2026-provencau.tsv` 77,329 / 46,879; `oc/dicodoc-2026-vivaroaupenc.tsv` 6,602 / 4,785;
+`oc/dicodoc-2026-lemosin.tsv` 24,639 / 18,838 (new; reads right in a 10-row check);
+`oc/dicodoc-2026-auvernhat.tsv` 12,671 / 7,456 (new; variety tags such as `{ LBR` stripped from heads);
+`gsc/dicodoc-2026-gascon.tsv` 14,212 / 11,396. Mistral's *Lou Tresor dóu Felibrige*, as dicod'Òc
+serves it, is an OCR of the printed page: `oc/dicodoc-2026-tdf.doubtful.tsv` 52,564 rows / 16,206
+headwords, about 30 of 50 right in a sample (garbled heads like `rkdegi`, some glosses that are
+places), so it is kept as doubtful and not counted.
