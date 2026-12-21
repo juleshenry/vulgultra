@@ -1447,6 +1447,390 @@ sha256 = "4777151a6668759f887f53559747a12e8c1b44ec7370e1efce38f2994950d290"
 licence = "none stated"
 note = "Lessico Etimologico Italiano, vol. XX (detergere - *directiare), born-digital PDF with a text layer, 288 pages; read by parse_lei.py (tables lei-2026.doubtful.tsv)"
 
+[[file]]
+path = "data/sources/glossaries/frp/raw/viret-2023_dictionnaire-francais-savoyard.pdf"
+url = "https://www.arpitania.eu/aca/documents/Dictionnaire_Viret_Francais_Savoyard.pdf"
+size = 26963095
+sha256 = "811530da6e7b73aeba03d88a8f9ccdc0a5e2300adacf35b95ea41d634573df4b"
+licence = "\"Tout droit de reproduction même partielle ... réservé\" (the PDF)"
+note = "Roger Viret, Dictionnaire français-savoyard, 10th ed., 25 September 2023, 3,981 pages, born-digital"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/viret-2023_layout.txt"
+url = "derived: pdftotext -layout of raw/viret-2023_dictionnaire-francais-savoyard.pdf"
+size = 14975082
+sha256 = "1cf6b9e0ff9d837589663af7832dadc878042122c3999f5e4227cb0c3f658fef"
+licence = "as the PDF"
+note = "parse_viret-2023-savoyard.py rebuilds it from the PDF if missing"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/glossairedupatoi00briduoft_djvu.txt"
+url = "https://archive.org/download/glossairedupatoi00briduoft/glossairedupatoi00briduoft_djvu.txt"
+size = 1033435
+sha256 = "2edd0c294cdbcfba6e64b0a90769f62080a08bbeb3b9fde3c61d2ef3a2d7a4f4"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1866"
+note = "Bridel, Glossaire du patois de la Suisse romande, 1866; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/dictionnairedupa00cerluoft.pdf"
+url = "https://archive.org/download/dictionnairedupa00cerluoft/dictionnairedupa00cerluoft.pdf"
+size = 30560980
+sha256 = "7d190ec2aac649780481ab2081c600937792a1b389af87bcfcb87d337b1f4fd5"
+licence = "none stated (archive.org); 1907, author d. 1910"
+note = "Cerlogne, Dictionnaire du patois valdôtain, 1907; scan re-read by frp/ocr_tesseract.py"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/dictionnairedupa00cerluoft_djvu.txt"
+url = "https://archive.org/download/dictionnairedupa00cerluoft/dictionnairedupa00cerluoft_djvu.txt"
+size = 752690
+sha256 = "8db425dd6dc433e2469cab0ced13104128d366e197ca0f9eede29f1be4c174f9"
+licence = "none stated (archive.org); 1907"
+note = "archive.org OCR of Cerlogne 1907; no longer read by the parser (too many garbled headwords), kept for comparison"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/cerlogne-1907_tesseract-fra.txt"
+url = "derived: python3 frp/ocr_tesseract.py raw/dictionnairedupa00cerluoft.pdf raw/cerlogne-1907_tesseract-fra.txt 3"
+size = 651659
+sha256 = "095e209e6ed23a9f3c324f8a5f52d47a1485e92e2a4f79a13887139a80a3a4d6"
+licence = "as the scan"
+note = "Tesseract 5 (fra, psm 3, 300 dpi) reading of Cerlogne 1907; what parse_cerlogne-1907-valdotain.py reads"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/fenouillet_savoyard_djvu.txt"
+url = "https://archive.org/download/fenouillet_savoyard/fenouillet_savoyard_djvu.txt"
+size = 693035
+sha256 = "99d824abd15f36d615a0647786ffb7bddc1605bba3908202402b70be67d7ecd0"
+licence = "none stated (archive.org); 1903"
+note = "Fenouillet, Monographie du patois savoyard, 1903; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/savoyard_albertville_djvu.txt"
+url = "https://archive.org/download/DictionnaireDuPatoisSavoyard/savoyard_albertville_djvu.txt"
+size = 280440
+sha256 = "1057d071b7864df8e4a5346caf38efde77e40b34a045726391fe9ca1263a0577"
+licence = "none stated (archive.org, Google scan); 1883"
+note = "Brachet, Dictionnaire du patois savoyard (Albertville), 1883; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/glossairedupatoi00odinuoft_djvu.txt"
+url = "https://archive.org/download/glossairedupatoi00odinuoft/glossairedupatoi00odinuoft_djvu.txt"
+size = 3761278
+sha256 = "ec83882fb1a87fe106555ba73b4dd778005ce0b40b06e2cbe0410d08241b0062"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1910"
+note = "Odin, Glossaire du patois de Blonay, 1910; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/lespatoisromansd00haefuoft_djvu.txt"
+url = "https://archive.org/download/lespatoisromansd00haefuoft/lespatoisromansd00haefuoft_djvu.txt"
+size = 415565
+sha256 = "af4f5e62215a4bad936bff751f77aa43d4c0fd903ecd059b5db6e44a267e7367"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1879"
+note = "Haefelin, Les patois romans du canton de Fribourg, 1879; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/stich-2001_these.txt"
+url = "derived: pdftotext -layout of https://www.arpitania.eu/aca/documents/These_Stich_2001.pdf (a copy of data/sources/pdf/stich_2001_these_francoprovencal.txt)"
+size = 4133575
+sha256 = "cf845ee950a2bc85bb52cf8c3c5c37831a3bc122dbef1ed59d84e006da57ccc6"
+licence = "none stated"
+note = "Stich 2001 thesis text; same content as the file already listed in sources.toml"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/glossairedupatoi00odinuoft.pdf"
+url = "https://archive.org/download/glossairedupatoi00odinuoft/glossairedupatoi00odinuoft.pdf"
+size = 73972402
+sha256 = "0de046128b5e2de0055c98dd08ec0f1895362a4454c233fa02d0ebb572e7ddf3"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1910, Odin d. 1909"
+note = "Odin, Glossaire du patois de Blonay, scan; for a Tesseract re-reading (frp/raw/odin-1910_tesseract-fra.txt)"
+
+[[file]]
+path = "data/sources/glossaries/frp/raw/lespatoisromansd00haefuoft.pdf"
+url = "https://archive.org/download/lespatoisromansd00haefuoft/lespatoisromansd00haefuoft.pdf"
+size = 9302853
+sha256 = "7696ed3ae3d9c7c4b90f8ece40c8fa5bede4d90d561db8ad8153afcbeb90cfca"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1879"
+note = "Haefelin, Les patois romans du canton de Fribourg, scan; for a Tesseract re-reading (frp/raw/haefelin-1879_tesseract-fra.txt)"
+
+[[file]]
+path = "data/sources/glossaries/gallo/raw/leparlerdolois00lecouoft.pdf"
+url = "https://archive.org/download/leparlerdolois00lecouoft/leparlerdolois00lecouoft.pdf"
+size = 15183501
+sha256 = "aa82de605c4f2df456f499e2f5cb655c457a7c8fea59386c28faf34e52d0ee3d"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1910"
+note = "Lecomte, Le parler dolois, 1910; scan re-read by gallo/ocr_lecomte-1910-dol.py"
+
+[[file]]
+path = "data/sources/glossaries/gallo/raw/leparlerdolois00lecouoft_hocr_searchtext.txt.gz"
+url = "https://archive.org/download/leparlerdolois00lecouoft/leparlerdolois00lecouoft_hocr_searchtext.txt.gz"
+size = 193884
+sha256 = "bca425a77760b8c6e15cbd3f3bcc4d69028e3a58499572580c99606ea21c7f58"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1910"
+note = "archive.org search text of Lecomte 1910 (not read by the parser)"
+
+[[file]]
+path = "data/sources/glossaries/gallo/ocr/lecomte-1910_tesseract-fra.txt"
+url = "derived: python3 gallo/ocr_lecomte-1910-dol.py (Tesseract 5, fra, 300 dpi, PDF pages 47-220)"
+size = 278873
+sha256 = "03d0b302538a283ba6906026964770af918b614bdc77f7417570bbfa27a7b2c1"
+licence = "as the scan"
+note = "second OCR witness of Lecomte 1910's glossary"
+
+[[file]]
+path = "data/sources/glossaries/gallo/raw/motier_galo_francaez_2019.pdf"
+url = "copy of data/sources/pdf/motier_galo_francaez_2019.pdf (sources.toml [[local]]; web version https://web.archive.org/web/2024/https://maisonderetraiteheric.fr/animations/dictionnaire-motier-2/)"
+size = 1098997
+sha256 = "4d1c16c4b7e1aa8f6a2dd193ebf34e9e5f728f90813a104ce20d71b775fd473f"
+licence = "none stated (\"Offert par l'Atelier de Gallo\")"
+note = "Atelier de gallo, Résidence La Perrière, Héric, Motier galo-françaez, 2019; same file as data/sources/pdf/"
+
+[[file]]
+path = "data/sources/glossaries/gallo/raw/motier_galo_francaez_2019.txt"
+url = "derived: pdftotext of the PDF above (same as data/sources/pdf/motier_galo_francaez_2019.txt)"
+size = 62934
+sha256 = "c2337518e5148c7d106374b1bf4d74ea7660b66c85eda620ec1de6418529b212"
+licence = "none stated"
+note = "text of Motier 2019"
+
+[[file]]
+path = "data/sources/glossaries/gallo/raw/ricaud_mon_canepin_de_galo.pdf"
+url = "https://archive.org/download/galocanepin/galo%20canepin.pdf"
+size = 1813118
+sha256 = "c957acb9f33afd19eaee6b42edf915400f9eadcce1d88a56123745192b5cf4d9"
+licence = "none stated; uploaded to archive.org by a third party"
+note = "Ricaud, Mon canepin de galo, v3.2, 2011; same file as data/sources/pdf/ricaud_mon_canepin_de_galo.pdf"
+
+[[file]]
+path = "data/sources/glossaries/gallo/raw/ricaud_mon_canepin_de_galo.txt"
+url = "derived: pdftotext -layout of the PDF above"
+size = 196160
+sha256 = "0b18383643640c439baaa9c7b9793e6ad013992c84e049fc9c28615e6d18dfc3"
+licence = "none stated"
+note = "text of Ricaud 2011"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/arlp_2018_vogabulaire_ecole_picard.pdf"
+url = "copy of data/sources/pdf/arlp_2018_vogabulaire_ecole_picard.pdf (in git)"
+size = 2177168
+sha256 = "be95a130fd3abb4978308cd4b0d92f2a96708ca0b19812c90444163577ce0b49"
+licence = "CC BY-NC-ND (the booklet)"
+note = "Agence régionale de la langue picarde, Ech vogabulaire ed l'ecole in picard, 2018"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/arlp_2018_vogabulaire_ecole_picard.txt"
+url = "derived: pdftotext -layout of the PDF above"
+size = 11373
+sha256 = "174717884fbedf655d1e6450183521065d4cc9603e5380e9c1dbc2074860b90c"
+licence = "CC BY-NC-ND"
+note = "text of the ARLP school vocabulary"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/dawson_smirnova_2020_dffp_extract.pdf"
+url = "copy of data/sources/pdf/dawson_smirnova_2020_dffp_extract.pdf (sources.toml [[local]]; no URL recorded)"
+size = 1011976
+sha256 = "51bbf0cd26edea80b0e952726096297a86a2af925ae213b575d02255584bd353"
+licence = "all rights reserved (ARLP, 2020)"
+note = "Dawson and Smirnova, Dictionnaire fondamental français-picard, 33-page extract (à to baisser)"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/dawson_smirnova_2020_dffp_extract.txt"
+url = "derived: pdftotext of the PDF above"
+size = 69029
+sha256 = "10adc7eede93ee1e2c993cd8a0f5f986abfb559ce0c358174c40e1285d1a701d"
+licence = "all rights reserved"
+note = "text of the DFFP extract"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/tiot_diqchionnaire_chti.raw.txt"
+url = "derived: pdftotext of https://web.archive.org/web/2012id_/http://www.paroledechti.com/dico.pdf (data/sources/pdf/tiot_diqchionnaire_chti.pdf in sources.toml)"
+size = 77519
+sha256 = "5a13d54a48ded5f0e793dd0c4fe733e8aafe35a46df5534931db2c375ecf4d84"
+licence = "none stated"
+note = "Tiot diqchionnaire chti (2003), reading-order text; what the parser reads"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/tiot_diqchionnaire_chti.txt"
+url = "derived: pdftotext -layout of the same PDF"
+size = 142683
+sha256 = "484ae017c93acec3e824458b7007f5503d098bc55feb8b7bed3bc41566a1d1d9"
+licence = "none stated"
+note = "layout text, for reading by eye"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/jouancoux-1880_picard-ety1_djvu.txt"
+url = "https://archive.org/download/EtudesPourServirUnGlossairetymologiqueDuPatoisPicard1/picard-ety1_djvu.txt"
+size = 1254440
+sha256 = "b47024c662bbeed1701950e7b72020a788c6c8c96d8a85c1529285981766d100"
+licence = "none stated (archive.org); 1880, author d. 1896"
+note = "Jouancoux, Études pour servir à un glossaire étymologique du patois picard, vol. 1 (A-F), 1880; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/jouancoux-1890_picard-ety2_djvu.txt"
+url = "https://archive.org/download/EtudesPourServirUnGlossairetymologiqueDuPatoisPicard1_611/picard-ety2_djvu.txt"
+size = 871801
+sha256 = "6932a75f71394787b4a5c2ecd03bdc266923415aad42e34508dcc32a3ce640d6"
+licence = "none stated (archive.org); 1890"
+note = "Jouancoux, Études ..., vol. 2 (G-M), 1890; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/jouancoux-1880_picard-ety1.pdf"
+url = "https://archive.org/download/EtudesPourServirUnGlossairetymologiqueDuPatoisPicard1/picard-ety1.pdf"
+size = 40574360
+sha256 = "300ed1e7b0038af1f03b931b3a13b4a3f9cb343c7eea06b003133ed125cb6e9f"
+licence = "none stated (archive.org; Google scan); 1880, author d. 1896"
+note = "Jouancoux vol. 1, scan; read with Tesseract 5 fra psm 3 (nrf/ocr_tesseract.py) into pcd/raw/jouancoux-1880_tesseract-fra.txt"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/jouancoux-1890_picard-ety2.pdf"
+url = "https://archive.org/download/EtudesPourServirUnGlossairetymologiqueDuPatoisPicard1_611/picard-ety2.pdf"
+size = 29281662
+sha256 = "7052a5a0eccb1c72f9bc65f761b2f0688f19c8e5c9e20affc90c6c23b13c22c4"
+licence = "none stated (archive.org; Google scan); 1890"
+note = "Jouancoux vol. 2, scan; Tesseract 5 fra psm 3 into pcd/raw/jouancoux-1890_tesseract-fra.txt"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/glossairetymol00sigauoft.pdf"
+url = "https://archive.org/download/glossairetymol00sigauoft/glossairetymol00sigauoft.pdf"
+size = 21654766
+sha256 = "1835cf9569e392d9950c2a2432ed3c8442ae46284f14f1f9d6b9ae8a802a9a6f"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1870"
+note = "Sigart, Glossaire étymologique montois, scan; Tesseract 5 fra psm 3 into pcd/raw/sigart-1870_tesseract-fra.txt"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/glossairedelaval00delbuoft.pdf"
+url = "https://archive.org/download/glossairedelaval00delbuoft/glossairedelaval00delbuoft.pdf"
+size = 19765318
+sha256 = "0b8e841c8344ec41907f45cb1bc08fa202d8056c9e09b06e7176a504135fc6e4"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1876"
+note = "Delboulle, Glossaire de la vallée d'Yères, 1876; scan"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/glossairedelaval00delbuoft_djvu.txt"
+url = "https://archive.org/download/glossairedelaval00delbuoft/glossairedelaval00delbuoft_djvu.txt"
+size = 690570
+sha256 = "ba5cef09be7bfdcd89a6a0ebd69c019a1d10f35e314082dacb891916cdde14ee"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1876"
+note = "archive.org OCR of Delboulle 1876; what the parser reads"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/petitdictionnai00vasngoog.pdf"
+url = "https://archive.org/download/petitdictionnai00vasngoog/petitdictionnai00vasngoog.pdf"
+size = 1512527
+sha256 = "787c7c2c11e0df5a5effe929d2944b2892e10ae115f9fc5da8e04bdd9fa52032"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1862"
+note = "Vasnier, Petit dictionnaire du patois normand (Pont-Audemer), 1862; Google scan"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/petitdictionnai00vasngoog_djvu.txt"
+url = "https://archive.org/download/petitdictionnai00vasngoog/petitdictionnai00vasngoog_djvu.txt"
+size = 96893
+sha256 = "57ea1c41544fdccc2c1236c10cc13dae8c590e7ef1471efe6de73f79a6b6e12e"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1862"
+note = "archive.org OCR of Vasnier 1862 (one witness)"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/vasnier-1862_tesseract-fra.txt"
+url = "derived: python3 nrf/ocr_tesseract.py raw/petitdictionnai00vasngoog.pdf raw/vasnier-1862_tesseract-fra.txt"
+size = 97163
+sha256 = "9d83cc098d8721c2c7ff19a7fb48d6e2cfdfe02a8ea97a6f0f5527709d61a2e6"
+licence = "as the scan"
+note = "Tesseract reading of Vasnier 1862"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/vasnier-1862_headwords.tsv"
+url = "derived: python3 nrf/ocr_headwords.py (per-entry Tesseract text and a capitals-only re-reading of each headword)"
+size = 67510
+sha256 = "5c9d7b17711dd9b5e556500cacd57e69381f3070f83806fee9eaa189ff852e95"
+licence = "as the scan"
+note = "headword witness for parse_vasnier-1862-pont-audemer.py"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/vasnier-1862_vision.txt"
+url = "derived: nrf/ocr_vision.py + ocr_vision.swift (macOS Vision text recognition) on raw/petitdictionnai00vasngoog.pdf"
+size = 126592
+sha256 = "f2fd34af73405fcf4d6b79cfee2fea697d93c0f625a0c07468406a958fe802ab"
+licence = "as the scan"
+note = "third OCR witness of Vasnier 1862"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/dictionnairedup00leugoog.pdf"
+url = "https://archive.org/download/dictionnairedup00leugoog/dictionnairedup00leugoog.pdf"
+size = 30466552
+sha256 = "b6df4f8d3aab2acbfcf6c86a96de6330c191d53b32eb8b3f7fd0ed7336161cca"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1882"
+note = "Robin, Le Prévost, Passy, de Blosseville, Dictionnaire du patois normand en usage dans le département de l'Eure, 1882; Google scan"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/dictionnairedup00leugoog_djvu.txt"
+url = "https://archive.org/download/dictionnairedup00leugoog/dictionnairedup00leugoog_djvu.txt"
+size = 2157169
+sha256 = "8d1f4b366f161e7c832ab7f02b8d8859ef9bf2467fbd05de74bbb1e89691156e"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1882"
+note = "archive.org OCR of Robin et al. 1882, scan 1"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/normand_eure_djvu.txt"
+url = "https://archive.org/download/normandeure/normand_eure_djvu.txt"
+size = 2110196
+sha256 = "dd64fba8e077b25c019064fc520c721c9be96ea5fb0b3fefc50d0a5798692bdf"
+licence = "none stated (archive.org); 1882"
+note = "archive.org OCR of Robin et al. 1882, scan 2 (item normandeure)"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/robin-1882_tesseract-fra.txt"
+url = "derived: python3 nrf/ocr_tesseract.py raw/dictionnairedup00leugoog.pdf raw/robin-1882_tesseract-fra.txt 3"
+size = 2108263
+sha256 = "79f78477295f9bf2f5e577c0c0cbd81a83ce4687b82dc9c83759f1436a194786"
+licence = "as the scan"
+note = "Tesseract reading of Robin et al. 1882"
+
+[[file]]
+path = "data/sources/glossaries/nrf/raw/glossairedupato00romdgoog.pdf"
+url = "https://archive.org/download/glossairedupato00romdgoog/glossairedupato00romdgoog.pdf"
+size = 2097948
+sha256 = "296fb4b982a6908cfb7babcbf44a1a4604dfeaf7781281aa110390aae04e5a00"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1881"
+note = "Romdahl, Glossaire du patois du Val de Saire, 1881; scan; Tesseract 5 fra psm 4 reading in nrf/raw/romdahl-1881_tesseract-fra.txt (witness for nrf/parse_romdahl-1881-val-de-saire.py)"
+
+[[file]]
+path = "data/sources/glossaries/wa/raw/haust-1948_djvu.txt"
+url = "https://archive.org/download/dictionnaire-francais-liegeois/Dictionnaire%20Fran%C3%A7ais-Li%C3%A9geois_djvu.txt"
+size = 2379241
+sha256 = "c203754bf9097456d4482547efa30de856a08dcdcbc8a534e04efbb6c81fe172"
+licence = "none stated (archive.org); 1948, Haust d. 1946"
+note = "Haust, Dictionnaire français-liégeois, 1948; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/wa/raw/grandgagnage-1845_djvu.txt"
+url = "https://archive.org/download/DictionnairetymologiqueLangueWallonne/grandgagnage_djvu.txt"
+size = 1962459
+sha256 = "ca32628a2483ddd70e8eeb85cf5760ab1bf96b009d6ac893b9f37db7aab8f731"
+licence = "none stated (archive.org); 1845-80"
+note = "Grandgagnage, Dictionnaire étymologique de la langue wallonne; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/pcd/raw/sigart-1870_djvu.txt"
+url = "https://archive.org/download/glossairetymol00sigauoft/glossairetymol00sigauoft_djvu.txt"
+size = 946131
+sha256 = "405bfd75ae888ceed785daf06717d45c490fb970ed3e65c4fe8521121a5b9f6f"
+licence = "NOT_IN_COPYRIGHT (archive.org); 1870"
+note = "Sigart, Glossaire étymologique montois, 2nd ed. 1870; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/wa/raw/pirsoul-1934_djvu.txt"
+url = "https://archive.org/download/dictionnaire-wallon-francais-dialecte-na2/dictionnaire-wallon-francais-dialecte-na2_djvu.txt"
+size = 1885224
+sha256 = "56b2ac75ef5b510a3b6a3e6abb8bf5683743f4479fd2a1b293ee7144f993e4e1"
+licence = "none stated (archive.org); 1934, Pirsoul d. 1947"
+note = "Pirsoul, Dictionnaire wallon-français (dialecte namurois), 2nd ed. 1934; archive.org OCR"
+
+[[file]]
+path = "data/sources/glossaries/wa/raw/pirsoul-1902_djvu.txt"
+url = "https://archive.org/download/dictionnaire-wallon-francais-dialecte-na/Dictionnaire_wallon_francais_dialecte_na_djvu.txt"
+size = 1691120
+sha256 = "6b00588cc2683805eb60d8cfeea632df4be4b24f886098fe076659f82101cce3"
+licence = "none stated (archive.org); 1902"
+note = "Pirsoul, Dictionnaire wallon-français (dialecte namurois), 1st ed. 1902; archive.org OCR, not parsed"
+
 [[pages]]
 dir = "data/bible/lects/raw/ia_paraboledelenfan00favr_pages"
 name = "leaf_{n}.jpg"
@@ -1911,3 +2295,58 @@ obtain = ".venv/bin/python3 data/sources/glossaries/cross-lect/fetch_derom.py fe
 path = "data/sources/glossaries/cross-lect/raw/scrape-rewonline/"
 reason = "scraped from www.rew-online.gwi.uni-muenchen.de (REWOnline)"
 obtain = ".venv/bin/python3 data/sources/glossaries/cross-lect/fetch_rewonline.py fetches home.html and every entry's JSON again (POST admin-ajax.php action=rew query=load_page), resuming where it stopped; started 20 December 2026"
+
+[[local]]
+path = "data/sources/glossaries/frp/raw/scrape-patoisvda/"
+reason = "scraped from patoisvda.org (Guichet linguistique / BREL, Région autonome Vallée d'Aoste: the per-commune patois word lists)"
+obtain = "20 December 2026: acq/oil/bin/crawl_patoisvda.py OUTDIR (one GET at a time, >= 1.1 s apart, UA vulgultra-research/0.1): https://www.patoisvda.org/dictionnaires-par-communes/ then every {commune}_{letter}/ and its numbered pages {commune}_{letter}_{n}/; saved gzipped untouched as {commune}_{letter}[_{n}].html.gz. robots.txt disallows only the single-entry pages /*_*_4/, not fetched."
+
+[[local]]
+path = "data/sources/glossaries/gallo/raw/scrape-chubri/"
+reason = "scraped from chubri-galo.bzh (ChuMétiv, the Chubri institute's Gallo–French dictionary)"
+obtain = "Six GET requests on 20 December 2026 to https://y9k39.hatchboxapp.com/fr/chumetiv?chumetiv_search[type]=gallo&chumetiv_search[query]={a,e,i,o,u,y}&page=1 (the iframe of https://www.chubri-galo.bzh/chubri-galo_dictionnaire-gallo-francais_ChuMetiv-traduction-lexique-gallo__fr.htm); each answer lists every matching card on one page; saved gzipped as gallo_query_{q}.html.gz. Union: 11,880 distinct cards of the 11,900 the site announces."
+
+[[local]]
+path = "data/sources/glossaries/pcd/raw/scrape-warloy.baillon.free.fr/"
+reason = "scraped from warloy.baillon.free.fr (H. Carnoy, Vocabulaire du patois picard parlé à Warloy-Baillon, manuscript c. 1880, transcribed by Chés Diseux d'Achteure / Ch'Lanchron)"
+obtain = "20 December 2026: the ten vocabulary pages page_a.htm ... page_t-z.htm and intro.htm from http://warloy.baillon.free.fr/, one request at a time >= 1.1 s apart (acq/oil/bin/fetch.py, UA vulgultra-research/0.1)"
+
+[[local]]
+path = "data/sources/glossaries/pcd/raw/scrape-ches.diseux.free.fr/"
+reason = "scraped from ches.diseux.free.fr (Chés mots d'éch Baroumoaite, the webmaster's Picard word list)"
+obtain = "20 December 2026: http://ches.diseux.free.fr/vrac/mots_0.htm, mots_a.htm ... mots_u-z.htm (13 pages), one request at a time >= 1.1 s apart (acq/oil/bin/fetch.py, UA vulgultra-research/0.1)"
+
+[[local]]
+path = "data/sources/glossaries/wa/raw/scrape-dtw.walon.org/"
+reason = "scraped from dtw.walon.org (Li Diccionaire di Tot l' Walon, Motî walon-francès)"
+obtain = "20 December 2026: python3 wa/fetch_dtw-2026.py (prefix-tree walk of https://dtw.walon.org/index.php?query={pattern}&type=mot, one request at a time 1.2 s apart, UA vulgultra-research/0.1); pages that do not overflow (<= 150 entries) saved gzipped with index.tsv. Rerunning skips the queries in index.tsv."
+
+[[local]]
+path = "data/sources/glossaries/frp/raw/haefelin-1879_tesseract-fra.txt"
+reason = "OCR text of a scanned book"
+obtain = "Tesseract 5 (fra, tessdata_best) of the scan listed beside it in this file, 20 December 2026"
+
+[[local]]
+path = "data/sources/glossaries/frp/raw/odin-1910_tesseract-fra.txt"
+reason = "OCR text of a scanned book"
+obtain = "Tesseract 5 (fra, tessdata_best) of the scan listed beside it in this file, 20 December 2026"
+
+[[local]]
+path = "data/sources/glossaries/nrf/raw/romdahl-1881_tesseract-fra.txt"
+reason = "OCR text of a scanned book"
+obtain = "Tesseract 5 (fra, tessdata_best) of the scan listed beside it in this file, 20 December 2026"
+
+[[local]]
+path = "data/sources/glossaries/pcd/raw/jouancoux-1880_tesseract-fra.txt"
+reason = "OCR text of a scanned book"
+obtain = "Tesseract 5 (fra, tessdata_best) of the scan listed beside it in this file, 20 December 2026"
+
+[[local]]
+path = "data/sources/glossaries/pcd/raw/jouancoux-1890_tesseract-fra.txt"
+reason = "OCR text of a scanned book"
+obtain = "Tesseract 5 (fra, tessdata_best) of the scan listed beside it in this file, 20 December 2026"
+
+[[local]]
+path = "data/sources/glossaries/pcd/raw/sigart-1870_tesseract-fra.txt"
+reason = "OCR text of a scanned book"
+obtain = "Tesseract 5 (fra, tessdata_best) of the scan listed beside it in this file, 20 December 2026"

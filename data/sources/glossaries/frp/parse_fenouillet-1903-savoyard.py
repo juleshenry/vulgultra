@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Fenouillet 1903, Monographie du patois savoyard: its Vocabulaire -> headword-gloss table.
+
+Source: Fenouillet, *Monographie du patois savoyard*, Annecy, 1903, the "Vocabulaire
+savoyard" (pp. 97 ff.): Savoyard headword (Haute-Savoie mainly, with local variants
+marked by area abbreviations), part of speech, French translation. archive.org item
+`fenouillet_savoyard`, OCR text raw/fenouillet_savoyard_djvu.txt
+(https://archive.org/download/fenouillet_savoyard/fenouillet_savoyard_djvu.txt).
+
+An entry starts a line: `empogni, empougni, v. Em- poigner (lat. pugnare).` Rows: each
+headword variant before the part of speech, gloss = the French translation up to the first
+full stop (hyphenated line breaks joined), with Latin/etymology parentheses removed.
+Variants marked as endings (`-a`, `ta`) are dropped, a feminine ending glued with a hyphen
+is cut (`convenablo-a` -> `convenablo`), the gloss's first capital is lowered; area labels `(Gav.)` are removed.
+The second part of the vocabulary (proper names, from "NOMS PROPRES") is not used.
+
+    python3 parse_fenouillet-1903-savoyard.py
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+TXT = HERE / "raw" / "fenouillet_savoyard_djvu.txt"
+OUT = HERE / "fenouillet-1903-savoyard.tsv"
+START = "VOCABULAIRE SAVOYARD"
+STOP = "NOMS PROPRES"
+
+POS = (r"s\.\s*m\.(?:\s*pl\.)?|s\.\s*f\.(?:\s*pl\.)?|s\.\s*m\.\s*et\s*f\.|s[mf]\.(?:\s*pl\.)?|smpl\.|sfpl\.|"
+       r"v\.\s*[anr]\.|v\.\s*pr\.|v\.|adj\.(?:\s*et\s*s\.)?|adv\.|prép\.|conj\.|pron\.(?:\s*\w+\.)?|int\.|interj\.|"
+       r"excl\.|art\.|part\.\s*p\.|loc\.\s*\w+\.|loc\.|pl\.")
+ENTRY = re.compile(rf"^(?P<head>[^\s,.;:—\-–][^.;:]{{0,60}}?),\s*(?P<pos>{POS})\s*(?P<rest>.*)$")
+ENDING = re.compile(r"-(?:a|oua|ua|ia|ya|da|ta|sa|za|ra|na|la|ye|e|ë|aye|âye|ire|ïre|euse|ze|che|chi)$")
+PAGE = re.compile(r"^\s*[—-]\s*\d+\s*[—-]\s*$|^\s*\d+\s*$")
+
+
+def lines_of_vocabulary():
+    text = TXT.read_text(encoding="utf-8")
+    start = text.find(START)
+    stop = text.find(STOP, start)
+    return text[start:stop].split("\n")
+
+
+def entries():
+    head = None
+    for raw in lines_of_vocabulary():
+        line = raw.strip().strip("`'")
+        if not line or PAGE.match(line):
+            continue
+        m = ENTRY.match(line)
+        if m and m.group("head")[0].islower():
+            if head:
+                yield head
+            head = [m.group("head"), m.group("pos"), m.group("rest")]
+        elif head:
+            rest = head[2]
+            if rest.endswith("¬"):
+                head[2] = rest[:-1] + line
+            elif rest.endswith("-") and not rest.endswith(" -"):
+                head[2] = rest[:-1] + line
+            else:
+                head[2] = rest + " " + line
+    if head:
+        yield head
+
+
+def variants(head: str):
+    head = re.sub(r"\([^)]*\)", " ", head)
+    out = []
+    for part in re.split(r",|\bou\b|\bet\b|=", head):
+        part = " ".join(part.split()).strip(" -")
+        if not part or not re.search(r"[a-zà-ÿ]", part):
+            continue
+        if out and len(part) <= 3 and not part.startswith(out[0][:1]):
+            continue  # feminine ending such as "ta", "a"
+        if any(c.isdigit() for c in part) or len(part.split()) > 4:
+            continue
+        part = re.sub(r"(?<=[a-zà-ÿ])A(?![A-Z])", "â", part)  # the scan's â reads as A
+        part = ENDING.sub("", part)  # convenablo-a -> convenablo
+        out.append(part)
+    return out
+
+
+def gloss_of(rest: str) -> str:
+    rest = rest.replace("¬ ", "")
+    rest = re.sub(r"\((?:lat|b\.-lat|all|celt|germ|anc|vx|prov|fr|ital|it|esp|gr)[^)]*\)", "", rest)
+    rest = re.sub(r"\([^)]*\)", "", rest)
+    m = re.match(r"(.+?)(?:\.\s|\.$|$)", rest.strip())
+    gloss = m.group(1) if m else rest
+    gloss = " ".join(gloss.split()).strip(" ;,:—-")
+    gloss = re.sub(r"\s+([;,])", r"\1", gloss)
+    if len(gloss) > 1 and gloss[0].isupper() and not gloss[1].isupper():
+        gloss = gloss[0].lower() + gloss[1:]
+    return gloss
+
+
+def main():
+    rows, seen = [], set()
+    for head, pos, rest in entries():
+        gloss = gloss_of(rest)
+        if not gloss or len(gloss) > 150 or not re.search(r"[a-zà-ÿ]{2}", gloss):
+            continue
+        for form in variants(head):
+            form = unicodedata.normalize("NFC", form.lower() if form.isupper() else form)
+            key = (form, gloss)
+            if key not in seen:
+                seen.add(key)
+                rows.append((form, gloss, re.sub(r"\s+", "", pos)))
+    with OUT.open("w", encoding="utf-8") as out:
+        out.write("headword\tgloss\tgloss_lang\tpos\n")
+        for form, gloss, pos in rows:
+            out.write(f"{form}\t{unicodedata.normalize('NFC', gloss)}\tfr\t{pos}\n")
+    print(f"{OUT.name}: {len(rows)} rows, {len({r[0] for r in rows})} headwords")
+
+
+if __name__ == "__main__":
+    main()

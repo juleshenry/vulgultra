@@ -89,7 +89,7 @@ def known(gloss: str, forms: set[str] | None) -> bool:
 def dictionary_lines(path: Path) -> list[str]:
     text = unicodedata.normalize("NFC", path.read_text(encoding="utf-8")).replace("ﬁ", "fi").replace("ﬂ", "fl")
     lines = [re.sub(r"\s+", " ", line).strip() for line in text.split("\n")]
-    start = next(i for i, line in enumerate(lines) if re.match(r"^A est usit", line))
+    start = next(i for i, line in enumerate(lines) if re.match(r"^[AÀ] est usit", line))
     end = next((i for i, line in enumerate(lines) if i > start and re.fullmatch(r"SUPPL[ÉE]MENT\.?", line)), len(lines))
     return lines[start:end]
 
@@ -130,7 +130,12 @@ def entries(path: Path):
 
 def gloss_of(body: str) -> str:
     body = re.split(r"[.:](?=\s|$)|,? [vV▼]\. [A-ZÀ-Þ]|\s[—–]\s", body)[0]
-    return re.sub(r"\s+", " ", body).strip(" .;,:«»")
+    body = re.sub(r"\s+", " ", body).strip(" .;,:«»")
+    # a cross-reference cut at its full stop leaves a bare "v" ("oublier, v"); a word broken
+    # at the line end whose rest was not joined ("lors-") is dropped with its comma.
+    body = re.sub(r"\s*,?\s*\bv$", "", body)
+    body = re.sub(r",?\s*\S+-$", "", body)
+    return body.strip(" .;,:«»")
 
 
 def main() -> None:
