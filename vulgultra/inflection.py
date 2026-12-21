@@ -129,12 +129,22 @@ def attach(stem: list[str], ending: list[str]) -> list[str]:
     return kept + rest
 
 
+# Hissing sounds. Two of them do not meet where a word takes its ending: no
+# daughter says nas + s as nass (Occitan nases, Spanish voces, Catalan nassos).
+SIBILANTS = frozenset({"s", "z", "ʃ", "ʒ", "ɕ", "ʑ", "t͡s", "d͡z", "t͡ʃ", "d͡ʒ", "t͡ɕ", "d͡ʑ"})
+
+
 def word(stem: list[str], ending: list[str]) -> list[str]:
-    """One word as it is said: the ending attached, stress on the stem, repaired."""
+    """One word as it is said: the ending attached, stress on the stem,
+    repaired. An e links two consonants that cannot meet: a cluster no
+    syllable allows (gat + s = gates), or two hissing sounds, which the
+    syllable check lets through as a double consonant (gros + s = groses)."""
     kept, ending = _join(stem, ending)
     said = _said(kept, ending)
-    if count_violations(said) and kept and ending and not is_vowel(kept[-1]) and not is_vowel(ending[0]):
+    if kept and ending and not is_vowel(kept[-1]) and not is_vowel(ending[0]):
         linked = _said(kept, ["e"] + ending)
+        if kept[-1] in SIBILANTS and ending[0] in SIBILANTS:
+            return linked
         if count_violations(linked) < count_violations(said):
             return linked
     return said
@@ -279,7 +289,9 @@ def gender_from_theme(root: list[str], lects: Iterable[str] = ()) -> str:
 #   plural    ES_PLURAL  + s after a vowel, + es after a consonant (Spanish
 #                        soles, mujeres); Portuguese adds no syllable after l
 #                        or a nasal (sóis, homens)
-#             S_PLURAL   + s straight on (Catalan gats, Romansh gats)
+#             S_PLURAL   + s straight on (Catalan gats, Romansh gats); after a
+#                        hissing sound a syllable more (Catalan nassos) or
+#                        no change (Romansh nas), by SAME_AFTER_SIBILANT
 #             the rest   as long as the singular: the final vowel changes
 #                        (Italian gatti, Romanian lupi) or nothing is said
 #                        (French chats)
@@ -291,6 +303,10 @@ ES_PLURAL = frozenset({"es", "pt", "gl", "ext", "lad", "mwl", "ast"})
 S_PLURAL = frozenset({"ca", "oc", "gsc", "rm", "fur", "lld", "an", "sc"})
 FEMININE_VOWEL = frozenset({"ca", "oc", "gsc", "rm", "fur", "lld", "lmo", "pms", "eml", "rgn", "vec", "ist",
                             "ro", "rup", "ruo", "ruq"})
+# S_PLURAL lects where a noun in a hissing sound is as long in the plural as in
+# the singular (Romansh nas, nas; Friulian nâs, nâs; Ladin changes the s itself).
+# The others add a syllable (Catalan nassos, Occitan nases, Aragonese meses).
+SAME_AFTER_SIBILANT = frozenset({"rm", "fur", "lld"})
 
 
 def plural(singular: list[str], lang: str) -> list[str]:
@@ -300,6 +316,8 @@ def plural(singular: list[str], lang: str) -> list[str]:
         return singular
     last = singular[-1]
     if lang in S_PLURAL:
+        if last in SIBILANTS and lang in SAME_AFTER_SIBILANT:
+            return singular
         return word(singular, ["s"])
     if lang in ES_PLURAL:
         if is_vowel(last) or last in GLIDE_VOWELS:

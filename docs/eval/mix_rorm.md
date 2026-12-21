@@ -49,13 +49,13 @@ A root is a word as it stands: the singular of a noun, the masculine of an adjec
 | meanings left with a choice between forms | 112 | 108 |
 | homophone groups | 1 | 1 |
 | roots with a rewritten sound | 20 | 20 |
-| syllables per word built | 1.658 | 1.657 |
+| syllables per word built | 1.651 | 1.650 |
 
-Syllables per word count every meaning once. With always the Romanian form they are 2.021, with always the Romansh form 1.735.
+Syllables per word count every meaning once. With always the Romanian form they are 2.018, with always the Romansh form 1.728.
 
 7 roots differ: bad *mal* → *rau* (ro); child *kopil* → *ufant* (rm); dog f *kauna* → *kația* (ro); live *trai* → *viver* (rm); sew *kuase* → *kuzer* (rm); spit *xputar* → *skuipa* (ro); you sg *tu* → *ti* (rm).
 
-Level within the tolerance, 11 meanings whose forms differ by less than it: breast (Romanian 4, Romansh 5 syllables over 4 words); child (Romanian 8, Romansh 9 syllables over 4 words); earth (Romanian 9, Romansh 8 syllables over 4 words); fire (Romanian 5, Romansh 4 syllables over 4 words); head (Romanian 5, Romansh 4 syllables over 4 words); lake (Romanian 5, Romansh 4 syllables over 4 words); live (Romanian 168, Romansh 178 syllables over 82 words); liver (Romanian 9, Romansh 8 syllables over 4 words); sand (Romanian 9, Romansh 8 syllables over 4 words); sun (Romanian 8, Romansh 9 syllables over 4 words); tree (Romanian 9, Romansh 8 syllables over 4 words).
+Level within the tolerance, 10 meanings whose forms differ by less than it: child (Romanian 8, Romansh 9 syllables over 4 words); earth (Romanian 9, Romansh 8 syllables over 4 words); fire (Romanian 5, Romansh 4 syllables over 4 words); head (Romanian 5, Romansh 4 syllables over 4 words); lake (Romanian 5, Romansh 4 syllables over 4 words); live (Romanian 168, Romansh 178 syllables over 82 words); liver (Romanian 9, Romansh 8 syllables over 4 words); sand (Romanian 9, Romansh 8 syllables over 4 words); sun (Romanian 8, Romansh 9 syllables over 4 words); tree (Romanian 9, Romansh 8 syllables over 4 words).
 
 The first sample sentences in that build: **Il gat roxu zimbexte.** **Il kaun e grond.** **La aua e freida.** **Eu vad il suare.**
 

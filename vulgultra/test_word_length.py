@@ -190,6 +190,26 @@ class DaughterForms(unittest.TestCase):
         self.assertEqual(to_orthography(plural(gato, "rm")), "gatos")
         self.assertEqual(count_violations(plural(gat, "rm")), 0)
 
+    def test_a_plural_s_is_not_added_straight_onto_a_hissing_sound(self):
+        """Nobody says nass for noses, or pexs for fish."""
+        nas, pex, gros = (from_orthography(w) for w in ("nas", "pex", "gros"))
+        self.assertEqual(to_orthography(plural(nas, "oc")), "nases")     # Occitan nases
+        self.assertEqual(count_syllables(plural(nas, "ca")), 2)          # Catalan nassos
+        self.assertEqual(count_syllables(plural(pex, "an")), 2)
+        self.assertEqual(to_orthography(plural(nas, "es")), "nases")     # unchanged: Spanish adds es
+        for lang in ("rm", "fur", "lld"):                                # as long as the singular
+            with self.subTest(lang=lang):
+                self.assertEqual(plural(nas, lang), nas)
+                self.assertEqual(to_orthography(plural(from_orthography("gat"), lang)), "gates")
+        for stem in ("nas", "pex", "gros", "voz"):
+            with self.subTest(stem=stem):
+                built = to_orthography(word(from_orthography(stem), ["s"]))
+                self.assertEqual(built, stem + "es")
+        # the build's own plural of a root with no theme vowel
+        table = [[*cell] for cell in ("o", "os", "a", "as")]
+        self.assertEqual(to_orthography(nominal(gros, table, 1, "adj")), "groses")
+        self.assertEqual(to_orthography(nominal(from_orthography("sol"), table, 1)), "sols")
+
     def test_an_adjective_is_its_two_genders_in_both_numbers(self):
         self.assertEqual(counted("frío", "es", "adj"), ["frío", "fría", "fríos", "frías"])
         self.assertEqual(counted("grande", "es", "adj"), ["grande", "grande", "grandes", "grandes"])
