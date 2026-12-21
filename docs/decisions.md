@@ -150,6 +150,10 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   The measured norm is 26 sounds against a median daughter's 27: the 23 that already have letters,
   plus ɛ, ɔ and d͡ʒ ([`eval/sound_norms.md`](eval/sound_norms.md)).
 
+  *Measured again on 21 December*, on 1,921 meanings instead of the 213 test meanings ("way too small
+  a sample"): the same 26 sounds. The shares moved (i 4.9% to 6.4%, a 11.3% to 12.2%), and two random
+  halves of the sample now agree within 1.8%, against 6.7% for the 213.
+
   *Still yours:* the smoothing table, row by row (`scripts/smoothing.py`), and where the sound-share
   tier sits in the order ([`eval/root_selection.md`](eval/root_selection.md)). Nothing in the
   transcriber or the spec is changed until then.

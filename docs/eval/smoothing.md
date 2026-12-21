@@ -5,7 +5,7 @@ DRAFT for combing by hand. Vulgultra keeps the 26 sounds more than half of the 3
 
 Kept: a ã b d d͡ʒ e ẽ f i ĩ j k l m n o õ p r s t t͡ʃ u ũ v w z ɔ ɛ ɡ ʃ.
 
-Each rule: the sound, what it becomes here, the ground, and the lects it changes with the number of times it occurs in their Swadesh forms. A rule marked **in question** rests on an assumption that is not settled; its note gives the alternative. *Reverse VL* restores the Latin sound the daughter's sound came from.
+Each rule: the sound, what it becomes here, the ground, and the lects it changes with the number of times it occurs in their forms ([sound_norms.md](sound_norms.md) says which). A rule marked **in question** rests on an assumption that is not settled; its note gives the alternative. *Reverse VL* restores the Latin sound the daughter's sound came from.
 
 ## Assumptions in question
 
@@ -13,115 +13,115 @@ Each rule: the sound, what it becomes here, the ground, and the lects it changes
 
 - **Ground:** one r: tap and trill are one Latin r.
 - **In question:** Spanish, Portuguese and Catalan tell tap from trill (pero / perro, caro / carro): merging makes such pairs homophones.
-- **Changes** 1137 occurrences in 13 lects: lad 129, ast 122, pt 118, es 115, an 112, gl 109, mwl 105, oc 79, sc 68, ext 67, gsc 65, ca 45, it 3.
-- **Examples:** lad *mozotros* mozotɾos → mozotros; ast *nosotros* nosotɾos → nosotros; pt *outro* owtɾu → owtru; es *nosotros* nosotɾos → nosotros; an *nusatros* nusatɾos → nusatros; gl *outro* owtɾo → owtro.
+- **Changes** 28844 occurrences in 13 lects: gl 4169, ast 3391, oc 3073, es 2897, lad 2805, pt 2753, gsc 2676, an 2472, sc 1744, ext 1148, mwl 1009, ca 675, it 32.
+- **Examples:** gl *outro* owtɾo → owtro; ast *nosotros* nosotɾos → nosotros; oc *nosautres* nusawtɾes → nusawtres; es *nosotros* nosotɾos → nosotros; lad *mozotros* mozotɾos → mozotros; pt *outro* owtɾu → owtru.
 
 ### nasal vowel → vowel + n/m
 
 - **Ground:** a nasal is written with a tilde only where the source writes one (Portuguese cão, mãe, irmã, põe). Everywhere else the word is written with n or m, and keeps it as a consonant after the plain vowel: n, or m before p and b (French bon > bon, vin > ven, monde > mond, chambre > chamber; un > un). Portuguese needs no smoothing for this: its reader keeps the n and m the voice says (grande, bom, um, homem > omem).
 - **In question:** the user's call (19 December): grande is "grahn-djee" and bom is "bohm", not grãde and bõ. For French, Walloon, Picard and the other northern lects the n is no longer said: restoring it follows their spelling and Latin, not their pronunciation.
-- **Changes** 257 occurrences in 7 lects: wa 53, pcd 47, fr 46, frp 44, nrf 38, gallo 27, rgn 2.
-- **Examples:** wa *cwand* kwɑ̃ → kwan; pcd *quanq* kɑ̃k → kank; fr *quand* kɑ̃ → kan; frp *icen* isɛ̃ → isen; nrf *quand* kɑ̃ → kan; gallo *coument* kumɑ̃ → kuman.
+- **Changes** 5816 occurrences in 12 lects: wa 1364, fr 1299, frp 1104, nrf 847, pcd 723, gallo 457, gl 10, rgn 7, gsc 2, pt 1, lad 1, rm 1.
+- **Examples:** wa *cwand* kwɑ̃ → kwan; fr *quand* kɑ̃ → kan; frp *icen* isɛ̃ → isen; nrf *quand* kɑ̃ → kan; pcd *quanq* kɑ̃k → kank; gallo *coument* kumɑ̃ → kuman.
 
 ### ə → e
 
 - **Ground:** schwa < an unstressed e or a (French e muet, Catalan unstressed a/e, Occitan and northern Italo-Romance final vowels).
 - **In question:** Catalan ə is also unstressed a (casa [ˈkazə]); e restores e-words, a would restore a-words. One target for both, or by word.
-- **Changes** 178 occurrences in 6 lects: ca 115, gallo 17, fr 13, frp 13, pms 12, nrf 8.
-- **Examples:** ca *nosaltres* nuzaltɾəs → nuzaltres; gallo *je* ʒə → d͡ʒe; fr *je* ʒə → d͡ʒe; frp *je* ʒə → d͡ʒe; pms *tëgg* təɡ → teɡ; nrf *treis* tʀəj → trej.
+- **Changes** 4021 occurrences in 7 lects: ca 2234, frp 702, gallo 390, nrf 251, fr 228, pms 178, pcd 38.
+- **Examples:** ca *nosaltres* nuzaltɾəs → nuzaltres; frp *je* ʒə → d͡ʒe; gallo *je* ʒə → d͡ʒe; nrf *treis* tʀəj → trej; fr *je* ʒə → d͡ʒe; pms *tëgg* təɡ → teɡ.
+
+### t͡s → s
+
+- **Ground:** ts < Latin c + e/i or t + i (Italian z, Romanian ț); s as in French and seseo Spanish.
+- **In question:** t͡ʃ (Italian c + e/i) is in the norm and nearer in sound; s follows the western outcome.
+- **Changes** 2847 occurrences in 16 lects: co 435, rm 427, scn 371, lld 311, rup 286, it 276, ro 270, fur 203, sc 151, ruq 39, oc 30, gsc 26, ruo 12, vec 6, eml 3, ca 1.
+- **Examples:** co *zitellu* t͡sitelu → sitelu; rm *culiez* kuljet͡s → kuljes; scn *mazzu* mat͡su → masu; lld *somënza* somɐnt͡sa → somansa; rup *atsel* at͡sel → asel; it *fattizio* fatit͡sjo → fatisjo.
 
 ### ʒ → d͡ʒ
 
 - **Ground:** French, Portuguese and Catalan j, g + e/i [ʒ] were d͡ʒ in Old French and Old Portuguese (< Latin consonantal i and g + e/i: iocu > jeu, gente > gent).
 - **In question:** j restores Latin consonantal i itself (iocu); ʃ would merge it with x/ch. d͡ʒ is one step back, and the sound Italian has.
 - **Order of preference:** d͡ʒ, then j (the first whose sounds are all kept).
-- **Changes** 121 occurrences in 18 lects: fr 15, frp 14, nrf 13, lad 11, ca 9, gallo 8, pt 8, gsc 6, lij 6, oc 6, pcd 6, ruo 4, mwl 4, ruq 3, rm 3, wa 2, ro 2, lld 1.
-- **Examples:** fr *je* ʒə → d͡ʒe; frp *je* ʒə → d͡ʒe; nrf *jé* ʒe → d͡ʒe; lad *mujer* muʒeɾ → mud͡ʒer; ca *jo* ʒɔ → d͡ʒɔ; gallo *je* ʒə → d͡ʒe.
-
-### t͡s → s
-
-- **Ground:** ts < Latin c + e/i or t + i (Italian z, Romanian ț); s as in French and seseo Spanish.
-- **In question:** t͡ʃ (Italian c + e/i) is in the norm and nearer in sound; s follows the western outcome.
-- **Changes** 88 occurrences in 12 lects: rup 22, ruq 16, ro 13, lld 11, scn 7, sc 5, ruo 4, eml 3, rm 3, co 2, fur 1, vec 1.
-- **Examples:** rup *atsel* at͡sel → asel; ruq *tsist* t͡sist → sist; ro *puțini* put͡sinʲ → pusinʲ; lld *somënza* somɐnt͡sa → somansa; scn *mazzu* mat͡su → masu; sc *pitzinnu* pit͡sinu → pisinu.
+- **Changes** 2336 occurrences in 20 lects: fr 280, pt 242, nrf 237, frp 217, oc 184, gallo 163, gsc 149, lad 136, ca 135, pcd 113, lij 100, wa 89, ro 84, mwl 74, rm 43, sc 30, lld 27, rup 16, ruq 11, ruo 6.
+- **Examples:** fr *je* ʒə → d͡ʒe; pt *joelho* ʒwelju → d͡ʒwelju; nrf *jé* ʒe → d͡ʒe; frp *je* ʒə → d͡ʒe; oc *manjar* mandʒa → mandd͡ʒa; gallo *je* ʒə → d͡ʒe.
 
 ### ɛ̃ → ẽ
 
 - **Ground:** French, Walloon, Picard, Norman nasal e/i (vin [vɛ̃]); the nearest Portuguese-style nasal.
 - **In question:** French in [ɛ̃] comes from Latin ī/ĭ + n (vinu): ĩ would follow Latin, ẽ follows the sound.
-- **Changes** 88 occurrences in 6 lects: frp 23, pcd 22, wa 21, fr 8, gallo 7, nrf 7.
-- **Examples:** frp *icen* isɛ̃ → isen; pcd *cmint* kemɛ̃ → kemen; wa *kimint* kimɛ̃ → kimen; fr *cinq* sɛ̃k → senk; gallo *pouint* pwɛ̃ → pwen; nrf *byin* bjɛ̃ → bjen.
+- **Changes** 1685 occurrences in 6 lects: wa 504, pcd 357, frp 350, fr 260, nrf 131, gallo 83.
+- **Examples:** wa *kimint* kimɛ̃ → kimen; pcd *cmint* kemɛ̃ → kemen; frp *icen* isɛ̃ → isen; fr *cinq* sɛ̃k → senk; nrf *byin* bjɛ̃ → bjen; gallo *pouint* pwɛ̃ → pwen.
 
 ### ø → o
 
 - **Ground:** reverse VL: eu [ø] < Latin ō/ŏ in an open syllable (focu > feu).
 - **In question:** some ø come from Latin e (French deux < duos is o, but peu < paucu is au): o is right for most.
-- **Changes** 73 occurrences in 9 lects: pcd 20, pms 11, lmo 9, lij 9, fr 7, wa 6, nrf 5, lld 4, gallo 2.
-- **Examples:** pcd *eux* ø → o; pms *feuja* føja → foja; lmo *pöch* pøk → pok; lij *figeu* fiɡø → fiɡo; fr *peu* pø → po; wa *deus* dø → do.
-
-### ɨ → i
-
-- **Ground:** the nearest high vowel.
-- **In question:** Romanian î/â [ɨ] mostly comes from Latin a before a nasal (cane > câine, manu > mână): a is the reverse-VL target for those; i (here) is only the nearest sound.
-- **Changes** 58 occurrences in 3 lects: ro 27, rup 20, ruo 11.
-- **Examples:** ro *când* kɨnd → kind; rup *cându* kɨndu → kindu; ruo *kân* kɨn → kin.
-
-### ɒ → a
-
-- **Ground:** a rounded back a (< Latin a).
-- **In question:** which lects and words: see the examples; if any come from Latin o, o is the better target.
-- **Changes** 38 occurrences in 1 lects: ruo 38.
-- **Examples:** ruo *åt* ɒt → at.
-
-### æ → a
-
-- **Ground:** a front a (< Latin a, as Emilian ä).
-- **In question:** if some words come from Latin e, e is the better target for them.
-- **Changes** 33 occurrences in 2 lects: ruo 28, eml 5.
-- **Examples:** ruo *juvę* juvæ → juva; eml *sarpänt* sarpænt → sarpant.
+- **Changes** 860 occurrences in 14 lects: wa 240, pcd 166, fr 85, pms 76, nrf 60, frp 50, lmo 43, lij 43, gallo 33, lld 30, rm 30, ast 2, eml 1, lad 1.
+- **Examples:** wa *deus* dø → do; pcd *eux* ø → o; fr *peu* pø → po; pms *feuja* føja → foja; nrf *deu* dø → do; frp *deu* dø → do.
 
 ### h → ∅
 
 - **Ground:** Latin h was lost in every daughter; a later h is dropped.
 - **In question:** where h comes from Latin f (Gascon, Extremaduran and Andalusian jacer < facere), f restores it: done for Gascon only; Romanian and Aromanian h comes from Slavic or Greek loans.
-- **Changes** 26 occurrences in 4 lects: ext 19, wa 4, rup 2, ruo 1.
-- **Examples:** ext *mujel* muhel → muel; wa *hatrea* hatʀja → atrja; rup *hicat* hikat → ikat; ruo *târbuh* tɨrbuh → tirbu.
-
-### t͡ɕ → k
-
-- **Ground:** reverse VL: Romansh tg < Latin c + a, ct (cane > tgaun, nocte > notg).
-- **In question:** t͡ʃ is in the norm and nearer in sound (French chien, Italian cane keeps k); k follows Latin.
-- **Changes** 21 occurrences in 1 lects: rm 21.
-- **Examples:** rm *tgi* t͡ɕi → ki.
+- **Changes** 582 occurrences in 8 lects: rup 218, wa 157, ext 147, ro 33, oc 18, ast 6, ruo 2, it 1.
+- **Examples:** rup *hicat* hikat → ikat; wa *hatrea* hatʀja → atrja; ext *mujel* muhel → muel; ro *văzduh* vəzduh → vazdu; oc *hèr* hɛ → ɛ; ast *ḥondu* hondu → ondu.
 
 ### x → ʃ
 
 - **Ground:** Spanish jota [x] < Old Spanish ʃ (x: dixo) and ʒ (j, g + e/i: mujer, ojo < oculu).
 - **In question:** ʃ restores Old Spanish x-words and matches Portuguese (baixo); it does not restore ojo/mujer (Latin cl, li: Portuguese olho, mulher with ʎ > l j). With es+pt, where ʃ is outside the norm, the second choice j applies.
 - **Order of preference:** ʃ, then j (the first whose sounds are all kept).
-- **Changes** 16 occurrences in 3 lects: es 14, an 1, vec 1.
-- **Examples:** es *mujer* muxeɾ → muʃer; an *piojo* pjoxo → pjoʃo; vec *raixa* rajxa → rajʃa.
+- **Changes** 529 occurrences in 7 lects: es 281, vec 132, lad 69, lmo 19, an 16, ast 11, fur 1.
+- **Examples:** es *mujer* muxeɾ → muʃer; vec *raixa* rajxa → rajʃa; lad *hach* xat͡ʃ → ʃat͡ʃ; lmo *piaxer* pjaxer → pjaʃer; an *piojo* pjoxo → pjoʃo; ast *corregir* korexiɾ → koreʃir.
 
-### c → k
+### ɨ → i
 
-- **Ground:** reverse VL: Friulian cj < Latin c + a (cane > cjan).
-- **In question:** t͡ʃ is nearer in sound; k follows Latin and Italian.
-- **Changes** 11 occurrences in 1 lects: fur 11.
-- **Examples:** fur *tancj* tanc → tank.
+- **Ground:** the nearest high vowel.
+- **In question:** Romanian î/â [ɨ] mostly comes from Latin a before a nasal (cane > câine, manu > mână): a is the reverse-VL target for those; i (here) is only the nearest sound.
+- **Changes** 515 occurrences in 3 lects: ro 355, rup 147, ruo 13.
+- **Examples:** ro *când* kɨnd → kind; rup *cându* kɨndu → kindu; ruo *kân* kɨn → kin.
 
 ### d͡z → z
 
 - **Ground:** voiced as t͡s: Italian z, Aromanian and Venetian dz < Latin d + i, g + e/i.
 - **In question:** d͡ʒ is in the norm and nearer in sound; z follows the western outcome.
 - **Order of preference:** z, then s (the first whose sounds are all kept).
-- **Changes** 10 occurrences in 3 lects: sc 6, rup 3, ruq 1.
-- **Examples:** sc *muzere* mud͡zɛɾɛ → muzɛrɛ; rup *frândză* frɨnd͡zə → frinza; ruq *virdzeaua* vird͡zejawa → virzejawa.
+- **Changes** 374 occurrences in 5 lects: rup 176, sc 161, it 26, ca 7, ruq 4.
+- **Examples:** rup *frândză* frɨnd͡zə → frinza; sc *muzere* mud͡zɛɾɛ → muzɛrɛ; it *mezzo* mɛd͡zo → mɛzo; ca *minimitzar* minimid͡za → minimiza; ruq *virdzeaua* vird͡zejawa → virzejawa.
+
+### t͡ɕ → k
+
+- **Ground:** reverse VL: Romansh tg < Latin c + a, ct (cane > tgaun, nocte > notg).
+- **In question:** t͡ʃ is in the norm and nearer in sound (French chien, Italian cane keeps k); k follows Latin.
+- **Changes** 263 occurrences in 1 lects: rm 263.
+- **Examples:** rm *tgi* t͡ɕi → ki.
+
+### c → k
+
+- **Ground:** reverse VL: Friulian cj < Latin c + a (cane > cjan).
+- **In question:** t͡ʃ is nearer in sound; k follows Latin and Italian.
+- **Changes** 167 occurrences in 1 lects: fur 167.
+- **Examples:** fur *tancj* tanc → tank.
+
+### æ → a
+
+- **Ground:** a front a (< Latin a, as Emilian ä).
+- **In question:** if some words come from Latin e, e is the better target for them.
+- **Changes** 98 occurrences in 2 lects: ruo 57, eml 41.
+- **Examples:** ruo *juvę* juvæ → juva; eml *sarpänt* sarpænt → sarpant.
+
+### ɒ → a
+
+- **Ground:** a rounded back a (< Latin a).
+- **In question:** which lects and words: see the examples; if any come from Latin o, o is the better target.
+- **Changes** 87 occurrences in 1 lects: ruo 87.
+- **Examples:** ruo *åt* ɒt → at.
 
 ### ɟ → ɡ
 
 - **Ground:** reverse VL: Friulian gj < Latin g + a (gattu > gjat).
 - **In question:** d͡ʒ is nearer in sound; ɡ follows Latin.
-- **Changes** 8 occurrences in 1 lects: fur 8.
+- **Changes** 67 occurrences in 1 lects: fur 67.
 - **Examples:** fur *largj* larɟ → larɡ.
 
 ### ʌ → ɔ
@@ -129,31 +129,31 @@ Each rule: the sound, what it becomes here, the ground, and the lects it changes
 - **Ground:** an unrounded back vowel; the nearest back vowel.
 - **In question:** origin not checked: a (if < Latin a) or ɔ/o (if < Latin o); three forms to look at by hand.
 - **Order of preference:** ɔ, then o (the first whose sounds are all kept).
-- **Changes** 6 occurrences in 1 lects: eml 6.
+- **Changes** 46 occurrences in 1 lects: eml 46.
 - **Examples:** eml *parsåṅna* parsʌŋna → parsɔnna.
 
 ### œ̃ → ũ
 
 - **Ground:** French un [œ̃] < Latin ūnu (Portuguese um [ũ]).
 - **In question:** most French speakers now say ɛ̃ for un: ẽ would follow today's sound.
-- **Changes** 4 occurrences in 4 lects: fr 1, pcd 1, gallo 1, frp 1.
-- **Examples:** fr *un* œ̃ → un; pcd *un* œ̃ → un; gallo *un* œ̃ → un; frp *fum* fœ̃ → fun.
+- **Changes** 34 occurrences in 6 lects: frp 8, fr 7, gallo 7, nrf 7, pcd 4, wa 1.
+- **Examples:** frp *fum* fœ̃ → fun; fr *un* œ̃ → un; gallo *un* œ̃ → un; nrf *défunt* defœ̃ → defun; pcd *un* œ̃ → un; wa *comun* kɔmœ̃ → kɔmun.
 
 ### ə̃ → ẽ
 
 - **Ground:** a nasal schwa; the nearest nasal mid vowel.
 - **In question:** which lects and words: see the examples.
-- **Changes** 1 occurrences in 1 lects: rgn 1.
-- **Examples:** rgn *grãnd* ɡrə̃nd → ɡrend.
+- **Changes** 4 occurrences in 2 lects: rgn 2, pcd 2.
+- **Examples:** rgn *grãnd* ɡrə̃nd → ɡrend; pcd *cuzẽ* kyzə̃ → kuzen.
 
 ## Assumptions in question (one lect group)
 
-### ə → a (ro, ruo, rup only)
+### ə → a (ro, ruo, rup, ruq only)
 
 - **Ground:** Eastern ă < mostly unstressed Latin a (casa > casă).
 - **In question:** some ă come from e or i after labials (Romanian păr < pilu): e for those.
-- **Changes** 101 occurrences in 3 lects: rup 52, ro 48, ruo 1.
-- **Examples:** rup *năs* nəs → nas; ro *bărbat* bərbat → barbat; ruo *sănze* sənze → sanze.
+- **Changes** 2555 occurrences in 4 lects: rup 1455, ro 945, ruq 126, ruo 29.
+- **Examples:** rup *năs* nəs → nas; ro *bărbat* bərbat → barbat; ruq *casă* kasə → kasa; ruo *sănze* sənze → sanze.
 
 ## Firm rules
 
@@ -161,87 +161,87 @@ Each rule: the sound, what it becomes here, the ground, and the lects it changes
 
 - **Ground:** uvular r (French, some Occitan and Portuguese) < Latin r.
 - **Order of preference:** r, then ɾ (the first whose sounds are all kept).
-- **Changes** 411 occurrences in 6 lects: fr 94, frp 80, pcd 66, nrf 62, wa 59, gallo 50.
-- **Examples:** fr *autre* oteʀ → oter; frp *prod* pʀo → pro; pcd *granmint* ɡʀɑ̃mɛ̃ → ɡramen; nrf *treis* tʀəj → trej; wa *bråmint* bʀɔmɛ̃ → brɔmen; gallo *aotr* awtʀ → awtr.
+- **Changes** 9963 occurrences in 6 lects: fr 2232, frp 2143, wa 1954, nrf 1591, pcd 1123, gallo 920.
+- **Examples:** fr *autre* otʀe → otre; frp *prod* pʀo → pro; wa *bråmint* bʀɔmɛ̃ → brɔmen; nrf *treis* tʀəj → trej; pcd *granmint* ɡʀɑ̃mɛ̃ → ɡramen; gallo *aotr* awtʀe → awtre.
 
 ### y → u
 
 - **Ground:** reverse VL: u [y] < Latin ū (luna > French lune, Lombard lüna).
-- **Changes** 149 occurrences in 12 lects: gsc 23, lij 22, pms 21, oc 16, lmo 15, nrf 10, pcd 10, gallo 9, fr 7, wa 7, frp 6, lld 3.
-- **Examples:** gsc *tu* ty → tu; lij *tùtto* tytu → tutu; pms *quand* kyjand → kujand; oc *tu* ty → tu; lmo *lü* ly → lu; nrf *tu* ty → tu.
+- **Changes** 4544 occurrences in 24 lects: gsc 862, oc 756, pms 608, fr 424, wa 418, frp 376, lij 292, nrf 259, pcd 160, gallo 138, rm 96, lmo 57, lld 48, fur 14, eml 14, vec 6, dlm 5, lad 4, co 2, ext 1, scn 1, ist 1, gl 1, rgn 1.
+- **Examples:** gsc *tu* ty → tu; oc *tu* ty → tu; pms *quand* kyjand → kujand; fr *tu* ty → tu; wa *frut* fʀy → fru; frp *usél* yzel → uzel.
 
 ### θ → s
 
 - **Ground:** Castilian θ < Old Spanish ts (c + e/i, z); Andalusian, Canarian, American Spanish and every other Iberian lect say s.
-- **Changes** 99 occurrences in 7 lects: gl 21, ast 18, es 17, an 16, ext 15, eml 10, rgn 2.
+- **Changes** 3824 occurrences in 7 lects: gl 1512, ast 757, es 755, an 462, ext 201, eml 76, rgn 61.
 - **Examples:** gl *poucos* powθos → powsos; ast *cinco* θinko → sinko; es *cinco* θinko → sinko; an *cinco* θinko → sinko; ext *cincu* θinku → sinku; eml *zénc* θenk → senk.
 
 ### ɑ̃ → ã
 
 - **Ground:** French an/en [ɑ̃] < Latin a + n and e + n (campu > champ).
-- **Changes** 89 occurrences in 6 lects: fr 25, nrf 19, pcd 13, gallo 13, wa 10, frp 9.
-- **Examples:** fr *quand* kɑ̃ → kan; nrf *quand* kɑ̃ → kan; pcd *quanq* kɑ̃k → kank; gallo *coument* kumɑ̃ → kuman; wa *cwand* kwɑ̃ → kwan; frp *quand* kɑ̃ → kan.
+- **Changes** 2016 occurrences in 6 lects: fr 587, nrf 446, frp 311, wa 278, gallo 233, pcd 161.
+- **Examples:** fr *quand* kɑ̃ → kan; nrf *quand* kɑ̃ → kan; frp *quand* kɑ̃ → kan; wa *cwand* kwɑ̃ → kwan; gallo *coument* kumɑ̃ → kuman; pcd *quanq* kɑ̃k → kank.
 
 ### ɔ̃ → õ
 
 - **Ground:** French on [ɔ̃] < Latin o + n (bonu > bon).
-- **Changes** 64 occurrences in 6 lects: fr 12, wa 12, nrf 12, frp 11, pcd 11, gallo 6.
-- **Examples:** fr *non* nɔ̃ → non; wa *onk* ɔ̃k → onk; nrf *long* lɔ̃ → lon; frp *yon* jɔ̃ → jon; pcd *chonq* ʃɔ̃k → ʃonk; gallo *long* lɔ̃ → lon.
-
-### ŋ → n
-
-- **Ground:** velar n: n before k, g, or word-final in a few lects.
-- **Changes** 60 occurrences in 6 lects: lij 41, oc 6, gsc 6, ca 3, eml 3, es 1.
-- **Examples:** lij *quànde* kwaŋde → kwande; oc *cinc* siŋk → sink; gsc *cinc* siŋk → sink; ca *cinc* siŋ → sin; eml *parsåṅna* parsʌŋna → parsɔnna; es *congelar* koŋxelaɾ → konʃelar.
+- **Changes** 1863 occurrences in 6 lects: fr 445, frp 432, wa 391, nrf 262, pcd 199, gallo 134.
+- **Examples:** fr *non* nɔ̃ → non; frp *yon* jɔ̃ → jon; wa *onk* ɔ̃k → onk; nrf *long* lɔ̃ → lon; pcd *chonq* ʃɔ̃k → ʃonk; gallo *long* lɔ̃ → lon.
 
 ### ð → d
 
 - **Ground:** Latin d (lenited between vowels).
-- **Changes** 35 occurrences in 6 lects: sc 14, nrf 9, eml 4, oc 3, gsc 3, rgn 2.
-- **Examples:** sc *medas* mɛðas → mɛdas; nrf *méthe* með → med; eml *spénnżer* spenðer → spender; oc *còrda* kɔɾða → kɔrda; gsc *còrda* kɔɾða → kɔrda; rgn *alẓir* alðir → aldir.
+- **Changes** 1744 occurrences in 6 lects: sc 664, oc 412, gsc 405, nrf 220, eml 24, rgn 19.
+- **Examples:** sc *medas* mɛðas → mɛdas; oc *còrda* kɔɾða → kɔrda; gsc *còrda* kɔɾða → kɔrda; nrf *méthe* með → med; eml *spénnżer* spenðer → spender; rgn *alẓir* alðir → aldir.
 
-### ɐ → a
+### ŋ → n
 
-- **Ground:** central a: Portuguese, Galician and Mirandese unstressed a, a before a nasal (< Latin a).
-- **Changes** 33 occurrences in 1 lects: lld 33.
-- **Examples:** lld *ël* ɐl → al.
-
-### ʁ → r
-
-- **Ground:** uvular r < Latin r (rr and initial r in Portuguese).
-- **Order of preference:** r, then ɾ (the first whose sounds are all kept).
-- **Changes** 24 occurrences in 2 lects: mwl 13, pt 11.
-- **Examples:** mwl *perro* pɛʁu → pɛru; pt *raiz* ʁaiʃ → raiʃ.
-
-### ɥ → w
-
-- **Ground:** the glide of French u [y] (huit, lui); w as y becomes u.
-- **Changes** 23 occurrences in 6 lects: fr 6, pcd 5, oc 5, nrf 4, frp 2, gallo 1.
-- **Examples:** fr *fruit* fʀɥi → frwi; pcd *fruit* fʀɥi → frwi; oc *fuèlha* fɥɛlja → fwɛlja; nrf *fruit* fʀɥi → frwi; frp *tuar* tɥa → twa; gallo *tuer* tɥe → twe.
+- **Ground:** velar n: n before k, g, or word-final in a few lects.
+- **Changes** 1125 occurrences in 9 lects: lij 688, oc 200, gsc 164, es 22, gl 18, nrf 12, ca 11, eml 9, frp 1.
+- **Examples:** lij *quànde* kwaŋde → kwande; oc *cinc* siŋk → sink; gsc *cinc* siŋk → sink; es *congelar* koŋxelaɾ → konʃelar; gl *mendinho* mendiŋo → mendino; nrf *agângni* aɡaŋni → aɡanni.
 
 ### œ → ɔ
 
 - **Ground:** reverse VL: open eu [œ] < Latin ŏ (cor > cœur, novu > neuf).
 - **Order of preference:** ɔ, then o (the first whose sounds are all kept).
-- **Changes** 14 occurrences in 4 lects: fr 5, gallo 4, pcd 3, nrf 2.
-- **Examples:** fr *feuille* fœj → fɔj; gallo *deûz* dœ → dɔ; pcd *feule* fœl → fɔl; nrf *eun* œn → ɔn.
+- **Changes** 604 occurrences in 5 lects: nrf 197, frp 176, fr 105, gallo 78, pcd 48.
+- **Examples:** nrf *eun* œn → ɔn; frp *cumme* kœm → kɔm; fr *feuille* fœj → fɔj; gallo *deûz* dœ → dɔ; pcd *feule* fœl → fɔl.
+
+### ʁ → r
+
+- **Ground:** uvular r < Latin r (rr and initial r in Portuguese).
+- **Order of preference:** r, then ɾ (the first whose sounds are all kept).
+- **Changes** 446 occurrences in 2 lects: pt 334, mwl 112.
+- **Examples:** pt *raiz* ʁaiʃ → raiʃ; mwl *perro* pɛʁu → pɛru.
+
+### ɐ → a
+
+- **Ground:** central a: Portuguese, Galician and Mirandese unstressed a, a before a nasal (< Latin a).
+- **Changes** 339 occurrences in 1 lects: lld 339.
+- **Examples:** lld *ël* ɐl → al.
+
+### ɥ → w
+
+- **Ground:** the glide of French u [y] (huit, lui); w as y becomes u.
+- **Changes** 326 occurrences in 7 lects: fr 102, frp 66, nrf 65, pcd 42, gallo 27, oc 20, gsc 4.
+- **Examples:** fr *fruit* fʀɥi → frwi; frp *tuar* tɥa → twa; nrf *fruit* fʀɥi → frwi; pcd *fruit* fʀɥi → frwi; gallo *tuer* tɥe → twe; oc *fuèlha* fɥɛlja → fwɛlja.
 
 ### ɐ̃ → ã
 
 - **Ground:** Portuguese ã (mão, cão), the same vowel.
-- **Changes** 5 occurrences in 1 lects: pt 5.
+- **Changes** 240 occurrences in 1 lects: pt 240.
 - **Examples:** pt *não* nɐ̃w → nãw.
 
 ### ɑ → a
 
 - **Ground:** a back variant of a (< Latin a).
-- **Changes** 4 occurrences in 2 lects: nrf 3, gallo 1.
-- **Examples:** nrf *femme* fɑm → fam; gallo *année* ɑne → ane.
+- **Changes** 90 occurrences in 3 lects: nrf 52, frp 26, gallo 12.
+- **Examples:** nrf *femme* fɑm → fam; frp *premmìje* pʀɑmiʒ → pramid͡ʒ; gallo *année* ɑne → ane.
 
 ### kʲ → k
 
 - **Ground:** reverse VL: Romanian ochi [okʲ] < oculi (the palatal is the plural ending).
-- **Changes** 3 occurrences in 1 lects: ro 3.
+- **Changes** 11 occurrences in 1 lects: ro 11.
 - **Examples:** ro *ochi* okʲ → ok.
 
 ### t͡sʲ → s
@@ -255,13 +255,13 @@ Each rule: the sound, what it becomes here, the ground, and the lects it changes
 ### ɨ → e (mwl, pt only)
 
 - **Ground:** Portuguese/Mirandese reduced unstressed e [ɨ], spelled e (noite).
-- **Changes** 72 occurrences in 2 lects: pt 39, mwl 33.
+- **Changes** 1538 occurrences in 2 lects: pt 1116, mwl 422.
 - **Examples:** pt *ele* elɨ → ele; mwl *eilhes* eiljɨʃ → eiljeʃ.
 
 ### h → f (gsc only)
 
 - **Ground:** reverse VL: Gascon h < Latin f (filiu > hilh, farina > haria).
-- **Changes** 15 occurrences in 1 lects: gsc 15.
+- **Changes** 174 occurrences in 1 lects: gsc 174.
 - **Examples:** gsc *eth* eteh → etef.
 
 ## Rules that change nothing under this norm
@@ -270,4 +270,4 @@ Their sound is kept (it is in the norm) or never occurs: d͡ʒ, e̯, i̯, o̯, r
 
 ## Sounds no rule smooths
 
-nʲ (0.00% of the average daughter's sounds), ɣ (0.06% of the average daughter's sounds), ɖ (0.03% of the average daughter's sounds)
+Share of the average daughter's sounds: ɣ 0.05%, β 0.02%, ɖ 0.02% and 12 rarer than 0.01%.
