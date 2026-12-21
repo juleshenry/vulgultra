@@ -1967,6 +1967,173 @@ sha256 = "ccbb7b96a812b37a88a9cb8dfda92dc251e61c5fca5225ff23f5fc3d33b32a70"
 licence = "CC BY 3.0"
 note = "MCR licence file; mcr-citation.bib (787 bytes, sha256 566ecd207408493ec0dadb1808290971bac8c84587daa12703a30817a553c862) and mcr-glg-changes.tab (123 bytes, sha256 09fc758b12a90deb4c60f4d5aa4ec2e2ebb4e6adac9b72d4f199ac4fda6a228d) fetched beside it"
 
+[[file]]
+path = "data/sources/glossaries/ruq/raw/saramandu_dmr_fd/FD2011.pdf"
+url = "http://www.lingv.ro/images/FD2011.pdf"
+size = 4332285
+sha256 = "495a77e1a669c4cb7464ffac5087c59a33d0420d77e8f86a6861a255443ff0b3"
+licence = "none stated"
+note = "Fonetică și dialectologie XXX (2011), whole volume, Institutul de Lingvistică „Iorgu Iordan – Al. Rosetti”. PDF pp. 53-113: Saramandu et al., Dicționarul dialectului meglenoromân, letter B. Input of ruq/parse_saramandu-2011-dmr.py."
+
+[[file]]
+path = "data/sources/glossaries/ruq/raw/saramandu_dmr_fd/FD2012.pdf"
+url = "http://www.lingv.ro/images/FD2012.pdf"
+size = 3364762
+sha256 = "f3e8d93cac1e169ce1ad5b9e8650650499a8e362f20b5e6a98c4d2bee3f6782f"
+licence = "none stated"
+note = "Fonetică și dialectologie XXXI (2012), whole volume. The volume PDF keeps only the intro and the last page (PDF p. 83) of the dictionary's letter C. Input of ruq/parse_saramandu-2011-dmr.py."
+
+[[file]]
+path = "data/sources/glossaries/ruq/raw/saramandu_dmr_fd/FD 2015-13-Saramandu.pdf"
+url = "http://www.lingv.ro/images/FD%202015-13-Saramandu.pdf"
+size = 1225434
+sha256 = "3751548a16c5459cab7aa1803e7527bd38b2959e38e03ff3102713547c5253da"
+licence = "none stated"
+note = "FD XXXIV (2015), pp. 134-241: Dicționarul dialectului meglenoromân, letters Č, D-Dr. Input of ruq/parse_saramandu-2011-dmr.py."
+
+[[file]]
+path = "data/sources/glossaries/ruq/raw/saramandu_dmr_fd/FD 2016-13-Saramandu.pdf"
+url = "http://www.lingv.ro/images/FD%202016-13-Saramandu.pdf"
+size = 654676
+sha256 = "96c6d9404723ad388acd215e35286a17581a3235a66768eb6f4ef9c1658534e2"
+licence = "none stated"
+note = "FD XXXV (2016), pp. 163-204: Dicționarul dialectului meglenoromân, Du-Dv. Input of ruq/parse_saramandu-2011-dmr.py."
+
+[[file]]
+path = "data/sources/glossaries/ruq/raw/saramandu_dmr_fd/FD 2017-15-NSaramandu.pdf"
+url = "http://www.lingv.ro/images/FD%202017-15-NSaramandu.pdf"
+size = 247739
+sha256 = "6ecac28b4f2bc9bf0042ccba8ffce2b7545350f05bcf3f83ed2fee2fad07f163"
+licence = "none stated"
+note = "FD XXXVI (2017), pp. 139-142: intro and sigla of Dicționarul dialectului meglenoromân, letters Ḑ-F (the body is the next file)."
+
+[[file]]
+path = "data/sources/glossaries/ruq/raw/saramandu_dmr_fd/FD 2017-16-NSaramandu.pdf"
+url = "http://www.lingv.ro/images/FD%202017-16-NSaramandu.pdf"
+size = 725310
+sha256 = "9e00de9f8527bfbdabe469842c5862ac3019954b721e09f7cba477d74accee8e"
+licence = "none stated"
+note = "FD XXXVI (2017), pp. 143-189: Dicționarul dialectului meglenoromân, letters Ḑ-F, body. Input of ruq/parse_saramandu-2011-dmr.py."
+
+[[file]]
+path = "data/sources/glossaries/ruq/raw/saramandu_dmr_fd/diacronia-A29397.pdf"
+url = "https://www.diacronia.ro/indexing/details/A29397/pdf"
+size = 1376637
+sha256 = "32db3c2c6d55657e6bef4289b66a2685ca5226e451f3ed75eee1d900d20ef0ac"
+licence = "none stated"
+note = "FD XXXVII (2018), pp. 183-206: Dicționarul dialectului meglenoromân, letter G (lingv.ro's own FD 2018-17-DictSaramandu.pdf has only its first 4 pages). Input of ruq/parse_saramandu-2011-dmr.py."
+
+[[file]]
+path = "data/sources/glossaries/rup/raw/saramandu_2023_glosar/ART_9_NICOLAE-SARAMANDU-Glosar_103-176.pdf"
+url = "https://lingv.ro/wp-content/uploads/2024/06/ART_9_NICOLAE-SARAMANDU-Glosar_103-176.pdf"
+size = 825858
+sha256 = "ebb1ed2f29d2d8c5c6419f852128f9471a353fb245be2f4ed368f8005a0f40a6"
+licence = "none stated"
+note = "N. Saramandu, Glosar aromân, Fonetică și dialectologie XLII (2023), pp. 103-176. Input of rup/parse_saramandu-2023-glosar.py."
+
+[[file]]
+path = "data/sources/glossaries/rup/raw/vrabie_2000_english-aromanian/vrabie-2000-english-aromanian.pdf"
+url = "https://s3.wasabisys.com/fars-media/wp-content/uploads/2020/07/An-English-Aromanian-Macedo-Romanian-Dictionary-%C2%A9Society-Farsharotu-1.pdf"
+size = 10095419
+sha256 = "9d6e5bff54da4a67503d798f2875be8a0a1e280783a1206a4c12df324828da98"
+licence = "© Society Farsharotu (as printed in the file name); none stated otherwise"
+note = "E. Vrabie, An English-Aromanian (Macedo-Romanian) Dictionary, Society Farsharotu and University of Mississippi, 2000; 744-page typescript scan with an OCR layer, linked from https://farsharotu.org/an-english-aromanian-macedo-romanian-dictionary/. Not parsed (poor OCR of the Aromanian side)."
+
+[[file]]
+path = "data/sources/glossaries/ist/raw/RovignoAtti-10-1992_djvu.txt"
+url = "https://archive.org/download/RovignoAtti-10-1992/RovignoAtti-10-1992_djvu.txt"
+size = 4343772
+sha256 = "e543b965b74bb3e484909cf2dcfc36f787e7c6b2d3b9b17fc22cdcdd00255dfc"
+licence = "none stated (archive.org item uploaded from the Centro di Ricerche Storiche Rovigno's free PDFs)"
+note = "archive.org OCR text of A. and G. Pellizzer, Vocabolario del dialetto di Rovigno d'Istria, Collana degli Atti 10, 1992. Input of ist/parse_pellizzer-1992-rovigno.py."
+
+[[file]]
+path = "data/sources/glossaries/ist/raw/crsrv_pellizzer_1992_vocabolario.pdf"
+url = "https://crsrv.org/PDF/Collana-degli-Atti/Antonio-Pellizzer-Giovanni-Pellizzer-Vocabolario-del-dialetto-di-Rovigno-d-Istria.pdf"
+size = 29527033
+sha256 = "bc242a2d2c1e47ac1c9440fd5729a1ada7d83c81f4a8d398306b01fb404f4af7"
+licence = "none stated (given away free by the Centro di Ricerche Storiche, Rovigno)"
+note = "The same 1,140-page scan with Adobe's OCR layer. ist/parse_pellizzer-1992-rovigno.py reads its page images to tell ʃ from f in the headwords. 29.5 MB: needs a .gitignore line (data/sources/** is un-ignored)."
+
+[[file]]
+path = "data/sources/glossaries/ist/raw/RovignoAtti-08-1986_djvu.txt"
+url = "https://archive.org/download/RovignoAtti-08-1986/RovignoAtti-08-1986_djvu.txt"
+size = 233027
+sha256 = "c463b4b17b4fe42ffa575a11c98620da6a7716bc3c6bb5c43f7886bcf202a19a"
+licence = "none stated"
+note = "archive.org OCR text of D. Cernecca, Dizionario del dialetto di Valle d'Istria, Collana degli Atti 8, 1986."
+
+[[file]]
+path = "data/sources/glossaries/ist/raw/RovignoAtti-20-2003_djvu.txt"
+url = "https://archive.org/download/RovignoAtti-20-2003/RovignoAtti-20-2003_djvu.txt"
+size = 710225
+sha256 = "f6129be0f6906267f564932630717384feafbef8cdaf5b8e42ca6d3095cf7988"
+licence = "none stated"
+note = "archive.org OCR text of B. Balbi and M. Moscarda Budić, Vocabolario del dialetto di Gallesano d'Istria, Collana degli Atti 20, 2003."
+
+[[file]]
+path = "data/sources/glossaries/ist/raw/RovignoAtti-41-2016_djvu.txt"
+url = "https://archive.org/download/RovignoAtti-41-2016/RovignoAtti-41-2016_djvu.txt"
+size = 1188256
+sha256 = "5bd166ce89c4cf99fd1b972519a2b0d1350b694b73364b55f2e588766e38624f"
+licence = "none stated"
+note = "archive.org OCR text of D. Cergna, Dizionario del dialetto di Valle d'Istria (2nd, enlarged edition of Cernecca 1986), Collana degli Atti 41, 2016 (the Centro's 2015 imprint)."
+
+[[file]]
+path = "data/sources/glossaries/ist/raw/RovignoAtti-41-2016.pdf"
+url = "https://archive.org/download/RovignoAtti-41-2016/RovignoAtti-41-2016.pdf"
+size = 3456477
+sha256 = "0998c689db87b6a8c2b54d1214c55b257bdd721c601cbf551570b7744e1ec390"
+licence = "none stated (the Centro di Ricerche Storiche Rovigno's free PDF)"
+note = "S. Cergna, Vocabolario del dialetto di Valle d'Istria, Collana degli Atti 41, 2015: born-digital PDF with real text. Input of ist/parse_cergna-2016-valle.py."
+
+[[file]]
+path = "data/sources/glossaries/ist/raw/RovignoAtti-20-2003.pdf"
+url = "https://archive.org/download/RovignoAtti-20-2003/RovignoAtti-20-2003.pdf"
+size = 41667639
+sha256 = "353cecb404428ee06e41ec51a5ebb2d90e4cd86c57e007ee8e0ced8319a1c820"
+licence = "none stated (the Centro di Ricerche Storiche Rovigno's free PDF)"
+note = "M. Balbi and M. Moscarda Budić, Vocabolario del dialetto di Gallesano d'Istria, Collana degli Atti 20, 2003: 294-page scan with an Adobe OCR layer keeping bold/italic. Input of ist/parse_balbi-2003-gallesano.py. 41.7 MB: needs a .gitignore line."
+
+[[file]]
+path = "data/sources/glossaries/ruo/raw/glavina_1905_vocabular/glavina_1905_vocabular.pdf"
+url = "https://www.istrianet.org/istria/illustri/glavina/works/1905_calindaru/068-vocabular.pdf"
+size = 3356171
+sha256 = "40d744979ac14b4a35e8f9c9e9eaca6e4cc5c2e672efde645369a2d6ccd6cee6"
+licence = "none stated (A. Glavina d. 1925)"
+note = "A. Glavina, 'Vocabular istriano-român', Calindaru lu Rumeri din Istrie (1905), pp. 68-78; 11-page scan, no text layer."
+
+[[file]]
+path = "data/sources/glossaries/ruo/raw/glavina_1905_vocabular/glavina_1905_tesseract.tsv"
+url = ""
+size = 182074
+sha256 = "71d15e3e0be8a50bed9bf41de90ccffc8c5391ce4cbdc25126cae71c3814429f"
+licence = "our own OCR"
+note = "Made by ruo/ocr_glavina-1905.py (Tesseract 5.5, tessdata_best ron from https://github.com/tesseract-ocr/tessdata_best, --psm 3, TSV). Input of ruo/parse_glavina-1905-vocabular.py."
+
+[[file]]
+path = "data/sources/glossaries/ruo/raw/byhan_1899_glossar/byhan_1899_istrorumaenisches_glossar.pdf"
+url = "https://www.istro-romanian.com/literature/documents/1897_byhan_glossar.pdf"
+size = 3946943
+sha256 = "10d54f9dcc477d4acc09c6643b4989c6183c231fdb2a4542ecdcf92faba2e852"
+licence = "public domain (1899; Google Books scan)"
+note = "A. Byhan, 'Istrorumänisches Glossar', 6. Jahresbericht des Instituts für rumänische Sprache zu Leipzig, 1899, pp. 174-396: 227-page Google Books scan, no text layer. Input of ruo/ocr_byhan-1899.py."
+
+[[file]]
+path = "data/sources/glossaries/ruo/raw/byhan_1899_glossar/byhan_1899_tesseract.txt"
+url = ""
+size = 425806
+sha256 = "42fd7ca4111cf7eb1fe5c22a42cad4917b2de83358b571902caf265deb6a5559"
+licence = "our own OCR"
+note = "Made by ruo/ocr_byhan-1899.py (Tesseract 5.5, tessdata_best deu+hrv, 400 dpi, --psm 6), all 227 pages. Input of ruo/parse_byhan-1899-glossar.py."
+
+[[file]]
+path = "data/sources/glossaries/rup/raw/papahagi_1974_dda/papahagi-1974-dda.pdf"
+url = "https://lingv.ro/wp-content/uploads/2022/02/Dictionarul-dialectului-aroman-Tache-Papahagi-.pdf"
+size = 119922866
+sha256 = "0cd78a444077fb81c5ad96a1625d0fa8d9bdb86232b9d33571dc71b78e6a4f85"
+note = "T. Papahagi, Dicționarul dialectului aromân, 2nd ed. 1974; the Institute's 1,443-page scan with an Adobe OCR layer; no table yet"
+
 [[pages]]
 dir = "data/bible/lects/raw/ia_paraboledelenfan00favr_pages"
 name = "leaf_{n}.jpg"
@@ -2343,21 +2510,6 @@ reason = "word-level OCR of the whole 1978 volume, including the editor's introd
 obtain = "data/sources/glossaries/ist/ocr_dallazonca.py rebuilds it from the archive.org scan."
 
 [[local]]
-path = "data/sources/glossaries/rup/cunia-2008-fr.tsv"
-reason = "French glosses Cunia copied from T. Papahagi's dictionary (Papahagi d. 1977, in copyright to 2047)"
-obtain = "data/sources/glossaries/rup/parse_cunia-2008.py rebuilds it from the archive.org PDF."
-
-[[local]]
-path = "data/sources/glossaries/rup/cunia-2008-ro.tsv"
-reason = "Romanian glosses Cunia copied from T. Papahagi's dictionary (Papahagi d. 1977, in copyright to 2047)"
-obtain = "data/sources/glossaries/rup/parse_cunia-2008.py rebuilds it from the archive.org PDF."
-
-[[local]]
-path = "data/sources/glossaries/rup/cunia-2008.doubtful.tsv"
-reason = "mixes in Romanian and French glosses Cunia copied from T. Papahagi's dictionary (in copyright to 2047)"
-obtain = "data/sources/glossaries/rup/parse_cunia-2008.py rebuilds it from the archive.org PDF."
-
-[[local]]
 path = "data/sources/pdf/Cantemir_Thesis_Final_Draft-converted.pdf"
 reason = "Maria Cantemir, Ohio State undergraduate thesis, 2020: no licence stated"
 obtain = "http://hdl.handle.net/1811/92144"
@@ -2521,3 +2673,13 @@ obtain = "fetch_mirandadodouro.py: the 23 letter lists, then one word page per n
 path = "data/sources/glossaries/ext/raw/viudas-camarasa-1980_diccionario-extremeno.pdf"
 reason = "the scanned book itself (112 PDF pages, two book pages each, Adobe Paper Capture OCR as its text layer)"
 obtain = "supplied by the owner on 20 December 2026 (file antonio-viudas-camarasa-diccionario-extremeo-1980.pdf); no public copy found"
+
+[[local]]
+path = "data/sources/glossaries/ruo/raw/scrape-vlaski-zejanski/"
+reason = "scraped from vlaski-zejanski.com"
+obtain = "the 348 listing pages https://vlaski-zejanski.com/en/rjecnik?p=1 ... ?p=348, one request every ~2.5 s, fetched 2026-12-20 (20 MB of HTML). Input of ruo/parse_vlaski-zejanski-2026.py."
+
+[[local]]
+path = "data/sources/glossaries/rup/raw/scrape-dixionline/"
+reason = "scraped from dixionline.net"
+obtain = "26 POST requests to http://www.dixionline.net/index.php, one per initial letter a–z, form fields radio_diiu='Dit ahurhitã', Dict_Sursa='DictTiCathiDzuua' (M. Bara, Dictsiunarlu ti cathi dzuuâ, 2024), CuvintePerPag=5000 (the site offers 10 or 25 and accepts more; all hits for a letter come on one page), inputWord=<letter>; 2–3 s apart, 2026-12-20. Input of rup/parse_bara-2024-dixi.py. The same folder holds nicolae-armanroman-XX.html: 26 more POSTs the same way with Dict_Sursa='Armãn-Romãn' (Oani Nicolae's Aromanian-Romanian list after T. Papahagi 1974), input of rup/parse_nicolae-2014-dixi.py."
