@@ -178,14 +178,18 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     - The sample sentences take each word whole, inflected as its source language inflects it.
     - The root anneal no longer checks homophones against the spec's placeholder article and copula.
       The grid's own article and copula are meanings like any other.
-  - **Tier order starts homophones › fewer sounds.** Where recognisability and sound shares go after
-    that is still open.
+  - **Tier order: fewest syllables › no homophones › sound diversity.** Corrected 20 December: you
+    asked for syllable minimisation with sound diversity as the tie-breaker, never for counting
+    sounds. I had read "homophone → fewer sound" as a count of sounds and put that tier second; it
+    picked *su*, *fo*, *bo* over *sol*, *fok*, *bon*, and gave the only two-sound word for "sky"
+    (Ligurian *çê*) priority over "if". The sound count is out of the order. Where recognisability
+    and sound shares go after sound diversity is still open.
   - **"Isolating" means density, not dropping inflection.** Vulgultra reverses Vulgar Latin; it is not
     fully isolating. Verbs keep all six person forms, and the grammar still comes from the sources.
     What "isolating" asks for is words that carry a lot in few sounds.
   - **The sounds are the daughters' common ones.** Not every sound of all 36 daughters can be kept, so
     the inventory is the sounds most of them share (above).
-  - **Sound-pair variety, a tie-breaker for density** (being measured). With the sounds fixed, the
+  - **Sound diversity is sound-pair variety, the tie-breaker for density** (being measured). With the sounds fixed, the
     variety of their combinations is what keeps short words apart: the step counts the different
     pairs of neighbouring sounds across all roots, word edges included (*sol*: #s, so, ol, l#), and
     prefers more. `bigrams` in `anneal_ranked.rs` and `scripts/anneal_exact.py`.

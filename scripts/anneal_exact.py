@@ -20,7 +20,7 @@ from pathlib import Path
 
 from ortools.sat.python import cp_model
 
-TIERS = ("hom", "support", "phones", "inv", "last")
+TIERS = ("hom", "support", "phones", "inv", "last", "bigrams")
 
 
 def load_problem(path: Path) -> dict:
@@ -31,8 +31,13 @@ def load_problem(path: Path) -> dict:
     for cid in ids:
         c = data["concepts"][cid]
         opts = c["options"]
-        best = min((o["violations"], o["syllables"]) for o in opts)
-        allowed = [j for j, o in enumerate(opts) if (o["violations"], o["syllables"]) == best]
+        # As anneal_ranked.rs: with rank_features --measure word, length is the built words' syllables,
+        # and a form within the meaning's slack of the shortest stays.
+        def length(o: dict) -> int:
+            return o["word_syllables"] if o.get("word_syllables") is not None else o["syllables"]
+        best = min((o["violations"], length(o)) for o in opts)
+        slack = int(c.get("slack", 0))
+        allowed = [j for j, o in enumerate(opts) if o["violations"] == best[0] and length(o) <= best[1] + slack]
         if cid in pins:
             allowed = [j for j in allowed if opts[j]["orthography"] == pins[cid]]
             if not allowed:
@@ -61,6 +66,16 @@ def reachable_segments(prob: dict) -> set[str]:
     return {p for c in prob["concepts"] for j in c["allowed"] for p in c["opts"][j]["phonemes"]}
 
 
+def bigrams_of(phonemes: list[str]) -> set[tuple[str, str]]:
+    """Pairs of neighbouring sounds, with # for the word's edges (sound-pair variety)."""
+    s = ["#", *phonemes, "#"]
+    return set(zip(s, s[1:]))
+
+
+def reachable_bigrams(prob: dict) -> set[tuple[str, str]]:
+    return {b for c in prob["concepts"] for j in c["allowed"] for b in bigrams_of(c["opts"][j]["phonemes"])}
+
+
 def unspelled_segments(prob: dict) -> set[str]:
     return {p for c in prob["concepts"] for o in c["opts"] for p in o.get("unspelled", [])}
 
@@ -75,6 +90,7 @@ def tiers_of(prob: dict, sel: list[int], inv: str) -> dict[str, int]:
     t = dict.fromkeys(TIERS, 0)
     by_form: dict[tuple, list[int]] = {}
     used: set[str] = set()
+    used_bigrams: set[tuple[str, str]] = set()
     reserved = prob["reserved"]
     for i, (c, j) in enumerate(zip(prob["concepts"], sel)):
         o = c["opts"][j]
@@ -85,6 +101,8 @@ def tiers_of(prob: dict, sel: list[int], inv: str) -> dict[str, int]:
         t["phones"] += len(o["phonemes"])
         t["last"] += j
         used.update(o["phonemes"])
+        used_bigrams.update(bigrams_of(o["phonemes"]))
+    t["bigrams"] = len(reachable_bigrams(prob)) - len(used_bigrams)
     for users in by_form.values():
         for a, b in combinations(users, 2):
             t["hom"] += pair_cost(prob["concepts"][a], prob["concepts"][b])
@@ -162,6 +180,17 @@ def solve(prob: dict, order: list[str], inv: str, alternatives: int, time_limit:
             m.Add(dev >= 1000 * n_s - q.get(s, 0) * total)
             m.Add(dev >= q.get(s, 0) * total - 1000 * n_s)
             terms["inv"].append(dev)
+
+    # Sound-pair variety: the reachable pairs no chosen root uses.
+    pair_holders: dict[tuple[str, str], list] = {}
+    for i, c in enumerate(cs):
+        for j in c["allowed"]:
+            for b in bigrams_of(c["opts"][j]["phonemes"]):
+                pair_holders.setdefault(b, []).append(x[i, j])
+    used_pair = {b: m.NewBoolVar("") for b in pair_holders}
+    for b, hs in pair_holders.items():
+        m.Add(used_pair[b] <= sum(hs))
+    terms["bigrams"] = [len(pair_holders) - sum(used_pair.values())]
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit

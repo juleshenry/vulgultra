@@ -14,6 +14,11 @@
 //!            spelled (fewest sounds with no letter), average (each sound's
 //!            share of the roots as close as possible to its share in the
 //!            average daughter, from the input's `norm`), or off.
+//!   bigrams  sound-pair variety: the number of different pairs of
+//!            neighbouring sounds in the roots, word edges included (#s, ol,
+//!            l#), more is better. With the sounds fixed to the daughters'
+//!            common ones, the variety of their combinations is what keeps
+//!            short words apart: density.
 //!   last     alphabetical order of the form: a fixed last resort, not chance.
 //!
 //! Pins from the input are hard. Not wired into the pipeline: lib.rs and
@@ -121,7 +126,7 @@ struct NormJson {
 
 // ── Tiers ───────────────────────────────────────────────────────────────
 
-const N_TIERS: usize = 5;
+const N_TIERS: usize = 6;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Tier {
@@ -130,6 +135,7 @@ enum Tier {
     Phones = 2,
     Inv = 3,
     Last = 4,
+    Bigrams = 5,
 }
 
 impl Tier {
@@ -140,11 +146,12 @@ impl Tier {
             "phones" => Ok(Tier::Phones),
             "inv" => Ok(Tier::Inv),
             "last" => Ok(Tier::Last),
-            other => Err(format!("unknown tier {other:?} (hom, support, phones, inv, last)")),
+            "bigrams" => Ok(Tier::Bigrams),
+            other => Err(format!("unknown tier {other:?} (hom, support, phones, inv, bigrams, last)")),
         }
     }
     fn name(self) -> &'static str {
-        ["hom", "support", "phones", "inv", "last"][self as usize]
+        ["hom", "support", "phones", "inv", "last", "bigrams"][self as usize]
     }
 }
 
@@ -195,6 +202,8 @@ struct Opt {
     last: i64,
     /// spec small words with this form, other than the meaning's own
     reserved: i64,
+    /// its distinct pairs of neighbouring sounds, word edges included
+    bigrams: Vec<usize>,
 }
 
 struct Problem {
@@ -210,6 +219,8 @@ struct Problem {
     target: Vec<i64>,
     n_forms: usize,
     n_segs_reachable: i64,
+    n_bigrams: usize,
+    n_bigrams_reachable: i64,
     order: Vec<Tier>,
     inv: InvMode,
     /// indexed by Tier as usize; 0 for a tier not in `order`
@@ -248,6 +259,7 @@ fn build(input: &InputJson, order: Vec<Tier>, inv: InvMode) -> Result<Built, Str
     let mut form_names: Vec<String> = Vec::new();
     let mut segs: HashMap<String, usize> = HashMap::new();
     let mut unspelled_seg: Vec<bool> = Vec::new();
+    let mut bigram_ids: HashMap<(String, String), usize> = HashMap::new();
     let mut intern_form = |p: &Vec<String>, name: &str, names: &mut Vec<String>| -> usize {
         let n = forms.len();
         *forms.entry(p.clone()).or_insert_with(|| {
@@ -293,6 +305,14 @@ fn build(input: &InputJson, order: Vec<Tier>, inv: InvMode) -> Result<Built, Str
                     None => toks.push((id, 1)),
                 }
             }
+            let mut bigrams: Vec<usize> = Vec::new();
+            for b in bigrams_of(&o.phonemes) {
+                let n = bigram_ids.len();
+                let id = *bigram_ids.entry(b).or_insert(n);
+                if !bigrams.contains(&id) {
+                    bigrams.push(id);
+                }
+            }
             row.push(Opt {
                 form,
                 segs: ids_seg,
@@ -306,6 +326,7 @@ fn build(input: &InputJson, order: Vec<Tier>, inv: InvMode) -> Result<Built, Str
                     .iter()
                     .filter(|r| r.phonemes == o.phonemes && &r.meaning != cid)
                     .count() as i64,
+                bigrams,
             });
         }
         let mut ok: Vec<usize> = (0..c.options.len())
@@ -337,6 +358,15 @@ fn build(input: &InputJson, order: Vec<Tier>, inv: InvMode) -> Result<Built, Str
         }
     }
     let n_segs_reachable = reachable.iter().filter(|&&x| x).count() as i64;
+    let mut reachable_bigrams = vec![false; bigram_ids.len()];
+    for c in 0..n {
+        for &j in &allowed[c] {
+            for &b in &opts[c][j].bigrams {
+                reachable_bigrams[b] = true;
+            }
+        }
+    }
+    let n_bigrams_reachable = reachable_bigrams.iter().filter(|&&x| x).count() as i64;
     // Target sounds no option has still count (their share is then missed).
     for snd in input.norm.targets_per_mille.keys() {
         if !segs.contains_key(snd) {
@@ -365,6 +395,8 @@ fn build(input: &InputJson, order: Vec<Tier>, inv: InvMode) -> Result<Built, Str
         target,
         n_forms: forms.len(),
         n_segs_reachable,
+        n_bigrams: bigram_ids.len(),
+        n_bigrams_reachable,
         order,
         inv,
         weights: [0; N_TIERS],
@@ -411,7 +443,16 @@ fn bounds(p: &Problem) -> [i64; N_TIERS] {
         }
         _ => p.n_segs_reachable,
     };
+    b[Tier::Bigrams as usize] = p.n_bigrams_reachable;
     b
+}
+
+/// The pairs of neighbouring sounds of a form, with # for the word's edges.
+fn bigrams_of(phonemes: &[String]) -> Vec<(String, String)> {
+    let mut s: Vec<&str> = vec!["#"];
+    s.extend(phonemes.iter().map(|p| p.as_str()));
+    s.push("#");
+    s.windows(2).map(|w| (w[0].to_string(), w[1].to_string())).collect()
 }
 
 /// The lowest tier weighs 1; each tier above weighs more than every
@@ -438,6 +479,7 @@ struct State {
     /// occurrences of each segment in the selected roots, and their total
     seg_tok: Vec<i64>,
     n_tok: i64,
+    bigram_count: Vec<u32>,
     t: Tiers,
 }
 
@@ -449,11 +491,14 @@ impl State {
             seg_count: vec![0; p.unspelled_seg.len()],
             seg_tok: vec![0; p.unspelled_seg.len()],
             n_tok: 0,
+            bigram_count: vec![0; p.n_bigrams],
             t: [0; N_TIERS],
         };
         if p.inv == InvMode::Max {
             st.t[Tier::Inv as usize] = p.n_segs_reachable;
         }
+        // Counted as the reachable pairs not used, so that lower is better.
+        st.t[Tier::Bigrams as usize] = p.n_bigrams_reachable;
         for (c, &j) in sel.iter().enumerate() {
             st.place(p, c, j);
         }
@@ -476,6 +521,12 @@ impl State {
                 d[Tier::Inv as usize] += inv_gain(p, s);
             }
             self.seg_count[s] += 1;
+        }
+        for &b in &o.bigrams {
+            if self.bigram_count[b] == 0 {
+                d[Tier::Bigrams as usize] -= 1;
+            }
+            self.bigram_count[b] += 1;
         }
         if p.inv == InvMode::Average {
             let before = self.average_cost(p);
@@ -508,6 +559,12 @@ impl State {
             self.seg_count[s] -= 1;
             if self.seg_count[s] == 0 {
                 d[Tier::Inv as usize] -= inv_gain(p, s);
+            }
+        }
+        for &b in &o.bigrams {
+            self.bigram_count[b] -= 1;
+            if self.bigram_count[b] == 0 {
+                d[Tier::Bigrams as usize] += 1;
             }
         }
         if p.inv == InvMode::Average {
@@ -1047,7 +1104,9 @@ mod tests {
     #[test]
     fn incremental_matches_recount() {
         for inv in [InvMode::Max, InvMode::Min, InvMode::Spelled, InvMode::Average, InvMode::Off] {
-            let b = build(&fixture(&[]), default_order(), inv).unwrap();
+            let mut order = default_order();
+            order.insert(4, Tier::Bigrams);
+            let b = build(&fixture(&[]), order, inv).unwrap();
             let p = &b.problem;
             let mut rng = StdRng::seed_from_u64(3);
             let sel: Vec<usize> = (0..p.ids.len()).map(|c| p.allowed[c][0]).collect();
@@ -1102,6 +1161,26 @@ mod tests {
         };
         assert_eq!(allowed(0), vec![0]);
         assert_eq!(allowed(54), vec![0, 1]);
+    }
+
+    #[test]
+    fn bigrams_prefer_a_new_pair_of_sounds() {
+        // "at" is fixed: #a, at, t#. For the other meaning, "ap" reuses #a and
+        // adds two pairs; "pa" adds three (#p, pa, a#). The alphabet alone
+        // would take "ap".
+        let mut input = fixture(&[]);
+        input.concepts.clear();
+        let c = |options: Vec<OptJson>| ConceptJson { pos: String::new(), weight: 1, slack: 0, options };
+        input.concepts.insert("one".into(), c(vec![opt("at", &["a", "t"], 1, "xx")]));
+        input.concepts.insert("two".into(), c(vec![opt("ap", &["a", "p"], 1, "xx"), opt("pa", &["p", "a"], 1, "xx")]));
+        let pick = |order: Vec<Tier>| {
+            let b = build(&input, order, InvMode::Off).unwrap();
+            let sel = anneal(&b.problem, 1, 5_000, 0.25).sel;
+            (b.raw[1].options[sel[1]].orthography.clone(), recount(&b.problem, &sel)[Tier::Bigrams as usize])
+        };
+        assert_eq!(pick(vec![Tier::Last]).0, "ap");
+        // 8 pairs are reachable; with "pa" 6 are used and 2 left (with "ap", 3).
+        assert_eq!(pick(vec![Tier::Bigrams, Tier::Last]), ("pa".to_string(), 2));
     }
 
     #[test]

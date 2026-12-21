@@ -101,7 +101,7 @@ def build(args: argparse.Namespace) -> dict:
     raw = json.loads(cand_path.read_text(encoding="utf-8"))
 
     print(f"Transcribing the full grid for {len(langs)} lects...", flush=True)
-    grid, rejected = transcribe_grid(gold_concepts(langs), langs)
+    grid, rejected = transcribe_grid(gold_concepts(langs, getattr(args, "bible_grid", None)), langs)
     if rejected:
         print("  rejected by G2P: " + ", ".join(f"{k} {v}" for k, v in rejected.most_common()))
     # Prep configures the inventory from the whole grid before counting syllables.
@@ -247,6 +247,7 @@ def build(args: argparse.Namespace) -> dict:
             "reserved": args.reserved,
             "measure": args.measure,
             "tolerance": length.tolerance,
+            **({"bible_grid": args.bible_grid} if getattr(args, "bible_grid", None) else {}),
         },
         "lang_order": [lang for lang in LANGUAGES if lang in langs],
         "reserved": reserved_forms() if args.reserved == "spec" else [],
@@ -275,6 +276,9 @@ def main() -> None:
     parser.add_argument("--tolerance", type=float, default=None,
                         help="with --measure word: how much longer than the shortest a form's words may "
                              "be, in syllables a word, and stay (default 0.25; 0 for the exact total)")
+    parser.add_argument("--bible-grid", default=None,
+                        help="the Bible grid prep merged (prep --bible-grid), so support is read on the same "
+                             "rows; default data/bible/concept_grid.json when it exists")
     parser.add_argument("--catalog-langs", default=None,
                         help="keep only these lects' ending tables (e.g. es,pt for a two-lect demo)")
     args = parser.parse_args()

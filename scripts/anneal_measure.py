@@ -33,6 +33,8 @@ VARIANTS = [
      "your order so far (homophones, then fewer sounds), then recognisability, sound shares, alphabet"),
     ("N2", "norm", "hom,phones,inv,last", "average",
      "homophones, fewer sounds, sound shares, alphabet: no recognisability"),
+    ("P1", "norm", "hom,phones,support,bigrams,inv,last", "average",
+     "N1 with sound-pair variety after recognisability: density as a tie-breaker"),
     ("S1", "norm", "hom,support,phones,inv,last", "average",
      "my earlier suggestion: recognisability before fewer sounds"),
     ("R0", "raw", "inv,last", "max", "not smoothed; today's rule (more distinct sounds) with a fixed last resort"),
@@ -200,11 +202,23 @@ def main() -> None:
     print(f"wrote {args.report}")
 
 
+# The anneal's short tier names, in words.
+TIER_WORDS = {"only shortest form": "only one", "hom": "no homophones", "support": "recognisability",
+              "phones": "fewer sounds", "inv": "sound shares", "bigrams": "sound-pair variety",
+              "last": "alphabet"}
+INVENTORY_WORDS = {"average": "sound shares", "max": "more distinct sounds", "min": "fewer distinct sounds",
+                   "spelled": "fewer sounds with no letter"}
+
+
+def tier_words(order: str, inv: str) -> str:
+    """``hom,phones,inv`` as ``no homophones › fewer sounds › sound shares``."""
+    return " › ".join(INVENTORY_WORDS.get(inv, inv) if t == "inv" else TIER_WORDS.get(t, t)
+                      for t in order.split(","))
+
+
 def fmt_decided(d: dict) -> str:
-    order = ["only shortest form", "pin", "hom", "support", "phones", "inv", "last", "exact tie"]
-    names = {"only shortest form": "only one", "hom": "homophone", "support": "recognisability",
-             "phones": "fewer sounds", "inv": "inventory", "last": "alphabet"}
-    return ", ".join(f"{names.get(k, k)} {d[k]}" for k in order if d.get(k))
+    order = ["only shortest form", "pin", "hom", "support", "phones", "bigrams", "inv", "last", "exact tie"]
+    return ", ".join(f"{TIER_WORDS.get(k, k)} {d[k]}" for k in order if d.get(k))
 
 
 def write_report(path: Path, v: dict) -> None:
@@ -283,7 +297,7 @@ def write_report(path: Path, v: dict) -> None:
     w("|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|")
     for key, r in res.items():
         missed = ", ".join(f"{t} +{g}" for t, g in r["gap"].items() if g)
-        w(f"| {key} | {r['input']} | {r['order'].replace(',', ' › ')} | {r['inv']} | {r['reached']}/{r['n_restarts']} | "
+        w(f"| {key} | {r['input']} | {tier_words(r['order'], r['inv'])} | {r['inv']} | {r['reached']}/{r['n_restarts']} | "
           f"{'reached' if r['optimal'] else 'missed: ' + missed} | {r['tv']:.3f} | {100 * r['diph']:.0f}% | "
           f"{r['phi']} | {len(r['unspelled'])} | "
           f"{r['pairs']} | {r['support']:.1f} | {r['phones']} | {r['vs_today']} |")
@@ -329,7 +343,7 @@ def write_report(path: Path, v: dict) -> None:
         s = r["selection"]
         src = ", ".join(f"{x['lang']} {x['word']}" for x in r["sources"][:4]) + (" …" if len(r["sources"]) > 4 else "")
         src = ", ".join(f"{x['lang']} {x.get('word')}" for x in r["sources"][:4]) + (" …" if len(r["sources"]) > 4 else "")
-        w(f"| {cid} | **{r['orthography']}** | {src} | {r['support']} | {s['choices']} | {s['decided_by']} | "
+        w(f"| {cid} | **{r['orthography']}** | {src} | {r['support']} | {s['choices']} | {TIER_WORDS.get(s['decided_by'], s['decided_by'])} | "
           f"{s['runner_up'] or '—'} |")
     w("")
     w("## Rerun")

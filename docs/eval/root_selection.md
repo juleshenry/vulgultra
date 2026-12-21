@@ -29,25 +29,25 @@ Each variant ran 16 restarts from random starts, and was solved exactly (OR-Tool
 
 | | input | tier order | inventory | restarts at best | exact optimum | distance from the average daughter | diphthongs | distinct sounds | sounds with no letter | homophone pairs | mean recognisability | sounds in all roots | roots ≠ today |
 |---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| N1 | norm | hom › phones › support › inv › last | average | 5/16 | reached | 0.107 | 10% | 26 | 3 | 1 | 7.6 | 613 | 142 |
-| N2 | norm | hom › phones › inv › last | average | 1/16 | missed: last +14 | 0.065 | 11% | 26 | 3 | 1 | 5.9 | 613 | 149 |
-| S1 | norm | hom › support › phones › inv › last | average | 16/16 | reached | 0.113 | 15% | 26 | 3 | 1 | 11.0 | 706 | 121 |
-| R0 | raw | inv › last | max | 3/16 | reached | 0.151 | 18% | 61 | 35 | 12 | 4.9 | 697 | 144 |
+| N1 | norm | no homophones › fewer sounds › recognisability › sound shares › alphabet | average | 5/16 | reached | 0.107 | 10% | 26 | 3 | 1 | 7.6 | 613 | 142 |
+| N2 | norm | no homophones › fewer sounds › sound shares › alphabet | average | 1/16 | missed: last +14 | 0.065 | 11% | 26 | 3 | 1 | 5.9 | 613 | 149 |
+| S1 | norm | no homophones › recognisability › fewer sounds › sound shares › alphabet | average | 16/16 | reached | 0.113 | 15% | 26 | 3 | 1 | 11.0 | 706 | 121 |
+| R0 | raw | more distinct sounds › alphabet | max | 3/16 | reached | 0.151 | 18% | 61 | 35 | 12 | 4.9 | 697 | 144 |
 | today | raw | −\|Φ\| only | max | — | — | 0.154 | 21% | 61 | 38 | 6 | 6.0 | 705 | 0 |
 
-- **N1**, your order so far (homophones, then fewer sounds), then recognisability, sound shares, alphabet. Decided by: only one 23, homophone 5, recognisability 78, fewer sounds 81, inventory 14, alphabet 12. Lects that attest most picks: nrf 37, gallo 32, wa 31, pcd 30, fr 30, ruq 26.
-- **N2**, homophones, fewer sounds, sound shares, alphabet: no recognisability. Decided by: only one 23, homophone 5, fewer sounds 78, inventory 74, alphabet 33. Lects that attest most picks: gallo 32, pcd 30, nrf 30, fr 28, wa 27, frp 24.
-- **S1**, my earlier suggestion: recognisability before fewer sounds. Decided by: only one 23, homophone 3, recognisability 141, fewer sounds 12, inventory 16, alphabet 18. Lects that attest most picks: lmo 58, pms 47, rm 38, fur 35, ruq 33, nrf 30.
-- **R0**, not smoothed; today's rule (more distinct sounds) with a fixed last resort. Decided by: only one 23, inventory 22, alphabet 168. Lects that attest most picks: ruq 26, lmo 20, dlm 20, eml 19, fur 19, ro 18.
+- **N1**, your order so far (homophones, then fewer sounds), then recognisability, sound shares, alphabet. Decided by: only one 23, no homophones 5, recognisability 78, fewer sounds 81, sound shares 14, alphabet 12. Lects that attest most picks: nrf 37, gallo 32, wa 31, pcd 30, fr 30, ruq 26.
+- **N2**, homophones, fewer sounds, sound shares, alphabet: no recognisability. Decided by: only one 23, no homophones 5, fewer sounds 78, sound shares 74, alphabet 33. Lects that attest most picks: gallo 32, pcd 30, nrf 30, fr 28, wa 27, frp 24.
+- **S1**, my earlier suggestion: recognisability before fewer sounds. Decided by: only one 23, no homophones 3, recognisability 141, fewer sounds 12, sound shares 16, alphabet 18. Lects that attest most picks: lmo 58, pms 47, rm 38, fur 35, ruq 33, nrf 30.
+- **R0**, not smoothed; today's rule (more distinct sounds) with a fixed last resort. Decided by: only one 23, sound shares 22, alphabet 168. Lects that attest most picks: ruq 26, lmo 20, dlm 20, eml 19, fur 19, ro 18.
 
 ## What is still a free choice
 
 Other assignments that tie with the exact optimum on every tier. These are the roots to pick by hand.
 
-- **N1**: wife: f⟨ɛ⟩m / fam; woman: fam / f⟨ɛ⟩m
-- **N2**: none; the optimum is unique.
+- **N1**: wife: fam / f⟨ɛ⟩m; woman: f⟨ɛ⟩m / fam
+- **N2**: fire: fu / fo; we: no / nu | fire: fu / fo; you_pl: vo / vu
 - **S1**: wife: f⟨ɛ⟩m / fam; woman: fam / f⟨ɛ⟩m
-- **R0**: blood: sa⟨ŋ⟩ / sang; full: pen / pi⟨ŋ⟩ | blood: sa⟨ŋ⟩ / sang; full: pen / pi⟨ŋ⟩; head: k⟨ɒ⟩p / ⟨c⟩af; meat: ⟨c⟩ar / car; other: alt / ⟨ɒ⟩t | blood: sa⟨ŋ⟩ / sang; full: pen / pi⟨ŋ⟩; head: k⟨ɒ⟩p / ⟨c⟩af; meat: ⟨c⟩ar / car; nose: na / n⟨ɒ⟩s | head: k⟨ɒ⟩p / ⟨c⟩af; meat: ⟨c⟩ar / car; nose: na / n⟨ɒ⟩s | head: k⟨ɒ⟩p / ⟨c⟩af; meat: ⟨c⟩ar / car; other: alt / ⟨ɒ⟩t
+- **R0**: blood: sa⟨ŋ⟩ / sang; full: pen / pi⟨ŋ⟩ | blood: sa⟨ŋ⟩ / sang; full: pen / pi⟨ŋ⟩; head: k⟨ɒ⟩p / ⟨c⟩af; meat: ⟨c⟩ar / car; other: alt / ⟨ɒ⟩t | blood: sa⟨ŋ⟩ / sang; full: pen / pi⟨ŋ⟩; head: k⟨ɒ⟩p / ⟨c⟩af; meat: ⟨c⟩ar / car; nose: na / n⟨ɒ⟩s | blood: sa⟨ŋ⟩ / sang; full: pen / pi⟨ŋ⟩; hand: ma / m⟨ɐ̃⟩w; head: k⟨ɒ⟩p / ⟨c⟩af; meat: ⟨c⟩ar / car; mother: m⟨ɐ̃⟩y / mam; other: alt / ⟨ɒ⟩t | blood: sa⟨ŋ⟩ / sang; full: pen / pi⟨ŋ⟩; hand: ma / m⟨ɐ̃⟩w; head: k⟨ɒ⟩p / ⟨c⟩af; meat: ⟨c⟩ar / car; mother: m⟨ɐ̃⟩y / mam; nose: na / n⟨ɒ⟩s
 
 ## Homophones the daughters already have
 
@@ -77,219 +77,219 @@ Each root with what came second and the tier that separated them. *Alphabet* row
 
 | meaning | root | attested in | recognisability | choices | decided by | runner-up |
 |---|---|---|---:|---:|---|---|
-| all | **to** | ast too, ext tó, frp tot | 15 | 8 | support | tu |
-| and | **⟨ɛ⟩** | wa et, nrf et, frp et, co è … | 30 | 7 | phones | xi |
-| animal | **b⟨ɛ⟩t** | pcd bête, nrf bête | 2 | 2 | phones | by⟨ɛ⟩s |
-| ash | **sant** | gallo sante | 2 | 3 | last | sent |
-| at | **e** | ca a | 31 | 3 | phones | la |
-| back | **d⟨ɔ⟩** | wa dos | 4 | 6 | phones | daw |
-| bad | **mal** | rm mal | 12 | 10 | support | raw |
-| bark | **skwas** | wa schoice | 1 | 1 | only shortest form | — |
-| because | **ka** | sc ca, ruq ca | 4 | 5 | phones | kar |
-| belly | **b⟨ɔ⟩y** | gallo beuille | 1 | 3 | phones | vent |
-| big | **gran** | an gran, oc grand, ca gran, gsc gran … | 15 | 7 | support | mawr |
-| bird | **puly** | rup pulj, ruo pulj | 2 | 1 | only shortest form | — |
-| bite | **m⟨ɔ⟩rd** | pcd morde | 4 | 1 | only shortest form | — |
-| black | **ner** | lld ner | 9 | 9 | support | n⟨ɛ⟩r |
-| blood | **san** | ca sang, fr sang, pcd sang, nrf sang … | 10 | 5 | phones | sang |
-| blow | **sfya** | lmo sfià | 2 | 1 | only shortest form | — |
-| bone | **os** | lmo oss, fur os, ro os, rup os … | 20 | 8 | support | ⟨ɔ⟩s |
-| breast | **pet** | lmo pett, pms pet, fur pet, lld pet | 11 | 7 | support | p⟨ɛ⟩t |
-| breathe | **fyutar** | dlm fiutar | 1 | 2 | inv | respya |
-| burn | **ard** | rup ard | 6 | 1 | only shortest form | — |
-| cat | **xa** | fr chat, gallo chat, frp chat | 4 | 7 | support | c⟨ɛ⟩ |
-| cat_f | **xat** | fr chatte | 4 | 2 | hom | kat |
-| child | **mus** | nrf mousse | 2 | 6 | last | mut |
-| cloud | **nor** | ro nor, rup nor, ruq nor | 4 | 5 | support | nul |
-| cold | **fr⟨ɛ⟩** | nrf fraid, gallo fret, frp frêd | 5 | 13 | phones | fred |
-| come | **vni** | pms vnì | 7 | 7 | support | vin |
-| copula | **fi** | ro fi, ruo fi | 3 | 8 | inv | ⟨ɛ⟩s |
-| correct | **⟨d͡ʒ⟩us** | wa djusse, pcd jusse | 5 | 6 | phones | ⟨d͡ʒ⟩ust |
-| count | **konta** | lmo contà, fur contâ | 16 | 15 | support | kunta |
-| cut | **taly** | ruq talj | 5 | 1 | only shortest form | — |
-| day | **de** | eml dé | 10 | 12 | inv | d⟨ɛ⟩ |
-| def_art | **al** | eml al | 16 | 12 | last | il |
-| die | **mor** | rup mor, ruq mor | 3 | 2 | support | mwi |
-| dig | **sap** | rup sap, ruq sap | 3 | 3 | support | fwi |
-| dirty | **sal** | fr sale, nrf sale | 2 | 6 | support | sos |
-| dog | **kan** | gl can, an can, oc can, gsc can … | 20 | 11 | support | can |
-| dog_f | **l⟨ɛ⟩x** | wa lexhe | 1 | 4 | phones | xy⟨ɛ⟩n |
-| drink | **ba** | ruo bę | 4 | 10 | support | be |
-| dry | **s⟨ɛ⟩** | gallo sai | 8 | 6 | phones | sek |
-| dull | **rom** | ca rom | 7 | 2 | phones | xtus |
-| dust | **p⟨ɔ⟩** | pt pó | 2 | 6 | phones | praw |
-| ear | **⟨ɔ⟩ray** | wa oraye, gallo oraille | 2 | 8 | support | reca |
-| earth | **ter** | gallo tére | 12 | 5 | support | t⟨ɛ⟩r |
-| eat | **mak** | rup măc | 1 | 1 | only shortest form | — |
-| egg | **ov** | pms euv, eml ôv, rm ov, ruo ov | 15 | 13 | support | ow |
-| eye | **oy** | pms euj | 7 | 13 | support | ⟨ɔ⟩y |
-| fall | **kad** | lmo càd, rup cad, ruq cad | 6 | 3 | support | c⟨ɛ⟩r |
-| far | **lon** | wa lon, pcd lon | 2 | 6 | phones | lyen |
-| fat | **gras** | lmo grass, pms grass, eml grâs, rgn gras … | 20 | 8 | support | grax |
-| father | **pe** | rgn pê | 4 | 8 | phones | par |
-| fear | **krend** | pcd crainde | 2 | 2 | last | krent |
-| feather | **plum** | fr plume | 11 | 3 | support | plom |
-| few | **po** | fr peu, pcd peu | 7 | 8 | phones | pok |
-| fight | **bat** | wa bate, pcd batte, ruq bat | 4 | 1 | only shortest form | — |
-| fingernail | **ong** | pcd ongue | 2 | 3 | inv | onk |
-| fire | **fo** | fr feu, wa feu, nrf feu, gallo feu … | 12 | 12 | support | fu |
-| fish | **pex** | an peix, ca peix, rm pesch | 14 | 7 | support | pes |
-| five | **sin** | ca cinc | 6 | 9 | support | xin |
-| float | **flute** | pms floté | 7 | 8 | inv | fl⟨ɔ⟩ta |
-| flow | **kur** | ruq cur | 1 | 6 | phones | flwi |
-| flower | **xu** | lij sciô | 1 | 12 | phones | fl⟨ɔ⟩ |
-| fly | **⟨d͡ʒ⟩wa** | lij xoâ | 1 | 3 | phones | vwar |
-| fog | **ne⟨d͡ʒ⟩a** | lij nêgia | 1 | 16 | phones | nebla |
-| foot | **pa** | eml pà | 15 | 8 | phones | pye |
-| forest | **bu** | pcd bous | 1 | 9 | phones | bw⟨ɛ⟩ |
-| four | **kat** | nrf quate | 3 | 2 | phones | kwat |
-| freeze | **dl⟨ɛ⟩r** | eml żlèr | 1 | 1 | only shortest form | — |
-| fruit | **fru** | wa frut, gallo frut, frp frût | 8 | 6 | phones | frut |
-| full | **pi** | rgn pi | 2 | 9 | phones | pen |
-| give | **da** | gsc dar, lmo dà, lij dâ, co dà … | 22 | 7 | phones | dar |
-| good | **bo** | gl bo | 14 | 8 | support | b⟨ɔ⟩ |
-| grass | **⟨ɛ⟩rb** | fr herbe, pcd herbe, nrf hèrbe | 8 | 2 | support | y⟨ɛ⟩p |
-| green | **v⟨ɛ⟩r** | fr vert, wa vert, pcd vert, nrf vèrt … | 6 | 5 | phones | verd |
-| guts | **bw⟨ɛ⟩l** | frp bouêls | 1 | 1 | only shortest form | — |
-| hair | **p⟨ɛ⟩** | gallo pai | 2 | 5 | phones | par |
-| hand | **ma** | ca mà | 15 | 8 | phones | man |
-| he | **el** | es él, gl el, an él, ast él … | 18 | 18 | support | il |
-| head | **ko** | lmo co, eml cô, lld co | 3 | 8 | phones | kap |
-| hear | **wir** | gallo ouir | 5 | 3 | inv | onr |
-| heart | **k⟨ɔ⟩** | gsc còr | 7 | 8 | phones | k⟨ɔ⟩r |
-| heavy | **lur** | fr lourd, pcd lourd, nrf lourd | 3 | 4 | phones | grev |
-| here | **ki** | lmo chì, lij chi | 15 | 11 | support | wa |
-| hit | **bat** | lmo bat | 8 | 1 | only shortest form | — |
-| hold | **son** | ruq tson | 2 | 3 | hom | ter |
-| horn | **kon** | gallo cône | 7 | 6 | support | k⟨ɔ⟩r |
-| how | **kum** | nrf coume, pms com, ro cum, rup cum … | 13 | 4 | support | k⟨ɔ⟩m |
-| hunt | **kasa** | oc caçar, gsc caçar | 15 | 19 | support | kaca |
-| husband | **⟨ɔ⟩m** | wa ome, pms òm | 4 | 5 | phones | sos |
-| i | **ye** | lld ie | 17 | 13 | support | yo |
-| ice | **⟨d͡ʒ⟩as** | lmo giazz, eml giâz | 6 | 8 | support | gr⟨ɔ⟩ |
-| if | **si** | es si, an si, ast si, ext si … | 30 | 5 | support | xe |
-| in | **en** | es en, gl en, an en, ast en … | 30 | 10 | support | in |
-| kill | **twe** | fr tuer, pcd tuer, nrf tuer, gallo tuer | 6 | 3 | support | twa |
-| knee | **⟨d͡ʒ⟩enu** | fr genou, nrf génou | 3 | 12 | support | ⟨d͡ʒ⟩in⟨ɔ⟩ |
-| know | **xti** | ro ști, ruo šti | 2 | 3 | phones | styu |
-| lake | **lag** | lmo lagh, pms lagh | 27 | 6 | support | lak |
-| laugh | **ri** | lld rí | 12 | 6 | phones | rid |
-| leaf | **f⟨ɔ⟩y** | fr feuille, wa foye | 4 | 6 | support | fay |
-| left | **gox** | fr gauche, pcd gueuche, nrf gauche | 4 | 3 | support | enc |
-| leg | **k⟨ɛ⟩t** | gallo qhète | 1 | 5 | phones | gamb |
-| lie | **zak** | rup zac | 1 | 2 | phones | kulk |
-| live | **viv** | pcd vive, lmo viv | 8 | 3 | phones | tray |
-| liver | **fwa** | fr foie, nrf foie | 2 | 4 | support | fet |
-| long | **lun** | lld lun | 15 | 7 | phones | long |
-| louse | **pu** | fr pou, nrf pou | 4 | 8 | phones | pyu |
-| man | **um** | nrf houme, gallo oume, rm um | 12 | 3 | hom | om |
-| many | **ban** | gallo ben | 1 | 9 | inv | pro |
-| meat | **c⟨ɔ⟩** | wa tchå | 1 | 8 | phones | kar |
-| moon | **l⟨ɛ⟩n** | gallo lene | 5 | 3 | hom | lun |
-| mother | **mar** | frp mâre | 13 | 9 | support | mam |
-| mountain | **mont** | fur mont | 3 | 3 | support | krep |
-| mouth | **buk** | pcd bouque | 11 | 5 | support | bux |
-| name | **n⟨ɔ⟩** | wa no | 3 | 7 | phones | nom |
-| narrow | **xtrek** | rm stretg | 2 | 7 | last | xtret |
-| near | **pr⟨ɛ⟩** | fr près, wa près, nrf près | 7 | 6 | support | pre |
-| neck | **kol** | frp côl, lmo coll | 11 | 7 | support | k⟨ɔ⟩l |
-| new | **nov** | pms neuv, eml nôv, rgn nóv, rm nov … | 15 | 8 | support | now |
-| night | **n⟨ɛ⟩** | gallo net | 3 | 14 | phones | not |
-| nose | **na** | frp nâs | 17 | 6 | phones | nas |
-| not | **nu** | ext nu, lij no, ist nu, ro nu … | 21 | 15 | phones | nun |
-| old | **vi** | wa vî | 2 | 10 | phones | vey |
-| one | **un** | gl un, an un, ast un, ext un … | 32 | 11 | support | on |
-| other | **at** | ruo åt | 4 | 4 | inv | ot |
-| person | **om** | ruo om | 2 | 4 | phones | wom |
-| play | **⟨d͡ʒ⟩we** | fr jouer, pcd juer, gallo jouer | 4 | 3 | support | ⟨d͡ʒ⟩ok |
-| pull | **tya** | lij tiâ | 1 | 2 | phones | trag |
-| push | **sping** | lmo sping | 1 | 1 | only shortest form | — |
-| rain | **ple** | gallo plée | 2 | 4 | last | pli |
-| red | **rus** | lmo russ, pms ross | 13 | 7 | support | ros |
-| right | **dr⟨ɛ⟩** | frp drêt | 1 | 2 | phones | dret |
-| river | **⟨ɛ⟩w** | wa aiwe | 1 | 9 | phones | riw |
-| road | **rut** | fr route, nrf route, gallo route | 3 | 6 | inv | vya |
-| root | **rays** | an raiz, oc raiç | 10 | 3 | support | rayz |
-| rope | **k⟨ɔ⟩rd** | fr corde, pcd corde, nrf corde | 8 | 2 | support | kwat |
-| rotten | **mars** | lld marz | 5 | 4 | support | marx |
-| round | **ron** | fr rond, wa rond, pcd rond, nrf rond … | 7 | 8 | phones | ront |
-| rub | **frek** | rup frec, ruq frec | 3 | 1 | only shortest form | — |
-| salt | **sa** | lij sâ | 23 | 7 | phones | sel |
-| sand | **sab** | pcd sabe | 1 | 1 | only shortest form | — |
-| say | **di** | ca dir, lmo dì, pms dì, lij dî … | 16 | 7 | phones | dir |
-| scratch | **zgayr** | ruq zgair | 1 | 1 | only shortest form | — |
-| sea | **me** | nrf mé, gallo mée | 5 | 6 | phones | mer |
-| see | **ved** | rup ved, ruq ved | 14 | 9 | support | ver |
-| seed | **sem** | rm sem | 3 | 7 | phones | gren |
-| sew | **kos** | rup cos, ruq cos | 3 | 3 | last | kot |
-| sharp | **xpik** | rm spitg | 2 | 2 | last | xpis |
-| short | **kor** | frp côrt | 5 | 5 | phones | kurt |
-| sing | **kont** | ruq cont | 1 | 1 | only shortest form | — |
-| sit | **xed** | rup shed | 2 | 2 | support | sod |
-| skin | **pel** | gl pel, frp pél, lmo pell, pms pel … | 20 | 11 | support | p⟨ɛ⟩l |
-| sky | **se** | lij çê | 4 | 14 | phones | cel |
-| sleep | **dorm** | ruq dorm | 5 | 1 | only shortest form | — |
-| small | **co** | pcd tchot | 1 | 6 | phones | mik |
-| smell | **oler** | es oler, an oler, lad oler | 5 | 15 | support | olel |
-| smile | **suri** | lld surí | 6 | 10 | phones | surir |
-| smoke | **fum** | ca fum, lmo füm, pms fum, rm fum … | 29 | 4 | support | fun |
-| smooth | **lis** | oc lis, gsc lis, fr lisse, wa lisse … | 17 | 5 | support | lix |
-| snake | **serp** | ca serp, rm serp | 8 | 4 | support | s⟨ɛ⟩rp |
-| snow | **ne** | nrf né, frp né | 7 | 12 | phones | nev |
-| some | **kek** | gallo qheqe | 1 | 3 | phones | kark |
-| spit | **skup** | ruq scup | 1 | 3 | phones | skwip |
-| split | **fend** | pcd finde | 3 | 2 | last | fent |
-| squeeze | **strenc** | fur strenç | 3 | 4 | inv | strens |
-| stab | **pung** | ruq pung | 1 | 1 | only shortest form | — |
-| stand | **ste** | pms sté | 7 | 9 | support | tar |
-| star | **sta** | ruo stę | 2 | 3 | phones | stya |
-| stick | **pal** | ca pal | 10 | 4 | support | paw |
-| stone | **pir** | wa pire | 1 | 4 | inv | sas |
-| straight | **dre** | nrf dré | 7 | 8 | phones | drit |
-| suck | **sug** | rup sug, ruq sug | 2 | 1 | only shortest form | — |
-| sun | **su** | lij sô | 4 | 6 | phones | sol |
-| swell | **incar** | es hinchar, gl inchar, an inchar, lad inchar | 8 | 20 | support | ancar |
-| swim | **nwe** | pms noé | 1 | 1 | only shortest form | — |
-| tail | **ku** | nrf coue, gallo qou | 5 | 5 | phones | kwa |
-| that | **kel** | fur chel, lld chel | 9 | 10 | support | kal |
-| there | **li** | it lì | 16 | 6 | support | la |
-| they | **i** | wa i, gallo i | 6 | 11 | phones | il |
-| thick | **sp⟨ɛ⟩** | wa spès | 5 | 7 | support | fes |
-| thin | **fin** | lmo fin, pms fin, rm fin, fur fin … | 15 | 9 | support | fen |
-| think | **tuze** | wa tuzer | 1 | 13 | phones | pensa |
-| this | **so** | frp ço | 3 | 13 | phones | sto |
-| three | **tre** | pms tre, it tre, vec tre, fur trê | 29 | 10 | support | tr⟨ɛ⟩ |
-| throw | **tra** | lmo trà | 2 | 4 | phones | runk |
-| tie | **lye** | fr lier, nrf lier, lld lié | 3 | 3 | inv | leg |
-| tongue | **lang** | fr langue, pcd langue, nrf langue | 5 | 2 | support | lenw |
-| tooth | **den** | oc dent, ca dent, gsc dent, wa dint … | 13 | 6 | support | dan |
-| tree | **⟨ɔ⟩p** | wa åbe | 1 | 3 | phones | lan |
-| turn | **gya** | lij gjâ | 1 | 1 | only shortest form | — |
-| two | **do** | fr deux, wa deus, pcd deux, nrf deu … | 23 | 11 | support | du |
-| vomit | **vom** | ruq vom | 2 | 1 | only shortest form | — |
-| walk | **ir** | rm ir | 1 | 2 | inv | yi |
-| warm | **xo** | fr chaud, frp chôd | 4 | 10 | phones | xaw |
-| wash | **spel** | rup spel, ruq spel | 2 | 1 | only shortest form | — |
-| water | **ya** | nrf iae | 3 | 5 | last | yo |
-| we | **no** | frp nos, fur no | 15 | 12 | phones | nos |
-| wet | **ud** | ro ud, rup ud, ruo ud | 3 | 6 | phones | kru |
-| what | **ke** | es qué, pt que, gl que, an qué … | 26 | 11 | support | ce |
-| when | **kin** | ruo kân | 9 | 9 | phones | kwan |
-| where | **u** | fr où | 5 | 10 | phones | yu |
-| white | **ab** | ruo åb | 3 | 6 | phones | alb |
-| who | **ci** | dlm ci | 17 | 10 | phones | kwi |
-| wide | **lat** | ro lat | 1 | 7 | inv | l⟨ɔ⟩c |
-| wife | **fam** | pcd fenme, nrf femme, gallo fame | 4 | 5 | support | mye |
-| wind | **ven** | oc vent, ca vent, gsc vent, wa vint … | 13 | 7 | support | van |
-| wing | **a** | gl á, lij âa | 3 | 5 | phones | ⟨ɛ⟩l |
-| wipe | **sterg** | ruq sterg | 2 | 2 | last | xterg |
-| with | **o** | gallo o | 2 | 13 | phones | em |
-| woman | **f⟨ɛ⟩m** | wa feme | 5 | 2 | hom | fam |
-| worm | **v⟨ɛ⟩** | oc vèrm, gsc vèrm, nrf vê, gallo vè | 5 | 9 | phones | kuk |
-| year | **an** | oc an, gsc an, frp an, lmo ann … | 27 | 4 | support | on |
-| yellow | **⟨d͡ʒ⟩an** | nrf jaune | 8 | 11 | support | ⟨d͡ʒ⟩al |
-| you_pl | **vo** | frp vos, fur vo | 15 | 11 | support | vu |
-| you_sg | **te** | frp te, eml té, dlm te | 33 | 4 | last | ti |
+| all | **to** | ast too, ext tó, frp tot | 15 | 8 | recognisability | tu |
+| and | **⟨ɛ⟩** | wa et, nrf et, frp et, co è … | 30 | 7 | fewer sounds | xi |
+| animal | **b⟨ɛ⟩t** | pcd bête, nrf bête | 2 | 2 | fewer sounds | by⟨ɛ⟩s |
+| ash | **sant** | gallo sante | 2 | 3 | alphabet | sent |
+| at | **e** | ca a | 31 | 3 | fewer sounds | la |
+| back | **d⟨ɔ⟩** | wa dos | 4 | 6 | fewer sounds | daw |
+| bad | **mal** | rm mal | 12 | 10 | recognisability | raw |
+| bark | **skwas** | wa schoice | 1 | 1 | only one | — |
+| because | **ka** | sc ca, ruq ca | 4 | 5 | fewer sounds | kar |
+| belly | **b⟨ɔ⟩y** | gallo beuille | 1 | 3 | fewer sounds | vent |
+| big | **gran** | an gran, oc grand, ca gran, gsc gran … | 15 | 7 | recognisability | mawr |
+| bird | **puly** | rup pulj, ruo pulj | 2 | 1 | only one | — |
+| bite | **m⟨ɔ⟩rd** | pcd morde | 4 | 1 | only one | — |
+| black | **ner** | lld ner | 9 | 9 | recognisability | n⟨ɛ⟩r |
+| blood | **san** | ca sang, fr sang, pcd sang, nrf sang … | 10 | 5 | fewer sounds | sang |
+| blow | **sfya** | lmo sfià | 2 | 1 | only one | — |
+| bone | **os** | lmo oss, fur os, ro os, rup os … | 20 | 8 | recognisability | ⟨ɔ⟩s |
+| breast | **pet** | lmo pett, pms pet, fur pet, lld pet | 11 | 7 | recognisability | p⟨ɛ⟩t |
+| breathe | **fyutar** | dlm fiutar | 1 | 2 | sound shares | respya |
+| burn | **ard** | rup ard | 6 | 1 | only one | — |
+| cat | **xa** | fr chat, gallo chat, frp chat | 4 | 7 | recognisability | c⟨ɛ⟩ |
+| cat_f | **xat** | fr chatte | 4 | 2 | no homophones | kat |
+| child | **mus** | nrf mousse | 2 | 6 | alphabet | mut |
+| cloud | **nor** | ro nor, rup nor, ruq nor | 4 | 5 | recognisability | nul |
+| cold | **fr⟨ɛ⟩** | nrf fraid, gallo fret, frp frêd | 5 | 13 | fewer sounds | fred |
+| come | **vni** | pms vnì | 7 | 7 | recognisability | vin |
+| copula | **fi** | ro fi, ruo fi | 3 | 8 | sound shares | ⟨ɛ⟩s |
+| correct | **⟨d͡ʒ⟩us** | wa djusse, pcd jusse | 5 | 6 | fewer sounds | ⟨d͡ʒ⟩ust |
+| count | **konta** | lmo contà, fur contâ | 16 | 15 | recognisability | kunta |
+| cut | **taly** | ruq talj | 5 | 1 | only one | — |
+| day | **de** | eml dé | 10 | 12 | sound shares | d⟨ɛ⟩ |
+| def_art | **al** | eml al | 16 | 12 | alphabet | il |
+| die | **mor** | rup mor, ruq mor | 3 | 2 | recognisability | mwi |
+| dig | **sap** | rup sap, ruq sap | 3 | 3 | recognisability | fwi |
+| dirty | **sal** | fr sale, nrf sale | 2 | 6 | recognisability | sos |
+| dog | **kan** | gl can, an can, oc can, gsc can … | 20 | 11 | recognisability | can |
+| dog_f | **l⟨ɛ⟩x** | wa lexhe | 1 | 4 | fewer sounds | xy⟨ɛ⟩n |
+| drink | **ba** | ruo bę | 4 | 10 | recognisability | be |
+| dry | **s⟨ɛ⟩** | gallo sai | 8 | 6 | fewer sounds | sek |
+| dull | **rom** | ca rom | 7 | 2 | fewer sounds | xtus |
+| dust | **p⟨ɔ⟩** | pt pó | 2 | 6 | fewer sounds | praw |
+| ear | **⟨ɔ⟩ray** | wa oraye, gallo oraille | 2 | 8 | recognisability | reca |
+| earth | **ter** | gallo tére | 12 | 5 | recognisability | t⟨ɛ⟩r |
+| eat | **mak** | rup măc | 1 | 1 | only one | — |
+| egg | **ov** | pms euv, eml ôv, rm ov, ruo ov | 15 | 13 | recognisability | ow |
+| eye | **oy** | pms euj | 7 | 13 | recognisability | ⟨ɔ⟩y |
+| fall | **kad** | lmo càd, rup cad, ruq cad | 6 | 3 | recognisability | c⟨ɛ⟩r |
+| far | **lon** | wa lon, pcd lon | 2 | 6 | fewer sounds | lyen |
+| fat | **gras** | lmo grass, pms grass, eml grâs, rgn gras … | 20 | 8 | recognisability | grax |
+| father | **pe** | rgn pê | 4 | 8 | fewer sounds | par |
+| fear | **krend** | pcd crainde | 2 | 2 | alphabet | krent |
+| feather | **plum** | fr plume | 11 | 3 | recognisability | plom |
+| few | **po** | fr peu, pcd peu | 7 | 8 | fewer sounds | pok |
+| fight | **bat** | wa bate, pcd batte, ruq bat | 4 | 1 | only one | — |
+| fingernail | **ong** | pcd ongue | 2 | 3 | sound shares | onk |
+| fire | **fo** | fr feu, wa feu, nrf feu, gallo feu … | 12 | 12 | recognisability | fu |
+| fish | **pex** | an peix, ca peix, rm pesch | 14 | 7 | recognisability | pes |
+| five | **sin** | ca cinc | 6 | 9 | recognisability | xin |
+| float | **flute** | pms floté | 7 | 8 | sound shares | fl⟨ɔ⟩ta |
+| flow | **kur** | ruq cur | 1 | 6 | fewer sounds | flwi |
+| flower | **xu** | lij sciô | 1 | 12 | fewer sounds | fl⟨ɔ⟩ |
+| fly | **⟨d͡ʒ⟩wa** | lij xoâ | 1 | 3 | fewer sounds | vwar |
+| fog | **ne⟨d͡ʒ⟩a** | lij nêgia | 1 | 16 | fewer sounds | nebla |
+| foot | **pa** | eml pà | 15 | 8 | fewer sounds | pye |
+| forest | **bu** | pcd bous | 1 | 9 | fewer sounds | bw⟨ɛ⟩ |
+| four | **kat** | nrf quate | 3 | 2 | fewer sounds | kwat |
+| freeze | **dl⟨ɛ⟩r** | eml żlèr | 1 | 1 | only one | — |
+| fruit | **fru** | wa frut, gallo frut, frp frût | 8 | 6 | fewer sounds | frut |
+| full | **pi** | rgn pi | 2 | 9 | fewer sounds | pen |
+| give | **da** | gsc dar, lmo dà, lij dâ, co dà … | 22 | 7 | fewer sounds | dar |
+| good | **bo** | gl bo | 14 | 8 | recognisability | b⟨ɔ⟩ |
+| grass | **⟨ɛ⟩rb** | fr herbe, pcd herbe, nrf hèrbe | 8 | 2 | recognisability | y⟨ɛ⟩p |
+| green | **v⟨ɛ⟩r** | fr vert, wa vert, pcd vert, nrf vèrt … | 6 | 5 | fewer sounds | verd |
+| guts | **bw⟨ɛ⟩l** | frp bouêls | 1 | 1 | only one | — |
+| hair | **p⟨ɛ⟩** | gallo pai | 2 | 5 | fewer sounds | par |
+| hand | **ma** | ca mà | 15 | 8 | fewer sounds | man |
+| he | **el** | es él, gl el, an él, ast él … | 18 | 18 | recognisability | il |
+| head | **ko** | lmo co, eml cô, lld co | 3 | 8 | fewer sounds | kap |
+| hear | **wir** | gallo ouir | 5 | 3 | sound shares | onr |
+| heart | **k⟨ɔ⟩** | gsc còr | 7 | 8 | fewer sounds | k⟨ɔ⟩r |
+| heavy | **lur** | fr lourd, pcd lourd, nrf lourd | 3 | 4 | fewer sounds | grev |
+| here | **ki** | lmo chì, lij chi | 15 | 11 | recognisability | wa |
+| hit | **bat** | lmo bat | 8 | 1 | only one | — |
+| hold | **son** | ruq tson | 2 | 3 | no homophones | ter |
+| horn | **kon** | gallo cône | 7 | 6 | recognisability | k⟨ɔ⟩r |
+| how | **kum** | nrf coume, pms com, ro cum, rup cum … | 13 | 4 | recognisability | k⟨ɔ⟩m |
+| hunt | **kasa** | oc caçar, gsc caçar | 15 | 19 | recognisability | kaca |
+| husband | **⟨ɔ⟩m** | wa ome, pms òm | 4 | 5 | fewer sounds | sos |
+| i | **ye** | lld ie | 17 | 13 | recognisability | yo |
+| ice | **⟨d͡ʒ⟩as** | lmo giazz, eml giâz | 6 | 8 | recognisability | gr⟨ɔ⟩ |
+| if | **si** | es si, an si, ast si, ext si … | 30 | 5 | recognisability | xe |
+| in | **en** | es en, gl en, an en, ast en … | 30 | 10 | recognisability | in |
+| kill | **twe** | fr tuer, pcd tuer, nrf tuer, gallo tuer | 6 | 3 | recognisability | twa |
+| knee | **⟨d͡ʒ⟩enu** | fr genou, nrf génou | 3 | 12 | recognisability | ⟨d͡ʒ⟩in⟨ɔ⟩ |
+| know | **xti** | ro ști, ruo šti | 2 | 3 | fewer sounds | styu |
+| lake | **lag** | lmo lagh, pms lagh | 27 | 6 | recognisability | lak |
+| laugh | **ri** | lld rí | 12 | 6 | fewer sounds | rid |
+| leaf | **f⟨ɔ⟩y** | fr feuille, wa foye | 4 | 6 | recognisability | fay |
+| left | **gox** | fr gauche, pcd gueuche, nrf gauche | 4 | 3 | recognisability | enc |
+| leg | **k⟨ɛ⟩t** | gallo qhète | 1 | 5 | fewer sounds | gamb |
+| lie | **zak** | rup zac | 1 | 2 | fewer sounds | kulk |
+| live | **viv** | pcd vive, lmo viv | 8 | 3 | fewer sounds | tray |
+| liver | **fwa** | fr foie, nrf foie | 2 | 4 | recognisability | fet |
+| long | **lun** | lld lun | 15 | 7 | fewer sounds | long |
+| louse | **pu** | fr pou, nrf pou | 4 | 8 | fewer sounds | pyu |
+| man | **um** | nrf houme, gallo oume, rm um | 12 | 3 | no homophones | om |
+| many | **ban** | gallo ben | 1 | 9 | sound shares | pro |
+| meat | **c⟨ɔ⟩** | wa tchå | 1 | 8 | fewer sounds | kar |
+| moon | **l⟨ɛ⟩n** | gallo lene | 5 | 3 | no homophones | lun |
+| mother | **mar** | frp mâre | 13 | 9 | recognisability | mam |
+| mountain | **mont** | fur mont | 3 | 3 | recognisability | krep |
+| mouth | **buk** | pcd bouque | 11 | 5 | recognisability | bux |
+| name | **n⟨ɔ⟩** | wa no | 3 | 7 | fewer sounds | nom |
+| narrow | **xtrek** | rm stretg | 2 | 7 | alphabet | xtret |
+| near | **pr⟨ɛ⟩** | fr près, wa près, nrf près | 7 | 6 | recognisability | pre |
+| neck | **kol** | frp côl, lmo coll | 11 | 7 | recognisability | k⟨ɔ⟩l |
+| new | **nov** | pms neuv, eml nôv, rgn nóv, rm nov … | 15 | 8 | recognisability | now |
+| night | **n⟨ɛ⟩** | gallo net | 3 | 14 | fewer sounds | not |
+| nose | **na** | frp nâs | 17 | 6 | fewer sounds | nas |
+| not | **nu** | ext nu, lij no, ist nu, ro nu … | 21 | 15 | fewer sounds | nun |
+| old | **vi** | wa vî | 2 | 10 | fewer sounds | vey |
+| one | **un** | gl un, an un, ast un, ext un … | 32 | 11 | recognisability | on |
+| other | **at** | ruo åt | 4 | 4 | sound shares | ot |
+| person | **om** | ruo om | 2 | 4 | fewer sounds | wom |
+| play | **⟨d͡ʒ⟩we** | fr jouer, pcd juer, gallo jouer | 4 | 3 | recognisability | ⟨d͡ʒ⟩ok |
+| pull | **tya** | lij tiâ | 1 | 2 | fewer sounds | trag |
+| push | **sping** | lmo sping | 1 | 1 | only one | — |
+| rain | **ple** | gallo plée | 2 | 4 | alphabet | pli |
+| red | **rus** | lmo russ, pms ross | 13 | 7 | recognisability | ros |
+| right | **dr⟨ɛ⟩** | frp drêt | 1 | 2 | fewer sounds | dret |
+| river | **⟨ɛ⟩w** | wa aiwe | 1 | 9 | fewer sounds | riw |
+| road | **rut** | fr route, nrf route, gallo route | 3 | 6 | sound shares | vya |
+| root | **rays** | an raiz, oc raiç | 10 | 3 | recognisability | rayz |
+| rope | **k⟨ɔ⟩rd** | fr corde, pcd corde, nrf corde | 8 | 2 | recognisability | kwat |
+| rotten | **mars** | lld marz | 5 | 4 | recognisability | marx |
+| round | **ron** | fr rond, wa rond, pcd rond, nrf rond … | 7 | 8 | fewer sounds | ront |
+| rub | **frek** | rup frec, ruq frec | 3 | 1 | only one | — |
+| salt | **sa** | lij sâ | 23 | 7 | fewer sounds | sel |
+| sand | **sab** | pcd sabe | 1 | 1 | only one | — |
+| say | **di** | ca dir, lmo dì, pms dì, lij dî … | 16 | 7 | fewer sounds | dir |
+| scratch | **zgayr** | ruq zgair | 1 | 1 | only one | — |
+| sea | **me** | nrf mé, gallo mée | 5 | 6 | fewer sounds | mer |
+| see | **ved** | rup ved, ruq ved | 14 | 9 | recognisability | ver |
+| seed | **sem** | rm sem | 3 | 7 | fewer sounds | gren |
+| sew | **kos** | rup cos, ruq cos | 3 | 3 | alphabet | kot |
+| sharp | **xpik** | rm spitg | 2 | 2 | alphabet | xpis |
+| short | **kor** | frp côrt | 5 | 5 | fewer sounds | kurt |
+| sing | **kont** | ruq cont | 1 | 1 | only one | — |
+| sit | **xed** | rup shed | 2 | 2 | recognisability | sod |
+| skin | **pel** | gl pel, frp pél, lmo pell, pms pel … | 20 | 11 | recognisability | p⟨ɛ⟩l |
+| sky | **se** | lij çê | 4 | 14 | fewer sounds | cel |
+| sleep | **dorm** | ruq dorm | 5 | 1 | only one | — |
+| small | **co** | pcd tchot | 1 | 6 | fewer sounds | mik |
+| smell | **oler** | es oler, an oler, lad oler | 5 | 15 | recognisability | olel |
+| smile | **suri** | lld surí | 6 | 10 | fewer sounds | surir |
+| smoke | **fum** | ca fum, lmo füm, pms fum, rm fum … | 29 | 4 | recognisability | fun |
+| smooth | **lis** | oc lis, gsc lis, fr lisse, wa lisse … | 17 | 5 | recognisability | lix |
+| snake | **serp** | ca serp, rm serp | 8 | 4 | recognisability | s⟨ɛ⟩rp |
+| snow | **ne** | nrf né, frp né | 7 | 12 | fewer sounds | nev |
+| some | **kek** | gallo qheqe | 1 | 3 | fewer sounds | kark |
+| spit | **skup** | ruq scup | 1 | 3 | fewer sounds | skwip |
+| split | **fend** | pcd finde | 3 | 2 | alphabet | fent |
+| squeeze | **strenc** | fur strenç | 3 | 4 | sound shares | strens |
+| stab | **pung** | ruq pung | 1 | 1 | only one | — |
+| stand | **ste** | pms sté | 7 | 9 | recognisability | tar |
+| star | **sta** | ruo stę | 2 | 3 | fewer sounds | stya |
+| stick | **pal** | ca pal | 10 | 4 | recognisability | paw |
+| stone | **pir** | wa pire | 1 | 4 | sound shares | sas |
+| straight | **dre** | nrf dré | 7 | 8 | fewer sounds | drit |
+| suck | **sug** | rup sug, ruq sug | 2 | 1 | only one | — |
+| sun | **su** | lij sô | 4 | 6 | fewer sounds | sol |
+| swell | **incar** | es hinchar, gl inchar, an inchar, lad inchar | 8 | 20 | recognisability | ancar |
+| swim | **nwe** | pms noé | 1 | 1 | only one | — |
+| tail | **ku** | nrf coue, gallo qou | 5 | 5 | fewer sounds | kwa |
+| that | **kel** | fur chel, lld chel | 9 | 10 | recognisability | kal |
+| there | **li** | it lì | 16 | 6 | recognisability | la |
+| they | **i** | wa i, gallo i | 6 | 11 | fewer sounds | il |
+| thick | **sp⟨ɛ⟩** | wa spès | 5 | 7 | recognisability | fes |
+| thin | **fin** | lmo fin, pms fin, rm fin, fur fin … | 15 | 9 | recognisability | fen |
+| think | **tuze** | wa tuzer | 1 | 13 | fewer sounds | pensa |
+| this | **so** | frp ço | 3 | 13 | fewer sounds | sto |
+| three | **tre** | pms tre, it tre, vec tre, fur trê | 29 | 10 | recognisability | tr⟨ɛ⟩ |
+| throw | **tra** | lmo trà | 2 | 4 | fewer sounds | runk |
+| tie | **lye** | fr lier, nrf lier, lld lié | 3 | 3 | sound shares | leg |
+| tongue | **lang** | fr langue, pcd langue, nrf langue | 5 | 2 | recognisability | lenw |
+| tooth | **den** | oc dent, ca dent, gsc dent, wa dint … | 13 | 6 | recognisability | dan |
+| tree | **⟨ɔ⟩p** | wa åbe | 1 | 3 | fewer sounds | lan |
+| turn | **gya** | lij gjâ | 1 | 1 | only one | — |
+| two | **do** | fr deux, wa deus, pcd deux, nrf deu … | 23 | 11 | recognisability | du |
+| vomit | **vom** | ruq vom | 2 | 1 | only one | — |
+| walk | **ir** | rm ir | 1 | 2 | sound shares | yi |
+| warm | **xo** | fr chaud, frp chôd | 4 | 10 | fewer sounds | xaw |
+| wash | **spel** | rup spel, ruq spel | 2 | 1 | only one | — |
+| water | **ya** | nrf iae | 3 | 5 | alphabet | yo |
+| we | **no** | frp nos, fur no | 15 | 12 | fewer sounds | nos |
+| wet | **ud** | ro ud, rup ud, ruo ud | 3 | 6 | fewer sounds | kru |
+| what | **ke** | es qué, pt que, gl que, an qué … | 26 | 11 | recognisability | ce |
+| when | **kin** | ruo kân | 9 | 9 | fewer sounds | kwan |
+| where | **u** | fr où | 5 | 10 | fewer sounds | yu |
+| white | **ab** | ruo åb | 3 | 6 | fewer sounds | alb |
+| who | **ci** | dlm ci | 17 | 10 | fewer sounds | kwi |
+| wide | **lat** | ro lat | 1 | 7 | sound shares | l⟨ɔ⟩c |
+| wife | **fam** | pcd fenme, nrf femme, gallo fame | 4 | 5 | recognisability | mye |
+| wind | **ven** | oc vent, ca vent, gsc vent, wa vint … | 13 | 7 | recognisability | van |
+| wing | **a** | gl á, lij âa | 3 | 5 | fewer sounds | ⟨ɛ⟩l |
+| wipe | **sterg** | ruq sterg | 2 | 2 | alphabet | xterg |
+| with | **o** | gallo o | 2 | 13 | fewer sounds | em |
+| woman | **f⟨ɛ⟩m** | wa feme | 5 | 2 | no homophones | fam |
+| worm | **v⟨ɛ⟩** | oc vèrm, gsc vèrm, nrf vê, gallo vè | 5 | 9 | fewer sounds | kuk |
+| year | **an** | oc an, gsc an, frp an, lmo ann … | 27 | 4 | recognisability | on |
+| yellow | **⟨d͡ʒ⟩an** | nrf jaune | 8 | 11 | recognisability | ⟨d͡ʒ⟩al |
+| you_pl | **vo** | frp vos, fur vo | 15 | 11 | recognisability | vu |
+| you_sg | **te** | frp te, eml té, dlm te | 33 | 4 | alphabet | ti |
 
 ## Rerun
 
