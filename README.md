@@ -21,6 +21,16 @@ addressed. It is made by `python scripts/build_grammar_page.py` from
 [`docs/grammar/clauses.md`](docs/grammar/clauses.md), [`docs/decisions.md`](docs/decisions.md),
 the code's tables and the current lexicon.
 
+- Every question the grammar still leaves to its author is on the page in one list
+  (`index.html#waiting`); `python scripts/build_grammar_page.py --waiting` prints it.
+- What must be settled before what is on the page too (`index.html#order`): each undecided clause
+  names the clauses it waits on, and the build refuses an order that runs in a circle.
+- The page is modelled on the Interlingua grammar. Each of that grammar's 167 numbered clauses is
+  matched to a clause here (`index.html#interlingua`), from
+  [`docs/grammar/interlingua_outline.tsv`](docs/grammar/interlingua_outline.tsv) and
+  [`docs/grammar/interlingua_gist.tsv`](docs/grammar/interlingua_gist.tsv); the build fails if
+  one is left unanswered.
+
 ## Architecture
 
 ```

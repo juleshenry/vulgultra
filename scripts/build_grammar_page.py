@@ -40,6 +40,8 @@ LEXICON = ROOT / "data" / "vulgultra_lexicon.json"
 CANDIDATES = ROOT / "data" / "candidates.json"
 SOUND_NORMS = ROOT / "data" / "sound_norms.json"
 VERB_NOTES = ROOT / "docs" / "eval" / "verb_ending_notes.txt"
+IA_OUTLINE = ROOT / "docs" / "grammar" / "interlingua_outline.tsv"
+IA_CLAUSES = ROOT / "docs" / "grammar" / "interlingua_gist.tsv"
 
 # What a clause rests on. The order is the order of the legend.
 STATUS = {
@@ -49,7 +51,35 @@ STATUS = {
     "open": ("Open", "Waiting on a decision of yours. The clause gives its number."),
     "none": ("Not addressed", "Nothing is written about it anywhere yet."),
 }
-META_KEYS = ("status", "open", "picked", "said", "see")
+META_KEYS = ("status", "open", "picked", "said", "see", "ask", "ia", "stage", "set", "after")
+# A clause with one of these rests on nothing the user said, so it must say what it asks.
+UNDECIDED = ("open", "draft", "none")
+# The appendices are lists drawn from the other clauses: they ask nothing of their own.
+LISTS_ONLY = "Appendices"
+
+# The order of the decisions. A clause waits only on clauses of its own stage or an earlier one;
+# "anytime" stands beside the others: it may wait on any of them, and nothing waits on it.
+STAGES = {
+    "rules": ("The rules of the game",
+              "Every word that is picked depends on these: which forms may compete, how a form is put into "
+              "syllables, and how a tie is broken. A word picked before they are settled can change."),
+    "shapes": ("The shape of the tables",
+               "How many forms a word has. A table cannot be filled before its rows and columns are known. "
+               "And length is counted on whole words, so a noun's plural and an adjective's feminine are part "
+               "of how long its root is."),
+    "sets": ("The closed sets",
+             "The words that are few and fixed in number. Each set is one scan across the 36 languages and is "
+             "settled as a whole. The sets do not need one another's words. They only compete for the same "
+             "short forms, so the order among them is who takes a form first: the commonest words."),
+    "lexicon": ("The lexicon",
+                "Every other word. It comes last because it gives way to everything above: the closed sets "
+                "have taken their forms, and the endings are counted in each root's length."),
+    "anytime": ("Any time",
+                "Nothing in the stages above waits on these. Each can be answered as soon as the words it "
+                "uses exist."),
+}
+# a clause of these stages waits on every clause of the rules without saying so
+AFTER_THE_RULES = ("sets", "lexicon")
 
 
 # --- text ------------------------------------------------------------------
@@ -136,7 +166,8 @@ def _open_decisions(waiting: str) -> dict[str, dict]:
             continue
         m = _OPEN.match(line)
         if m:
-            current = {"title": m.group(2).rstrip(".:"), "lines": [m.group(3).lstrip(" .:")], "step": step}
+            current = {"title": m.group(2).rstrip(".:"), "lines": [m.group(3).lstrip(" .:")], "step": step,
+                       "settled": False}
             out[m.group(1)] = current
         elif re.match(r"- \*\*\d", line):
             raise ValueError(f"an open decision's bold title must close on its first line: {line!r}")
@@ -144,6 +175,9 @@ def _open_decisions(waiting: str) -> dict[str, dict]:
             current["lines"].append(line[2:])       # sub-entries keep their own indentation
         else:
             current = None
+    for entry in out.values():
+        # "*Settled on 20 December: ...*" closes the whole entry; "*Nouns: settled ...*" only a part
+        entry["settled"] = bool(re.search(r"\*Settled on ", " ".join(entry["lines"])))
     return out
 
 
@@ -219,6 +253,39 @@ class Clause:
     def listed(self, key: str) -> list[str]:
         return [part.strip() for part in self.meta.get(key, "").split(";") if part.strip()]
 
+    def interlingua(self) -> list[int]:
+        """The numbered clauses of the Interlingua grammar this clause answers ("25-28; 30")."""
+        out: list[int] = []
+        for item in self.listed("ia"):
+            m = re.fullmatch(r"(\d+)(?:\s*-\s*(\d+))?", item)
+            if not m:
+                raise ValueError(f"#{self.id}: 'ia: {item}' is not a clause number or a range of them")
+            first, last = int(m.group(1)), int(m.group(2) or m.group(1))
+            if last < first:
+                raise ValueError(f"#{self.id}: 'ia: {item}' runs backwards")
+            out.extend(range(first, last + 1))
+        return out
+
+    @property
+    def stage(self) -> str:
+        return self.meta.get("stage", "")
+
+    def after(self) -> list[tuple[str, str]]:
+        """The clauses to settle before this one: (id, why)."""
+        out = []
+        for item in self.listed("after"):
+            cid, _, why = item.partition("|")
+            out.append((cid.strip(), why.strip()))
+        return out
+
+    def asks(self) -> list[tuple[str, str]]:
+        """What the clause leaves to the user: (question, what stands today)."""
+        out = []
+        for item in self.listed("ask"):
+            question, _, today = item.partition("|")
+            out.append((question.strip(), today.strip()))
+        return out
+
 
 @dataclass
 class Chapter:
@@ -274,6 +341,10 @@ def parse_clauses(path: Path = CLAUSES) -> list[Chapter]:
             seen.add(c.id)
             if c.status not in STATUS:
                 raise ValueError(f"#{c.id}: status {c.status!r} is not one of {', '.join(STATUS)}")
+            if c.status == "decided" and c.asks():
+                raise ValueError(f"#{c.id} is decided, so it has nothing to ask")
+            if c.status in UNDECIDED and chapter.part != LISTS_ONLY and not c.asks():
+                raise ValueError(f"#{c.id} is {c.status}: say in an 'ask:' line what it leaves to the user")
             number += 1
             c.number = number
     return chapters
@@ -286,8 +357,154 @@ def check_references(chapters: list[Chapter], decisions: Decisions) -> None:
             for number in c.listed("open"):
                 if number not in decisions.open:
                     raise KeyError(f"#{c.id}: decision {number} is not among the open ones in {DECISIONS.name}")
+                if decisions.open[number]["settled"]:
+                    raise KeyError(f"#{c.id}: decision {number} is marked settled in {DECISIONS.name}; "
+                                   f"cite what was picked instead")
             for words in c.listed("picked"):
                 decisions.find(words)
+
+
+# --- the order of the decisions ---------------------------------------------------
+
+@dataclass
+class Order:
+    """Which clause waits on which. ``said`` holds the links a clause names;
+    ``waits`` adds the rules that every pick waits on."""
+    staged: list[Clause]
+    said: dict[str, list[tuple[Clause, str]]]
+    waits: dict[str, set[str]]
+    holds: dict[str, set[str]]              # every clause that waits on this one, at any remove
+
+    def groups(self, stage: str) -> list[tuple[str, list[Clause]]]:
+        out: dict[str, list[Clause]] = {}
+        for c in self.staged:
+            if c.stage == stage:
+                out.setdefault(c.meta.get("set", ""), []).append(c)
+        return list(out.items())
+
+    def outside(self, name: str) -> list[Clause]:
+        """What a set waits on beyond its own clauses and the rules."""
+        mine = {c.id for c in self.staged if c.meta.get("set") == name}
+        seen, out = set(), []
+        for cid in sorted(mine):
+            for other, _ in self.said.get(cid, []):
+                if other.id not in mine and other.id not in seen:
+                    seen.add(other.id)
+                    out.append(other)
+        return sorted(out, key=lambda c: c.number)
+
+
+def order_of(chapters: list[Chapter]) -> Order:
+    """Read the stages and the 'after:' lines, and refuse an order that cannot be followed."""
+    clauses = {c.id: c for ch in chapters for c in ch.clauses}
+    rank = {name: i for i, name in enumerate(STAGES)}
+    staged = [c for c in clauses.values() if c.stage]
+    for ch in chapters:
+        for c in ch.clauses:
+            if c.stage and c.stage not in STAGES:
+                raise ValueError(f"#{c.id}: stage {c.stage!r} is not one of {', '.join(STAGES)}")
+            if c.asks() and not c.stage:
+                raise ValueError(f"#{c.id} asks something: give it a 'stage:' in the order of the decisions")
+            if c.status == "decided" and (c.stage or c.after()):
+                raise ValueError(f"#{c.id} is decided, so it has no place among the decisions still to make")
+            if c.after() and not c.stage:
+                raise ValueError(f"#{c.id} waits on something, so it needs a 'stage:'")
+    said: dict[str, list[tuple[Clause, str]]] = {}
+    for c in staged:
+        for cid, why in c.after():
+            other = clauses.get(cid)
+            if other is None or not other.stage:
+                raise KeyError(f"#{c.id} waits on #{cid}, which is not a clause still to be settled")
+            if other.stage == "anytime" and c.stage != "anytime":
+                raise ValueError(f"#{c.id} waits on #{cid}, which is marked as something nothing waits on")
+            if c.stage != "anytime" and rank[other.stage] > rank[c.stage]:
+                raise ValueError(f"#{c.id} ({c.stage}) waits on #{cid}, which comes in a later stage ({other.stage})")
+            said.setdefault(c.id, []).append((other, why))
+    rules = {c.id for c in staged if c.stage == "rules"}
+    waits = {c.id: {o.id for o, _ in said.get(c.id, [])} | (rules if c.stage in AFTER_THE_RULES else set())
+             for c in staged}
+    # every clause upstream of each one; a loop shows as a clause upstream of itself
+    upstream: dict[str, set[str]] = {}
+
+    def climb(cid: str, path: tuple[str, ...]) -> set[str]:
+        if cid in path:
+            raise ValueError("the order of the decisions runs in a circle: " + " → ".join(path + (cid,)))
+        if cid not in upstream:
+            found: set[str] = set()
+            for other in waits[cid]:
+                found |= {other} | climb(other, path + (cid,))
+            upstream[cid] = found
+        return upstream[cid]
+
+    for c in staged:
+        climb(c.id, ())
+    holds: dict[str, set[str]] = {c.id: set() for c in staged}
+    for cid, above in upstream.items():
+        for other in above:
+            holds[other].add(cid)
+    return Order(staged, said, waits, holds)
+
+
+# --- the Interlingua grammar's outline ------------------------------------------
+
+@dataclass
+class Section:
+    """A section of the Interlingua grammar: its title, link and numbered clauses."""
+    first: int | None
+    last: int | None
+    depth: int
+    title: str
+    url: str
+    note: str            # why no clause here answers it, where none does
+
+    def holds(self, number: int) -> bool:
+        return self.first is not None and self.first <= number <= self.last
+
+
+@dataclass
+class Interlingua:
+    sections: list[Section]
+    gist: dict[int, str]              # clause number -> what the clause covers, in a line
+
+    @property
+    def numbers(self) -> list[int]:
+        return sorted(n for s in self.sections if s.first is not None for n in range(s.first, s.last + 1))
+
+    def section(self, number: int) -> Section:
+        return next(s for s in self.sections if s.holds(number))
+
+
+def _tsv(path: Path) -> list[dict[str, str]]:
+    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#")]
+    head = lines[0].split("\t")
+    return [dict(zip(head, (line.split("\t") + [""] * len(head))[:len(head)])) for line in lines[1:]]
+
+
+def parse_interlingua(outline: Path = IA_OUTLINE, clauses: Path = IA_CLAUSES) -> Interlingua:
+    sections = [Section(int(r["first"]) if r["first"] else None, int(r["last"]) if r["last"] else None,
+                        int(r["depth"]), r["title"], r["url"], r["note"].strip()) for r in _tsv(outline)]
+    gist = {int(r["number"]): r["covers"].strip() for r in _tsv(clauses)}
+    return Interlingua(sections, gist)
+
+
+def check_interlingua(chapters: list[Chapter], ia: Interlingua) -> None:
+    """Every numbered clause of the Interlingua grammar is answered by a clause
+    here, or stands in a section whose note says why none answers it."""
+    numbers = set(ia.numbers)
+    cited: set[int] = set()
+    for chapter in chapters:
+        for c in chapter.clauses:
+            for number in c.interlingua():
+                if number not in numbers:
+                    raise KeyError(f"#{c.id}: the Interlingua grammar has no clause {number}")
+                cited.add(number)
+    loose = sorted(n for n in numbers - cited if not ia.section(n).note)
+    if loose:
+        raise KeyError("no clause answers the Interlingua grammar's " + ", ".join(f"§{n}" for n in loose)
+                       + f": cite them in an 'ia:' line, or give their section a note in {IA_OUTLINE.name}")
+    missing = sorted(numbers - set(ia.gist))
+    if missing:
+        raise KeyError(f"{IA_CLAUSES.name} has no line for " + ", ".join(f"§{n}" for n in missing))
 
 
 # --- live tables ---------------------------------------------------------------
@@ -629,7 +846,7 @@ TABLES = {
     "roots": t_roots, "tenses": t_tenses, "verb_picks": t_verb_picks, "verb_build": t_verb_build, "verb_nonfinite": t_verb_nonfinite,
     "sentences": t_sentences, "wordlist": t_wordlist,
     # these two are filled in by render(), which knows which clause cites which decision
-    "open_decisions": None, "picked_list": None,
+    "waiting": None, "open_decisions": None, "picked_list": None, "interlingua": None, "order": None,
 }
 _DIRECTIVE = re.compile(r"^\{\{([a-z_]+)((?:\s+[a-z]+=\S+)*)\s*\}\}$")
 
@@ -712,8 +929,32 @@ def picked_html(entry: Picked, base: str = "../") -> str:
     return "".join(out)
 
 
-def provenance(c: Clause, decisions: Decisions) -> str:
+def spans(numbers: list[int]) -> str:
+    """1, 2, 3, 7 as "1–3, 7"."""
+    out, run = [], []
+    for n in sorted(set(numbers)) + [None]:
+        if run and n is not None and n == run[-1] + 1:
+            run.append(n)
+            continue
+        if run:
+            out.append(str(run[0]) if len(run) == 1 else f"{run[0]}–{run[-1]}")
+        run = [n]
+    return ", ".join(out)
+
+
+def provenance(c: Clause, decisions: Decisions, ia: "Interlingua | None" = None, order: "Order | None" = None) -> str:
     out = []
+    if order is not None and c.stage:
+        said = order.said.get(c.id, [])
+        first = " · ".join(f'<a class="ref" href="#{o.id}">§{o.number}</a> {inline(o.title)}'
+                           + (f" <span class=\"now\">({inline(why)})</span>" if why else "") for o, why in said)
+        if c.stage in AFTER_THE_RULES:
+            first += (" · " if first else "") + '<a href="#order">every rule of the game</a>'
+        held = len(order.holds[c.id])
+        parts = [f"Waits on: {first}" if first else "Waits on nothing"]
+        parts.append(f"holds up {held} other clause{'s' if held != 1 else ''}" if held else "nothing waits on it")
+        out.append(f'<p class="see order"><a class="stagetag" href="#order">{esc(STAGES[c.stage][0])}</a> '
+                   f'{". ".join(parts[:1])}; {parts[1]}.</p>')
     for words in c.listed("picked"):
         p = decisions.find(words)
         out.append(f'<div class="prov decided"><span class="tag">Decided {esc(p.date)}</span>{picked_html(p)}</div>')
@@ -723,8 +964,12 @@ def provenance(c: Clause, decisions: Decisions) -> str:
                    f'<p>{inline(quote.strip())}</p></div>')
     for number in c.listed("open"):
         entry = decisions.open[number]
+        title, lines = f'**{entry["title"]}.**', entry["lines"]
+        if lines and lines[0][:1] == ",":           # the title runs on: "**Personal pronouns**, by person and role"
+            title, lines = "", [f'**{entry["title"]}**{lines[0]}'] + lines[1:]
+        head = f"<p>{inline(title, base='../')}</p>" if title else ""
         out.append(f'<div class="prov open"><span class="tag">Waiting on you: decision {esc(number)}</span>'
-                   f'<p><strong>{inline(entry["title"], base="../")}.</strong></p>{blocks(entry["lines"], base="../")}</div>')
+                   f'{head}{blocks(lines, base="../")}</div>')
     see = c.listed("see")
     if see:
         links = []
@@ -732,6 +977,15 @@ def provenance(c: Clause, decisions: Decisions) -> str:
             label, _, url = item.partition("|")
             links.append(f'<a href="{html.escape(url.strip())}">{esc(label.strip())}</a>')
         out.append(f'<p class="see">Evidence: {" · ".join(links)}</p>')
+    cited = c.interlingua()
+    if ia is not None and cited:
+        parts = []
+        for section in ia.sections:
+            mine = [n for n in cited if section.holds(n)]
+            if mine:
+                parts.append(f'<a href="{html.escape(section.url)}">{esc(section.title)}</a> §{spans(mine)}')
+        out.append(f'<p class="see ia">In the Interlingua grammar: {" · ".join(parts)} '
+                   f'<a class="ref" href="#interlingua">all of it ↓</a></p>')
     return "".join(out)
 
 
@@ -739,11 +993,40 @@ def badge(status: str) -> str:
     return f'<span class="badge s-{status}">{STATUS[status][0]}</span>'
 
 
-def render(chapters: list[Chapter], decisions: Decisions, data: Data | None) -> str:
-    cited_open: dict[str, list[Clause]] = {}
-    cited_picked: dict[int, list[Clause]] = {}
+def waiting(chapters: list[Chapter]) -> list[tuple[int, Chapter, Clause, str, str]]:
+    """Every question the clauses leave to the user, numbered in the page's order."""
+    out, n = [], 0
     for ch in chapters:
         for c in ch.clauses:
+            for question, today in c.asks():
+                n += 1
+                out.append((n, ch, c, question, today))
+    return out
+
+
+def waiting_text(chapters: list[Chapter]) -> str:
+    """The same list as plain Markdown, for a terminal or a message."""
+    lines, chapter = [], None
+    for n, ch, c, question, today in waiting(chapters):
+        if ch is not chapter:
+            chapter = ch
+            lines.append(f"\n**{ch.title}**")
+        marks = ", ".join(c.listed("open"))
+        where = f"§{c.number}, {STATUS[c.status][0].lower()}" + (f", decision {marks}" if marks else "")
+        lines.append(f"{n}. {question} {today} ({where})")
+    return "\n".join(lines).strip()
+
+
+def render(chapters: list[Chapter], decisions: Decisions, data: Data | None, ia: Interlingua | None = None) -> str:
+    ia = ia or parse_interlingua()
+    order = order_of(chapters)
+    cited_open: dict[str, list[Clause]] = {}
+    cited_picked: dict[int, list[Clause]] = {}
+    cited_ia: dict[int, list[Clause]] = {}
+    for ch in chapters:
+        for c in ch.clauses:
+            for number in c.interlingua():
+                cited_ia.setdefault(number, []).append(c)
             for number in c.listed("open"):
                 cited_open.setdefault(number, []).append(c)
             for words in c.listed("picked"):
@@ -752,14 +1035,76 @@ def render(chapters: list[Chapter], decisions: Decisions, data: Data | None) -> 
     def back(clauses: list[Clause]) -> str:
         return " ".join(f'<a class="ref" href="#{c.id}">§{c.number}</a>' for c in clauses)
 
+    asked = waiting(chapters)
+    ask_number = {(c.id, question): n for n, _, c, question, _ in asked}
+
     def fill(name: str, args: dict) -> str:
+        if name == "waiting":
+            items, chapter = [], None
+            for n, ch, c, question, today in asked:
+                if ch is not chapter:
+                    chapter = ch
+                    items.append(f'<li class="step">{esc(ch.title)}</li>')
+                items.append(f'<li data-status="{c.status}"><b>{n}</b> {inline(question)} '
+                             f'<span class="now">{inline(today)}</span> <span class="where">'
+                             f'<span class="dot s-{c.status}" title="{STATUS[c.status][0]}"></span>{back([c])}</span></li>')
+            return f'<ul class="decisions waiting">{"".join(items)}</ul>'
+        if name == "order":
+            boxes = []
+            for n, (stage, (title, why)) in enumerate(STAGES.items(), 1):
+                groups = []
+                for group, members in order.groups(stage):
+                    items = []
+                    for c in members:
+                        said = order.said.get(c.id, [])
+                        after = ", ".join(f'<a class="ref" href="#{o.id}" title="{html.escape(plain(inline(why)))}">§{o.number}</a>'
+                                          for o, why in said)
+                        held = len(order.holds[c.id])
+                        items.append(
+                            f'<li><span class="dot s-{c.status}" title="{STATUS[c.status][0]}"></span>'
+                            f'<a href="#{c.id}"><span class="n">§{c.number}</span> {inline(c.title)}</a>'
+                            + (f' <span class="after">after {after}</span>' if after else "")
+                            + (f' <span class="holds" title="Clauses that wait on this one, at any remove">holds up {held}</span>'
+                               if held else "") + "</li>")
+                    beyond = order.outside(group) if stage == "sets" else []
+                    closed = ""
+                    if stage == "sets":
+                        closed = ('<span class="shut">closed on itself</span>' if not beyond else
+                                  '<span class="shut open">outside itself it waits on ' + back(beyond) + "</span>")
+                    groups.append(f'<div class="set"><h5>{esc(group[:1].upper() + group[1:])} {closed}</h5>'
+                                  f'<ul>{"".join(items)}</ul></div>')
+                side = " side" if stage == "anytime" else ""
+                label = "·" if stage == "anytime" else str(n)
+                boxes.append(f'<section class="stage{side}"><h4><span class="k">{label}</span> {esc(title)}</h4>'
+                             f'<p>{esc(why)}</p><div class="sets">{"".join(groups)}</div></section>')
+            return f'<div class="flow">{"".join(boxes)}</div>'
+        if name == "interlingua":
+            rows = []
+            for section in ia.sections:
+                span = "" if section.first is None else (
+                    f"§{section.first}" if section.first == section.last else f"§{section.first}–{section.last}")
+                note = f'<span class="now">{inline(section.note)}</span>' if section.note else ""
+                rows.append(f'<tr class="sec d{min(section.depth, 3)}"><th colspan="2"><a href="{html.escape(section.url)}">'
+                            f'{esc(section.title)}</a> <small>{span}</small></th><td>{note}</td></tr>')
+                if section.first is None:
+                    continue
+                for number in range(section.first, section.last + 1):
+                    here = back(cited_ia.get(number, [])) or (
+                        '<span class="gap">see the section</span>' if section.note else '<span class="missing">no clause</span>')
+                    rows.append(f'<tr id="ia{number}"><td class="n">§{number}</td><td>{inline(ia.gist.get(number, ""))}</td>'
+                                f'<td class="here">{here}</td></tr>')
+            return ('<div class="scroll"><table class="concord"><thead><tr><th colspan="2">Interlingua grammar</th>'
+                    f'<th>Here</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
         if name == "open_decisions":
             items, step = [], None
             for number, entry in decisions.open.items():
                 if entry["step"] != step:
                     step = entry["step"]
                     items.append(f'<li class="step">{esc(step)}</li>')
-                where = back(cited_open.get(number, [])) or '<span class="gap">no clause yet</span>'
+                if entry["settled"]:
+                    where = '<span class="done">settled</span>'
+                else:
+                    where = back(cited_open.get(number, [])) or '<span class="gap">no clause yet</span>'
                 items.append(f'<li><b>{esc(number)}</b> {inline(entry["title"], base="../")} <span class="where">{where}</span></li>')
             return f'<ul class="decisions">{"".join(items)}</ul>'
         if name == "picked_list":
@@ -798,7 +1143,12 @@ def render(chapters: list[Chapter], decisions: Decisions, data: Data | None) -> 
                     f'<ol>{entries}</ol></details>')
         clauses = []
         for c in ch.clauses:
-            content = blocks(c.body, fill) + provenance(c, decisions)
+            asks = "".join(
+                f'<p class="ask"><a class="tag" href="#waiting" title="The list of everything waiting on you">'
+                f'Yours to decide · {ask_number[(c.id, question)]}</a> {inline(question)} '
+                f'<span class="now">{inline(today)}</span></p>'
+                for question, today in c.asks())
+            content = asks + blocks(c.body, fill) + provenance(c, decisions, ia, order)
             clauses.append(
                 f'<article class="clause" id="{c.id}" data-status="{c.status}" data-text="{html.escape(plain(c.title + " " + content))}">'
                 f'<h3><a class="num" href="#{c.id}" title="Link to this clause">§{c.number}</a> '
@@ -815,6 +1165,7 @@ def render(chapters: list[Chapter], decisions: Decisions, data: Data | None) -> 
 
     return PAGE.format(
         style=STYLE, script=SCRIPT, legend=legend, explain=explain, total=total, chapters=len(chapters),
+        asked=len(asked),
         index="".join(index), side="".join(side), body="".join(body),
     )
 
@@ -947,6 +1298,50 @@ ul.decisions li.sub { padding-left: 1.4rem; font-size: 0.88rem; }
 ul.decisions li.step { border: 0; margin-top: 0.9rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em;
   text-transform: uppercase; color: var(--soft); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
 .where { float: right; font-size: 0.8rem; }
+.where .dot { margin-right: 0.2rem; vertical-align: 0.02em; }
+.done { color: var(--decided); font-weight: 600; }
+.now { color: var(--soft); }
+.ask { margin: 0.5rem 0 0.8rem; padding: 0.5rem 0.8rem 0.55rem; border-left: 3px solid var(--draft);
+  border-radius: 0 6px 6px 0; background: var(--code); font-size: 0.95rem; }
+.ask + .ask { margin-top: -0.4rem; }
+.ask .tag { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--draft); text-decoration: none; }
+.ask .tag:hover { text-decoration: underline; }
+ul.waiting li > b { display: inline-block; min-width: 1.7rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+ul.waiting li { overflow: hidden; }
+.lede a.todo { font-weight: 600; }
+.stagetag { font-weight: 600; text-decoration: none; margin-right: 0.3rem; }
+.flow { display: flex; flex-direction: column; gap: 1.6rem; margin: 1rem 0; }
+.flow .stage { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem 0.9rem;
+  background: var(--panel); }
+.flow .stage + .stage:not(.side)::before { content: "↓"; position: absolute; top: -1.45rem; left: 1.2rem;
+  color: var(--soft); font-size: 1.1rem; }
+.flow .stage.side { border-style: dashed; }
+.flow h4 { margin: 0; font-size: 1.05rem; }
+.flow h4 .k { display: inline-block; min-width: 1.4rem; color: var(--soft); }
+.flow .stage > p { margin: 0.3rem 0 0.6rem; font-size: 0.9rem; color: var(--soft); max-width: 46rem; }
+.flow .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.4rem 1.6rem; }
+.flow h5 { margin: 0.5rem 0 0.2rem; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.flow .shut { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--decided); margin-left: 0.3rem; }
+.flow .shut.open { color: var(--draft); }
+.flow ul { list-style: none; margin: 0; padding: 0; font-size: 0.88rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.flow li { padding: 0.12rem 0; }
+.flow li > a { text-decoration: none; color: var(--ink); }
+.flow li > a:hover { text-decoration: underline; }
+.flow li .dot { margin-right: 0.4rem; }
+.flow li .n { color: var(--soft); }
+.flow .after, .flow .holds { font-size: 0.76rem; color: var(--soft); margin-left: 0.3rem; white-space: nowrap; }
+.flow .holds { color: var(--accent); }
+table.concord { min-width: 100%; }
+table.concord td.n { white-space: nowrap; color: var(--soft); font-variant-numeric: tabular-nums; }
+table.concord td.here { white-space: nowrap; text-align: right; }
+table.concord tr.sec th { padding-top: 0.9rem; font-size: 0.8rem; text-transform: none; letter-spacing: 0; color: var(--ink);
+  white-space: normal; }
+table.concord tr.sec.d0 th, table.concord tr.sec.d1 th { font-size: 0.95rem; }
+table.concord tr.sec td { font-size: 0.82rem; vertical-align: bottom; }
+table.concord tr.sec small { color: var(--soft); font-weight: 400; margin-left: 0.3rem; }
 .ref { margin-left: 0.3rem; }
 input.tablefilter { font: inherit; font-size: 0.86rem; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 8px;
   background: var(--panel); color: var(--ink); width: min(22rem, 100%); }
@@ -1079,7 +1474,8 @@ PAGE = """<!doctype html>
 <section class="root" id="top">
   <h1>Vulgultra grammar</h1>
   <p class="lede">{total} clauses in {chapters} chapters, all on this page and all listed here. Every clause has a
-  link of its own: its number.</p>
+  link of its own: its number. <a class="todo" href="#waiting">{asked} questions are waiting on you</a>, listed
+  in one place, and <a class="todo" href="#order">in the order they depend on one another</a>.</p>
   <ul class="explain">{explain}</ul>
   <div class="index">{index}</div>
   <p class="empty" id="none">No clause matches.</p>
@@ -1093,20 +1489,34 @@ PAGE = """<!doctype html>
 """
 
 
+# lists the page draws from its own clauses and the log, with no build data
+PAGE_LISTS = {"waiting", "open_decisions", "picked_list", "interlingua", "order"}
+
+
 def build(output: Path = OUTPUT) -> Path:
     chapters = parse_clauses()
     decisions = parse_decisions()
     check_references(chapters, decisions)
-    needs = directives(chapters) - {"open_decisions", "picked_list"}
+    ia = parse_interlingua()
+    check_interlingua(chapters, ia)
+    order_of(chapters)
+    needs = directives(chapters) - PAGE_LISTS
     data = Data() if needs else None
-    output.write_text(render(chapters, decisions, data), encoding="utf-8")
+    output.write_text(render(chapters, decisions, data, ia), encoding="utf-8")
     return output
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--waiting", action="store_true",
+                        help="print every question waiting on the user, as text, and write nothing")
     args = parser.parse_args()
+    if args.waiting:
+        chapters = parse_clauses()
+        check_references(chapters, parse_decisions())
+        print(waiting_text(chapters))
+        return
     out = build(args.output)
     chapters = parse_clauses()
     counts = Counter(c.status for ch in chapters for c in ch.clauses)

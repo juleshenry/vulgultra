@@ -30,11 +30,34 @@ class Clauses(unittest.TestCase):
                 if c.listed("open"):
                     self.assertNotEqual(c.status, "decided")
 
-    def test_every_open_decision_has_a_clause_or_is_only_about_sources(self):
+    def test_every_open_decision_has_a_clause_unless_the_log_marks_it_settled(self):
         cited = {number for c in self.clauses for number in c.listed("open")}
-        missing = set(self.decisions.open) - cited
-        # how sources are gathered and paid for, and the word lists: not grammar
-        self.assertEqual(missing, {"6.1", "6.5", "6.6"})
+        settled = {number for number, entry in self.decisions.open.items() if entry["settled"]}
+        self.assertEqual(set(self.decisions.open) - cited, settled)
+        self.assertFalse(cited & settled)
+        # 6.5 is closed by a sentence of its own; 2.1 only has its noun half settled
+        self.assertIn("6.5", settled)
+        self.assertNotIn("2.1", settled)
+
+    def test_every_undecided_clause_says_what_it_asks_and_no_decided_one_does(self):
+        for chapter in self.chapters:
+            for c in chapter.clauses:
+                with self.subTest(clause=c.id):
+                    if c.status == "decided":
+                        self.assertEqual(c.asks(), [])
+                    elif c.status in page.UNDECIDED and chapter.part != page.LISTS_ONLY:
+                        self.assertTrue(c.asks())
+                    for question, today in c.asks():
+                        self.assertTrue(question.endswith((".", "?")), question)
+                        self.assertTrue(today, question)
+
+    def test_the_waiting_list_numbers_every_question_once_in_page_order(self):
+        listed = page.waiting(self.chapters)
+        self.assertEqual([n for n, *_ in listed], list(range(1, len(listed) + 1)))
+        self.assertEqual(len(listed), sum(len(c.asks()) for c in self.clauses))
+        self.assertEqual([c.number for _, _, c, _, _ in listed], sorted(c.number for _, _, c, _, _ in listed))
+        text = page.waiting_text(self.chapters)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", text)), len(listed))
 
     def test_ids_are_unique_and_numbers_run_in_order(self):
         ids = [c.id for c in self.clauses]
@@ -50,6 +73,105 @@ class Clauses(unittest.TestCase):
 
     def test_every_table_asked_for_exists(self):
         self.assertLessEqual(page.directives(self.chapters), set(page.TABLES))
+
+
+class OrderOfTheDecisions(unittest.TestCase):
+    """What must be settled before what: an order that can be followed."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.chapters = page.parse_clauses()
+        cls.order = page.order_of(cls.chapters)
+
+    @staticmethod
+    def clause(cid, stage, after="", status="open"):
+        meta = {"status": status, "stage": stage, "ask": "Which? | None."}
+        if after:
+            meta["after"] = after
+        return page.Clause(cid, cid, meta, [])
+
+    def chapter(self, *clauses):
+        return [page.Chapter("ch-x", "X", "", [], list(clauses))]
+
+    def test_every_clause_that_asks_has_a_stage_and_no_decided_one_does(self):
+        for chapter in self.chapters:
+            for c in chapter.clauses:
+                with self.subTest(clause=c.id):
+                    if c.asks():
+                        self.assertIn(c.stage, page.STAGES)
+                    if c.status == "decided":
+                        self.assertEqual(c.stage, "")
+
+    def test_the_rules_hold_up_every_pick_and_nothing_waits_on_the_last_box(self):
+        picks = {c.id for c in self.order.staged if c.stage in page.AFTER_THE_RULES}
+        for c in self.order.staged:
+            if c.stage == "rules":
+                self.assertLessEqual(picks, self.order.holds[c.id], c.id)
+            if c.stage == "anytime":
+                held = {self.order.staged[i].stage for i, o in enumerate(self.order.staged) if o.id in self.order.holds[c.id]}
+                self.assertLessEqual(held, {"anytime"}, c.id)
+
+    def test_the_lexicon_waits_on_the_endings_and_on_the_small_words(self):
+        above = {o.id for o, _ in self.order.said["word-list"]}
+        self.assertLessEqual({"plural", "adjective-forms", "verb-endings"}, above)      # counted in a root's length
+        self.assertLessEqual({"definite-article", "prepositions", "personal-pronouns", "to-be", "cardinals"}, above)
+        self.assertEqual(self.order.holds["word-list"], set())
+
+    def test_which_sets_can_be_worked_on_alone(self):
+        outside = lambda name: {c.id for c in self.order.outside(name)}
+        self.assertEqual(outside("small words"), set())
+        self.assertEqual(outside("verbs"), set())
+        # the numerals reach outside only for the forms that agree
+        self.assertEqual(outside("numerals"), {"gender", "adjective-forms"})
+        self.assertIn("cardinals", {o.id for o, _ in self.order.said["indefinite-article"]})
+
+    def test_an_order_that_cannot_be_followed_is_refused(self):
+        a, b = self.clause("a", "sets", "b | x"), self.clause("b", "sets", "a | x")
+        with self.assertRaisesRegex(ValueError, "circle"):
+            page.order_of(self.chapter(a, b))
+        with self.assertRaisesRegex(ValueError, "later stage"):
+            page.order_of(self.chapter(self.clause("a", "shapes", "b | x"), self.clause("b", "sets")))
+        with self.assertRaisesRegex(ValueError, "nothing waits on"):
+            page.order_of(self.chapter(self.clause("a", "sets", "b | x"), self.clause("b", "anytime")))
+        with self.assertRaises(KeyError):
+            page.order_of(self.chapter(self.clause("a", "sets", "nowhere | x")))
+        with self.assertRaisesRegex(ValueError, "stage"):
+            page.order_of(self.chapter(page.Clause("a", "a", {"status": "open", "ask": "Which? | None."}, [])))
+
+
+class InterlinguaOutline(unittest.TestCase):
+    """The page is modelled on the Interlingua grammar: none of that grammar's
+    numbered clauses may be left without a clause here, or a stated reason."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.chapters = page.parse_clauses()
+        cls.ia = page.parse_interlingua()
+
+    def test_its_numbers_run_from_1_to_167_and_each_has_a_summary(self):
+        self.assertEqual(self.ia.numbers, list(range(1, 168)))
+        self.assertEqual(sorted(self.ia.gist), self.ia.numbers)
+        self.assertTrue(all(self.ia.gist.values()))
+
+    def test_every_one_is_answered_by_a_clause_here_or_its_section_says_why_not(self):
+        page.check_interlingua(self.chapters, self.ia)
+
+    def test_a_number_nobody_cites_and_no_note_explains_is_refused(self):
+        bare = [page.Chapter("ch-x", "X", "", [], [page.Clause("x", "X", {"status": "none", "ia": "1-14"}, [])])]
+        with self.assertRaises(KeyError) as caught:
+            page.check_interlingua(bare, self.ia)
+        self.assertIn("§16", str(caught.exception))        # §15 has a note; §16 has neither
+        self.assertNotIn("§15,", str(caught.exception))
+        with self.assertRaises(KeyError):
+            page.check_interlingua([page.Chapter("ch-x", "X", "", [], [
+                page.Clause("x", "X", {"status": "none", "ia": "168"}, [])])], self.ia)
+
+    def test_ranges_are_read_and_written(self):
+        clause = page.Clause("x", "X", {"ia": "25-28; 30"}, [])
+        self.assertEqual(clause.interlingua(), [25, 26, 27, 28, 30])
+        self.assertEqual(page.spans([30, 25, 26, 27, 28]), "25–28, 30")
+        with self.assertRaises(ValueError):
+            page.Clause("x", "X", {"ia": "28-25"}, []).interlingua()
 
 
 class Log(unittest.TestCase):
@@ -95,6 +217,34 @@ class Page(unittest.TestCase):
         index = self.html[self.html.index('<div class="index">'):self.html.index('<p class="empty"')]
         listed = re.findall(r'<a href="#([^"]+)"><span class="n">', index)
         self.assertEqual(listed, [c.id for chapter in self.chapters for c in chapter.clauses])
+
+    def test_each_question_is_on_its_clause_and_in_the_one_list(self):
+        asked = page.waiting(self.chapters)
+        self.assertEqual(self.html.count('<p class="ask">'), len(asked))
+        listing = self.html[self.html.index('<ul class="decisions waiting">'):]
+        listing = listing[:listing.index("</ul>")]
+        self.assertEqual(len(re.findall(r"<li data-status=", listing)), len(asked))
+        self.assertIn(f">{len(asked)} questions are waiting on you<", self.html)
+
+    def test_each_interlingua_clause_has_a_row_that_leads_to_a_clause_here(self):
+        ia = page.parse_interlingua()
+        table = self.html[self.html.index('<table class="concord">'):]
+        table = table[:table.index("</table>")]
+        rows = re.findall(r'<tr id="ia(\d+)">(.*?)</tr>', table)
+        self.assertEqual([int(n) for n, _ in rows], ia.numbers)
+        for number, row in rows:
+            with self.subTest(interlingua=number):
+                self.assertNotIn("no clause", row)
+                if not ia.section(int(number)).note:
+                    self.assertRegex(row, r'<a class="ref" href="#[a-z0-9-]+">')
+
+    def test_the_picture_of_the_order_shows_each_clause_still_to_settle_once(self):
+        flow = self.html[self.html.index('<div class="flow">'):]
+        flow = flow[:flow.index("</section></div>")]
+        shown = re.findall(r'<li><span class="dot [^>]*></span><a href="#([a-z0-9-]+)">', flow)
+        staged = [c.id for c in page.order_of(self.chapters).staged]
+        self.assertEqual(sorted(shown), sorted(staged))
+        self.assertEqual(flow.count('<section class="stage'), len(page.STAGES))
 
     def test_no_link_inside_the_page_is_broken_and_no_id_is_used_twice(self):
         ids = re.findall(r'(?<![-\w])id="([^"]+)"', self.html)
