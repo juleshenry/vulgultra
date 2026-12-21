@@ -1431,6 +1431,22 @@ sha256 = "ea95c75d4fab35687d9b86e45791b618f43e80f3c69275356c3ed3ff7a75aac6"
 licence = "CC0 (PanLex)"
 note = "PanLex 2024-03-01 dump by language: words of ISO 639-3 wln"
 
+[[file]]
+path = "data/sources/glossaries/cross-lect/raw/asjp/forms.csv"
+url = "https://raw.githubusercontent.com/lexibank/asjp/v21.1/cldf/forms.csv"
+size = 51272436
+sha256 = "4ee30b771a2cba59e7e904587f7f60dc3d823824a7b9aae9dd6f73a960139321"
+licence = "CC BY 4.0 (lexibank/asjp)"
+note = "ASJP Database v21.1 (Wichmann, Holman, Brown eds.), CLDF forms of every doculect; parse_asjp.py reads it with languages.csv and parameters.csv (small, in git)"
+
+[[file]]
+path = "data/sources/glossaries/cross-lect/raw/lei/LEI XX (detergere - *directiare).pdf"
+url = "https://stampa.lei-digitale.it/pdf/LEI%20XX%20(detergere%20-%20*directiare).pdf"
+size = 3796972
+sha256 = "4777151a6668759f887f53559747a12e8c1b44ec7370e1efce38f2994950d290"
+licence = "none stated"
+note = "Lessico Etimologico Italiano, vol. XX (detergere - *directiare), born-digital PDF with a text layer, 288 pages; read by parse_lei.py (tables lei-2026.doubtful.tsv)"
+
 [[pages]]
 dir = "data/bible/lects/raw/ia_paraboledelenfan00favr_pages"
 name = "leaf_{n}.jpg"
@@ -1880,3 +1896,18 @@ obtain = "pdftotext of the PDF, which sources.toml fetches from the Wayback Mach
 path = "data/sources/pdf/tiot_diqchionnaire_chti.txt"
 reason = "text of the Tiot diqchionnaire chti (paroledechti.com, 2003): no licence stated"
 obtain = "pdftotext -layout of the PDF."
+
+[[local]]
+path = "data/sources/glossaries/cross-lect/raw/scrape-soundcomparisons/"
+reason = "scraped from soundcomparisons.com"
+obtain = "the JSON the site loads: https://soundcomparisons.com/query/data?study=Romance (romance.json, 16 MB) and https://soundcomparisons.com/query/data?global (global.json), fetched 20 December 2026"
+
+[[local]]
+path = "data/sources/glossaries/cross-lect/raw/scrape-derom/"
+reason = "scraped from stella.atilf.fr (DÉRom)"
+obtain = ".venv/bin/python3 data/sources/glossaries/cross-lect/fetch_derom.py fetches the 28 letter lists and 272 articles again (fetched 20 December 2026)"
+
+[[local]]
+path = "data/sources/glossaries/cross-lect/raw/scrape-rewonline/"
+reason = "scraped from www.rew-online.gwi.uni-muenchen.de (REWOnline)"
+obtain = ".venv/bin/python3 data/sources/glossaries/cross-lect/fetch_rewonline.py fetches home.html and every entry's JSON again (POST admin-ajax.php action=rew query=load_page), resuming where it stopped; started 20 December 2026"
