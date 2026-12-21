@@ -3003,3 +3003,8 @@ obtain = "data/sources/glossaries/scn/ocr_traina-1868.py rebuilds it from raw/tr
 path = "data/sources/glossaries/co/raw/scrape-bdlc/"
 reason = "scraped from bdlc.univ-corse.fr (Banca di Dati di a Lingua Corsa, Università di Corsica: the atlas answers, one form per locality, to 4,924 questionnaire items with English labels)"
 obtain = "python3 -I crawl_bdlc.py data/sources/glossaries/co/raw/scrape-bdlc (scratch acq/islands/): the site's thematic search pages corse.php?page=theme[&theme=T[&id=S]] for the question lists, and the JSON its answer table loads, admin/rest.php?page=questions&menu=reponse&action=reponse&info=false&liste=getFormePhonique|getLemme|getSupraLemme|getCommuneL|getSon&id=Q&idbis=-1; one request at a time, 1.2 s apart; 20 December 2026. Parser co/parse_bdlc-2026.py"
+
+[[local]]
+path = "data/sources/glossaries/nrf/raw/palm/"
+reason = "four Palm OS databases (RoadLingua DICT format) of Jèrriais: the Société Jersiaise vocabulary both ways (engjer.pdb, jereng.pdb) and a Jèrriais-English phrasebook both ways (jeenph.pdb, enjeph.pdb)"
+obtain = "supplied by the owner on 20 December 2026. The two dictionaries hold the same words as raw/sdllj_vocab.txt (nrf/sdllj-vocabulaithe-jerriais.tsv); the phrasebooks are compressed in RoadLingua's own scheme and not yet decoded"
