@@ -50,3 +50,15 @@ Not mine (other agents): `*/asjp-2026.asjpcode.tsv`, `*/rewonline-2026.tsv`,
 - es.wiktionary.org has Asturian (1,824 pages in Categoría:Asturiano), Galician (3,122) and Extremaduran (294, Categoría:EXT:*) entries with Spanish definitions; Kaikki's English-Wiktionary extract does not cover them.
 - gl: the Open Multilingual Wordnet repository also has Catalan, Basque and Spanish MCR wordnets (wns/mcr/), and Portuguese (wns/por/), Italian, French, Romanian ones, for the other lects' agents.
 - lad: archive.org also holds Perahya's Dictionnaire français–judéo-espagnol (dictionnairefran00pera, lending-only) and S. I. Cherezli, Nouveau petit dictionnaire judéo-espagnol-français (1898–1899, items nouveau-petit-dictionnaire-judeo-espagnol-francais and …-2, open; the Ladino is in Hebrew letters, so the OCR text is of no use without vision reading).
+
+## Added after the agent's run: Viudas Camarasa 1980
+
+| lect | variety | file | rows | headwords | source | sample |
+|---|---|---|---|---|---|---|
+| ext | Cáceres and Badajoz, town by town | `ext/viudas-camarasa-1980-diccionario.tsv` | 6,186 | 5,664 | A. Viudas Camarasa, *Diccionario extremeño* (Cáceres: Universidad de Extremadura, 1980); the owner's PDF, OCR by Adobe Paper Capture | 45/50 on the last read; two of the five misses (a town left as the gloss) are mended since |
+| ext | the same | `ext/viudas-camarasa-1980-diccionario.doubtful.tsv` | 145 | 134 | the same: headwords the OCR visibly garbled (`boouioue` for *boquituerto*) | not sampled |
+
+Headwords keep the author's spelling, H for the aspirated s (*bihpa* "avispa", *rahpacuartoh*).
+OCR noise stays in some glosses (*Barniz Interior de las VOsi¡.as de barro*). The towns each
+entry names are not kept. Parser: `ext/parse_viudas-camarasa-1980-diccionario.py` (needs
+pdftotext).

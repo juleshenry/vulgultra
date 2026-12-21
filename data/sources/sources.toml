@@ -2516,3 +2516,8 @@ obtain = "one GET of /api/dictionary/mirandese/first-page?per_page=200, 2026-12-
 path = "data/sources/glossaries/mwl/raw/scrape-mirandadodouro.com/"
 reason = "scraped from mirandadodouro.com"
 obtain = "fetch_mirandadodouro.py: the 23 letter lists, then one word page per not-yet-seen word, one request a second, 2026-12-20 (still running at hand-over)"
+
+[[local]]
+path = "data/sources/glossaries/ext/raw/viudas-camarasa-1980_diccionario-extremeno.pdf"
+reason = "the scanned book itself (112 PDF pages, two book pages each, Adobe Paper Capture OCR as its text layer)"
+obtain = "supplied by the owner on 20 December 2026 (file antonio-viudas-camarasa-diccionario-extremeo-1980.pdf); no public copy found"
