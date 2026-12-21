@@ -1,195 +1,680 @@
 count	abbrev	language
-90	frz.	süd|Französisch
-75	Abruzz.	Mundart der Abruzzen
-51	Kalabr.	Kalabresisch
-47	Neap.	Neapolitanisch
-36	Lothr.	Lothringisch
-29	Tosk.	Toskanisch
-28	Bask.	Baskisch
-23	Lucc.	Mundart von Lucca
-21	frz.	west|Französisch
-18	D.	Deutsch
-17	Tarent.	Tarentinisch
-16	Röm.	Römisch
-15	Salm.	Mundart von Salamanca
-14	it.	süd|Italienisch
-12	Ladin.	Ladinisch
-11	frz.	ost|Französisch
-11	Fr.-comt.	Mundart der Franche-Comté
-10	Mozarab.	Mozarabisch
-10	Piazz.	Mundart von Piazza Armerina (Sizilien)
-9	Irp.	Irpinatisch (Campanien)
-9	Dauph.	Mundart des Dauphiné
-9	Poitev.	Poitevinisch
-9	March.	Mundart der Marche (Mittelitalien)
-9	Vend.	Mundart der Vendée
-9	Kymr.	Kymrisch
-9	Bmanc.	Mundart von Bas-Maine
-8	Aret.	Aretinisch
-8	Morv.	Mundart des Morvand
-8	Serbokr.	Serbo-kroatisch
-8	griech.	Griechisch
-7	Nit.	???
-6	Sen.	Senesisch
-6	Pistoj.	Pistojesisch
-6	Sublac.	Mundart von Subiaco (Rom)
-6	Berrich.	Mundart von Berry
-5	lat.	Lateinisch
-5	it.	nord|Italienisch
-5	Velletr.	Velletrisch (Rom)
-5	Apul.	Apulisch
-5	Alav.	Mundart von Alava (Nordspanien)
-5	Judfrz.	Judenfranzösisch
-5	Judik.	Judikarisch (Altol Adige)
-5	frz.	südost|Französisch
-5	Nonsb.	Nonsbergisch (Venezien)
-4	neap.	Neapolitanisch
-4	umbr.	Umbrisch
-4	Alb.	Albanesisch
-4	kalabr.	nord|Kalabresisch
-4	Lecc.	Mundart von Lecce (Apulien)
-4	Jud.-frz.	Judenfranzösisch
-4	lothr.	Lothringisch
-4	Reat.	Reatinisch (MA. von Rieti)
-4	Teram.	Mundart von Teramo (Abruzzen)
-4	Fleimst.	Mundart von Fleimstal (Venezien)
-4	Campob.	Mundart von Campobasso (Molise, Abruzzen)
-4	Murc.	Mundart von Murcia (Spanien)
-4	Arcev.	Mundart von Arcevia (Marche)
-4	Alban.	Albanesisch
-4	frz.	zentral|Französisch
-4	Jur.	Jurassisch
-3	Aquil.	Mundart von Aquila (Abruzzen)
-3	lucc.	Mundart von Lucca
-3	Andal.	Andalusisch
-3	Arab.	Arabisch
-3	Agnon.	Mundart von Agnone (Abruzzen)
+1366	frz.	süd|Französisch
+893	Abruzz.	Mundart der Abruzzen
+709	Neap.	Neapolitanisch
+588	Kalabr.	Kalabresisch
+483	Lothr.	Lothringisch
+315	Tosk.	Toskanisch
+298	Lucc.	Mundart von Lucca
+246	Bask.	Baskisch
+227	Kymr.	Kymrisch
+194	Tarent.	Tarentinisch
+186	frz.	west|Französisch
+175	it.	süd|Italienisch
+175	D.	Deutsch
+173	it.	nord|Italienisch
+165	Irp.	Irpinatisch (Campanien)
+158	frz.	ost|Französisch
+154	Salm.	Mundart von Salamanca
+139	Morv.	Mundart des Morvand
+136	Poitev.	Poitevinisch
+125	March.	Mundart der Marche (Mittelitalien)
+124	Ladin.	Ladinisch
+117	Röm.	Römisch
+117	Berrich.	Mundart von Berry
+112	Fr.-comt.	Mundart der Franche-Comté
+109	Velletr.	Velletrisch (Rom)
+109	Nit.	???
+95	Dauph.	Mundart des Dauphiné
+90	Sen.	Senesisch
+90	frz.	südost|Französisch
+89	Aret.	Aretinisch
+84	Bmanc.	Mundart von Bas-Maine
+83	Piazz.	Mundart von Piazza Armerina (Sizilien)
+75	Apul.	Apulisch
+73	Lecc.	Mundart von Lecce (Apulien)
+73	Alav.	Mundart von Alava (Nordspanien)
+70	Teram.	Mundart von Teramo (Abruzzen)
+70	Judik.	Judikarisch (Altol Adige)
+70	griech.	Griechisch
+69	Arcev.	Mundart von Arcevia (Marche)
+67	Vend.	Mundart der Vendée
+66	Jur.	Jurassisch
+61	Reat.	Reatinisch (MA. von Rieti)
+60	Montbél.	Mundart von Montbéliard
+58	Alb.	Albanesisch
+58	Versil.	Mundart der Versilia (Toskana)
+55	Burg.	Burgundisch
+53	neap.	Neapolitanisch
+53	Mozarab.	Mozarabisch
+53	Serbokr.	Serbo-kroatisch
+50	Sulzb.	Sulzbergisch (Venezien)
+50	Molfett.	Mundart von Molfetta (Apulien)
+48	Champ.	Mundart der Champagne
+48	Val-vest.	Mundart von Val Vestino (Venezien)
+46	Sublac.	Mundart von Subiaco (Rom)
+45	Bourn.	Mundart von Bournois (Doubs)
+44	Alban.	Albanesisch
+43	pg.	nord|Portugiesisch
+43	Umbr.	Umbrisch
+42	Lunig.	Mundart der Lunigiana
+39	Pistoj.	Pistojesisch
+38	Campob.	Mundart von Campobasso (Molise, Abruzzen)
+38	Nonsb.	Nonsbergisch (Venezien)
+36	Murc.	Mundart von Murcia (Spanien)
+35	Montal.	Montalesisch (Pistoja)
+35	Bari	Mundart von Bari
+34	frz.	südwest|Französisch
+34	Cerign.	Mundart von Cerignola (Apulien)
+33	Saintong.	Mundart der Saintonge
+32	Ert.	Mundart von Erto (Venezien)
+32	Urb.	Urbinatisch
+32	Griech.	Griechisch
+32	Judfrz.	Judenfranzösisch
+31	Chian.	Chianaiolisch (Arezzo)
+31	hd.	Hochdeutsch
+30	Agnon.	Mundart von Agnone (Abruzzen)
+30	Arcos.	???
+28	tosk.	Toskanisch
+27	Anj.	Mundart von Anjou
+27	Maghreb.	Maghrebitisch (Arabisch von Marokko)
+26	Aquil.	Mundart von Aquila (Abruzzen)
+26	San-Frat.	Mundart von San Fratello (Sizilien)
+25	Grand’comb.	Mundart von Grand’-Combe (Franche-Comté)
+23	Pis.	Pisanisch
+22	lucc.	Mundart von Lucca
+22	Canistr.	Mundart von Canistro (Abruzzen)
+22	Bret.	Bretonisch
+21	lat.	Lateinisch
+21	lothr.	Lothringisch
+21	Cerv.	Mundart von Cervara (Rom)
+21	Regg.-kalabr.	Mundart von Reggio (Kalabrien)
+20	Fogg.	Mundart von Foggia (Apulien)
+20	Flandr.	Flandrisch
+20	Blais.	???
+20	Doubs	Mundart des Départements Doubs
+20	Sor.	???
+19	Andal.	Andalusisch
+19	pis.	Pisanisch
+19	Berber.	Berberisch
+19	Soran.	Mundart von Sora (Rom)
+18	Breton.	Bretonisch
+18	venez.	ost|Venezianisch
+18	B.-manc.	Mundart von Bas-Maine
+17	Ardenn.	Mundart des Départements Ardennes
+17	Delph.	???
+17	Berb.	Berberisch
+17	Molf.	Mundart von Molfetta (Apulien)
+17	Amand.	Mundart von Amandola (Marche)
+16	Engl.	Englisch
+16	Schöneb.	Mundart von Schönenberg (Lothringen)
+15	umbr.	Umbrisch
+15	abruzz.	Mundart der Abruzzen
+15	Yonn.	Mundart der Yonne
+14	march.	Mundart der Marche (Mittelitalien)
+14	Centr.	Centre de la France
+14	Alatr.	Mundart von Alatri (Rom)
+14	Florent.	Florentinisch
+14	Macer.	Mundart der Macerata (Mittelitalien)
+13	aquil.	Mundart von Aquila (Abruzzen)
+13	Bretagn.	Mundart der Bretagne
+13	Metz.	Mundart von Metz
+13	Mhd.	Mittelhochdeutsch
+13	Zell.	???
+12	perug.	Peruginisch
+12	röm.	Römisch
+12	Reims.	Mundart von Reims
+12	Metaur.	Mundart des Metaurogebietes (Marche)
+12	lomb.	ost|Lombardisch
+12	Fourg.	Mundart von Fourgs (Doubs)
+12	Mont.	???
+12	Burgal.	Mundart von Burgos
+11	Arpin.	Mundart von Arpino (Rom)
+11	Bulg.	Bulgarisch
+10	Pist.	Pistojesisch
+10	Arab.	Arabisch
+10	Cosent.	Cosentinisch (Kalabrien)
+10	Aun.	Mundart von Aunis
+10	Lad.	Ladinisch
+10	Basil.	Mundart der Basilicata
+10	Ags.	Angelsächsisch
+10	Otrant.	Otrantisch
+10	Tirol.	Tirolisch
+10	Ard.	Mundart des Départements Ardennes
+10	Ndl.	Niederländisch
+10	Perug.	Peruginisch
+10	Andr.	Mundart von Andria (Apulien)
+10	Ir.	Irisch
+10	Schweizd.	Schweizerdeutsch
+9	kalabr.	nord|Kalabresisch
+9	Jud.-frz.	Judenfranzösisch
+9	Ang.	Mundart von Anjou
+9	Serb.	Serbisch
+9	Belf.	Mundart von Belfort
+9	Sill.	Mundart von Sillano (Toskana)
+9	Deux-Sèvres	Mundart des Départements Deux-Sèvres
+9	piem.	west|Piemontesisch
+9	Haƫ.	???
+9	Salern.	Mundart von Salerno
+9	Estrem.	Mundart von Estremadura (Portugal)
+9	Sori.	Mundart von Soria (Spanien)
+9	Bar.	Mundart von Bari (Apulien)
+9	Kal.	Kalabresisch
+9	Dampr.	Mundart von Damprichard (Franche-Comté)
+9	Bourb.	Mundart von Bourberain (Côte-d’or)
+9	Gers	???
+8	Vast.	Mundart von Vasto (Abruzzen)
+8	Avell.	Mundart von Avellino (Campanien)
+8	Capit.	Mundart der Capitanata (Süditalien)
+8	Fleimst.	Mundart von Fleimstal (Venezien)
+8	frz.	zentral|Französisch
+8	Valvest.	Mundart von Val Vestino (Venezien)
+8	sen.	Senesisch
+8	Subl.	Mundart von Subiaco (Rom)
+8	Orens.	Mundart der Provinz Orense (Spanien)
+8	Ancon.	Mundart von Ancona
+8	Voges.	Mundart der Vogesen
+7	Lucch.	Mundart von Lucca
+7	Haute-Saône	Mundart des Départements Haute-Saône
+7	Chiet.	Mundart von Chieti
+7	Castr.	Mundart von Castro dei Volsci (Rom)
+7	Mass.-carr.	Mundart von Massa-Carrara
+7	Turin.	???
+7	Moz-arab.	Mozarabisch
+7	Isère	Mundart des Départements Isère
+7	Judit.	Judentelinisch
+7	Gaum.	Gaumet (Belgien, Luxemburg)
+7	Allier	Mundart des Départements Allier
+7	Berr.	Mundart von Berry
+7	Mark.	???
+7	Brianç.	???
+7	Nicos.	Mundart von Nicosia (Sizilien)
+7	Bourg.	???
+7	Saône-et-Loire	???
+7	Viar.	Mundart von Viareggio
+7	Vulgsp.	Vulgärspanisch
+6	Regg.-kal.	Mundart von Reggio (Kalabrien)
+6	Poit.	Poitevinisch
+6	Frcomt.	Mundart der Franche-Comté
+6	Fläm.	Flämisch
+6	Drôme	Mundart des Départements Drôme
+6	Cesped.	Mundart von Cespodosa de Tormes (Westspanien)
+6	frz.	nord|Französisch
+6	Zamor.	Mundart von Zamora (Westspanien)
+6	Livorn.	Livornesisch
+6	Besanç.	Mundart von Besançon
+6	Magl.	Mundart von Maglia (Apulien)
+6	Azor.	Mundart der Azoren
+6	sp.	nord|Spanisch
+6	Narn.	???
+6	Mittelit.	???
+6	Korn.	???
+6	frz.	nordost|Französisch
+6	kat.	nord|Katalanisch
+6	Alp.-marit.	???
+6	Mayenn.	Mundart des Départements Mayenne
+5	Biton.	Mundart von Bitonto (Apulien)
+5	Ledrot.	Mundart vom Ledrotal (Alto-Adige)
+5	Belm.	Mundart von Belmont (Elsaß-Lothringen)
+5	Jud.-it.	Judentelinisch
+5	Got.	Gotisch
+5	Ban.	???
+5	H.-Marne	???
+5	Centre	Centre de la France
+5	Volturn.	Mundart von Volturino (Apulien)
+5	it.	nordost|Italienisch
+5	Manc.	Mundart von Lemaine
+5	Saint.	???
+5	Gay.	Mundart von Gaye (Marne)
+5	lomb.	west|Lombardisch
+5	Elb.	Mundart von Elba
+5	Agn.	Mundart von Agnone (Abruzzen)
+5	Meuse	Mundart des Départements Meuse
+5	Elba	Mundart von Elba
+5	Clairv.	Mundart von Clairvaux Aube
+5	Aube	Aube
+5	Blen.	???
+5	Fabr.	Mundart von Fabriano (Rom)
+4	gr.	Griechisch
+4	Serbo-kr.	Serbo-kroatisch
+4	Anglonorm.	Anglonormannisch
+4	lunig.	Mundart der Lunigiana
+4	Judprov.	Judenprovenzalisch
+4	Judkat.	Judenkatalanisch
+4	Roasc.	Mundart von Roaschia (Piemont)
+4	velletr.	Velletrisch (Rom)
+4	H.-Saône	Mundart des Départements Haute-Saône
+4	Guyenn.	Mundart der Guyenne
+4	Onegl.	???
+4	Franche-comt.	Mundart der Franche-Comté
+4	Verv.	???
+4	it.	zentral|Italienisch
+4	Navarr.	Mundart von Navarra
+4	kymr.	Kymrisch
+4	Nonst.	???
+4	Bov.	Mundart von Bova (Kalabrien)
+4	mold.	süd|Mundart der Moldau
+4	Lot	???
+4	Tarag.	???
+4	Bitont.	Mundart von Bitonto (Apulien)
 3	Vulg.-sp.	Vulgärspanisch
-3	Ledrot.	Mundart vom Ledrotal (Alto-Adige)
-3	Saintong.	Mundart der Saintonge
-3	Montbél.	Mundart von Montbéliard
-3	Fogg.	Mundart von Foggia (Apulien)
-3	Cosent.	Cosentinisch (Kalabrien)
-3	Molf.	Mundart von Molfetta (Apulien)
-3	Cerv.	Mundart von Cervara (Rom)
-3	hd.	Hochdeutsch
-3	Champ.	Mundart der Champagne
-3	Arcos.	???
-3	Sulzb.	Sulzbergisch (Venezien)
-3	röm.	Römisch
-3	Blais.	???
-3	Versil.	Mundart der Versilia (Toskana)
-3	aquil.	Mundart von Aquila (Abruzzen)
-3	Canistr.	Mundart von Canistro (Abruzzen)
-3	Molfett.	Mundart von Molfetta (Apulien)
-3	frz.	südwest|Französisch
-3	sen.	Senesisch
-3	velletr.	Velletrisch (Rom)
-2	Chian.	Chianaiolisch (Arezzo)
-2	Delph.	???
-2	Biton.	Mundart von Bitonto (Apulien)
-2	Vast.	Mundart von Vasto (Abruzzen)
-2	Berb.	Berberisch
-2	Burg.	Burgundisch
-2	Anglonorm.	Anglonormannisch
-2	Poit.	Poitevinisch
-2	Jud.-kat.	Judenkatalanisch
+3	vog.	süd|Mundart der Vogesen
+3	Voltur.	Mundart von Volturino (Apulien)
+3	Jud.-kat.	Judenkatalanisch
+3	Blim.	???
+3	apul.	Apulisch
+3	Tar.	???
+3	Valantr.	???
+3	Magy.	Magyarisch
+3	Garfagn.	Mundart der Garfagnana (Carrara, Toskana)
+3	frz.	nordwest|Französisch
+3	Kroat.	???
+3	Judpg.	???
+3	Ostun.	???
+3	Madeir.	Mundart von Madeira
+3	Slav.	Slavisch
+3	Yonne	Mundart der Yonne
+3	H.-Alp.	H.-alp.
+3	Pisan.	Pisanisch
+3	Alp.	???
+3	Urim.	???
+3	H.-main.	Mundart von Haut-Maine
+3	Lang.	Langobardisch
+3	Orléans	Mundart von Orléans
+3	Corn.	???
+3	Zagar.	Mundart von Zagarolo (Rom)
+3	Serbo-kroat.	Serbo-kroatisch
+3	Haute-Garonne	???
+3	Camer.	Mundart von Camerino (Marche)
+3	Cervar.	Mundart von Cervara (Rom)
+3	Gr.-comb.	Mundart von Grand’-Combe (Franche-Comté)
+3	aret.	Aretinisch
+3	Charente	???
+3	ndl.	Niederländisch
+3	Sp.-arab.	???
+3	Marne	???
+3	Toskan.	Toskanisch
+3	Vienn.	Mundart des Départements Vienne
+3	May.	Mundart des Départements Mayenne
+3	engl.	Englisch
+3	Pyr.	Pyrenäisch
+3	Vulgärpg.	???
+3	Indre	???
+3	Saône-et-Meuse	???
+3	Ost.	Mundart von Ostuni (Apulien)
+3	Oport.	???
+3	Val-verz.	???
+3	voges.	Mundart der Vogesen
+2	Mol.	Mundart des Molise (Mittelitalien)
 2	Vulg.-par.	???
-2	Anj.	Mundart von Anjou
-2	Maghreb.	Maghrebitisch (Arabisch von Marokko)
-2	Belm.	Mundart von Belmont (Elsaß-Lothringen)
-2	Aun.	Mundart von Aunis
-2	Urb.	Urbinatisch
-2	Basil.	Mundart der Basilicata
-2	Chiet.	Mundart von Chieti
-2	Griech.	Griechisch
-2	perug.	Peruginisch
-2	apul.	Apulisch
-2	Breton.	Bretonisch
-2	Judprov.	Judenprovenzalisch
-2	Bari	Mundart von Bari
-2	Valantr.	???
-2	Reims.	Mundart von Reims
-2	Bretagn.	Mundart der Bretagne
+2	lomb.	nord|Lombardisch
+2	ir.	Irisch
+2	Angev.	???
+2	Piran.	???
 2	Sien.	???
-2	Lunig.	Mundart der Lunigiana
 2	Gombit.	Mundart von Gombitelli (Lucca)
-2	venez.	ost|Venezianisch
-1	Pist.	Pistojesisch
-1	Mol.	Mundart des Molise (Mittelitalien)
-1	gr.	Griechisch
-1	Regg.-kal.	Mundart von Reggio (Kalabrien)
-1	Serbo-kr.	Serbo-kroatisch
-1	Ardenn.	Mundart des Départements Ardennes
+2	dalm.	süd|Dalmatinisch
+2	poitev.	Poitevinisch
+2	bar.	Mundart von Bari (Apulien)
+2	röm.	süd|Römisch
+2	Orne	???
+2	Granad.	Mundart von Granada
+2	d.	Deutsch
+2	Rioj.	Mundart der Rioja (Nordspan.)
+2	Komask.	???
+2	Franch.-comt.	Mundart der Franche-Comté
+2	Samn.	Samnitisch
+2	pisan.	Pisanisch
+2	Mat.	Mundart von Matera (Basilicata)
+2	bret.	Bretonisch
+2	Sarz.	Mundart von Sarzana (Ligurien)
+2	Verd.-chal.	Mundart von Verdun et Chalon-sur-Saône
+2	Viann.	???
+2	Bai.	Mundart von Baião (Portugal)
+2	Saône	Mundart von Saône
+2	Gall.	Gallisch
+2	Val.-vest.	Mundart von Val Vestino (Venezien)
+2	B.-main.	Mundart von Bas-Maine
+2	Taragon.	???
+2	Vvest.	Mundart von Val Vestino (Venezien)
+2	Nièvre	Mundart des Départements Nièvre
+2	Verdch.	Mundart von Verdun et Chalon-sur-Saône
+2	Türk.	Türkisch
+2	Courtisols	Mundart von Courtisols
+2	Pierrec.	???
+2	Brinz.	???
+2	Tergest.	Tergestinisch
+2	otrant.	Otrantisch
+2	Pistoi.	Pistojesisch
+2	wallon.	süd|Wallonisch
+2	Norm. ins.	???
+2	Marn.	???
+2	Lanc.	Mundart von Lanciano (Abruzzen)
+2	Castelm.	Mundart von Castelmadama (Piemont)
+2	Dorg.	???
+2	Barc.	???
+2	Arm.	???
+2	Westfäl.	???
+2	Capcir	???
+2	Cingol.	Mundart von Cingoli (Rom)
+2	Cori	Mundart von Cori
+2	Castr.-villar.	Mundart von Castrovillari (Kalabrien)
+2	Berc.	???
+2	Russ.	Russisch
+2	Kom.	???
+2	Castelmad.	Mundart von Castelmadama (Piemont)
+2	Vienne	Mundart des Départements Vienne
+2	Meus.	Mundart des Départements Meuse
+2	wallon.	west|Wallonisch
+2	Menton.	Mundart von Mentone
+2	bulg.	Bulgarisch
+2	Laz.	???
+2	Sillan.	Mundart von Sillano (Toskana)
+2	Vogher.	Mundart von Voghera (Lombardei)
+2	Marag.	Mundart der Maragatería (Westspanien)
+2	Serch.	???
+2	Guy.	???
+2	Loire	???
+2	Gr.’-comb.	Mundart von Grand’-Combe (Franche-Comté)
+2	Bern.	???
+2	Città di Castello	Città di Castello
+2	Luxemb.	Luxemburgisch
+2	H.-manc.	Mundart von Haut-Main
+2	Lot-et-Garonne	Mundart des Départements Lot-et-Garonne
+2	Orviet.	Mundart von Orvieto (Umbrien)
+2	Orl.	Mundart von Orléans
+2	Vasto	Mundart von Vasto
+2	apul.	südost|Apulisch
+2	Graubünd.	???
+2	Carp.	???
+2	Recan.	???
+2	d.	süd|Deutsch
+2	Castel.	Mundart von Castelnuovo (Piemont)
+2	navarr.	Mundart von Navarra
+2	Vog.	Mundart der Vogesen
+2	D.-tirol.	Deutsch-tirolerisch
+2	Vares.	???
+2	Benev.	Mundart von Benevent
+2	Bayer.-österr.	???
+2	Capcir.	???
+2	Biasca	???
+2	alem.	Alemannisch
+2	besanç.	Mundart von Besançon
 1	Trist.	???
-1	march.	Mundart der Marche (Mittelitalien)
 1	kalabr.	süd|Kalabresisch
 1	Kalabr.-alb.	Kalabrisch-albanesich
-1	Montal.	Montalesisch (Pistoja)
-1	vog.	süd|Mundart der Vogesen
 1	Serb.-kroat.	Serbo-kroatisch
-1	Avell.	Mundart von Avellino (Campanien)
-1	Lucch.	Mundart von Lucca
-1	Voltur.	Mundart von Volturino (Apulien)
-1	Ang.	Mundart von Anjou
-1	Centr.	Centre de la France
-1	Blim.	???
-1	lunig.	Mundart der Lunigiana
-1	Frcomt.	Mundart der Franche-Comté
 1	Val. vest.	Mundart von Val Vestino (Venezien)
-1	Ert.	Mundart von Erto (Venezien)
 1	Indopg.	Indoportugiesisch
 1	Aprigl.	Mundart von Aprigliano (Kalabrien)
 1	Mr.	???
-1	Haute-Saône	Mundart des Départements Haute-Saône
-1	Capit.	Mundart der Capitanata (Süditalien)
-1	Jud.-it.	Judentelinisch
-1	Flandr.	Flandrisch
-1	lomb.	nord|Lombardisch
-1	Lad.	Ladinisch
-1	Engl.	Englisch
-1	Got.	Gotisch
-1	ir.	Irisch
-1	Alatr.	Mundart von Alatri (Rom)
 1	Epir.	???
-1	Fläm.	Flämisch
-1	Ban.	???
 1	Grcomb.	Mundart von Grand’-Combe (Franche-Comté)
-1	Drôme	Mundart des Départements Drôme
-1	Judkat.	Judenkatalanisch
-1	Tar.	???
-1	Bret.	Bretonisch
-1	Amand.	Mundart von Amandola (Marche)
-1	Grand’comb.	Mundart von Grand’-Combe (Franche-Comté)
-1	Serb.	Serbisch
-1	Magy.	Magyarisch
-1	Angev.	???
-1	Garfagn.	Mundart der Garfagnana (Carrara, Toskana)
-1	Cerign.	Mundart von Cerignola (Apulien)
 1	Vulg.-florent.	Vulgärflorentinisch
-1	Roasc.	Mundart von Roaschia (Piemont)
-1	Ags.	Angelsächsisch
-1	San-Frat.	Mundart von San Fratello (Sizilien)
-1	Belf.	Mundart von Belfort
 1	Saş.	???
-1	Metaur.	Mundart des Metaurogebietes (Marche)
-1	Castr.	Mundart von Castro dei Volsci (Rom)
-1	Arpin.	Mundart von Arpino (Rom)
-1	Piran.	???
-1	Valvest.	Mundart von Val Vestino (Venezien)
-1	Pis.	Pisanisch
-1	Mass.-carr.	Mundart von Massa-Carrara
-1	pis.	Pisanisch
 1	Primiero	???
-1	frz.	nordwest|Französisch
-1	Doubs	Mundart des Départements Doubs
 1	leon.	nord|Leonesisch
-1	Bourn.	Mundart von Bournois (Doubs)
-1	pg.	nord|Portugiesisch
-1	Subl.	Mundart von Subiaco (Rom)
-1	Sill.	Mundart von Sillano (Toskana)
 1	Ogliast.	???
-1	tosk.	Toskanisch
 1	Malth.	???
-1	dalm.	süd|Dalmatinisch
-1	Regg.-kalabr.	Mundart von Reggio (Kalabrien)
+1	turin.	???
+1	Palen.	Mundart von Palena (Abruzzen)
+1	ligur.	west|Ligurisch
+1	Serb.-kr.	Serbo-kroatisch
+1	siz.	südost|Sizilianisch
+1	apul.	nord|Apulisch
+1	Charente-Inférieure	Mundart der Charente-Inférieure
+1	Montelanico	???
+1	Nedw.	???
+1	Jüdfrz.	Judenfranzösisch
+1	Juj.	???
+1	Sfrat.	???
+1	B.-manç.	Mundart von Bas-Maine
+1	Landr.	Mundart von Landremont (Lothringen)
+1	Ibiz.	???
+1	Torton.	Mundart von Tortona (Piemont)
+1	Oise	Mundart von Oise
+1	Noyon.	???
+1	Ap.	Apulisch
+1	Atal.	Mundart von Atalaya (Portugal)
+1	Hague	???
+1	Obit.	Oberitalienisch
+1	Lov.	???
+1	Hatt.	Mundart von Hattigny (Lothringen)
+1	Nan.	???
+1	Yères	Mundart von Yères
+1	Var.	???
+1	Reims	Mundart von Reims
+1	Loire-lnf.	Mundart des Départements Loire-inférieure
+1	narn.	???
+1	Val. Anz.	???
+1	Niv.	Mundart des Nivernais
+1	Grand-comb.	Mundart von Grand’-Combe (Franche-Comté)
+1	Yèr.	Mundart von Yères
+1	Astorg.	???
+1	Bgât.	Mundart der Basse-Gâtine
+1	Comt.	???
+1	Arden.	Mundart des Départements Ardennes
+1	Catan.	???
+1	Sl.	???
+1	Frag.	???
+1	Bourbon.	Bourbonisch
+1	Coimb.	???
+1	Val d’Yères	???
+1	orviet.	Mundart von Orvieto (Umbrien)
+1	Ebol.	???
+1	Val-bremb.	???
+1	Serborum.	???
+1	Sanfr.	???
+1	Argot.	Mundart von Argot
+1	Queyr.	???
+1	Fr.-c.	???
+1	Volt.	Mundart von Volterra (Rom)
+1	Montluç.	Mundart von Montluçon (Allier)
+1	Biharia	???
+1	Bog.	Mundart von Bogotá (Mittelamerika)
+1	Magyar.	Magyarisch
+1	Subiac.	Mundart von Subiaco (Rom)
+1	friaul.	west|Friaulisch
+1	Bierz.	Mundart von Bierzo (Leon)
+1	champ.	Mundart der Champagne
+1	Valverz.	???
+1	Volterr.	Mundart von Volterra (Rom)
+1	Valbremb.	???
+1	germ.	Germanisch
+1	Form.	???
+1	Tschech.	Tschechisch
+1	Garfign.	???
+1	Bisc.	Biskainisch
+1	Stėph́.	???
+1	Forni	???
+1	Loth	???
+1	Lot-et-Gar.	???
+1	Jes.	Mundart von Jesi (Marche)
+1	Brag.	???
+1	Ghilard.	???
+1	Saint-Maix.	Mundart von Saint-Maixent (Normandie)
+1	Juras.	Jurassisch
+1	Nivern.	Mundart des Nivernais
+1	Pontarliers	???
+1	Seine-et-Loire	???
+1	S.-fratell.	???
+1	Tour.	Mundart der Touraine
+1	it.	west|Italienisch
+1	San-Frat	Mundart von San Fratello (Sizilien)
+1	Lard.	???
+1	Semur	???
+1	Arañ.	???
+1	H.-Garonne	???
+1	Val-verzas.	???
+1	Porto-Venere	???
+1	Perche	Mundart der Marche (Mittelitalien)
+1	Lissabon	???
+1	Amas.	Mundart von Amaseno (Rom)
+1	Val-anzasc.	???
+1	Lodrone	???
+1	pistoj.	Pistojesisch
+1	Celle di S. Vito	???
+1	Somme	???
+1	Val-trav.	???
+1	Meurthe	???
+1	Bulgar.-rum.	???
+1	trient.	süd|Trientinisch
+1	Prenest.	Prenestinisch
+1	Hmain.	Mundart von Haut-Maine
+1	Bmain.	Mundart von Bas-Maine
+1	pik.	west|Pikardisch
+1	Tabb.	???
+1	liv.	???
+1	Monte-pulc.	Mundart von Montepulciano (Toskana)
+1	pyr.	ost|Pyrenäisch
+1	alp.	west|???
+1	Bulg.-rum.	???
+1	Barcel.	???
+1	Bulgrum.	???
+1	Tort.	???
+1	Sovi.	???
+1	Ribagorç.	Mundart von Ribagorça
+1	Amerik.-sp.	???
+1	Montepulciano	Mundart von Montepulciano (Toskana)
+1	Coimbr.	???
+1	Sora.	Mundart von Sora (Rom)
+1	sanabr.	west|Mundart von Sanabria (Spanien)
+1	Pign.	Mundart von Pignano (Toskana)
+1	Olothr.	Oberlothringisch
+1	Erto	Mundart von Erto
+1	V.-verz.	???
+1	Balp.	???
+1	Alto-minh.	???
+1	Matera	Mundart von Matera (Basilicata)
+1	Nordkamp.	Nordkampanisch
+1	Nant.	???
+1	Val-tell.	???
+1	Vers.	???
+1	Vasto.	Mundart von Vasto (Abruzzen)
+1	Barl.	Mundart von Barletta (Apulien)
+1	Caltagir.	???
+1	Oros.	???
+1	tosk.	ost|Toskanisch
+1	leon.	west|Leonesisch
+1	Ep.	???
+1	Quarn.	Mundart von Quarnero (Venez.)
+1	Ober-Halbstein	???
+1	arag.	nord|Aragonesisch
+1	Alderney	???
+1	Desul.	???
+1	Wavre (wallon.)	???
+1	chiet.	Mundart von Chieti
+1	Olt.	???
+1	Malesco	???
+1	Canos.	???
+1	Toled.	???
+1	tosk.	süd|Toskanisch
+1	arcev.	Mundart von Arcevia (Marche)
+1	Ies.	???
+1	Ort.	???
+1	Vien.	Mundart des Départements Vienne
+1	Aoş.	???
+1	Sirak.	???
+1	art.	süd|???
+1	mold.	nord|Mundart der Moldau
+1	Guip.	Mundart von Guipuzkoa (Bask.)
+1	Alem.	Alemannisch
+1	Haute-Gar.	???
+1	Gennar.	???
+1	Ibiç.	???
+1	Cypr.	???
+1	Cittadicast.	???
+1	Port.	???
+1	Rouen	???
+1	Savièz.	???
+1	H.-lim.	???
+1	Remüs.	???
+1	Schwäb.	???
+1	Rheinl.	???
+1	Nd.	Niederdeutsch
+1	kampan.	nord|???
+1	salern.	Mundart von Salerno
+1	Disentis	???
+1	Ger.	Germanisch
+1	Orvet.	???
+1	Jud.-prov.	Judenprovenzalisch
+1	Lat.	Lateinisch
+1	Cap.	Mundart der Capitanata (Süditalien)
+1	Ascol.	Mundart von Ascoli
+1	delph.	???
+1	Henneb.	???
+1	Gr.	Griechisch
+1	Hon.	???
+1	Ret.	Retinisch
+1	Guim.	Mundart von Guimarães
+1	Alac.	Mundart von Alicante
+1	Grottam.	Mundart von Grottammare (Marche)
+1	Val.-ser.	???
+1	Bét.	???
+1	Locarno	???
+1	Blois.	Mundart von Blois
+1	Troyes	???
+1	V.-gand.	???
+1	Monb.	Mundart von Montbéliard
+1	Matel.	???
+1	Faeto	???
+1	Chiusi	???
+1	D.-schweiz.	Schweizerdeutsch
+1	Pesar.	Mundart von Pesaro
+1	florent.	Florentinisch
+1	Vogesen	Mundart der Vogesen
+1	Kanad.	Kanadisch
+1	Nav.	Mundart von Navarra
+1	Levic.	???
+1	Char.	Mundart von Charenton (Cher.)
+1	Cypern.	???
+1	Sloven.	Slovenisch
+1	Haute-Marne	Mundart des Départements Haute-Marne
+1	Latsch.	???
+1	Tiarno	???
+1	Vulgärflorent.	???
+1	Stéph.	???
+1	Novarr.	???
+1	Garg.	???
+1	Cosenz.	Cosentinisch (Kalabrien)
+1	Can.	???
+1	poit.	Poitevinisch
+1	Damprich.	Mundart von Damprichard (Franche-Comté)
+1	sanabr.	ost|Mundart von Sanabria (Spanien)
+1	Côte-d’Or	???
+1	wallon.	ost|Wallonisch
+1	astur.	west|Asturisch
+1	Oberhalbst.	???
+1	Hd.	Hochdeutsch
+1	Gr. comb.	Mundart von Grand’-Combe (Franche-Comté)
+1	Valpaç.	???
+1	lig.	ost|Ligurisch
+1	Alain.	???
+1	Creuze	???
+1	Capri	???
+1	Ibiza	???
+1	fr.	zentral|Französisch
+1	Germ.	Germanisch
+1	Tann.	Mundart von Tanne (Lothringen)
+1	Piacent.	???
+1	Serbokroat.	Serbo-kroatisch
+1	Saintonge	Mundart der Saintonge
+1	Sologne	???
+1	Carpign.	???
+1	flor.	Florentinisch
+1	Cador.	???
+1	Ment.	Mundart von Mentone
+1	Nov.-siz.	???
+1	Rend.	Mundart des Rendenatales (Venezien)
+1	Pt.-noir	Mundart von Petit-Noir (Paris)
+1	nam.	süd|Mundart von Namur
+1	Ndd.	???
+1	Ferm.	???
+1	Amboise	Mundart von Amboise
+1	Cittacast.	???
+1	Blimus.	???
+1	Valmont.	???
+1	V.-Anz.	???
+1	Carr.	Mundart von Carrara (Norditalien)
+1	Urbin.	Urbinatisch
+1	Tarrag.	???

@@ -217,10 +217,7 @@ Sanabria → ast, Muggia → fur, Val Brozzo → pms); REW's region-prefixed nam
 südfrz. …, which the site writes as "Süd" + `it.`) no longer go to the standard language; part
 of speech kept only where the German gloss agrees with the etymon's.
 
-**THE CRAWL IS NOT FINISHED: these tables come from 2,229 of the site's 10,702 entries (21%),
-spread over REW nos. 1–6,999 in the site's own order; nothing yet from nos. 7000–9721 (r- to z-).** The crawler is still running (PID 83781, ~2.4 s an entry, done
-around 01:30 on 21 December); then rerun `parse_rewonline.py` and after it
-`parse_meyer-luebke-1935-rew.py` (it reads the language list the first one writes).
+The crawl finished on 21 December: these tables come from all 10,702 of the site's entries. `parse_rewonline.py` and then `parse_meyer-luebke-1935-rew.py` (which reads the language list the first one writes) were rerun after it.
 Second-run mappings: REW "schweiz." (Romand patois) → frp, "comel." → lld; region-prefixed
 names ("südit.", "nordfrz.") are left out unless the base is sc, oc or rm; still left out, with
 counts, in `cross-lect/rewonline-unmapped.tsv` (southern Italian dialects, Lorraine, Basque…).
@@ -234,67 +231,73 @@ parser) had 48/50: `aggrissu „Streit“` filed under Italian (REW's südit.; f
 
 | lect | file | rows | distinct headwords |
 |---|---|---|---|
-| an | `data/sources/glossaries/an/rewonline-2026.tsv` | 18 | 16 |
-| ast | `data/sources/glossaries/ast/rewonline-2026.tsv` | 24 | 22 |
-| ca | `data/sources/glossaries/ca/rewonline-2026.tsv` | 387 | 334 |
-| co | `data/sources/glossaries/co/rewonline-2026.tsv` | 48 | 42 |
-| dlm | `data/sources/glossaries/dlm/rewonline-2026.tsv` | 21 | 21 |
-| eml | `data/sources/glossaries/eml/rewonline-2026.tsv` | 105 | 93 |
-| es | `data/sources/glossaries/es/rewonline-2026.tsv` | 557 | 493 |
-| fr | `data/sources/glossaries/fr/rewonline-2026.tsv` | 603 | 517 |
-| frp | `data/sources/glossaries/frp/rewonline-2026.tsv` | 121 | 109 |
-| fur | `data/sources/glossaries/fur/rewonline-2026.tsv` | 130 | 117 |
-| gallo | `data/sources/glossaries/gallo/rewonline-2026.tsv` | 1 | 1 |
-| gl | `data/sources/glossaries/gl/rewonline-2026.tsv` | 36 | 29 |
-| gsc | `data/sources/glossaries/gsc/rewonline-2026.tsv` | 34 | 30 |
-| ist | `data/sources/glossaries/ist/rewonline-2026.tsv` | 12 | 9 |
-| it | `data/sources/glossaries/it/rewonline-2026.tsv` | 641 | 564 |
-| lad | `data/sources/glossaries/lad/rewonline-2026.tsv` | 3 | 3 |
-| lij | `data/sources/glossaries/lij/rewonline-2026.tsv` | 24 | 23 |
-| lld | `data/sources/glossaries/lld/rewonline-2026.tsv` | 48 | 41 |
-| lmo | `data/sources/glossaries/lmo/rewonline-2026.tsv` | 243 | 218 |
-| mwl | `data/sources/glossaries/mwl/rewonline-2026.tsv` | 4 | 4 |
-| nrf | `data/sources/glossaries/nrf/rewonline-2026.tsv` | 44 | 41 |
-| oc | `data/sources/glossaries/oc/rewonline-2026.tsv` | 552 | 484 |
-| pcd | `data/sources/glossaries/pcd/rewonline-2026.tsv` | 42 | 33 |
-| pms | `data/sources/glossaries/pms/rewonline-2026.tsv` | 85 | 77 |
-| pt | `data/sources/glossaries/pt/rewonline-2026.tsv` | 553 | 472 |
-| rgn | `data/sources/glossaries/rgn/rewonline-2026.tsv` | 19 | 17 |
-| rm | `data/sources/glossaries/rm/rewonline-2026.tsv` | 198 | 171 |
-| ro | `data/sources/glossaries/ro/rewonline-2026.tsv` | 334 | 281 |
-| rup | `data/sources/glossaries/rup/rewonline-2026.tsv` | 52 | 45 |
-| ruq | `data/sources/glossaries/ruq/rewonline-2026.tsv` | 8 | 7 |
-| sc | `data/sources/glossaries/sc/rewonline-2026.tsv` | 366 | 327 |
-| scn | `data/sources/glossaries/scn/rewonline-2026.tsv` | 95 | 90 |
-| vec | `data/sources/glossaries/vec/rewonline-2026.tsv` | 132 | 122 |
-| wa | `data/sources/glossaries/wa/rewonline-2026.tsv` | 84 | 76 |
-| an | `data/sources/glossaries/an/rewonline-2026-old.tsv` | 1 | 1 |
-| ca | `data/sources/glossaries/ca/rewonline-2026-old.tsv` | 19 | 18 |
-| dlm | `data/sources/glossaries/dlm/rewonline-2026-old.tsv` | 2 | 2 |
-| eml | `data/sources/glossaries/eml/rewonline-2026-old.tsv` | 2 | 2 |
-| es | `data/sources/glossaries/es/rewonline-2026-old.tsv` | 68 | 62 |
-| fr | `data/sources/glossaries/fr/rewonline-2026-old.tsv` | 382 | 337 |
-| frp | `data/sources/glossaries/frp/rewonline-2026-old.tsv` | 4 | 4 |
-| fur | `data/sources/glossaries/fur/rewonline-2026-old.tsv` | 4 | 3 |
-| gl | `data/sources/glossaries/gl/rewonline-2026-old.tsv` | 1 | 1 |
-| it | `data/sources/glossaries/it/rewonline-2026-old.tsv` | 143 | 120 |
-| lij | `data/sources/glossaries/lij/rewonline-2026-old.tsv` | 10 | 9 |
+| an | `data/sources/glossaries/an/rewonline-2026.tsv` | 220 | 195 |
+| ast | `data/sources/glossaries/ast/rewonline-2026.tsv` | 444 | 397 |
+| ca | `data/sources/glossaries/ca/rewonline-2026.tsv` | 5285 | 4258 |
+| co | `data/sources/glossaries/co/rewonline-2026.tsv` | 725 | 650 |
+| dlm | `data/sources/glossaries/dlm/rewonline-2026.tsv` | 587 | 528 |
+| eml | `data/sources/glossaries/eml/rewonline-2026.tsv` | 1391 | 1174 |
+| es | `data/sources/glossaries/es/rewonline-2026.tsv` | 7667 | 6136 |
+| ext | `data/sources/glossaries/ext/rewonline-2026.tsv` | 2 | 2 |
+| fr | `data/sources/glossaries/fr/rewonline-2026.tsv` | 7841 | 6233 |
+| frp | `data/sources/glossaries/frp/rewonline-2026.tsv` | 1751 | 1469 |
+| fur | `data/sources/glossaries/fur/rewonline-2026.tsv` | 2422 | 2022 |
+| gallo | `data/sources/glossaries/gallo/rewonline-2026.tsv` | 31 | 28 |
+| gl | `data/sources/glossaries/gl/rewonline-2026.tsv` | 441 | 395 |
+| gsc | `data/sources/glossaries/gsc/rewonline-2026.tsv` | 443 | 399 |
+| ist | `data/sources/glossaries/ist/rewonline-2026.tsv` | 105 | 97 |
+| it | `data/sources/glossaries/it/rewonline-2026.tsv` | 8594 | 6758 |
+| lad | `data/sources/glossaries/lad/rewonline-2026.tsv` | 19 | 16 |
+| lij | `data/sources/glossaries/lij/rewonline-2026.tsv` | 522 | 453 |
+| lld | `data/sources/glossaries/lld/rewonline-2026.tsv` | 648 | 580 |
+| lmo | `data/sources/glossaries/lmo/rewonline-2026.tsv` | 3674 | 3022 |
+| mwl | `data/sources/glossaries/mwl/rewonline-2026.tsv` | 48 | 43 |
+| nrf | `data/sources/glossaries/nrf/rewonline-2026.tsv` | 455 | 403 |
+| oc | `data/sources/glossaries/oc/rewonline-2026.tsv` | 7247 | 5726 |
+| pcd | `data/sources/glossaries/pcd/rewonline-2026.tsv` | 435 | 381 |
+| pms | `data/sources/glossaries/pms/rewonline-2026.tsv` | 1310 | 1123 |
+| pt | `data/sources/glossaries/pt/rewonline-2026.tsv` | 7272 | 5777 |
+| rgn | `data/sources/glossaries/rgn/rewonline-2026.tsv` | 272 | 240 |
+| rm | `data/sources/glossaries/rm/rewonline-2026.tsv` | 3159 | 2612 |
+| ro | `data/sources/glossaries/ro/rewonline-2026.tsv` | 2752 | 2250 |
+| ruo | `data/sources/glossaries/ruo/rewonline-2026.tsv` | 13 | 11 |
+| rup | `data/sources/glossaries/rup/rewonline-2026.tsv` | 395 | 327 |
+| ruq | `data/sources/glossaries/ruq/rewonline-2026.tsv` | 105 | 87 |
+| sc | `data/sources/glossaries/sc/rewonline-2026.tsv` | 4284 | 3592 |
+| scn | `data/sources/glossaries/scn/rewonline-2026.tsv` | 1415 | 1208 |
+| vec | `data/sources/glossaries/vec/rewonline-2026.tsv` | 1974 | 1682 |
+| wa | `data/sources/glossaries/wa/rewonline-2026.tsv` | 1074 | 914 |
+| an | `data/sources/glossaries/an/rewonline-2026-old.tsv` | 9 | 7 |
+| ast | `data/sources/glossaries/ast/rewonline-2026-old.tsv` | 1 | 1 |
+| ca | `data/sources/glossaries/ca/rewonline-2026-old.tsv` | 154 | 137 |
+| co | `data/sources/glossaries/co/rewonline-2026-old.tsv` | 3 | 3 |
+| dlm | `data/sources/glossaries/dlm/rewonline-2026-old.tsv` | 20 | 14 |
+| eml | `data/sources/glossaries/eml/rewonline-2026-old.tsv` | 38 | 37 |
+| es | `data/sources/glossaries/es/rewonline-2026-old.tsv` | 737 | 611 |
+| fr | `data/sources/glossaries/fr/rewonline-2026-old.tsv` | 4242 | 3360 |
+| frp | `data/sources/glossaries/frp/rewonline-2026-old.tsv` | 29 | 24 |
+| fur | `data/sources/glossaries/fur/rewonline-2026-old.tsv` | 21 | 20 |
+| gl | `data/sources/glossaries/gl/rewonline-2026-old.tsv` | 18 | 16 |
+| gsc | `data/sources/glossaries/gsc/rewonline-2026-old.tsv` | 22 | 20 |
+| it | `data/sources/glossaries/it/rewonline-2026-old.tsv` | 1556 | 1239 |
+| lij | `data/sources/glossaries/lij/rewonline-2026-old.tsv` | 115 | 100 |
 | lld | `data/sources/glossaries/lld/rewonline-2026-old.tsv` | 1 | 1 |
-| lmo | `data/sources/glossaries/lmo/rewonline-2026-old.tsv` | 29 | 27 |
-| nrf | `data/sources/glossaries/nrf/rewonline-2026-old.tsv` | 1 | 1 |
-| oc | `data/sources/glossaries/oc/rewonline-2026-old.tsv` | 22 | 19 |
-| pcd | `data/sources/glossaries/pcd/rewonline-2026-old.tsv` | 5 | 4 |
-| pms | `data/sources/glossaries/pms/rewonline-2026-old.tsv` | 1 | 1 |
-| pt | `data/sources/glossaries/pt/rewonline-2026-old.tsv` | 47 | 43 |
+| lmo | `data/sources/glossaries/lmo/rewonline-2026-old.tsv` | 387 | 336 |
+| nrf | `data/sources/glossaries/nrf/rewonline-2026-old.tsv` | 11 | 9 |
+| oc | `data/sources/glossaries/oc/rewonline-2026-old.tsv` | 164 | 132 |
+| pcd | `data/sources/glossaries/pcd/rewonline-2026-old.tsv` | 49 | 34 |
+| pms | `data/sources/glossaries/pms/rewonline-2026-old.tsv` | 25 | 21 |
+| pt | `data/sources/glossaries/pt/rewonline-2026-old.tsv` | 441 | 365 |
 | rgn | `data/sources/glossaries/rgn/rewonline-2026-old.tsv` | 1 | 1 |
-| rm | `data/sources/glossaries/rm/rewonline-2026-old.tsv` | 5 | 4 |
-| ro | `data/sources/glossaries/ro/rewonline-2026-old.tsv` | 11 | 9 |
-| sc | `data/sources/glossaries/sc/rewonline-2026-old.tsv` | 25 | 23 |
-| scn | `data/sources/glossaries/scn/rewonline-2026-old.tsv` | 1 | 1 |
-| vec | `data/sources/glossaries/vec/rewonline-2026-old.tsv` | 25 | 23 |
-| wa | `data/sources/glossaries/wa/rewonline-2026-old.tsv` | 3 | 2 |
+| rm | `data/sources/glossaries/rm/rewonline-2026-old.tsv` | 69 | 56 |
+| ro | `data/sources/glossaries/ro/rewonline-2026-old.tsv` | 117 | 98 |
+| rup | `data/sources/glossaries/rup/rewonline-2026-old.tsv` | 1 | 1 |
+| sc | `data/sources/glossaries/sc/rewonline-2026-old.tsv` | 195 | 169 |
+| scn | `data/sources/glossaries/scn/rewonline-2026-old.tsv` | 20 | 19 |
+| vec | `data/sources/glossaries/vec/rewonline-2026-old.tsv` | 403 | 357 |
+| wa | `data/sources/glossaries/wa/rewonline-2026-old.tsv` | 84 | 68 |
 
-Total rows: 6437
+Total rows: 83955
 
 ## REW 1935, from the archive.org OCR (doubtful)
 
@@ -323,71 +326,73 @@ Diacritics are often lost (`dö` for *dó*); `C` often stands for *č*.
 
 | lect | file | rows | distinct headwords |
 |---|---|---|---|
-| an | `data/sources/glossaries/an/meyer-luebke-1935-rew.doubtful.tsv` | 169 | 159 |
-| ast | `data/sources/glossaries/ast/meyer-luebke-1935-rew.doubtful.tsv` | 312 | 290 |
-| ca | `data/sources/glossaries/ca/meyer-luebke-1935-rew.doubtful.tsv` | 3757 | 3337 |
-| co | `data/sources/glossaries/co/meyer-luebke-1935-rew.doubtful.tsv` | 571 | 538 |
-| dlm | `data/sources/glossaries/dlm/meyer-luebke-1935-rew.doubtful.tsv` | 430 | 424 |
-| eml | `data/sources/glossaries/eml/meyer-luebke-1935-rew.doubtful.tsv` | 915 | 821 |
-| es | `data/sources/glossaries/es/meyer-luebke-1935-rew.doubtful.tsv` | 5401 | 4720 |
-| fr | `data/sources/glossaries/fr/meyer-luebke-1935-rew.doubtful.tsv` | 5368 | 4618 |
-| frp | `data/sources/glossaries/frp/meyer-luebke-1935-rew.doubtful.tsv` | 995 | 884 |
+| an | `data/sources/glossaries/an/meyer-luebke-1935-rew.doubtful.tsv` | 171 | 161 |
+| ast | `data/sources/glossaries/ast/meyer-luebke-1935-rew.doubtful.tsv` | 326 | 304 |
+| ca | `data/sources/glossaries/ca/meyer-luebke-1935-rew.doubtful.tsv` | 3784 | 3360 |
+| co | `data/sources/glossaries/co/meyer-luebke-1935-rew.doubtful.tsv` | 572 | 539 |
+| dlm | `data/sources/glossaries/dlm/meyer-luebke-1935-rew.doubtful.tsv` | 443 | 437 |
+| eml | `data/sources/glossaries/eml/meyer-luebke-1935-rew.doubtful.tsv` | 926 | 831 |
+| es | `data/sources/glossaries/es/meyer-luebke-1935-rew.doubtful.tsv` | 5399 | 4718 |
+| ext | `data/sources/glossaries/ext/meyer-luebke-1935-rew.doubtful.tsv` | 1 | 1 |
+| fr | `data/sources/glossaries/fr/meyer-luebke-1935-rew.doubtful.tsv` | 5371 | 4620 |
+| frp | `data/sources/glossaries/frp/meyer-luebke-1935-rew.doubtful.tsv` | 1032 | 920 |
 | fur | `data/sources/glossaries/fur/meyer-luebke-1935-rew.doubtful.tsv` | 1800 | 1654 |
-| gallo | `data/sources/glossaries/gallo/meyer-luebke-1935-rew.doubtful.tsv` | 9 | 9 |
+| gallo | `data/sources/glossaries/gallo/meyer-luebke-1935-rew.doubtful.tsv` | 12 | 12 |
 | gl | `data/sources/glossaries/gl/meyer-luebke-1935-rew.doubtful.tsv` | 366 | 334 |
-| gsc | `data/sources/glossaries/gsc/meyer-luebke-1935-rew.doubtful.tsv` | 290 | 262 |
-| ist | `data/sources/glossaries/ist/meyer-luebke-1935-rew.doubtful.tsv` | 77 | 77 |
-| it | `data/sources/glossaries/it/meyer-luebke-1935-rew.doubtful.tsv` | 5670 | 4890 |
+| gsc | `data/sources/glossaries/gsc/meyer-luebke-1935-rew.doubtful.tsv` | 333 | 300 |
+| ist | `data/sources/glossaries/ist/meyer-luebke-1935-rew.doubtful.tsv` | 78 | 78 |
+| it | `data/sources/glossaries/it/meyer-luebke-1935-rew.doubtful.tsv` | 5673 | 4893 |
 | lad | `data/sources/glossaries/lad/meyer-luebke-1935-rew.doubtful.tsv` | 14 | 12 |
-| lij | `data/sources/glossaries/lij/meyer-luebke-1935-rew.doubtful.tsv` | 335 | 309 |
-| lld | `data/sources/glossaries/lld/meyer-luebke-1935-rew.doubtful.tsv` | 469 | 445 |
-| lmo | `data/sources/glossaries/lmo/meyer-luebke-1935-rew.doubtful.tsv` | 2334 | 2058 |
-| mwl | `data/sources/glossaries/mwl/meyer-luebke-1935-rew.doubtful.tsv` | 36 | 31 |
-| nrf | `data/sources/glossaries/nrf/meyer-luebke-1935-rew.doubtful.tsv` | 263 | 242 |
-| oc | `data/sources/glossaries/oc/meyer-luebke-1935-rew.doubtful.tsv` | 4772 | 4210 |
-| pcd | `data/sources/glossaries/pcd/meyer-luebke-1935-rew.doubtful.tsv` | 274 | 240 |
-| pms | `data/sources/glossaries/pms/meyer-luebke-1935-rew.doubtful.tsv` | 862 | 792 |
-| pt | `data/sources/glossaries/pt/meyer-luebke-1935-rew.doubtful.tsv` | 5328 | 4558 |
+| lij | `data/sources/glossaries/lij/meyer-luebke-1935-rew.doubtful.tsv` | 363 | 336 |
+| lld | `data/sources/glossaries/lld/meyer-luebke-1935-rew.doubtful.tsv` | 471 | 447 |
+| lmo | `data/sources/glossaries/lmo/meyer-luebke-1935-rew.doubtful.tsv` | 2370 | 2091 |
+| mwl | `data/sources/glossaries/mwl/meyer-luebke-1935-rew.doubtful.tsv` | 37 | 32 |
+| nrf | `data/sources/glossaries/nrf/meyer-luebke-1935-rew.doubtful.tsv` | 266 | 245 |
+| oc | `data/sources/glossaries/oc/meyer-luebke-1935-rew.doubtful.tsv` | 4811 | 4242 |
+| pcd | `data/sources/glossaries/pcd/meyer-luebke-1935-rew.doubtful.tsv` | 276 | 242 |
+| pms | `data/sources/glossaries/pms/meyer-luebke-1935-rew.doubtful.tsv` | 878 | 806 |
+| pt | `data/sources/glossaries/pt/meyer-luebke-1935-rew.doubtful.tsv` | 5345 | 4571 |
 | rgn | `data/sources/glossaries/rgn/meyer-luebke-1935-rew.doubtful.tsv` | 200 | 188 |
-| rm | `data/sources/glossaries/rm/meyer-luebke-1935-rew.doubtful.tsv` | 2264 | 2055 |
-| ro | `data/sources/glossaries/ro/meyer-luebke-1935-rew.doubtful.tsv` | 2155 | 1860 |
-| rup | `data/sources/glossaries/rup/meyer-luebke-1935-rew.doubtful.tsv` | 289 | 257 |
-| ruq | `data/sources/glossaries/ruq/meyer-luebke-1935-rew.doubtful.tsv` | 80 | 70 |
-| sc | `data/sources/glossaries/sc/meyer-luebke-1935-rew.doubtful.tsv` | 3227 | 2901 |
-| scn | `data/sources/glossaries/scn/meyer-luebke-1935-rew.doubtful.tsv` | 931 | 846 |
-| vec | `data/sources/glossaries/vec/meyer-luebke-1935-rew.doubtful.tsv` | 1270 | 1152 |
-| wa | `data/sources/glossaries/wa/meyer-luebke-1935-rew.doubtful.tsv` | 715 | 633 |
+| rm | `data/sources/glossaries/rm/meyer-luebke-1935-rew.doubtful.tsv` | 2276 | 2067 |
+| ro | `data/sources/glossaries/ro/meyer-luebke-1935-rew.doubtful.tsv` | 2172 | 1876 |
+| ruo | `data/sources/glossaries/ruo/meyer-luebke-1935-rew.doubtful.tsv` | 6 | 5 |
+| rup | `data/sources/glossaries/rup/meyer-luebke-1935-rew.doubtful.tsv` | 291 | 259 |
+| ruq | `data/sources/glossaries/ruq/meyer-luebke-1935-rew.doubtful.tsv` | 81 | 71 |
+| sc | `data/sources/glossaries/sc/meyer-luebke-1935-rew.doubtful.tsv` | 3238 | 2910 |
+| scn | `data/sources/glossaries/scn/meyer-luebke-1935-rew.doubtful.tsv` | 946 | 860 |
+| vec | `data/sources/glossaries/vec/meyer-luebke-1935-rew.doubtful.tsv` | 1277 | 1159 |
+| wa | `data/sources/glossaries/wa/meyer-luebke-1935-rew.doubtful.tsv` | 733 | 648 |
 | an | `data/sources/glossaries/an/meyer-luebke-1935-rew-old.doubtful.tsv` | 5 | 5 |
 | ast | `data/sources/glossaries/ast/meyer-luebke-1935-rew-old.doubtful.tsv` | 2 | 2 |
 | ca | `data/sources/glossaries/ca/meyer-luebke-1935-rew-old.doubtful.tsv` | 109 | 106 |
 | co | `data/sources/glossaries/co/meyer-luebke-1935-rew-old.doubtful.tsv` | 1 | 1 |
 | dlm | `data/sources/glossaries/dlm/meyer-luebke-1935-rew-old.doubtful.tsv` | 7 | 7 |
-| eml | `data/sources/glossaries/eml/meyer-luebke-1935-rew-old.doubtful.tsv` | 20 | 20 |
-| es | `data/sources/glossaries/es/meyer-luebke-1935-rew-old.doubtful.tsv` | 578 | 514 |
-| fr | `data/sources/glossaries/fr/meyer-luebke-1935-rew-old.doubtful.tsv` | 2821 | 2456 |
+| eml | `data/sources/glossaries/eml/meyer-luebke-1935-rew-old.doubtful.tsv` | 21 | 21 |
+| es | `data/sources/glossaries/es/meyer-luebke-1935-rew-old.doubtful.tsv` | 578 | 515 |
+| fr | `data/sources/glossaries/fr/meyer-luebke-1935-rew-old.doubtful.tsv` | 2820 | 2455 |
 | frp | `data/sources/glossaries/frp/meyer-luebke-1935-rew-old.doubtful.tsv` | 18 | 18 |
 | fur | `data/sources/glossaries/fur/meyer-luebke-1935-rew-old.doubtful.tsv` | 22 | 19 |
 | gl | `data/sources/glossaries/gl/meyer-luebke-1935-rew-old.doubtful.tsv` | 13 | 13 |
-| gsc | `data/sources/glossaries/gsc/meyer-luebke-1935-rew-old.doubtful.tsv` | 12 | 11 |
-| it | `data/sources/glossaries/it/meyer-luebke-1935-rew-old.doubtful.tsv` | 1032 | 874 |
-| lij | `data/sources/glossaries/lij/meyer-luebke-1935-rew-old.doubtful.tsv` | 87 | 78 |
+| gsc | `data/sources/glossaries/gsc/meyer-luebke-1935-rew-old.doubtful.tsv` | 18 | 17 |
+| it | `data/sources/glossaries/it/meyer-luebke-1935-rew-old.doubtful.tsv` | 1033 | 875 |
+| lij | `data/sources/glossaries/lij/meyer-luebke-1935-rew-old.doubtful.tsv` | 88 | 79 |
 | lld | `data/sources/glossaries/lld/meyer-luebke-1935-rew-old.doubtful.tsv` | 2 | 2 |
-| lmo | `data/sources/glossaries/lmo/meyer-luebke-1935-rew-old.doubtful.tsv` | 243 | 227 |
+| lmo | `data/sources/glossaries/lmo/meyer-luebke-1935-rew-old.doubtful.tsv` | 242 | 226 |
 | nrf | `data/sources/glossaries/nrf/meyer-luebke-1935-rew-old.doubtful.tsv` | 6 | 6 |
 | oc | `data/sources/glossaries/oc/meyer-luebke-1935-rew-old.doubtful.tsv` | 115 | 107 |
 | pcd | `data/sources/glossaries/pcd/meyer-luebke-1935-rew-old.doubtful.tsv` | 34 | 27 |
-| pms | `data/sources/glossaries/pms/meyer-luebke-1935-rew-old.doubtful.tsv` | 12 | 12 |
-| pt | `data/sources/glossaries/pt/meyer-luebke-1935-rew-old.doubtful.tsv` | 329 | 287 |
+| pms | `data/sources/glossaries/pms/meyer-luebke-1935-rew-old.doubtful.tsv` | 14 | 14 |
+| pt | `data/sources/glossaries/pt/meyer-luebke-1935-rew-old.doubtful.tsv` | 328 | 286 |
 | rgn | `data/sources/glossaries/rgn/meyer-luebke-1935-rew-old.doubtful.tsv` | 1 | 1 |
 | rm | `data/sources/glossaries/rm/meyer-luebke-1935-rew-old.doubtful.tsv` | 35 | 33 |
 | ro | `data/sources/glossaries/ro/meyer-luebke-1935-rew-old.doubtful.tsv` | 92 | 78 |
 | rup | `data/sources/glossaries/rup/meyer-luebke-1935-rew-old.doubtful.tsv` | 23 | 19 |
 | sc | `data/sources/glossaries/sc/meyer-luebke-1935-rew-old.doubtful.tsv` | 150 | 139 |
 | scn | `data/sources/glossaries/scn/meyer-luebke-1935-rew-old.doubtful.tsv` | 16 | 16 |
-| vec | `data/sources/glossaries/vec/meyer-luebke-1935-rew-old.doubtful.tsv` | 236 | 219 |
-| wa | `data/sources/glossaries/wa/meyer-luebke-1935-rew-old.doubtful.tsv` | 55 | 48 |
+| vec | `data/sources/glossaries/vec/meyer-luebke-1935-rew-old.doubtful.tsv` | 237 | 220 |
+| wa | `data/sources/glossaries/wa/meyer-luebke-1935-rew-old.doubtful.tsv` | 57 | 50 |
 
-Total rows: 58024
+Total rows: 58425
 
 ## LEI, volume XX only (doubtful; yield too low to go on)
 
@@ -438,15 +443,7 @@ Total rows: 649
 
 ## Not got, and why
 
-- **REWOnline, the rest of the crawl.** `fetch_rewonline.py` (PID 83781, log
-  `acq/cross/rew_fetch.log`) stalled on the evening's network outage (DNS failures from
-  entry 11949 on) and resumed by itself at about 19:05; it was still fetching, one entry
-  every ~2.4 s, at 19:46 with 2,229 of 10,702 entries on disk (finish ≈ 01:30, 21 Dec). The 403: the site
-  answers 403 only to curl's default User-Agent (`curl/8.x`); with our User-Agent the home
-  page and the `admin-ajax.php` entry call both answer 200, and the crawler (urllib, our
-  User-Agent) gets 200s. So it is a User-Agent filter, not a block on us; the crawler was
-  left running. When it prints "done", run `parse_rewonline.py` (it also rewrites
-  `rewonline-languages.tsv`, then `parse_meyer-luebke-1935-rew.py` can be rerun).
+- **REWOnline's 403** answers only curl's default User-Agent (`curl/8.x`); with our User-Agent the site answers 200. It is a User-Agent filter, not a block. The crawl finished on 21 December with all 10,702 entries.
 - **LEI beyond volume XX**: measured, yield too low for the work (see the LEI section).
 - **DÉRom**: the 272 articles the site lists are all fetched and parsed; nothing left.
 - **REW 1935 OCR**: 8,930 of the book's ~9,800 heads found; the misses are heads whose number
