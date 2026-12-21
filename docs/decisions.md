@@ -31,10 +31,9 @@ One at a time, from the shortest attested forms across the 36 lects
 [`building_blocks/`](building_blocks/README.md)). The first two decide how many forms the rest
 need, so they come before the forms. The number after a word is its Latin word's rank in the text.
 
-- **2.1 Case.** Does a noun or pronoun change by role? Every daughter keeps subject, object and
-  indirect forms in the pronouns; only the Eastern lects keep any case on nouns. The spec today has
-  nominative, accusative and genitive on every noun, which no daughter has. If nouns have no case,
-  prepositions carry the roles; if they keep one, each preposition needs a case to govern.
+- **2.1 Case.** Does a noun or pronoun change by role? *Nouns: settled on 20 December, no case
+  (see* Picked so far*).* Prepositions carry the roles. Still open is the pronouns: every daughter
+  keeps subject, object and indirect forms there, and 2.4 picks which of them Vulgultra keeps.
 - **2.2 Articles.** Latin had none; every daughter has a definite and an indefinite one, agreeing
   in gender and number. Have both, one, or none?
   (*Articles, by gender and number* in [`eval/building_block_candidates.md`](eval/building_block_candidates.md))
@@ -177,6 +176,15 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
       The grid's own article and copula are meanings like any other.
   - **Tier order starts homophones › fewer sounds.** Where recognisability and sound shares go after
     that is still open.
+  - **"Isolating" means density, not dropping inflection.** Vulgultra reverses Vulgar Latin; it is not
+    fully isolating. Verbs keep all six person forms, and the grammar still comes from the sources.
+    What "isolating" asks for is words that carry a lot in few sounds.
+  - **The sounds are the daughters' common ones.** Not every sound of all 36 daughters can be kept, so
+    the inventory is the sounds most of them share (above).
+  - **Sound-pair variety, a tie-breaker for density** (being measured). With the sounds fixed, the
+    variety of their combinations is what keeps short words apart: the step counts the different
+    pairs of neighbouring sounds across all roots, word edges included (*sol*: #s, so, ol, l#), and
+    prefers more. `bigrams` in `anneal_ranked.rs` and `scripts/anneal_exact.py`.
   - **0.1 is too strict as framed.** No Romance spelling has one letter per sound: Spanish *c* in
     *comer* and in *vicios* are two sounds. Context rules, digraphs and how to write diphthongs are
     all open, so "39 sounds need a letter" is not the right framing.
@@ -218,3 +226,32 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     its parts and waits for them.
   - Its word order comes from the syntax step (noun before adjective, as in every daughter here).
   - Whether one-word derivatives and compounds are built the same way is still open (6.8).
+
+- **20 December 2026, noun case (2.1): none. No case is restored.** In your words: "accusative case
+  was never part of the spec!" and "i dont want to restore cases bro". A noun or adjective has a
+  gender and a number and nothing else. It is the same word as subject and as object, and no
+  ending is added for its role.
+  - Where it came from: `grammar.tex` had said "Restore case (nom / acc / gen)" since the commit
+    of 21 September 2026, with an accusative *-n* and a genitive on every noun (*solon*, *peson*),
+    and the noun tables, the optimizer and the sentence printer were built on it.
+  - What changed: the grammar chapter, the noun tables in Python and in the Rust optimizer (twelve
+    cells down to four: masculine and feminine, singular and plural), the sentence printer and the
+    tests. Italian, Sicilian, Venetian, Ligurian and Istriot had been given Latin's *-os* as their
+    plural; they now have their own *-i* / *-e*.
+  - Not decided by this: the role forms of pronouns (2.4), and how a noun forms its plural (3.1).
+
+- **20 December 2026, spelling of glides (part of 0.1): a glide is written with its vowel's
+  letter.** In your words: "agua should not be agwa" (19 December) and "dipthongs over 'y' is best".
+  /w/ is *u* and /j/ is *i*, as the daughters write their diphthongs (*agua*, *eu*, *noi*).
+  - The rest of the rule is a draft of mine, so that a word still reads back sound for sound:
+    /j/ between two vowels is *y* (*oyes*); an *i* or *u* that is a vowel of its own beside
+    another vowel takes an acute (*fría*, *país*); two of *i*/*u* side by side read glide then
+    vowel when bare (*nui* is /nwi/), vowel then glide with an acute on the first (*múitu*), and
+    two vowels with an acute on the second (*ruído*); a glide with no vowel beside it keeps *y*
+    or *w* (Catalan *any*).
+  - Where it is: `phonology.spelling` and `from_orthography`, and the same rule in the Rust build
+    (`phonemes_to_ortho`), so every report spells this way, not only the two-lect pages. The
+    code's own ending tables stay one letter a sound (`from_letters`), and a free choice among
+    equal forms is ordered by sounds, not by spelling, so respelling changed no root.
+  - Not decided by this: a letter for each sound that has none, and the mark for stress, which may
+    be the same acute.

@@ -15,6 +15,12 @@ well, let's see - the whole enterprise began when i started french. I realized, 
 Canonical spec: [`docs/grammar/grammar.tex`](docs/grammar/grammar.tex).
 The optimizer must follow that document.
 
+The grammar as one page: [`docs/grammar/index.html`](docs/grammar/index.html). Every clause is
+listed at the top with a link of its own, and marked decided, current build, draft, open or not
+addressed. It is made by `python scripts/build_grammar_page.py` from
+[`docs/grammar/clauses.md`](docs/grammar/clauses.md), [`docs/decisions.md`](docs/decisions.md),
+the code's tables and the current lexicon.
+
 ## Architecture
 
 ```
@@ -146,6 +152,7 @@ vulgultra-cli/         Rust SA (root ties; endings enumerated from catalog)
 scripts/               fetch, harvest, audit and report scripts
 site/                  lesson site skeleton; built by scripts/build_site.py (site/README.md)
 docs/grammar/grammar.tex
+docs/grammar/index.html             # generated from clauses.md; scripts/build_grammar_page.py
 docs/eval/romance_scorecard.md      # generated; run is |L| daughters
 data/words/             per-lect corpora
 data/sources/           glossaries, OCR, extracts, notes; sources.toml pins the downloads
