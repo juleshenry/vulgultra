@@ -49,7 +49,8 @@ from smoothing import NASAL_VOWELS, smooth, spell  # noqa: E402
 from syllable_units import kind, units  # noqa: E402
 from vulgultra.g2p import transcribe_and_repair  # noqa: E402
 from vulgultra.phonology import count_syllables  # noqa: E402
-from vulgultra.romance_swadesh import SENTENCES, concepts as swadesh_concepts  # noqa: E402
+from portugespanhol_sentences import SENTENCES  # noqa: E402
+from vulgultra.romance_swadesh import concepts as swadesh_concepts  # noqa: E402
 
 DECIDED = {
     "only shortest form": "shorter, or the same in both",
@@ -179,22 +180,16 @@ def main() -> None:
     if homs:
         w("- Homophones left: " + "; ".join(f"*{h['form']}* ({', '.join(h['meanings'])})" for h in homs) + ".")
     w("")
-    w("## Sample translations")
-    w("")
-    w("Each word is tagged with the language it is taken from; σ counts syllables. The article follows "
-      "its own meaning's root like any other word, with the gender and number its language gives it in the "
-      "sentence; where Spanish and Portuguese nouns differ in gender (*el árbol*, *a árvore*) that would "
-      "need a rule, and none of these sentences has such a pair.")
-    w("")
+    samples: list[str] = []
+    tally: Counter[str] = Counter()
     for sent in SENTENCES:
         toks = list(sent["tokens"])  # type: ignore[arg-type]
-        es_w = str(sent["es"]).rstrip(".").split()
-        pt_w = str(sent["pt"]).rstrip(".").split()
+        es_w = str(sent["es"]).split()
+        pt_w = str(sent["pt"]).split()
         missing = [t for t in toks if t not in roots]
         if missing or not (len(toks) == len(es_w) == len(pt_w)):
             why = "meanings missing: " + ", ".join(missing) if missing else "words do not align"
-            w(f"- *{sent['es']}*: skipped ({why})")
-            w("")
+            samples += [f"- *{sent['es']}*: skipped ({why})", ""]
             continue
         words, tags = [], []
         sig_es = sig_pt = sig_mix = 0
@@ -212,13 +207,31 @@ def main() -> None:
                     src = min(("es", "pt"), key=lambda lg: (count_syllables(seq[lg]), len(seq[lg]), sp(seq[lg])))
             pick = seq["pt" if src == "pt" else "es"]
             sig_mix += count_syllables(pick)
-            words.append(sp(pick))
+            punct = wp[len(wp.rstrip(".,;:!?")):]
+            words.append(sp(pick) + punct)
             tags.append(f"{sp(pick)}[{src}]")
+            tally[src] += 1
         line = " ".join(words)
-        w(f"**{line[:1].upper() + line[1:]}.**  ")
-        w(f"es *{sent['es']}* · pt *{sent['pt']}*  ")
-        w(f"<small>{' '.join(tags)} · {sig_mix}σ (es {sig_es}σ, pt {sig_pt}σ)</small>")
-        w("")
+        n_es, n_pt = sum(t.endswith("[es]") for t in tags), sum(t.endswith("[pt]") for t in tags)
+        samples += [
+            f"**{line[:1].upper() + line[1:]}**  ",
+            f"*{sent['en']}*  ",
+            f"es *{sent['es']}* · pt *{sent['pt']}*  ",
+            f"<small>{' '.join(tags)} · {len(tags)} words: es {n_es}, pt {n_pt}, both {len(tags) - n_es - n_pt}"
+            f" · {sig_mix}σ (es {sig_es}σ, pt {sig_pt}σ)</small>",
+            "",
+        ]
+    w("## Sample translations")
+    w("")
+    n_words = sum(tally.values())
+    w(f"{len(SENTENCES)} sentences, {n_words} words: **{tally['es']}** taken from Spanish, **{tally['pt']}** "
+      f"from Portuguese, **{tally['es = pt']}** the same in both (sentences: "
+      "scripts/portugespanhol_sentences.py). Each word is tagged with the language it is taken from; σ counts "
+      "syllables. The article follows its own meaning's root like any other word, with the gender and number "
+      "its language gives it in the sentence; where Spanish and Portuguese nouns differ in gender (*el árbol*, "
+      "*a árvore*) that would need a rule, and these sentences leave such nouns out.")
+    w("")
+    L.extend(samples)
     w("## Every root")
     w("")
     w("| meaning | Spanish | Portuguese | Portugespanhol | σ | from | settled by | runner-up |")

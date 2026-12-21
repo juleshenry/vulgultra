@@ -17,47 +17,67 @@ Vulgultra's root method run on two lects only, Spanish and Portuguese. Material 
 
 ## Sample translations
 
-Each word is tagged with the language it is taken from; σ counts syllables. The article follows its own meaning's root like any other word, with the gender and number its language gives it in the sentence; where Spanish and Portuguese nouns differ in gender (*el árbol*, *a árvore*) that would need a rule, and none of these sentences has such a pair.
+12 sentences, 154 words: **42** taken from Spanish, **83** from Portuguese, **29** the same in both (sentences: scripts/portugespanhol_sentences.py). Each word is tagged with the language it is taken from; σ counts syllables. The article follows its own meaning's root like any other word, with the gender and number its language gives it in the sentence; where Spanish and Portuguese nouns differ in gender (*el árbol*, *a árvore*) that would need a rule, and these sentences leave such nouns out.
 
-**U gato royo suri.**  
-es *El gato rojo sonríe.* · pt *O gato vermelho sorri.*  
-<small>u[pt] gato[es] royo[es] suri[pt] · 7σ (es 8σ, pt 8σ)</small>
+**U omem i a muyer komem a karne i bebem a agwa fria.**  
+*The man and the woman eat the meat and drink the cold water.*  
+es *El hombre y la mujer comen la carne y beben el agua fría.* · pt *O homem e a mulher comem a carne e bebem a água fria.*  
+<small>u[pt] omem[pt] i[es = pt] a[pt] muyer[es] komem[pt] a[pt] karne[es = pt] i[es = pt] bebem[pt] a[pt] agwa[es = pt] fria[es] · 13 words: es 2, pt 7, both 4 · 20σ (es 20σ, pt 20σ)</small>
 
-**U kãw e grande.**  
-es *El perro es grande.* · pt *O cão é grande.*  
-<small>u[pt] kãw[pt] e[pt] grande[es = pt] · 5σ (es 6σ, pt 5σ)</small>
+**Se a suva kae i u ventu sopla, durmimus aki, porke u kamino e largo i a note e fria.**  
+*If the rain falls and the wind blows, we sleep here, because the road is long and the night is cold.*  
+es *Si la lluvia cae y el viento sopla, dormimos aquí, porque el camino es largo y la noche es fría.* · pt *Se a chuva cai e o vento sopra, dormimos aqui, porque o caminho é longo e a noite é fria.*  
+<small>se[pt] a[pt] suva[pt] kae[es] i[es = pt] u[pt] ventu[pt] sopla[es] durmimus[pt] aki[es = pt] porke[es = pt] u[pt] kamino[es] e[pt] largo[es] i[es = pt] a[pt] note[es] e[pt] fria[es] · 20 words: es 6, pt 10, both 4 · 33σ (es 33σ, pt 32σ)</small>
 
-**A agwa e fria.**  
-es *El agua es fría.* · pt *A água é fria.*  
-<small>a[pt] agwa[es = pt] e[pt] fria[es] · 6σ (es 6σ, pt 6σ)</small>
+**A muyer velya kanta i u omem yoga kon u kãw negro.**  
+*The old woman sings and the man plays with the black dog.*  
+es *La mujer vieja canta y el hombre juega con el perro negro.* · pt *A mulher velha canta e o homem joga com o cão preto.*  
+<small>a[pt] muyer[es] velya[pt] kanta[es = pt] i[es = pt] u[pt] omem[pt] yoga[pt] kon[es] u[pt] kãw[pt] negro[es] · 12 words: es 3, pt 7, both 2 · 18σ (es 19σ, pt 18σ)</small>
 
-**Yo veo u sol.**  
-es *Yo veo el sol.* · pt *Eu vejo o sol.*  
-<small>yo[es] veo[es] u[pt] sol[es = pt] · 5σ (es 5σ, pt 5σ)</small>
+**No sabemos onde dormem us dos gatos blankos kwando a note e larga.**  
+*We do not know where the two white cats sleep when the night is long.*  
+es *No sabemos dónde duermen los dos gatos blancos cuando la noche es larga.* · pt *Não sabemos onde dormem os dois gatos brancos quando a noite é longa.*  
+<small>no[es] sabemos[es] onde[pt] dormem[pt] us[pt] dos[es] gatos[es] blankos[es] kwando[es] a[pt] note[es] e[pt] larga[es] · 13 words: es 8, pt 5, both 0 · 22σ (es 22σ, pt 22σ)</small>
 
-**A muyer kome pes.**  
-es *La mujer come pez.* · pt *A mulher come peixe.*  
-<small>a[pt] muyer[es] kome[pt] pes[es] · 6σ (es 6σ, pt 7σ)</small>
+**Us pasarus voam, us peses nadam, a serpente dorme i nos pensamos.**  
+*The birds fly, the fish swim, the snake sleeps and we think.*  
+es *Los pájaros vuelan, los peces nadan, la serpiente duerme y nosotros pensamos.* · pt *Os pássaros voam, os peixes nadam, a serpente dorme e nós pensamos.*  
+<small>us[pt] pasarus[pt] voam[pt] us[pt] peses[es] nadam[pt] a[pt] serpente[pt] dorme[pt] i[es = pt] nos[pt] pensamos[es] · 12 words: es 2, pt 9, both 1 · 22σ (es 24σ, pt 22σ)</small>
 
-**U fogu e royo.**  
-es *El fuego es rojo.* · pt *O fogo é vermelho.*  
-<small>u[pt] fogu[pt] e[pt] royo[es] · 6σ (es 6σ, pt 7σ)</small>
+**Yo kontu as estrelas i tu kontas as nubes, porke no durmu.**  
+*I count the stars and you count the clouds, because I do not sleep.*  
+es *Yo cuento las estrellas y tú cuentas las nubes, porque no duermo.* · pt *Eu conto as estrelas e tu contas as nuvens, porque não durmo.*  
+<small>yo[es] kontu[pt] as[pt] estrelas[pt] i[es = pt] tu[es = pt] kontas[pt] as[pt] nubes[es] porke[es = pt] no[es] durmu[pt] · 12 words: es 3, pt 6, both 3 · 19σ (es 19σ, pt 19σ)</small>
 
-**Nos damos agwa.**  
-es *Nosotros damos agua.* · pt *Nós damos água.*  
-<small>nos[pt] damos[es] agwa[es = pt] · 5σ (es 7σ, pt 5σ)</small>
+**Esta muntanya e grande, i ese riu e largo i anto.**  
+*This mountain is big, and that river is long and wide.*  
+es *Esta montaña es grande, y ese río es largo y ancho.* · pt *Esta montanha é grande, e esse rio é longo e largo.*  
+<small>esta[pt] muntanya[pt] e[pt] grande[es = pt] i[es = pt] ese[es] riu[pt] e[pt] largo[es] i[es = pt] anto[es] · 11 words: es 3, pt 5, both 3 · 19σ (es 19σ, pt 19σ)</small>
 
-**U omem e bom.**  
-es *El hombre es bueno.* · pt *O homem é bom.*  
-<small>u[pt] omem[pt] e[pt] bom[pt] · 5σ (es 6σ, pt 5σ)</small>
+**Mutas pesoas vivem ali, i andam, nadam i kantam kwando a note kae.**  
+*Many people live there, and they walk, swim and sing when the night falls.*  
+es *Muchas personas viven allí, y andan, nadan y cantan cuando la noche cae.* · pt *Muitas pessoas vivem ali, e andam, nadam e cantam quando a noite cai.*  
+<small>mutas[es] pesoas[pt] vivem[pt] ali[pt] i[es = pt] andam[pt] nadam[pt] i[es = pt] kantam[pt] kwando[es] a[pt] note[es] kae[es] · 13 words: es 4, pt 7, both 2 · 24σ (es 24σ, pt 23σ)</small>
 
-**A note e negra.**  
-es *La noche es negra.* · pt *A noite é preta.*  
-<small>a[pt] note[es] e[pt] negra[es] · 6σ (es 6σ, pt 6σ)</small>
+**U ventu sopla, a neve kae, i u omem velyu kema us paws.**  
+*The wind blows, the snow falls, and the old man burns the sticks.*  
+es *El viento sopla, la nieve cae, y el hombre viejo quema los palos.* · pt *O vento sopra, a neve cai, e o homem velho queima os paus.*  
+<small>u[pt] ventu[pt] sopla[es] a[pt] neve[pt] kae[es] i[es = pt] u[pt] omem[pt] velyu[pt] kema[es] us[pt] paws[pt] · 13 words: es 3, pt 9, both 1 · 20σ (es 21σ, pt 19σ)</small>
 
-**Tu oyes u ventu.**  
-es *Tú oyes el viento.* · pt *Tu ouves o vento.*  
-<small>tu[es = pt] oyes[es] u[pt] ventu[pt] · 6σ (es 6σ, pt 6σ)</small>
+**U pay korta a karne, a mãy lava a fruta, i todos kumemus.**  
+*The father cuts the meat, the mother washes the fruit, and we all eat.*  
+es *El padre corta la carne, la madre lava la fruta, y todos comemos.* · pt *O pai corta a carne, a mãe lava a fruta, e todos comemos.*  
+<small>u[pt] pay[pt] korta[pt] a[pt] karne[es = pt] a[pt] mãy[pt] lava[es = pt] a[pt] fruta[es = pt] i[es = pt] todos[es] kumemus[pt] · 13 words: es 1, pt 8, both 4 · 20σ (es 22σ, pt 20σ)</small>
+
+**El kanta, tu ris, i todos vemos a lua i as estrelas.**  
+*He sings, you laugh, and we all see the moon and the stars.*  
+es *Él canta, tú ríes, y todos vemos la luna y las estrellas.* · pt *Ele canta, tu ris, e todos vemos a lua e as estrelas.*  
+<small>el[es] kanta[es = pt] tu[es = pt] ris[pt] i[es = pt] todos[es] vemos[es] a[pt] lua[pt] i[es = pt] as[pt] estrelas[pt] · 12 words: es 3, pt 5, both 4 · 18σ (es 19σ, pt 19σ)</small>
+
+**Se oyes u ventu, no temas: us kãys no mwerden.**  
+*If you hear the wind, do not fear: the dogs do not bite.*  
+es *Si oyes el viento, no temas: los perros no muerden.* · pt *Se ouves o vento, não temas: os cães não mordem.*  
+<small>se[pt] oyes[es] u[pt] ventu[pt] no[es] temas[es = pt] us[pt] kãys[pt] no[es] mwerden[es] · 10 words: es 4, pt 5, both 1 · 14σ (es 15σ, pt 14σ)</small>
 
 ## Every root
 

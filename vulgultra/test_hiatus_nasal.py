@@ -80,8 +80,13 @@ class PortugueseNasals(unittest.TestCase):
             with self.subTest(word=word):
                 self.assertEqual(transcribe_and_repair(word, "pt")[1], seq.split())
 
+    def test_a_verb_ending_written_am_is_am(self) -> None:
+        for word, seq in (("cantam", "k a n t a m"), ("nadam", "n a d a m"), ("comem", "k o m e m")):
+            with self.subTest(word=word):
+                self.assertEqual(transcribe_and_repair(word, "pt")[1], seq.split())
+
     def test_only_a_written_tilde_is_a_nasal_vowel(self) -> None:
-        for word, seq in (("cão", "k ɐ̃ w"), ("mãe", "m ɐ̃ j"), ("irmã", "i ɾ m ɐ̃"), ("cães", "k ɐ̃ j ʃ")):
+        for word, seq in (("cão", "k ɐ̃ w"), ("mãe", "m ɐ̃ j"), ("irmã", "i ɾ m ɐ̃"), ("cães", "k ɐ̃ j ʃ"), ("não", "n ɐ̃ w")):
             with self.subTest(word=word):
                 got = [unicodedata_nfc(p) for p in transcribe_and_repair(word, "pt")[1]]
                 self.assertEqual(got, [unicodedata_nfc(p) for p in seq.split()])

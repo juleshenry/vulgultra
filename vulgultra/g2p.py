@@ -60,6 +60,21 @@ def reduced_final_o(word: str, lang: str, seq: list[str]) -> int | None:
     return None
 
 
+# Portuguese writes the ending [ɐ̃w] of cantam, falam with m. The voice says no
+# m there (unlike bom [boŋ]), but a nasal the word is written with is that
+# consonant (docs/decisions.md, 19 December): cantam > kantam, as cantan.
+_NASAL_DIPHTHONG = ("\u0250\u0303", "w")
+
+
+def final_am(word: str, lang: str, seq: list[str]) -> list[str]:
+    """``seq`` with a final [ɐ̃w] written -am read as a + m."""
+    if lang != "pt" or not unicodedata.normalize("NFC", word.lower()).endswith("am"):
+        return seq
+    if tuple(unicodedata.normalize("NFD", p) for p in seq[-2:]) != _NASAL_DIPHTHONG:
+        return seq
+    return seq[:-2] + ["a", "m"]
+
+
 class UntranscribedError(ValueError):
     """The backend left letters that are not IPA; the form cannot compete."""
 
@@ -75,7 +90,7 @@ def transcribe_and_repair(word: str, lang: str, pos: str = "") -> tuple[str, lis
     leftovers = unknown_segments(seq)
     if leftovers:
         raise UntranscribedError(word, lang, ipa, leftovers)
-    seq = overlay_spelling_contrasts(word, seq)
+    seq = final_am(word, lang, overlay_spelling_contrasts(word, seq))
     # Stress tells a hiatus from a diphthong; it is only needed where two vowels meet.
     pair = any(is_vowel(x) and is_vowel(y) for x, y in zip(seq, seq[1:]))
     stressed = stressed_segments(word, lang, pos) if pair else None
