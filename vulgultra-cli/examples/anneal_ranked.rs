@@ -55,6 +55,10 @@ struct OptJson {
     #[serde(default)]
     ipa: String,
     syllables: u32,
+    /// The words the endings build on the root, in syllables (rank_features
+    /// --measure word). Where present, it is what "shortest" counts.
+    #[serde(default)]
+    word_syllables: Option<u32>,
     violations: u32,
     sources: Vec<SourceJson>,
     support: i64,
@@ -77,6 +81,10 @@ struct ConceptJson {
     pos: String,
     #[serde(default = "one")]
     weight: i64,
+    /// How much longer than the shortest an option may be and stay
+    /// (rank_features --measure word: its tolerance, in whole syllables).
+    #[serde(default)]
+    slack: u32,
     options: Vec<OptJson>,
 }
 
@@ -256,7 +264,8 @@ fn build(input: &InputJson, order: Vec<Tier>, inv: InvMode) -> Result<Built, Str
         if c.options.is_empty() {
             return Err(format!("{cid} has no options"));
         }
-        let best = c.options.iter().map(|o| (o.violations, o.syllables)).min().unwrap();
+        let length = |o: &OptJson| o.word_syllables.unwrap_or(o.syllables);
+        let best = c.options.iter().map(|o| (o.violations, length(o))).min().unwrap();
         let mut row = Vec::new();
         for (j, o) in c.options.iter().enumerate() {
             let form = intern_form(&o.phonemes, &o.orthography, &mut form_names);
@@ -300,7 +309,7 @@ fn build(input: &InputJson, order: Vec<Tier>, inv: InvMode) -> Result<Built, Str
             });
         }
         let mut ok: Vec<usize> = (0..c.options.len())
-            .filter(|&j| (c.options[j].violations, c.options[j].syllables) == best)
+            .filter(|&j| c.options[j].violations == best.0 && length(&c.options[j]) <= best.1 + c.slack)
             .collect();
         if let Some(pin) = input.pins.get(cid) {
             ok.retain(|&j| &c.options[j].orthography == pin);
@@ -969,6 +978,7 @@ mod tests {
             orthography: ortho.into(),
             ipa: String::new(),
             syllables: 1,
+            word_syllables: None,
             violations: 0,
             sources: vec![SourceJson {
                 lang: lang.into(),
@@ -986,7 +996,7 @@ mod tests {
 
     fn fixture(pins: &[(&str, &str)]) -> InputJson {
         let mut concepts = HashMap::new();
-        let c = |pos: &str, options: Vec<OptJson>| ConceptJson { pos: pos.into(), weight: 1, options };
+        let c = |pos: &str, options: Vec<OptJson>| ConceptJson { pos: pos.into(), weight: 1, slack: 0, options };
         concepts.insert("cat".into(), c("noun", vec![
             opt("gat", &["ɡ", "a", "t"], 21, "ca"),
             opt("ka", &["k", "a"], 5, "nrf"),
@@ -1060,11 +1070,38 @@ mod tests {
         let mut o = opt("bwe", &["b", "w", "e"], 1, "es");
         o.units = vec!["b".into(), "we".into()];
         input.concepts.clear();
-        input.concepts.insert("good".into(), ConceptJson { pos: "adj".into(), weight: 1, options: vec![o] });
+        input.concepts.insert("good".into(), ConceptJson { pos: "adj".into(), weight: 1, slack: 0, options: vec![o] });
         input.norm.targets_per_mille = [("b", 500), ("we", 500)].iter().map(|(k, v)| (k.to_string(), *v)).collect();
         let b = build(&input, default_order(), InvMode::Average).unwrap();
         let t = recount(&b.problem, &[0]);
         assert_eq!(t[Tier::Inv as usize], 0);
+    }
+
+    #[test]
+    fn a_form_within_the_slack_of_the_shortest_stays() {
+        // Counted as words, "nwi" is one syllable in 432 shorter than "nòte":
+        // with no slack it is the only choice, within the slack both are.
+        let mut short = opt("nwi", &["n", "w", "i"], 1, "fr");
+        short.word_syllables = Some(431);
+        let mut long = opt("note", &["n", "o", "t", "e"], 30, "it");
+        long.word_syllables = Some(432);
+        long.syllables = 2;
+        let mut far = opt("noapte", &["n", "w", "a", "p", "t", "e"], 2, "ro");
+        far.word_syllables = Some(648);
+        far.syllables = 2;
+        let allowed = |slack: u32| {
+            let mut input = fixture(&[]);
+            input.concepts.clear();
+            input.concepts.insert("night".into(), ConceptJson {
+                pos: "noun".into(),
+                weight: 1,
+                slack,
+                options: vec![short.clone(), long.clone(), far.clone()],
+            });
+            build(&input, default_order(), InvMode::Max).unwrap().problem.allowed[0].clone()
+        };
+        assert_eq!(allowed(0), vec![0]);
+        assert_eq!(allowed(54), vec![0, 1]);
     }
 
     #[test]
@@ -1126,6 +1163,7 @@ mod tests {
         input.concepts.insert("def_art".into(), ConceptJson {
             pos: "det".into(),
             weight: 1,
+            slack: 0,
             options: vec![opt("el", &["e", "l"], 3, "es"), opt("o", &["o"], 5, "pt")],
         });
         let b = build(&input, default_order(), InvMode::Spelled).unwrap();
