@@ -14,58 +14,58 @@ The Latin Bible has 8,069 distinct dictionary words ([`bible_lexicon.md`](bible_
 
 Each word is counted once, under the strongest route. A gloss or bridge match is a candidate to check, not a confirmed translation, so the table also counts the words that are **firm**: a form that a reflex, an etymology, a cognate note, a translation table or the lect's Bible gives; or that two separate sources give by a gloss; or that one source gives by a gloss and that has the shape of the word's reflexes in the other lects (a bridge alone never counts). **Share of the text** weighs each word by how often the Bible uses it. The forms, each with its sources, are in `data/bible/lexicon/forms/{lect}.tsv`.
 
-36 of 36 lects have a form for 2,000 words or more; 29 have 2,000 firm.
+36 of 36 lects have a form for 2,000 words or more; 32 have 2,000 firm.
 
 | lect | reflex | etymology | cognate | translation | Bible | gloss | scan | bridge | words with a form | firm | of the 1,000 commonest | share of the text |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Italian (it) | 4,777 | 101 | 53 | 175 | 902 | 1,547 | 0 | 0 | 7,555 | 6,351 | 999 | 100% |
-| Spanish (es) | 4,351 | 63 | 69 | 238 | 1,057 | 1,687 | 0 | 0 | 7,465 | 6,102 | 1000 | 100% |
-| Occitan (oc) | 1,595 | 352 | 20 | 2,056 | 358 | 2,880 | 0 | 187 | 7,448 | 6,616 | 999 | 100% |
-| French (fr) | 3,514 | 171 | 104 | 389 | 1,405 | 1,861 | 0 | 0 | 7,444 | 5,915 | 1000 | 100% |
-| Galician (gl) | 2,806 | 84 | 34 | 2,208 | 0 | 2,169 | 0 | 100 | 7,401 | 6,804 | 998 | 100% |
-| Portuguese (pt) | 4,187 | 80 | 48 | 251 | 1,146 | 1,660 | 0 | 0 | 7,372 | 5,989 | 1000 | 100% |
-| Romanian (ro) | 2,754 | 117 | 38 | 375 | 1,697 | 2,319 | 0 | 0 | 7,300 | 5,479 | 1000 | 100% |
-| Gascon (gsc) | 0 | 0 | 0 | 5 | 103 | 5,335 | 0 | 1,848 | 7,291 | 4,328 | 996 | 99% |
-| Asturian (ast) | 1,388 | 269 | 8 | 1,579 | 0 | 3,440 | 0 | 537 | 7,221 | 5,403 | 995 | 99% |
-| Catalan (ca) | 3,525 | 99 | 30 | 352 | 0 | 3,028 | 0 | 0 | 7,034 | 4,566 | 982 | 99% |
-| Sardinian (sc) | 874 | 105 | 10 | 1,035 | 85 | 3,859 | 0 | 1,052 | 7,020 | 4,347 | 992 | 99% |
-| Walloon (wa) | 250 | 131 | 3 | 1,660 | 607 | 3,357 | 0 | 985 | 6,993 | 4,411 | 995 | 99% |
-| Aromanian (rup) | 776 | 115 | 11 | 952 | 835 | 3,920 | 0 | 341 | 6,950 | 4,689 | 996 | 99% |
-| Sicilian (scn) | 1,754 | 395 | 16 | 1,126 | 13 | 2,965 | 0 | 645 | 6,914 | 4,660 | 989 | 99% |
-| Aragonese (an) | 537 | 211 | 3 | 994 | 0 | 3,503 | 0 | 1,554 | 6,802 | 3,820 | 987 | 99% |
-| Lombard (lmo) | 438 | 73 | 6 | 865 | 748 | 4,064 | 0 | 577 | 6,771 | 3,933 | 988 | 99% |
-| Piedmontese (pms) | 1,059 | 30 | 14 | 696 | 2,821 | 1,035 | 0 | 1,071 | 6,726 | 5,019 | 999 | 99% |
-| Extremaduran (ext) | 162 | 0 | 0 | 397 | 0 | 3,633 | 0 | 2,435 | 6,627 | 2,487 | 976 | 98% |
-| Norman (nrf) | 496 | 636 | 2 | 1,373 | 28 | 3,051 | 0 | 725 | 6,311 | 4,338 | 968 | 98% |
-| Venetan (vec) | 911 | 141 | 10 | 1,071 | 482 | 3,482 | 0 | 213 | 6,310 | 4,140 | 978 | 98% |
-| Franco-Provençal (frp) | 633 | 42 | 1 | 264 | 41 | 3,471 | 0 | 1,810 | 6,262 | 2,456 | 971 | 98% |
-| Friulian (fur) | 1,150 | 99 | 3 | 1,333 | 195 | 3,171 | 58 | 166 | 6,175 | 4,503 | 981 | 98% |
-| Corsican (co) | 449 | 291 | 3 | 763 | 0 | 3,687 | 0 | 973 | 6,166 | 3,266 | 964 | 98% |
-| Ladin (lld) | 372 | 69 | 3 | 527 | 83 | 3,975 | 0 | 989 | 6,018 | 2,744 | 975 | 98% |
-| Ladino (lad) | 303 | 234 | 3 | 762 | 0 | 4,141 | 0 | 468 | 5,911 | 3,304 | 958 | 97% |
-| Istriot (ist) | 357 | 89 | 0 | 281 | 0 | 3,665 | 0 | 1,360 | 5,752 | 1,900 | 927 | 96% |
-| Picard (pcd) | 82 | 0 | 14 | 508 | 36 | 2,388 | 201 | 2,481 | 5,710 | 1,557 | 955 | 97% |
-| Gallo (gallo) | 22 | 0 | 14 | 465 | 0 | 2,432 | 0 | 2,731 | 5,664 | 1,975 | 900 | 94% |
-| Ligurian (lij) | 399 | 142 | 2 | 428 | 423 | 3,976 | 83 | 26 | 5,479 | 2,534 | 961 | 97% |
-| Romansh (rm) | 742 | 85 | 10 | 1,073 | 215 | 2,265 | 9 | 708 | 5,107 | 3,029 | 933 | 96% |
-| Emilian (eml) | 490 | 207 | 0 | 160 | 77 | 2,400 | 613 | 771 | 4,718 | 1,222 | 872 | 92% |
-| Mirandese (mwl) | 355 | 61 | 3 | 593 | 57 | 1,989 | 261 | 971 | 4,290 | 2,164 | 900 | 94% |
-| Dalmatian (dlm) | 526 | 110 | 4 | 428 | 32 | 2,276 | 0 | 536 | 3,912 | 2,102 | 829 | 90% |
-| Istro-Romanian (ruo) | 160 | 0 | 2 | 85 | 0 | 1,779 | 381 | 1,208 | 3,615 | 619 | 822 | 90% |
-| Romagnol (rgn) | 259 | 81 | 0 | 344 | 356 | 1,495 | 297 | 12 | 2,844 | 1,453 | 767 | 88% |
-| Megleno-Romanian (ruq) | 249 | 98 | 7 | 108 | 0 | 1,546 | 0 | 614 | 2,622 | 737 | 611 | 78% |
+| Italian (it) | 4,777 | 481 | 20 | 128 | 787 | 1,387 | 0 | 0 | 7,580 | 6,492 | 999 | 100% |
+| Corsican (co) | 449 | 295 | 3 | 762 | 0 | 5,809 | 0 | 221 | 7,539 | 5,905 | 996 | 100% |
+| Sardinian (sc) | 874 | 166 | 10 | 1,026 | 83 | 5,097 | 0 | 262 | 7,518 | 5,448 | 998 | 100% |
+| Galician (gl) | 2,806 | 72 | 32 | 2,215 | 0 | 2,299 | 0 | 75 | 7,499 | 7,023 | 999 | 100% |
+| Spanish (es) | 4,351 | 220 | 34 | 215 | 1,007 | 1,670 | 0 | 0 | 7,497 | 6,775 | 1000 | 100% |
+| Gascon (gsc) | 0 | 149 | 0 | 4 | 83 | 5,774 | 0 | 1,485 | 7,495 | 5,323 | 999 | 100% |
+| French (fr) | 3,514 | 684 | 26 | 256 | 1,235 | 1,769 | 0 | 0 | 7,484 | 6,694 | 1000 | 100% |
+| Occitan (oc) | 1,595 | 439 | 15 | 2,014 | 0 | 3,242 | 0 | 175 | 7,480 | 6,762 | 998 | 100% |
+| Portuguese (pt) | 4,187 | 236 | 29 | 212 | 1,085 | 1,662 | 0 | 0 | 7,411 | 6,680 | 1000 | 100% |
+| Friulian (fur) | 1,150 | 112 | 3 | 1,331 | 204 | 4,077 | 15 | 517 | 7,409 | 5,664 | 997 | 100% |
+| Sicilian (scn) | 1,754 | 401 | 16 | 1,123 | 16 | 3,738 | 0 | 269 | 7,317 | 6,092 | 994 | 100% |
+| Asturian (ast) | 1,388 | 276 | 8 | 1,574 | 0 | 3,493 | 0 | 572 | 7,311 | 5,724 | 998 | 100% |
+| Romanian (ro) | 2,754 | 222 | 18 | 343 | 1,656 | 2,309 | 0 | 0 | 7,302 | 5,528 | 1000 | 100% |
+| Franco-Provençal (frp) | 633 | 64 | 1 | 263 | 41 | 4,878 | 0 | 1,420 | 7,300 | 4,381 | 992 | 99% |
+| Piedmontese (pms) | 1,059 | 54 | 14 | 689 | 2,843 | 1,492 | 0 | 1,118 | 7,269 | 5,601 | 1000 | 100% |
+| Aragonese (an) | 537 | 220 | 3 | 991 | 0 | 4,112 | 0 | 1,399 | 7,262 | 4,877 | 997 | 100% |
+| Walloon (wa) | 250 | 173 | 3 | 1,629 | 600 | 3,638 | 0 | 956 | 7,249 | 5,301 | 997 | 100% |
+| Ladino (lad) | 303 | 236 | 3 | 762 | 0 | 5,417 | 0 | 396 | 7,117 | 5,576 | 994 | 99% |
+| Catalan (ca) | 3,525 | 419 | 14 | 277 | 0 | 2,816 | 0 | 0 | 7,051 | 4,780 | 982 | 99% |
+| Aromanian (rup) | 776 | 120 | 11 | 951 | 759 | 4,106 | 0 | 325 | 7,048 | 5,105 | 997 | 99% |
+| Istriot (ist) | 357 | 103 | 0 | 278 | 0 | 4,708 | 0 | 1,348 | 6,794 | 3,565 | 978 | 98% |
+| Lombard (lmo) | 438 | 93 | 6 | 862 | 746 | 4,057 | 0 | 582 | 6,784 | 3,942 | 988 | 99% |
+| Ligurian (lij) | 399 | 144 | 2 | 428 | 437 | 4,709 | 37 | 599 | 6,755 | 3,669 | 990 | 99% |
+| Extremaduran (ext) | 162 | 0 | 0 | 397 | 0 | 3,675 | 0 | 2,473 | 6,707 | 2,596 | 977 | 98% |
+| Norman (nrf) | 496 | 637 | 2 | 1,373 | 28 | 3,200 | 0 | 796 | 6,532 | 5,174 | 975 | 98% |
+| Picard (pcd) | 82 | 1 | 14 | 508 | 99 | 3,103 | 92 | 2,596 | 6,495 | 2,877 | 977 | 98% |
+| Venetan (vec) | 911 | 149 | 10 | 1,069 | 483 | 3,544 | 0 | 300 | 6,466 | 4,253 | 984 | 98% |
+| Ladin (lld) | 372 | 98 | 3 | 519 | 79 | 4,309 | 0 | 908 | 6,288 | 3,585 | 983 | 98% |
+| Gallo (gallo) | 22 | 0 | 14 | 465 | 0 | 2,826 | 0 | 2,805 | 6,132 | 2,528 | 922 | 96% |
+| Mirandese (mwl) | 355 | 92 | 3 | 586 | 88 | 2,938 | 135 | 1,814 | 6,011 | 2,807 | 968 | 98% |
+| Romansh (rm) | 742 | 142 | 10 | 1,051 | 213 | 3,006 | 6 | 600 | 5,770 | 4,130 | 960 | 97% |
+| Emilian (eml) | 490 | 215 | 0 | 160 | 76 | 2,406 | 609 | 772 | 4,728 | 1,228 | 873 | 92% |
+| Megleno-Romanian (ruq) | 249 | 106 | 7 | 108 | 0 | 2,139 | 0 | 1,644 | 4,253 | 868 | 821 | 88% |
+| Dalmatian (dlm) | 526 | 114 | 4 | 428 | 31 | 2,291 | 0 | 579 | 3,973 | 2,110 | 831 | 91% |
+| Istro-Romanian (ruo) | 160 | 12 | 2 | 85 | 0 | 1,804 | 377 | 1,238 | 3,678 | 649 | 826 | 90% |
+| Romagnol (rgn) | 259 | 83 | 0 | 343 | 354 | 1,499 | 298 | 14 | 2,850 | 1,452 | 769 | 88% |
 
 ↓ marks a lect below 2,000.
 
 ## What is missing
 
-- **In no lect at all:** 291 of the 8,069 words, 0% of the text. Among the 1,000 commonest: 0.
+- **In no lect at all:** 272 of the 8,069 words, 0% of the text. Among the 1,000 commonest: 0.
 - **In fewer than five lects**, among the 1,000 commonest: 0.
-- **In thirty lects or more:** 4,867 words; in ten or more: 7,377.
+- **In thirty lects or more:** 5,863 words; in ten or more: 7,508.
 
 ### The commonest words with a form in no lect
 
-*nequeo* (12; to be unable, cannot), *quoadusque* (10; until that), *quaerendus* (7; which is to be sought for), *ostensus* (7; alternative form of ostentus), *biduum* (6; A period of two days), *providens* (6; foreseeing), *occidendus* (6; which is to be felled, which is to be cu), *pugnantia* (5; contradictions, inconsistencies, things ), *iacebunt* (5; third-person plural future active indica), *ambulandus* (4; which is to be traversed, traveled), *iacet* (4; third-person singular present active ind), *agitur* (4; third-person singular present passive in), *pertimeo* (4; to fear greatly, to be very timid), *annuntiatus* (4; alternative form of adnūntiātus), *consistens* (4; halting, pausing etc.), *siquis* (4; if any), *deciens* (4; ten times), *gaudent* (4; third-person plural present active indic), *intuemini* (4; second-person plural present active indi), *gaudebo* (4; first-person singular future active indi), *gaudet* (4; third-person singular present active ind), *scenopegia* (4; Sukkot (Jewish feast)), *aguntur* (4; third-person plural present passive indi), *deprecare* (4; second-person singular present active im), *delendus* (3; which is to be destroyed), *mittendus* (3; which is to be sent, which is to be caus), *superabat* (3; third-person singular imperfect active i), *negligens* (3; alternative form of neglegēns), *elevamini* (3; second-person plural present passive ind), *ventilatus* (3; brandished), *confitere* (3; second-person singular present active im), *dormiendus* (3; which is to be slept through (spent in s), *contribulis* (3; Of the same tribe), *pelta* (3; a small crescent-shaped shield of Thraci), *quorumdam* (3; alternative form of quōrundam), *aperiendus* (3; which is to be opened), *diripiendus* (3; which is to be torn apart), *resistendus* (3; which is to be continued), *gaudeatis* (3; second-person plural present active subj), *quantumcumque* (3; how high soever, however dear, as dear s), *superabit* (2; third-person singular future active indi), *theristrum* (2; A summer garment), *colligendus* (2; which is to be gathered, assembled etc.), *servandus* (2; which is to be maintained, saved, watche), *ponendus* (2; which is to be placed; which is to be pu), *suscipiendus* (2; which is to be taken up, which is to be ), *coronula* (2; The ornament on a mitre), *obtinendus* (2; which is to be occupied), *fugiendus* (2; which is to be hastened), *accingimini* (2; second-person plural present passive ind), *millenus* (2; one thousand each; one thousand at a tim), *hira* (2; empty gut), *superaverunt* (2; third-person plural perfect active indic), *quinquies* (2; five times), *annumeratus* (2; alternative form of adnumerātus), *docendus* (2; which is to be taught, instructed), *nitimini* (2; second-person plural present active indi), *supplantatio* (2; hypocritical deceit), *exprobrabilis* (2; worthy of reproach), *gaudeas* (2; second-person singular present active su), *flendus* (2; worth weeping, crying for.), *centiens* (2; a hundred times), *confundimini* (2; second-person plural present passive ind), *tradendus* (2; which is to be delivered or surrendered ), *superextendo* (2; To stretch over something, or to cover i), *galeatus* (2; helmeted), *comburendum* (2; cremating, burning, consuming by fire), *sabath* (2; alternative letter-case form of Sabāth), *gaudebat* (2; third-person singular imperfect active i), *perliniens* (2; alternative form of perlinēns), *acedior* (2; to be morose or peevish), *implemini* (2; second-person plural present passive ind), *aliquotiens* (2; several times), *tollendus* (2; which is to be raised, which is to be li), *oppugnandus* (2; which is to be attacked or besieged), *recipiendus* (2; which is to be retaken), *pastophorium* (2; A small chapel in a temple containing an), *curandus* (2; which is to be cured, or used in healing), *gregatim* (2; in flocks, in crowds, in herds), *appropians* (2; approaching, nearing)
+*nequeo* (12; to be unable, cannot), *quoadusque* (10; until that), *quaerendus* (7; which is to be sought for), *biduum* (6; A period of two days), *providens* (6; foreseeing), *occidendus* (6; which is to be felled, which is to be cu), *pugnantia* (5; contradictions, inconsistencies, things ), *iacebunt* (5; third-person plural future active indica), *ambulandus* (4; which is to be traversed, traveled), *iacet* (4; third-person singular present active ind), *agitur* (4; third-person singular present passive in), *pertimeo* (4; to fear greatly, to be very timid), *annuntiatus* (4; alternative form of adnūntiātus), *consistens* (4; halting, pausing etc.), *siquis* (4; if any), *deciens* (4; ten times), *gaudent* (4; third-person plural present active indic), *intuemini* (4; second-person plural present active indi), *gaudebo* (4; first-person singular future active indi), *gaudet* (4; third-person singular present active ind), *scenopegia* (4; Sukkot (Jewish feast)), *aguntur* (4; third-person plural present passive indi), *deprecare* (4; second-person singular present active im), *delendus* (3; which is to be destroyed), *mittendus* (3; which is to be sent, which is to be caus), *superabat* (3; third-person singular imperfect active i), *elevamini* (3; second-person plural present passive ind), *confitere* (3; second-person singular present active im), *dormiendus* (3; which is to be slept through (spent in s), *contribulis* (3; Of the same tribe), *quorumdam* (3; alternative form of quōrundam), *aperiendus* (3; which is to be opened), *diripiendus* (3; which is to be torn apart), *resistendus* (3; which is to be continued), *gaudeatis* (3; second-person plural present active subj), *quantumcumque* (3; how high soever, however dear, as dear s), *superabit* (2; third-person singular future active indi), *theristrum* (2; A summer garment), *colligendus* (2; which is to be gathered, assembled etc.), *ponendus* (2; which is to be placed; which is to be pu), *suscipiendus* (2; which is to be taken up, which is to be ), *coronula* (2; The ornament on a mitre), *obtinendus* (2; which is to be occupied), *accingimini* (2; second-person plural present passive ind), *millenus* (2; one thousand each; one thousand at a tim), *hira* (2; empty gut), *superaverunt* (2; third-person plural perfect active indic), *quinquies* (2; five times), *annumeratus* (2; alternative form of adnumerātus), *docendus* (2; which is to be taught, instructed), *nitimini* (2; second-person plural present active indi), *supplantatio* (2; hypocritical deceit), *exprobrabilis* (2; worthy of reproach), *gaudeas* (2; second-person singular present active su), *flendus* (2; worth weeping, crying for.), *centiens* (2; a hundred times), *confundimini* (2; second-person plural present passive ind), *tradendus* (2; which is to be delivered or surrendered ), *superextendo* (2; To stretch over something, or to cover i), *galeatus* (2; helmeted), *sabath* (2; alternative letter-case form of Sabāth), *gaudebat* (2; third-person singular imperfect active i), *perliniens* (2; alternative form of perlinēns), *implemini* (2; second-person plural present passive ind), *tollendus* (2; which is to be raised, which is to be li), *recipiendus* (2; which is to be retaken), *pastophorium* (2; A small chapel in a temple containing an), *curandus* (2; which is to be cured, or used in healing), *gregatim* (2; in flocks, in crowds, in herds), *appropians* (2; approaching, nearing), *subiugalis* (2; Accustomed to the yoke), *perficiendus* (2; which is to be performed, completed etc.), *scribendus* (2; which is to be written), *angustiamini* (2; second-person plural present passive ind), *gaudemus* (2; first-person plural present active indic), *sectare* (2; second-person singular present active im), *bilibris* (2; weighing two pounds), *flammeum* (1; an orange bridal veil), *laevigatus* (1; alternative form of lēvigātus), *eorumdem* (1; alternative form of eōrundem)
 
 ### Among the 1,000 commonest, in fewer than five lects
 
@@ -76,38 +76,38 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | lect | missing | the commonest of them |
 |---|---:|---|
 | it | 1 | desuper |
+| co | 4 | christus, sion, siclus, chananaeus |
+| sc | 2 | christus, siclus |
+| gl | 1 | chananaeus |
 | es | 0 |  |
-| oc | 1 | christus |
+| gsc | 1 | sion |
 | fr | 0 |  |
-| gl | 2 | pharisaeus, chananaeus |
+| oc | 2 | christus, siclus |
 | pt | 0 |  |
+| fur | 3 | sion, siclus, desuper |
+| scn | 6 | sion, primogenitus, pharisaeus, siclus, cherub, chananaeus |
+| ast | 2 | numquid, siclus |
 | ro | 0 |  |
-| gsc | 4 | numquid, sion, pharisaeus, samarium |
-| ast | 5 | numquid, simul, sion, siclus, suburbanus |
+| frp | 8 | christus, holocaustum, sion, aegyptius, syrius, chaldaeus, siclus, chananaeus |
+| pms | 0 |  |
+| an | 3 | mecum, cherub, chananaeus |
+| wa | 3 | sanctuarium, chaldaeus, siclus |
+| lad | 6 | pharisaeus, siclus, cherub, suburbanus, decimo, samarium |
 | ca | 18 | numquid, tecum, tamquam, mecum, idcirco, vobiscum, plurimus, pharisaeus, parco, oportet, sin, primitia, nobiscum, desuper, nequaquam |
-| sc | 8 | christus, sion, idcirco, vae, pharisaeus, siclus, amorrhaeus, desuper |
-| wa | 5 | numquid, holocaustum, sanctuarium, chaldaeus, siclus |
-| rup | 4 | habitator, septimus, siclus, decimo |
-| scn | 11 | christus, generatio, sion, sanctifico, primogenitus, pharisaeus, siclus, redimo, cherub, decimo, chananaeus |
-| an | 13 | mecum, primogenitus, ancilla, aegyptius, pharisaeus, incensus, cherub, evangelium, despicio, spolio, omnipotens, chananaeus, pontifex |
+| rup | 3 | septimus, siclus, decimo |
+| ist | 22 | aegyptus, christus, iniquitas, holocaustum, tribus, sion, quinquaginta, septimus, primogenitus, syrius, septuaginta, chaldaeus, siclus, glorior, amorrhaeus |
 | lmo | 12 | iniquitas, impius, mecum, idcirco, benedictio, aegyptius, psalmus, siclus, cherub, suburbanus, desuper, samarium |
-| pms | 1 | etenim |
-| ext | 24 | servus, christus, holocaustum, sine, praeceptum, absque, possessio, sion, paulus, mando, pharisaeus, thronus, sin, siclus, amorrhaeus |
-| nrf | 32 | iniquitas, tabernaculum, propheta, numquid, gratia, holocaustum, castra, generatio, tribus, sion, sanctifico, sanctuarium, primogenitus, induo, aegyptius |
-| vec | 22 | impius, tribus, reliquus, immolo, idcirco, benedictio, laeto, malitia, dispergo, aegyptius, indignatio, siclus, glorior, cherub, dissipo |
-| frp | 29 | peccatum, christus, numquid, impius, holocaustum, mandatum, sion, mecum, solitudo, benedictio, peccator, exsulto, aegyptius, syrius, chaldaeus |
-| fur | 19 | impius, holocaustum, tecum, tamquam, sion, immolo, iniquus, benedictio, laeto, aegyptius, syrius, siclus, glorior, cherub, despicio |
-| co | 36 | christus, impius, holocaustum, tribus, sion, misereo, sepelio, primogenitus, similiter, iratus, benedictio, peccator, laeto, induo, dispergo |
-| lld | 25 | iniquitas, propheta, intro, tribus, sion, primogenitus, similiter, vae, iratus, aegyptius, captivitas, syrius, siclus, glorior, incensus |
-| lad | 42 | christus, numquid, altare, pecco, impius, tribus, sion, immolo, iniquus, maledico, vae, peccator, dispergo, pacificus, aegyptius |
-| ist | 73 | mille, aegyptus, christus, iniquitas, tabernaculum, propheta, viginti, impius, holocaustum, tribus, tertius, sacrificium, sabbatum, duodecim, habitator |
-| pcd | 45 | tabernaculum, pecco, holocaustum, castra, laudo, tribus, murus, habitator, sanctuarium, immolo, solitudo, aquilo, septimus, benedictio, laeto |
-| gallo | 100 | rex, sanctus, aegyptus, christus, mare, regnum, iudaeus, tabernaculum, gladius, propheta, numquid, septem, misericordia, fugio, pecco |
-| lij | 39 | impius, holocaustum, castra, tribus, tecum, tamquam, cognatio, sanctuarium, contero, immolo, idcirco, iniquus, currus, benedictio, laeto |
-| rm | 67 | coram, christus, altare, quicumque, unusquisque, tribus, tecum, reliquus, nuntio, sanctifico, statim, immolo, primogenitus, similiter, vae |
-| eml | 128 | usque, quoniam, exercitus, cumque, offero, inter, iniquitas, timeo, mors, inimicus, altare, sapientia, sub, donec, aeternus |
-| mwl | 100 | iniquitas, sub, impius, converto, libero, simul, murus, habitator, iuro, sion, nuntio, dux, statim, sanctuarium, rectus |
-| dlm | 171 | servus, coram, exercitus, aegyptus, habito, christus, offero, iudaeus, iniquitas, tabernaculum, propheta, conspectus, benedico, multitudo, virtus |
-| ruo | 178 | mitto, opus, coram, facies, ascendo, exercitus, aegyptus, christus, iudicium, regnum, iudaeus, iniquitas, tabernaculum, propheta, timeo |
-| rgn | 233 | quasi, exercitus, cunctus, cumque, atque, conspectus, ac, multitudo, itaque, interficio, adduco, at, impius, converto, unusquisque |
-| ruq | 389 | tuus, meus, rex, me, populus, vester, factus, mitto, quasi, voco, respondeo, opus, coram, peccatum, medius |
+| lij | 10 | holocaustum, tribus, laeto, psalmus, siclus, glorior, cherub, suburbanus, desuper, omnipotens |
+| ext | 23 | servus, christus, holocaustum, sine, praeceptum, absque, possessio, sion, paulus, pharisaeus, thronus, sin, siclus, amorrhaeus, cherub |
+| nrf | 25 | iniquitas, tabernaculum, propheta, gratia, holocaustum, castra, generatio, tribus, sion, sanctifico, sanctuarium, primogenitus, aegyptius, pharisaeus, syrius |
+| pcd | 23 | tabernaculum, pecco, holocaustum, castra, tribus, sanctuarium, flumen, septimus, benedictio, victima, aegyptius, psalmus, chaldaeus, siclus, glorior |
+| vec | 16 | impius, tribus, immolo, idcirco, benedictio, laeto, malitia, dispergo, aegyptius, siclus, glorior, cherub, desuper, omnipotens, simila |
+| lld | 17 | iniquitas, intro, sion, primogenitus, similiter, syrius, siclus, glorior, incensus, cherub, primitia, suburbanus, desuper, fornicatio, chananaeus |
+| gallo | 78 | aegyptus, christus, regnum, iudaeus, tabernaculum, gladius, propheta, numquid, septem, misericordia, viginti, holocaustum, castra, decem, mandatum |
+| mwl | 32 | simul, immolo, misereo, septimus, atrium, quantus, abominatio, quartus, captivitas, psalmus, chaldaeus, thronus, sin, deduco, siclus |
+| rm | 40 | unusquisque, tecum, nuntio, sanctifico, immolo, primogenitus, similiter, profectus, humilio, declino, propheto, dispergo, convenio, circumdo, datus |
+| eml | 127 | usque, quoniam, ascendo, exercitus, cumque, offero, inter, iniquitas, timeo, mors, inimicus, altare, sapientia, sub, donec |
+| ruq | 179 | tuus, meus, rex, populus, sui, respondeo, coram, exercitus, aegyptus, christus, praecipio, iudaeus, iniquitas, propheta, revertor |
+| dlm | 169 | servus, coram, exercitus, aegyptus, habito, christus, offero, iudaeus, iniquitas, tabernaculum, propheta, conspectus, benedico, multitudo, virtus |
+| ruo | 174 | mitto, opus, coram, facies, ascendo, exercitus, aegyptus, christus, iudicium, regnum, iudaeus, iniquitas, tabernaculum, propheta, timeo |
+| rgn | 231 | quasi, exercitus, cunctus, cumque, atque, conspectus, ac, multitudo, itaque, interficio, at, impius, converto, holocaustum, castra |
