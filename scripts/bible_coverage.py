@@ -90,7 +90,9 @@ SCANNED = " (scan)"   # marks the source name of a glossary table read by machin
 # Glossary tables on disk that are not counted until their standing is decided (docs/decisions.md): an
 # earlier stage of the lect (medieval Béarnais, Gascon charters), and written standards that are nobody's
 # speech (Ladin Dolomitan, Micurà de Rü's common Ladin of 1833).
-SET_ASIDE = ("-old.", "-charters.", ".ladin-dolomitan.", ".micura-de-ru.")
+# Tables set aside: an earlier stage, written standards, and transcriptions (IPA, ASJP code), which
+# are not spellings of the word.
+SET_ASIDE = ("-old.", "-charters.", ".ladin-dolomitan.", ".micura-de-ru.", ".ipa.", ".asjpcode.")
 # One of these alone is a statement about the word; a gloss or a bridge wants a second witness.
 STATED = ("reflex", "etymology", "cognate", "translation", "bible")
 # The lects other dictionaries are glossed in; read first, so their forms can serve as keys.
