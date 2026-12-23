@@ -13,8 +13,10 @@ to a page's address to read the Markdown behind it.
 
 A heading written "## Title {#id}" gets that id. Text is sent as UTF-8, so IPA
 shows correctly. On the sound pages (those scripts/sound_norms.py writes)
-every sound named in IPA is a button that says a word with that sound: see
-scripts/ipa_sounds.py.
+every sound named in IPA is a button that plays the sound: see
+scripts/ipa_sounds.py. Where such a page lists smoothing rules, they are also
+drawn at its top, each changed sound in a coloured blob with an arrow to the
+sound it becomes: see scripts/sound_map.py.
 
 page() turns Markdown text into a whole page; a script that has Markdown in
 hand and wants an HTML file on disk calls it.
@@ -41,6 +43,7 @@ except ImportError:
     sys.exit("serve_docs.py needs markdown-it-py: pip install markdown-it-py")
 
 import ipa_sounds
+import sound_map
 
 ROOT = Path(__file__).resolve().parents[1]
 MD = MarkdownIt("commonmark").enable(["table", "strikethrough"])
@@ -145,18 +148,24 @@ def page(source: str, path: str, nav: str) -> str:
                 if kid.type == "link_open" and kid.attrGet("href"):
                     kid.attrSet("href", link_to_page(kid.attrGet("href"), path))
 
-    sounds = None
+    sounds, changes, kept = None, [], set()
     if ipa_sounds.MARK in source[:300]:
         sounds = ipa_sounds.Annotator(ipa_sounds.CLIP_DIR, relative_url(ipa_sounds.CLIP_DIR, path))
+        changes = sound_map.read(tokens)          # the rules, before their sounds are made buttons
+        kept = sound_map.kept(tokens, changes)
         sounds.annotate(tokens)
 
     body = MD.renderer.render(tokens, MD.options, {})
     body = body.replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")
     style, script = STYLE, ""
     if sounds and sounds.seen:
-        body = body.replace("</h1>", "</h1>" + sounds.note(), 1) + sounds.key()
+        drawn = sound_map.figure(changes, sounds, kept)           # the rules as a picture; "" where a page lists none
+        body = body.replace("</h1>", "</h1>" + sounds.note() + drawn, 1) + sounds.key()
         style += ipa_sounds.STYLE
         script = f'<script data-clips="{html.escape(sounds.clip_url, quote=True)}">{ipa_sounds.SCRIPT}</script>'
+        if drawn:
+            style += sound_map.STYLE
+            script += f"<script>{sound_map.SCRIPT}</script>"
     return frame(title or os.path.basename(path), nav, body, style, script)
 
 
@@ -189,9 +198,11 @@ def listing(folder: str, url_path: str) -> str:
 
 
 def stamp(path: str) -> tuple:
-    """What a rendered page depends on: its source, and which clips are on disk."""
+    """What a rendered page depends on: its source, which clips are on disk, and what they are said to hold."""
     clips = ipa_sounds.CLIP_DIR
-    return os.stat(path).st_mtime_ns, clips.stat().st_mtime_ns if clips.is_dir() else 0
+    listed = clips / "clips.tsv"
+    return (os.stat(path).st_mtime_ns, clips.stat().st_mtime_ns if clips.is_dir() else 0,
+            listed.stat().st_mtime_ns if listed.is_file() else 0)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
