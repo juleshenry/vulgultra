@@ -3008,3 +3008,439 @@ obtain = "python3 -I crawl_bdlc.py data/sources/glossaries/co/raw/scrape-bdlc (s
 path = "data/sources/glossaries/nrf/raw/palm/"
 reason = "four Palm OS databases (RoadLingua DICT format) of Jèrriais: the Société Jersiaise vocabulary both ways (engjer.pdb, jereng.pdb) and a Jèrriais-English phrasebook both ways (jeenph.pdb, enjeph.pdb)"
 obtain = "supplied by the owner on 20 December 2026. The two dictionaries hold the same words as raw/sdllj_vocab.txt (nrf/sdllj-vocabulaithe-jerriais.tsv); the phrasebooks are compressed in RoadLingua's own scheme and not yet decoded"
+
+# ---- Page images of the north Italian dictionaries, read again by Tesseract and Apple Vision (2026-12-22)
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00ercouoft_pages/"
+reason = "page images of archive.org vocabolarioromag00ercouoft: its vocabolarioromag00ercouoft_jp2.zip, converted to grayscale JPEG (ercolani-1960)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00ercouoft_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (ercolani-1960)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00ercouoft_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (ercolani-1960)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioroma01mattgoog_pages/"
+reason = "page images of archive.org vocabolarioroma01mattgoog: its vocabolarioroma01mattgoog_jp2.zip, converted to grayscale JPEG (mattioli-1879)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioroma01mattgoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (mattioli-1879)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioroma01mattgoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (mattioli-1879)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/b33521621_pages/"
+reason = "page images of archive.org b33521621: its b33521621_jp2.zip, converted to grayscale JPEG (ferrari-1835)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/b33521621_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (ferrari-1835)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/b33521621_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (ferrari-1835)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm00malagoog_pages/"
+reason = "page images of archive.org vocabolarioparm00malagoog: its vocabolarioparm00malagoog_jp2.zip, converted to grayscale JPEG (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm00malagoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm00malagoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm05malagoog_pages/"
+reason = "page images of archive.org vocabolarioparm05malagoog: its vocabolarioparm05malagoog_jp2.zip, converted to grayscale JPEG (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm05malagoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm05malagoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm08malagoog_pages/"
+reason = "page images of archive.org vocabolarioparm08malagoog: its vocabolarioparm08malagoog_jp2.zip, converted to grayscale JPEG (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm08malagoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm08malagoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabulariomira00mescgoog_pages/"
+reason = "page images of archive.org vocabulariomira00mescgoog: its vocabulariomira00mescgoog_jp2.zip, converted to grayscale JPEG (meschieri-1876)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabulariomira00mescgoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (meschieri-1876)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabulariomira00mescgoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (meschieri-1876)"
+
+[[local]]
+path = "data/sources/glossaries/vec/raw/bub_gb_Z6TGQeb-Xd4C_pages/"
+reason = "page images of archive.org bub_gb_Z6TGQeb-Xd4C: its bub_gb_Z6TGQeb-Xd4C_jp2.zip, converted to grayscale JPEG (boerio-1829)"
+
+[[local]]
+path = "data/sources/glossaries/vec/raw/bub_gb_Z6TGQeb-Xd4C_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (boerio-1829)"
+
+[[local]]
+path = "data/sources/glossaries/vec/raw/bub_gb_Z6TGQeb-Xd4C_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (boerio-1829)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00banfuoft_pages/"
+reason = "page images of archive.org vocabolariomilan00banfuoft: its vocabolariomilan00banfuoft_jp2.zip, converted to grayscale JPEG (banfi-1870)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00banfuoft_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (banfi-1870)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00banfuoft_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (banfi-1870)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00angiuoft_pages/"
+reason = "page images of archive.org vocabolariomilan00angiuoft: its vocabolariomilan00angiuoft_jp2.zip, converted to grayscale JPEG (angiolini-1897)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00angiuoft_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (angiolini-1897)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00angiuoft_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (angiolini-1897)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolarioberga00zappuoft_pages/"
+reason = "page images of archive.org vocabolarioberga00zappuoft: its vocabolarioberga00zappuoft_jp2.zip, converted to grayscale JPEG (zappettini-1859)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolarioberga00zappuoft_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (zappettini-1859)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolarioberga00zappuoft_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (zappettini-1859)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioferr00ferrgoog_pages/"
+reason = "page images of archive.org vocabolarioferr00ferrgoog, fetched one by one from /page/n{n}.jpg by north-italy-tools/fetch_ia_pages.py (ferri-1889)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioferr00ferrgoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (ferri-1889)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioferr00ferrgoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (ferri-1889)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariomode00maragoog_pages/"
+reason = "page images of archive.org vocabolariomode00maragoog, fetched one by one from /page/n{n}.jpg by north-italy-tools/fetch_ia_pages.py (maranesi-1893)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariomode00maragoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (maranesi-1893)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariomode00maragoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (maranesi-1893)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariopiac00foregoog_pages/"
+reason = "page images of archive.org vocabolariopiac00foregoog, fetched one by one from /page/n{n}.jpg by north-italy-tools/fetch_ia_pages.py (foresti-1836)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariopiac00foregoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (foresti-1836)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariopiac00foregoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (foresti-1836)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioregg00ferrgoog_pages/"
+reason = "page images of archive.org vocabolarioregg00ferrgoog, fetched one by one from /page/n{n}.jpg by north-italy-tools/fetch_ia_pages.py (ferrari-1832)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioregg00ferrgoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (ferrari-1832)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioregg00ferrgoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (ferrari-1832)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo00bertgoog_pages/"
+reason = "page images of archive.org vocabolariobolo00bertgoog, fetched one by one from /page/n{n}.jpg by north-italy-tools/fetch_ia_pages.py (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo00bertgoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo00bertgoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo01bertgoog_pages/"
+reason = "page images of archive.org vocabolariobolo01bertgoog, fetched one by one from /page/n{n}.jpg by north-italy-tools/fetch_ia_pages.py (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo01bertgoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo01bertgoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm03malagoog_pages/"
+reason = "page images of archive.org vocabolarioparm03malagoog, fetched one by one from /page/n{n}.jpg by north-italy-tools/fetch_ia_pages.py (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm03malagoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita+fra) of the page images (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm03malagoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (malaspina-1856)"
+
+# ---- What vote_ocr.py makes of those two readings, per scan (2026-12-23)
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00ercouoft_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ercolani-1960)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00ercouoft_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ercolani-1960)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00ercouoft_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ercolani-1960)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioroma01mattgoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (mattioli-1879)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioroma01mattgoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (mattioli-1879)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioroma01mattgoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (mattioli-1879)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/b33521621_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ferrari-1835)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/b33521621_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ferrari-1835)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/b33521621_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ferrari-1835)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm00malagoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm00malagoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm00malagoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm05malagoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm05malagoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm05malagoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm08malagoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm08malagoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm08malagoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabulariomira00mescgoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (meschieri-1876)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabulariomira00mescgoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (meschieri-1876)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabulariomira00mescgoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (meschieri-1876)"
+
+[[local]]
+path = "data/sources/glossaries/vec/raw/bub_gb_Z6TGQeb-Xd4C_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (boerio-1829)"
+
+[[local]]
+path = "data/sources/glossaries/vec/raw/bub_gb_Z6TGQeb-Xd4C_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (boerio-1829)"
+
+[[local]]
+path = "data/sources/glossaries/vec/raw/bub_gb_Z6TGQeb-Xd4C_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (boerio-1829)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00banfuoft_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (banfi-1870)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00banfuoft_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (banfi-1870)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00banfuoft_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (banfi-1870)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00angiuoft_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (angiolini-1897)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00angiuoft_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (angiolini-1897)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolariomilan00angiuoft_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (angiolini-1897)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolarioberga00zappuoft_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (zappettini-1859)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolarioberga00zappuoft_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (zappettini-1859)"
+
+[[local]]
+path = "data/sources/glossaries/lmo/raw/vocabolarioberga00zappuoft_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (zappettini-1859)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioferr00ferrgoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ferri-1889)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioferr00ferrgoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ferri-1889)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioferr00ferrgoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ferri-1889)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariomode00maragoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (maranesi-1893)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariomode00maragoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (maranesi-1893)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariomode00maragoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (maranesi-1893)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariopiac00foregoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (foresti-1836)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariopiac00foregoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (foresti-1836)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariopiac00foregoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (foresti-1836)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioregg00ferrgoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ferrari-1832)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioregg00ferrgoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ferrari-1832)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioregg00ferrgoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (ferrari-1832)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo00bertgoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo00bertgoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo00bertgoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo01bertgoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo01bertgoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolariobolo01bertgoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (coronedi-berti-1869)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm03malagoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm03malagoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[local]]
+path = "data/sources/glossaries/eml/raw/vocabolarioparm03malagoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"

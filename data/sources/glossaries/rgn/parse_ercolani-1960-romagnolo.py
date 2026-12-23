@@ -1,54 +1,67 @@
 #!/usr/bin/env python3
 """Ercolani, *Vocabolario romagnolo-italiano* (Ravenna, 1960s)
-raw/vocabolarioromag00ercouoft_djvu.txt  ->  ercolani-1960-romagnolo.doubtful.tsv
+raw/vocabolarioromag00ercouoft_voted.txt + readings/ercolani-1960-headwords.tsv  ->  ercolani-1960-romagnolo.tsv
 
 Libero Ercolani, Vocabolario romagnolo-italiano, Ravenna, Edizioni del Girasole for the Monte di
 Ravenna (archive.org `vocabolarioromag00ercouoft`, Toronto scan, 542 leaves; the year is not on
 the item; the 1960s edition). Variety: Romagnol of Ravenna (Bastia). The printed entry:
 
-    Clumbèra, sf. Colombaia.
-    Pl. Clumbēr.
-    Ciuvèta, sf. Totano moro, Gambetta scherzosa, Chiò-chiò, Pantana grigia.
+    Clumbēla, sf. Colombella, Palumbella.
+    Pl. Clumbēli.
+    Ciuẓèta, sf. La costellazione delle Pleiadi.
 
 the headword in bold with its accents, the part of speech (sm. sf. agg. prt. int. tr. rfl. avv.),
 the Italian equivalents, then plural and feminine lines, notes and phrases. Only entries with a
 part-of-speech label are taken (plural lines end without a stop, so a following line cannot be
-told from a continuation otherwise).
+told from a continuation otherwise). The book prints letters no OCR model has: ē (macron) beside
+ë, ĕ ŏ (breve), and s z with a dot below (ṣ ẓ).
+
+The text: the page images (the item's jp2 scans) read again by Apple Vision and by Tesseract
+column by column, the two readings voted line by line (../north-italy-tools: vision_ocr.swift,
+ocr_columns.py, vote_ocr.py; Vision's ș for ṣ put back). The headwords: every headword the parser
+takes from that text was cut from the page image and read by eye, letter for letter with every
+mark (headword_tiles.py; 8,771 headwords on 118 sheets, read 2026-12-23), and the reading
+replaces the OCR one: readings/ercolani-1960-headwords.tsv (ocr, leaf, box, read). A cut that held
+no bold headword (a phrase line or a running head taken for an entry) is read "?" and its rows
+dropped. The readings changed about four headwords in ten, nearly all for a dot or a macron.
 
 Method (the same in every OCR dictionary parser of this region, built from one template): the
-archive.org OCR text is read line by line; page numbers and running heads (short lines) are
-skipped; a line opens an entry when it matches START below (and, where PREVIOUS_END is set, the
-line before closes a sentence; where REQUIRE_LABEL is set, a part-of-speech label follows); the
-lines after it are joined, hyphenated breaks mended. The part-of-speech label is read off, then
-technical labels ("T. di Cuc.") and notes in brackets; an entry that is only a cross-reference
-("V. ...") is left out. The Italian equivalents are the comma-separated pieces of the first
-sentence (GLOSS_MODE "first") or of the last dash-separated segment (GLOSS_MODE "last"), as long
-as each piece is one to three words, every word looks like Italian (a word of
-data/sources/frequency/it_50k.txt or data/words/it_words.json, or a word ending in a vowel without
-letter sequences Italian does not have) and, where CAPITAL_GLOSS is set, the first piece starts
-with a capital; the first piece that fails ends the list. Phrase entries (several dialect words)
-are not taken. Headwords are put in lower case.
+text is read line by line; page numbers and running heads (short lines) are skipped; a line opens
+an entry when it matches START below (and, where REQUIRE_LABEL is set, a part-of-speech label
+follows); the lines after it are joined, hyphenated breaks mended. The part-of-speech label is
+read off, then technical labels ("T. di Cuc.") and notes in brackets; an entry that is only a
+cross-reference ("V. ...") is left out. The Italian equivalents are the comma-separated pieces of
+the first sentence, as long as each piece is one to three words, every word looks like Italian (a
+word of data/sources/frequency/it_50k.txt or data/words/it_words.json, or a word ending in a vowel
+without letter sequences Italian does not have); the first piece that fails ends the list. Phrase
+entries (several dialect words) are not taken. Headwords are put in lower case. An equivalent with
+a capital inside ("Calpestio Scalpicio": the "|" between them lost) is cut in two
+(voted_tables.split_capitals).
 
-Sample (2026-12-20): one page image (leaf n113, "Ciut" to "Cmac") against the table: 8 of the
-11 rows from that page right. The book prints ē (macron) and ê as well as è and é, and s and z
-with a dot below; the OCR reads ē as è (Clēri -> "Clèri"), ê as é, the dotted letters as "§",
-"^" or "?", and ù now and then as "ii". Headwords holding those symbols are dropped; but an è
-or é in a headword here may stand for ē or ê in the book. Glosses read well. Hence .doubtful.
+Sample (2026-12-23, 50 random rows, each read against a crop of its printed line,
+north-italy-tools/sample_lines.py): 48 of 50 right, every headword right; the two wrong rows were
+two equivalents run together, since cut apart.
 """
 from __future__ import annotations
 
 import csv
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "raw" / "vocabolarioromag00ercouoft_djvu.txt"
-TARGET = HERE / "ercolani-1960-romagnolo.doubtful.tsv"
+sys.path.insert(0, str(HERE.parent / "north-italy-tools"))
+import voted_tables  # noqa: E402
 
-L = "a-zà-öø-ÿ"                       # lower-case letters, accented ones included
-U = "A-ZÀ-ÖØ-Þ"
+SCAN = "vocabolarioromag00ercouoft"
+SOURCE = HERE / "raw" / f"{SCAN}_voted.txt"
+READINGS = HERE / "readings" / "ercolani-1960-headwords.tsv"
+TARGET = HERE / "ercolani-1960-romagnolo.tsv"
+
+L = "a-zà-öø-ÿāăēĕīĭōŏūŭṣẓ"           # lower-case letters: accented ones, the macron, the breve, the dot below
+U = "A-ZÀ-ÖØ-ÞĀĂĒĔĪĬŌŎŪŬṢẒ"
 # an entry opens a line: the headword with a capital and its accents, a comma, the part of speech
 START = re.compile(r"^(?P<head>[" + U + r"][" + L + r"'’]*)\s*,\s+(?P<rest>.+)$")
 REQUIRE_LABEL = True                    # every entry names its part of speech
@@ -187,6 +200,7 @@ def main() -> None:
             if row not in seen:
                 seen.add(row)
                 rows.append(row)
+    rows = voted_tables.finish(rows, HERE / "raw", [SCAN], READINGS, lower=True, capitalized=True, split=True)
     with TARGET.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, quotechar=None)
         writer.writerow(["headword", "gloss", "gloss_lang", "pos"])
