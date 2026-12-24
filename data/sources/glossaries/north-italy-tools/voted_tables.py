@@ -60,6 +60,101 @@ def italian(word: str) -> bool:
     return word in known or word.replace("j", "i") in known
 
 
+SHORT_WORDS = frozenset("a ad ai al da de di e ed i il in la le lo ne o od re si su un".split())
+ELIDED = frozenset("d l s c n un dell all dall nell sull coll quell quest bell sant buon grand mezz tutt de co ne pe ca".split())
+STRESS_INSIDE = str.maketrans("àèéìíòóù", "aeeiioou")
+
+
+def italian_phrase(words: list[str]) -> bool:
+    """An equivalent of several words (each already taken by the parser's own check): every word of
+    one or two letters a preposition, article or conjunction ("d'oro", "d' appello": d' + oro), and
+    the first word one of italian_words(), a stress mark inside it left out ("Mèta di bue"), or an
+    infinitive without its last e ("Dar busse"). A gloss run across a hole in the text seldom is:
+    "Ri to" for Riguardato, "Bi roccio" for Biroccio, "Angelucci ciulletto morto"."""
+    plain = []
+    for word in words:
+        word = nfc(word).lower().replace("’", "'")
+        if "'" in word.rstrip("'"):
+            head, word = word.split("'", 1)
+            if head not in ELIDED:
+                return False
+        elif word.endswith("'"):
+            if word.rstrip("'") not in ELIDED:
+                return False
+            continue
+        word = word.strip("'")
+        if len(word) <= 2 and word not in SHORT_WORDS:
+            return False
+        plain.append(word)
+    if not plain:
+        return False
+    first = plain[0]
+    return italian(first) or italian(first[:-1].translate(STRESS_INSIDE) + first[-1:]) \
+        or (first[-2:] in ("ar", "er", "ir") and italian(first + "e"))
+
+
+# letters 19th-century italic is misread as: l for t ("Odoralo"), u for a ("Culoroso"), c for e
+# ("Gridarc"), long s for f
+CONFUSED = ("lt", "it", "ua", "ec", "eo", "nu", "rt", "fs", "hb", "li", "ce")
+_SWAPS: dict[str, set[str]] = {}
+for _a, _b in CONFUSED:
+    _SWAPS.setdefault(_a, set()).add(_b)
+    _SWAPS.setdefault(_b, set()).add(_a)
+
+
+@functools.lru_cache(maxsize=None)
+def witness_words(raw: Path, scans: tuple[str, ...]) -> frozenset[str]:
+    """The words of archive.org's own OCR of the scans (raw/{scan}_djvu.txt, ABBYY FineReader), in
+    lower case: a third reading of the same print."""
+    words: set[str] = set()
+    for scan in scans:
+        path = raw / f"{scan}_djvu.txt"
+        if path.is_file():
+            words.update(word.lower() for word in re.findall(r"[^\W\d_]+", nfc(path.read_text(encoding="utf-8", errors="replace"))))
+    return frozenset(words)
+
+
+def mend_italian(word: str, raw: Path | None = None, scans=None) -> str | None:
+    """An Italian equivalent the OCR misread, put right: the one word of italian_words() that a swap
+    of one letter italic type is misread as gives, or of a doubled one, or the i or l of a lost fi or
+    fl ligature ("Odoralo" -> Odorato, "Ciltadino" -> Cittadino, "Ridollo" -> Ridotto, "Smorfe" ->
+    Smorfie), ending in a vowel; a word that ends in a
+    consonant only for a c read for its last e ("Gridarc" -> Gridare). Where archive.org's OCR of
+    the book is at hand (witness_words), a word it also read is left as it is ("Crambo" is not made
+    Crambe) and the mend must be a word it read. None for a known word, one of under five letters,
+    or one with no such mend or more than one."""
+    plain = nfc(word).lower()
+    if len(plain) < 5 or not plain.isalpha() or italian(plain):
+        return None
+    witness = witness_words(raw, tuple(scans)) if raw is not None and scans else frozenset()
+    if plain in witness:
+        return None
+    vowel = "aeiouàèéìòóù"
+    if plain[-1] in vowel:
+        found = {plain[:i] + b + plain[i + 1:] for i in range(len(plain)) for b in _SWAPS.get(plain[i], ())}
+        found |= {plain[:i] + b + b + plain[i + 2:] for i in range(len(plain) - 1) if plain[i] == plain[i + 1]
+                  for b in _SWAPS.get(plain[i], ())}
+        found |= {plain[:i + 1] + b + plain[i + 1:] for i in range(len(plain) - 1) if plain[i] == "f" for b in "il"}   # the fi, fl ligature
+    else:
+        found = {plain[:-1] + "e"} if plain[-1] == "c" else set()
+    found = {c for c in found if c[-1] in vowel and italian(c) and (not witness or c in witness)}
+    if len(found) != 1:
+        return None
+    mended = found.pop()
+    return mended[0].upper() + mended[1:] if word[:1].isupper() else mended
+
+
+# labels and abbreviations of the dictionaries, never an equivalent ("T. di B. Art.", "add. En." for add. m.)
+ABBREVIATIONS = frozenset("""art ecc ec sim fig en lat gr fr ted ingl sp prov tosc ital dim accr pegg vezz
+    avv agg add att part prep cong pron sost plur sing masc femm neut rifl intr tr pl ant volg dial""".split())
+
+
+def trim_piece(piece: str) -> str:
+    """An equivalent without what closes a list ("Palettata ecc."; "e sim."), or "" for a label."""
+    piece = re.sub(r"\s+(?:ecc|ec|e\s+sim|e\s+simili)\.?$", "", piece.strip(" ."))
+    return "" if piece.lower().strip(" .") in ABBREVIATIONS else piece
+
+
 def line_indents(raw: Path, scan: str, window: int = 6, share: float = 0.75) -> dict[int, int]:
     """Line of the voted text -> how far right of its column's text margin it starts, in pixels
     (negative: it sticks out to the left, as the first line of an entry does in a book set with a

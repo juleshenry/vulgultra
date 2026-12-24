@@ -28,6 +28,18 @@ LINES_OLD = '''def lines():
             continue             # blank, running head, page number
         yield line
 '''
+CHECK_OLD = '        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words):\n'
+CHECK_NEW = '        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words) \\\n                or (len(words) > 1 and not voted_tables.italian_phrase(words)):\n'
+MEND_OLD = '        words = piece.split()\n        if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):\n'
+MEND_NEW = '        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in piece.split()]   # "Odoralo": Odorato\n        piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent\n        words = piece.split()\n'
+LINES_ONE_SOURCE = '''def lines():
+    for raw in SOURCE.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = nfc(raw).replace("\\u00ad", "").strip()
+        line = re.sub(r"\\s+", " ", line)
+        if not line or (len(line) <= 8 and not re.search(r"[.,;:)]$", line)):
+            continue             # blank, running head, page number
+        yield line
+'''
 LINES_NEW = '''def lines():
     """(scan, line number in its voted text, line) for each line of text."""
     for scan, source in zip(SCANS, globals().get("SOURCES", [SOURCE])):
@@ -79,10 +91,15 @@ def main() -> None:
     path = Path(arguments.parser)
     text = path.read_text(encoding="utf-8")
     scans = arguments.scans.split(",")
+    text = text.replace(LINES_ONE_SOURCE, LINES_OLD)      # one scan: same shape, read as the many-scan form
     for old in (LINES_OLD, ENTRIES_OLD_HEAD, ENTRIES_OLD_OPEN):
         if text.count(old) != 1:
             raise SystemExit(f"{path}: not the template's lines()/entries(): {old.splitlines()[0]!r}")
     text = text.replace(LINES_OLD, LINES_NEW).replace(ENTRIES_OLD_HEAD, ENTRIES_NEW_HEAD).replace(ENTRIES_OLD_OPEN, ENTRIES_NEW_OPEN)
+    if text.count(MEND_OLD) == 1:
+        text = text.replace(MEND_OLD, MEND_NEW)
+    if text.count(CHECK_OLD) == 1:
+        text = text.replace(CHECK_OLD, CHECK_NEW)
     if text.count(GLOSSES_OLD) == 1 and "_shape_italian" not in text:
         text = text.replace(GLOSSES_OLD, ITALIAN_NEW + GLOSSES_OLD)
     source = re.search(r"^SOURCES? = .*$", text, re.M)

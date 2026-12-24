@@ -36,7 +36,8 @@ import voted_tables  # noqa: E402
 Image.MAX_IMAGE_PIXELS = None
 CELL_W, CELL_H, NUMBER_W = 1150, 150, 100
 FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
-REPAIRS = str.maketrans({"ό": "ó", "ά": "á", "έ": "é", "ί": "í", "ș": "s", "ş": "s", "ž": "ż", "Ž": "Ż"})
+REPAIRS = str.maketrans({"ό": "ó", "ά": "á", "έ": "é", "ί": "í", "ș": "s", "ş": "s", "ž": "ż", "Ž": "Ż",
+                         "\u200b": None, "\u200c": None, "\u200d": None, "\ufeff": None})   # zero-width marks a reader let in
 
 
 def load(parser: Path):
