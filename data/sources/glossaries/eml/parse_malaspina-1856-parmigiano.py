@@ -27,7 +27,8 @@ part-of-speech label is read off, then technical labels ("T. di Cuc.") and notes
 entry that is only a cross-reference ("V. ...") is left out. The Italian equivalents are the
 comma-separated pieces of the first sentence, as long as each piece is one to three words starting
 with a capital and every word Italian: a word of the word lists (voted_tables.italian), or one
-shaped like Italian that both OCR engines read somewhere in the book (voted_tables.engine_words); a
+shaped like Italian that both OCR engines read somewhere in the book (voted_tables.engine_words);
+stress marks inside an Italian word come off ("Amàlgama": Amalgama, voted_tables.unstress); a
 word misread by one letter of italic type is put right when archive.org's text has the right word
 and not the wrong one (voted_tables.mend_italian; "Crambo" stays Crambo); labels and "ecc." are no
 equivalents (voted_tables.trim_piece: "Art.", "En."); an equivalent of several words must open
@@ -194,7 +195,7 @@ def glosses(text: str) -> tuple[list[str], str]:
         pieces += alternatives if all(len(part.split()) == 1 for part in alternatives) else [piece]
     for piece in pieces[:MAX_GLOSSES]:
         piece = re.sub(r"\s+(?:sm|sf|smf|va|vn|vr|ag|avv|s|v|n|m|f)\.?$", "", piece.strip(" ."))   # a label printed after it
-        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in piece.split()]   # "Odoralo": Odorato
+        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in voted_tables.unstress(piece).split()]   # "Odoralo": Odorato; "Ronzìo": Ronzio
         piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent
         words = piece.split()
         if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):

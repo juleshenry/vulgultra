@@ -16,7 +16,8 @@ was cut from its page image and read by eye (readings/meschieri-1876-headwords.t
 north-italy-tools/line_tiles.py; each line takes the reading of its own tile,
 voted_tables.LineHeads): the OCR drops and confuses the book's accents (á à â í ó ú). The bold c
 of this type looks like an o; where the OCR read c in the same place as a reader's o, c is kept.
-A handful the OCR read as o too stay as printed ("Maoolâ").
+An o before h, which this spelling never has, is a c too ("Aroh", "Zohin": Arch, Zchin); a
+handful the OCR read as o elsewhere stay as read ("Maoolâ").
 
 Method (from the region's OCR template): a line opens an entry when it matches START below (the
 dash after the headword may be lost: "Lèdar n. Ladro." is taken when a label follows); the lines
@@ -26,7 +27,8 @@ left out. The Italian equivalents are the comma-separated pieces of the first se
 each piece is one to three words starting with a capital (the book capitalises every equivalent:
 "Via, strade" is a blot) and every word Italian: a word of the word lists (voted_tables.italian),
 or one shaped like Italian that both OCR engines read somewhere in the book
-(voted_tables.engine_words); a word misread by one letter of italic type is put right when
+(voted_tables.engine_words); stress marks inside an Italian word come off ("Tócco": Tocco,
+voted_tables.unstress); a word misread by one letter of italic type is put right when
 archive.org's text has the right word and not the wrong one (voted_tables.mend_italian: "Puvone"
 Pavone, "Gircllare" Girellare); labels and "ecc." are no equivalents (voted_tables.trim_piece); an
 equivalent of several words must open with a known Italian word (voted_tables.italian_phrase). The
@@ -186,7 +188,7 @@ def glosses(text: str) -> tuple[list[str], str]:
         pieces += alternatives if all(len(part.split()) == 1 for part in alternatives) else [piece]
     for piece in pieces[:MAX_GLOSSES]:
         piece = re.sub(r"\s+(?:sm|sf|smf|va|vn|vr|ag|avv|s|v|n|m|f)\.?$", "", piece.strip(" ."))   # a label printed after it
-        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in piece.split()]   # "Odoralo": Odorato
+        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in voted_tables.unstress(piece).split()]   # "Odoralo": Odorato; "Ronzìo": Ronzio
         piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent
         words = piece.split()
         if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):

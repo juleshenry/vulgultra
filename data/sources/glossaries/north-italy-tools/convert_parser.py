@@ -34,7 +34,7 @@ LINES_OLD = '''def lines():
 CHECK_OLD = '        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words):\n'
 CHECK_NEW = '        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words) \\\n                or (len(words) > 1 and not voted_tables.italian_phrase(words)):\n'
 MEND_OLD = '        words = piece.split()\n        if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):\n'
-MEND_NEW = '        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in piece.split()]   # "Odoralo": Odorato\n        piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent\n        words = piece.split()\n        if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):\n'
+MEND_NEW = '        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in voted_tables.unstress(piece).split()]   # "Odoralo": Odorato; "Ronzìo": Ronzio\n        piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent\n        words = piece.split()\n        if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):\n'
 LABEL_OLD = '(?:sm|sf|smf|va|vn|vr|ag|avv|s|v)\\.?$", "", piece.strip(" ."))   # a label printed after it'
 LABEL_NEW = '(?:sm|sf|smf|va|vn|vr|ag|avv|s|v|n|m|f)\\.?$", "", piece.strip(" ."))   # a label printed after it'
 CAPITAL_OLD = '        if CAPITAL_GLOSS and not re.match(r"[" + U + r"]", words[0]) and not found:\n'

@@ -63,6 +63,13 @@ def italian(word: str) -> bool:
 SHORT_WORDS = frozenset("a ad ai al da de di e ed i il in la le lo ne o od re si su un".split())
 ELIDED = frozenset("d l s c n un dell all dall nell sull coll quell quest bell sant buon grand mezz tutt de co ne pe ca".split())
 STRESS_INSIDE = str.maketrans("àèéìíòóù", "aeeiioou")
+_UNSTRESS = str.maketrans("àèéìíòóùú", "aeeiioouu")
+
+
+def unstress(text: str) -> str:
+    """The stress marks a dictionary puts inside an Italian word taken out ("Ronzìo", "Amàlgama",
+    "Tócco": Ronzio, Amalgama, Tocco); a final accent (città, perché) stays."""
+    return re.sub(r"[àèéìíòóùú](?=[a-zà-ÿ])", lambda m: m.group().translate(_UNSTRESS), text)
 
 
 def italian_phrase(words: list[str]) -> bool:
