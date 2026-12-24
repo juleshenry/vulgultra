@@ -1,48 +1,67 @@
 #!/usr/bin/env python3
 """Ferrari 1832, *Vocabolario reggiano-italiano*
-raw/vocabolarioregg00ferrgoog_djvu.txt  ->  ferrari-1832-reggiano.doubtful.tsv
+raw/vocabolarioregg00ferrgoog_voted.txt + readings/ferrari-1832-headwords.tsv  ->  ferrari-1832-reggiano.tsv
 
 Giovanni Battista Ferrari, Vocabolario reggiano-italiano, Reggio, Torreggiani, 1832, 2 vols in 1
-(archive.org `vocabolarioregg00ferrgoog`, Google scan of the Oxford copy, 944 leaves; OCR by ABBYY
-FineReader 8). Variety: Reggiano. The printed entry:
+(archive.org `vocabolarioregg00ferrgoog`, Google scan of the Oxford copy, 944 leaves). Variety:
+Reggiano. The printed entry:
 
     PIGNATTÈDA = Pentolata. Colpo dato con pentola.
 
-the headword in capitals with its accents, "=", the Italian equivalents (accented as the book
-prints them, "Pentolétta"). Phrases in capitals ("DÈR DI PUiTT AL PIGNATT ...") are not taken.
+the headword in capitals with its accents, the accented vowel often printed small among them
+(GRóSTA, MùTERIA, CAPPóN), "=", the Italian equivalents (accented as the book prints them,
+"Pentolétta"), then a definition in italics. Phrases in small capitals ("DÈR DI PUITT AL PIGNATT
+...") are not taken. The page images are read again by Apple Vision and by Tesseract, column by
+column, and the two readings voted line by line (north-italy-tools/, see SOURCES-north-italy.md);
+archive.org's ABBYY text is the third witness. The headword of every entry line the table takes
+was cut from its page image and read by eye (readings/ferrari-1832-headwords.tsv,
+north-italy-tools/line_tiles.py; each line takes the reading of its own tile,
+voted_tables.LineHeads): the OCR misreads the capitals ("PIONATTÈIN" for PIGNATTÈIN). The dot the
+book puts on the voiced z (ŻAVAJÈR, FELIżITÈÈ) is not kept: the readers did not tell it apart
+reliably, and Ferrari 1835 (Bolognese) has none either.
 
-Method (the same in every Emilian parser of this folder): the archive.org OCR text is read line
-by line; page numbers and running heads (short lines) are skipped; a line opens an entry when it
-matches START below (and, where PREVIOUS_END is set, the line before closes a sentence); the
-lines after it are joined, hyphenated breaks mended. The part-of-speech label is read off, then
-technical labels ("T. di Cuc.") and notes in brackets; an entry that is only a cross-reference
-("V. ...") is left out. The Italian equivalents are the comma-separated pieces of the first
-sentence (GLOSS_MODE "first") or of the last dash-separated segment (GLOSS_MODE "last"), as long
-as each piece is one to three words, every word looks like Italian (a word of
-data/sources/frequency/it_50k.txt or data/words/it_words.json, or a word ending in a vowel without
-letter sequences Italian does not have) and the first piece starts with a capital; the first
-piece that fails ends the list. Phrase entries (several dialect words) are not taken. Headwords
-are put in lower case.
+Method (from the region's OCR template): a line opens an entry when it matches START below: one
+word in capitals, a small letter at a time among them, then "="; the lines after it are joined,
+hyphenated breaks mended. Technical labels and notes in brackets are read off; an entry that is
+only a cross-reference ("V. ...") is left out. The Italian equivalents are the comma-separated
+pieces of the first sentence, as long as each piece is one to three words, the first starting
+with a capital, and every word Italian: a word of the word lists (voted_tables.italian), or one
+shaped like Italian that both OCR engines read somewhere in the book (voted_tables.engine_words);
+the book's stress marks come off (voted_tables.unstress, and here also on a capital: "Àmido"); a
+word misread by one letter is put right when archive.org's text has the right word
+(voted_tables.mend_italian). The first piece that fails ends the list. Headwords are put in lower
+case.
 
-Sample (2026-12-20, 50 random rows read against the OCR text): about 38 of 50 right; the capitals
-are often misread ("PIONATTÈIN" for PIGNATTÈIN, "akbtjtt"). .doubtful.
+Samples (2026-12-23, 50 random rows each, read against crops of their printed lines): 49 of 50
+right, the fault "Àmido" put right since; then, with the heads printed with small letters
+admitted (1,000 rows more), 48 of 50: "Baffo" for Buffo (all three readings misread it) and
+"sonèr = Sonare per Putire", a note; "ÓRA" may be ÒRA. The old table, from archive.org's OCR, was
+about 38 of 50, with 2,965 rows.
 """
 from __future__ import annotations
 
 import csv
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "raw" / "vocabolarioregg00ferrgoog_djvu.txt"
-TARGET = HERE / "ferrari-1832-reggiano.doubtful.tsv"
+sys.path.insert(0, str(HERE.parent / "north-italy-tools"))
+import voted_tables  # noqa: E402
+SCANS = ['vocabolarioregg00ferrgoog']
+SOURCES = [HERE / "raw" / f"{scan}_voted.txt" for scan in SCANS]   # vote_ocr.py: Vision and Tesseract, voted
+SOURCE = SOURCES[0]
+READINGS = HERE / "readings" / "ferrari-1832-headwords.tsv"   # headwords read by eye (headword_tiles.py)
+CAPITALIZED = False
+TARGET = HERE / "ferrari-1832-reggiano.tsv"
 
 L = "a-zà-öø-ÿ"                       # lower-case letters, accented ones included
 U = "A-ZÀ-ÖØ-Þ"
 # an entry opens a line: the headword in capitals, "=", the Italian (OCR reads "=" as "3=" now and then)
-START = re.compile(r"^(?P<head>[" + U + r"]{2,}['’]?)\s*3?=\s*(?P<rest>.+)$")
+START = re.compile(r"^(?P<head>[" + U + r"]+(?:[" + L + r"][" + U + r"]+)*[" + L + r"]?['’]?)\s*3?=\s*(?P<rest>.+)$")
+# capitals, an accented vowel printed small among them ("GRóSTA", "MùTERIA", "PITòCCH"): one small letter at a time
 REQUIRE_LABEL = False
 PREVIOUS_END = False                    # the capitals and "=" are enough to tell an entry
 GLOSS_MODE = "first"                    # the Italian equivalents open the entry
@@ -81,24 +100,27 @@ def nfc(text: str) -> str:
 
 
 def lines():
-    for raw in SOURCE.read_text(encoding="utf-8", errors="replace").splitlines():
-        line = nfc(raw).replace("\u00ad", "").strip()
-        line = re.sub(r"\s+", " ", line)
-        if not line or (len(line) <= 8 and not re.search(r"[.,;:)]$", line)):
-            continue             # blank, running head, page number
-        yield line
+    """(scan, line number in its voted text, line) for each line of text."""
+    for scan, source in zip(SCANS, globals().get("SOURCES", [SOURCE])):
+        for number, raw in enumerate(source.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            line = nfc(raw).replace("\u00ad", "").strip()
+            line = re.sub(r"\s+", " ", line)
+            if not line or (len(line) <= 8 and not re.search(r"[.,;:)]$", line)):
+                continue             # blank, running head, page number
+            yield scan, number, line
 
 
 def entries():
     """(headword as printed, text after it) for each line that opens an entry."""
+    heads = voted_tables.LineHeads(HERE / "raw", SCANS, READINGS, capitalized=CAPITALIZED)
     head, body, previous = None, "", "."
-    for line in lines():
+    for scan, number, line in lines():
         match = START.match(line)
         if match and (not PREVIOUS_END or re.search(r"[.!?)\]]\s*$", previous)) and good_head(match.group("head")) \
                 and (not REQUIRE_LABEL or LABEL.match(match.group("rest"))) and match.group("head").lower() not in NOT_HEADS:
             if head:
                 yield head, body
-            head, body = match.group("head"), match.group("rest")
+            head, body = heads(number, head_form(match.group("head")), scan), match.group("rest")
         elif head:
             if body.endswith("-") and re.match(r"[" + L + r"]", line):
                 body = body[:-1] + line
@@ -121,6 +143,18 @@ def italian(word: str) -> bool:
     if word in ITALIAN or word.replace("j", "i") in ITALIAN:
         return True
     return bool(VOWEL_END.search(word)) and not UNITALIAN.search(word) and not LATIN.search(word)
+
+
+_shape_italian = italian
+
+
+def italian(word: str) -> bool:
+    """A word of the word lists (voted_tables.italian adds Wiktionary's Italian forms), or one shaped
+    like Italian that both OCR engines read somewhere in the book (a blot one engine made up is not)."""
+    plain = word.lower().replace("’", "'")
+    if plain in ITALIAN or plain.replace("j", "i") in ITALIAN or voted_tables.italian(plain):
+        return True
+    return plain in voted_tables.engine_words(HERE / "raw", SCANS) and _shape_italian(word)
 
 
 def glosses(text: str) -> tuple[list[str], str]:
@@ -152,11 +186,16 @@ def glosses(text: str) -> tuple[list[str], str]:
         alternatives = re.split(r"\s+od?\s+", piece.strip())
         pieces += alternatives if all(len(part.split()) == 1 for part in alternatives) else [piece]
     for piece in pieces[:MAX_GLOSSES]:
-        piece = re.sub(r"\s+(?:sm|sf|smf|va|vn|vr|ag|avv|s|v)\.?$", "", piece.strip(" ."))   # a label printed after it
+        piece = re.sub(r"\s+(?:sm|sf|smf|va|vn|vr|ag|avv|s|v|n|m|f)\.?$", "", piece.strip(" ."))   # a label printed after it
+        piece = re.sub(r"\b[ÀÈÉÌÒÓÙ](?=[a-z])", lambda m: {"À": "A", "È": "E", "É": "E", "Ì": "I", "Ò": "O", "Ó": "O", "Ù": "U"}[m.group()], piece)
+        # the stress on a capital: "Àmido", "Ànima"
+        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in voted_tables.unstress(piece).split()]   # "Odoralo": Odorato; "Ronzìo": Ronzio
+        piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent
         words = piece.split()
         if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):
             break                            # "Nel modo ...", "Nella frase ...": prose
-        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words):
+        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words) \
+                or (len(words) > 1 and not voted_tables.italian_phrase(words)):
             break                            # prose or an OCR blot: stop here
         if CAPITAL_GLOSS and not re.match(r"[" + U + r"]", words[0]) and not found:
             break                            # equivalents are printed with a capital
