@@ -77,7 +77,8 @@ def italian_phrase(words: list[str]) -> bool:
     one or two letters a preposition, article or conjunction ("d'oro", "d' appello": d' + oro), and
     the first word one of italian_words(), a stress mark inside it left out ("Mèta di bue"), or an
     infinitive without its last e ("Dar busse"). A gloss run across a hole in the text seldom is:
-    "Ri to" for Riguardato, "Bi roccio" for Biroccio, "Angelucci ciulletto morto"."""
+    "Ri to" for Riguardato, "Bi roccio" for Biroccio, "Angelucci ciulletto morto". Nor does one end
+    in such a short word ("Minuto o Di")."""
     plain = []
     for word in words:
         word = nfc(word).lower().replace("’", "'")
@@ -93,8 +94,8 @@ def italian_phrase(words: list[str]) -> bool:
         if len(word) <= 2 and word not in SHORT_WORDS:
             return False
         plain.append(word)
-    if not plain:
-        return False
+    if not plain or plain[-1] in SHORT_WORDS:
+        return False          # "Minuto o Di": a phrase cut off after its preposition
     first = plain[0]
     return italian(first) or italian(first[:-1].translate(STRESS_INSIDE) + first[-1:]) \
         or (first[-2:] in ("ar", "er", "ir") and italian(first + "e"))
@@ -157,8 +158,11 @@ ABBREVIATIONS = frozenset("""art ecc ec sim fig en lat gr fr ted ingl sp prov to
 
 
 def trim_piece(piece: str) -> str:
-    """An equivalent without what closes a list ("Palettata ecc."; "e sim."), or "" for a label."""
+    """An equivalent without what closes a list ("Palettata ecc."; "e sim.") or the words that
+    introduce it ("Vale anche Fondamento": Fondamento), or "" for a label."""
     piece = re.sub(r"\s+(?:ecc|ec|e\s+sim|e\s+simili)\.?$", "", piece.strip(" ."))
+    piece = re.sub(r"\s+(?:o|e|od|ed)$", "", piece)          # "Contraddittore o": the variant after it lost
+    piece = re.sub(r"^[Vv]ale(?:\s+anche)?\s+(?=[A-ZÀ-Ý])", "", piece)
     return "" if piece.lower().strip(" .") in ABBREVIATIONS else piece
 
 

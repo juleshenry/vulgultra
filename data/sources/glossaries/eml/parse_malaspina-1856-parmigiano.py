@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Malaspina 1856-1859, *Vocabolario parmigiano-italiano*, vols. 1, 3, 4 (vol. 2 to come)
-raw/vocabolarioparm{00,05,08}malagoog_voted.txt + readings/malaspina-1856-headwords.tsv  ->  malaspina-1856-parmigiano.tsv
+"""Malaspina 1856-1859, *Vocabolario parmigiano-italiano*, vols. 1-4
+raw/vocabolarioparm{00,03,05,08}malagoog_voted.txt + readings/malaspina-1856-headwords.tsv  ->  malaspina-1856-parmigiano.tsv
 
 Carlo Malaspina, Vocabolario parmigiano-italiano accresciuto di più che cinquanta mila voci,
 Parma, Carmignani, 1856-1859, 4 vols. Google scans on archive.org: `vocabolarioparm00malagoog`
@@ -18,8 +18,7 @@ SOURCES-north-italy.md); archive.org's ABBYY text is the third witness. The head
 entry line the table takes was cut from its page image and read by eye
 (readings/malaspina-1856-headwords.tsv, north-italy-tools/line_tiles.py; each line takes the
 reading of its own tile, voted_tables.LineHeads): the OCR reads the small capitals badly ("BcÀR"
-for BECÀR, "AaÀcB" for ABÀCH) and drops their accents. Vol. 2 is still in Tesseract; it joins
-SCANS once read.
+for BECÀR, "AaÀcB" for ABÀCH) and drops their accents.
 
 Method (from the region's OCR template): a line opens an entry when it matches START below and the
 line before closes a sentence; the lines after it are joined, hyphenated breaks mended. The
@@ -33,13 +32,16 @@ word misread by one letter of italic type is put right when archive.org's text h
 and not the wrong one (voted_tables.mend_italian; "Crambo" stays Crambo); labels and "ecc." are no
 equivalents (voted_tables.trim_piece: "Art.", "En."); an equivalent of several words must open
 with a known Italian word and hold no stray short word (voted_tables.italian_phrase: "Ri to" for
-Riguardato). The first piece that fails ends the list. The dot-leader word lists of the book
+Riguardato; nor one cut off after a preposition, "Specie di"); a leading "Vale anche" comes off
+("Vale anche Fondamento": Fondamento). The first piece that fails ends the list. The dot-leader word lists of the book
 (Camòss . . . Camoscio) are not taken. Headwords are put in lower case.
 
 Sample (2026-12-23, vols. 1, 3, 4, 50 random rows, each read against a crop of its printed line or,
 where the line was not found, its entry in the voted text): 48 of 50 right. One headword lost its
 accent (SUBÌSS read subiss) and one equivalent has a misread word ("Ciotola de guazzi" for da). The
-old table, from archive.org's OCR, was about 35 of 50.
+old table, from archive.org's OCR, was about 35 of 50. Vol. 2 (D to L), added later the same day:
+47 of 50 right (one headword lost its accent, GHÌGNA read ghigna; "Fallo bene" for Fatto bene;
+"Vale anche Fondamento", since mended).
 """
 from __future__ import annotations
 
@@ -53,7 +55,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "north-italy-tools"))
 import voted_tables  # noqa: E402
-SCANS = ['vocabolarioparm00malagoog', 'vocabolarioparm05malagoog', 'vocabolarioparm08malagoog']
+SCANS = ['vocabolarioparm00malagoog', 'vocabolarioparm03malagoog', 'vocabolarioparm05malagoog', 'vocabolarioparm08malagoog']
 SOURCES = [HERE / "raw" / f"{scan}_voted.txt" for scan in SCANS]   # vote_ocr.py: Vision and Tesseract, voted
 SOURCE = SOURCES[0]
 READINGS = HERE / "readings" / "malaspina-1856-headwords.tsv"   # headwords read by eye (headword_tiles.py)
