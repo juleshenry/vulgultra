@@ -22,7 +22,8 @@ Every headword the table takes was cut from its page image and read by eye, all 
 that small capitals look small (readings/ferrari-1835-headwords.tsv, north-italy-tools/line_tiles.py;
 each line takes the reading of its own tile, voted_tables.LineHeads): the OCR drops the accents of
 capitals (QUSTÚ, PRÈISA, FURCÂ read as QUSTU, PREISA, FURCA), and a line whose word was set all in
-small capitals (a phrase's end) was read as no headword and left out.
+small capitals (a phrase's end) was read as no headword and left out. A capital the OCR read as a
+small letter ("AcUr", "AQuA") no longer loses its line.
 
 Method (from the region's OCR template): a line opens an entry when it matches START below; the
 lines after it are joined, hyphenated breaks mended. A part-of-speech label, technical labels and
@@ -34,9 +35,11 @@ word Italian: a word of data/sources/frequency/it_50k.txt, data/words/it_words.j
 Italian forms (voted_tables.italian), or one shaped like Italian that both OCR engines read
 somewhere in the book (voted_tables.engine_words: "Egualtre", one engine's blot for Egualire, is
 not). Before the entry is read (PREPARE) the stress marks the book puts inside Italian words are
-taken out ("Bàvero", "Lièvito", "Melarâncio"; a final accent, città, stays), of "Acquarello
-(Corr.) Acquerello" only the right form is kept, and the OCR's misreadings of an initial A
-("Æbbadare", "4batardir") are mended. An equivalent the OCR misread by a letter is put right when
+taken out ("Bàvero", "Lièvito", "Melarâncio"; a final accent, città, stays), and the OCR's
+misreadings of an initial A ("Æbbadare", "4batardir") are mended. The errata at the back ("Giunte
+e correzioni") give a misprint, "(Corr.)", and the right text, most often a word of a definition
+("AQUA, contradditoria (Corr.) Contradittoria", "FAIEINA ... (Corr.) Acciabattata"): such lines are
+no entries and are left out; the additions marked "(Agg.)" are taken. An equivalent the OCR misread by a letter is put right when
 archive.org's text of the book has the right word and not the wrong one (voted_tables.mend_italian:
 "Odoralo" Odorato, "Gridarc" Gridare); "ecc." and the book's labels are no equivalents
 (voted_tables.trim_piece); an equivalent of several words must open with a known Italian word and
@@ -47,7 +50,9 @@ Sample (2026-12-23, 50 random rows, each read against a crop of its printed line
 Two headwords carry an accent the print does not have (QUÍET, GÁRUFALÂ: a speck read as one), one
 equivalent was the corrupt form of a "(Corr.)" pair of several words (since mended), and one row
 comes from the book's table of animal cries (aquila = Trombettare). Earlier samples of the same
-table: 43 of 50 before the equivalents were checked against the engines, 49 of 50 after.
+table: 43 of 50 before the equivalents were checked against the engines, 49 of 50 after. Since
+the sample the errata are left out (about 100 rows, mostly junk: "anem = Sta'", "smustizzar = Su",
+"fêrr = Ross"; about 25 right ones go with them) and 40 lines with a misread capital came in.
 
     python3 parse_ferrari-1835-bolognese.py
 """
@@ -73,7 +78,8 @@ TARGET = HERE / "ferrari-1835-bolognese.tsv"
 L = "a-zà-öø-ÿ"                       # lower-case letters, accented ones included
 U = "A-ZÀ-ÖØ-Þ"
 # an entry opens a line: the headword in capitals, a stop or comma, maybe the part of speech, the Italian with a capital
-START = re.compile(r"^(?P<head>[" + U + r"][" + U + r"'’]+)\s*[.,]\s*(?P<rest>.+)$")
+START = re.compile(r"^(?P<head>[" + U + r"][" + U + r"'’]*(?:[" + L + r"][" + U + r"'’]+)*[" + L + r"]?[" + U + r"'’]*)\s*[.,]\s*(?P<rest>.+)$")
+# capitals; the OCR reads one now and then as a small letter ("AcUr", "AQuA"): the head is read by eye
 REQUIRE_LABEL = False                   # a part of speech is printed only now and then
 PREVIOUS_END = True                     # an entry does not follow a hyphenated line break
 GLOSS_MODE = "first"                    # the Italian equivalents open the entry
@@ -202,6 +208,9 @@ def italian(word: str) -> bool:
 
 def glosses(text: str) -> tuple[list[str], str]:
     pos = ""
+    if re.search(r"\(\s*Corr(?:\.|eggi)", text):
+        return [], pos      # the errata ("Giunte e correzioni"): the misprint, "(Corr.)", the right text, most often
+                            # a word of the definition ("AQUA, contradditoria (Corr.) Contradittoria"): no entry
     text = PREPARE(text)
     text = re.sub(r"\b(sm|sf|agg|avv|int|tr|rfl|prt|add)\s+\.", r"\1.", text)       # "sf ." for "sf."
     text = re.split(r"\s(?:PI|Pl|P1|PL)\.\s", text)[0]                               # the plural line ("Pl. Curt")
