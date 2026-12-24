@@ -1,47 +1,63 @@
 #!/usr/bin/env python3
-"""Malaspina 1856-1859, *Vocabolario parmigiano-italiano*, vols. 1-4
-raw/vocabolarioparm{00,03,05,08}malagoog_djvu.txt  ->  malaspina-1856-parmigiano.doubtful.tsv
+"""Malaspina 1856-1859, *Vocabolario parmigiano-italiano*, vols. 1, 3, 4 (vol. 2 to come)
+raw/vocabolarioparm{00,05,08}malagoog_voted.txt + readings/malaspina-1856-headwords.tsv  ->  malaspina-1856-parmigiano.tsv
 
 Carlo Malaspina, Vocabolario parmigiano-italiano accresciuto di più che cinquanta mila voci,
-Parma, Carmignani, 1856-1859, 4 vols. Google scans on archive.org, OCR by ABBYY FineReader 8:
-`vocabolarioparm00malagoog` (529 leaves) vol. 1, A to Custodia; `vocabolarioparm03malagoog`
-vol. 2, D to L; `vocabolarioparm05malagoog` vol. 3, M to R; `vocabolarioparm08malagoog` vol. 4,
-S to Z with the additions. (archive.org holds thirteen scans of the four volumes; one of each is
-read.) Variety: Parmigiano. The printed entry:
+Parma, Carmignani, 1856-1859, 4 vols. Google scans on archive.org: `vocabolarioparm00malagoog`
+(529 leaves) vol. 1, A to Custodia; `vocabolarioparm03malagoog` vol. 2, D to L;
+`vocabolarioparm05malagoog` vol. 3, M to R; `vocabolarioparm08malagoog` vol. 4, S to Z with the
+additions. (archive.org holds thirteen scans of the four volumes; one of each is read.) Variety:
+Parmigiano. The printed entry:
 
     ASSONT. s. m. Assunto, Incarico, Cura, Impegno, Incombenza.
 
-a headword in small capitals, its part of speech, the Italian equivalents, a definition.
+a headword in small capitals (a full-size capital first), its part of speech, the Italian
+equivalents each with a capital, a definition. The page images are read again by Apple Vision and
+by Tesseract, column by column, and the two readings voted line by line (north-italy-tools/, see
+SOURCES-north-italy.md); archive.org's ABBYY text is the third witness. The headword of every
+entry line the table takes was cut from its page image and read by eye
+(readings/malaspina-1856-headwords.tsv, north-italy-tools/line_tiles.py; each line takes the
+reading of its own tile, voted_tables.LineHeads): the OCR reads the small capitals badly ("BcÀR"
+for BECÀR, "AaÀcB" for ABÀCH) and drops their accents. Vol. 2 is still in Tesseract; it joins
+SCANS once read.
 
-Method (the same in every Emilian parser of this folder): the archive.org OCR text is read line
-by line; page numbers and running heads (short lines) are skipped; a line opens an entry when it
-matches START below (and, where PREVIOUS_END is set, the line before closes a sentence); the
-lines after it are joined, hyphenated breaks mended. The part-of-speech label is read off, then
-technical labels ("T. di Cuc.") and notes in brackets; an entry that is only a cross-reference
-("V. ...") is left out. The Italian equivalents are the comma-separated pieces of the first
-sentence (GLOSS_MODE "first") or of the last dash-separated segment (GLOSS_MODE "last"), as long
-as each piece is one to three words, every word looks like Italian (a word of
-data/sources/frequency/it_50k.txt or data/words/it_words.json, or a word ending in a vowel without
-letter sequences Italian does not have) and the first piece starts with a capital; the first
-piece that fails ends the list. Phrase entries (several dialect words) are not taken. Headwords
-are put in lower case.
+Method (from the region's OCR template): a line opens an entry when it matches START below and the
+line before closes a sentence; the lines after it are joined, hyphenated breaks mended. The
+part-of-speech label is read off, then technical labels ("T. di Cuc.") and notes in brackets; an
+entry that is only a cross-reference ("V. ...") is left out. The Italian equivalents are the
+comma-separated pieces of the first sentence, as long as each piece is one to three words starting
+with a capital and every word Italian: a word of the word lists (voted_tables.italian), or one
+shaped like Italian that both OCR engines read somewhere in the book (voted_tables.engine_words); a
+word misread by one letter of italic type is put right when archive.org's text has the right word
+and not the wrong one (voted_tables.mend_italian; "Crambo" stays Crambo); labels and "ecc." are no
+equivalents (voted_tables.trim_piece: "Art.", "En."); an equivalent of several words must open
+with a known Italian word and hold no stray short word (voted_tables.italian_phrase: "Ri to" for
+Riguardato). The first piece that fails ends the list. The dot-leader word lists of the book
+(Camòss . . . Camoscio) are not taken. Headwords are put in lower case.
 
-Sample (2026-12-20, 50 random rows of vol. 1 read against the OCR text and one page image, leaf
-n200): about 35 of 50 right; vols. 2-4 were added later the same day with the same parser. The small-capital headwords are the weak side ("BcÀR" for BECÀR, "AaÀcB" for
-ABÀCH), and a few glosses are OCR blots that look Italian ("Sdoeeo" for Sciocco). Hence
-.doubtful. The dot-leader word lists of the book (Camòss . . . Camoscio) are not taken.
+Sample (2026-12-23, vols. 1, 3, 4, 50 random rows, each read against a crop of its printed line or,
+where the line was not found, its entry in the voted text): 48 of 50 right. One headword lost its
+accent (SUBÌSS read subiss) and one equivalent has a misread word ("Ciotola de guazzi" for da). The
+old table, from archive.org's OCR, was about 35 of 50.
 """
 from __future__ import annotations
 
 import csv
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "raw" / "vocabolarioparm00malagoog_djvu.txt"
-TARGET = HERE / "malaspina-1856-parmigiano.doubtful.tsv"
+sys.path.insert(0, str(HERE.parent / "north-italy-tools"))
+import voted_tables  # noqa: E402
+SCANS = ['vocabolarioparm00malagoog', 'vocabolarioparm05malagoog', 'vocabolarioparm08malagoog']
+SOURCES = [HERE / "raw" / f"{scan}_voted.txt" for scan in SCANS]   # vote_ocr.py: Vision and Tesseract, voted
+SOURCE = SOURCES[0]
+READINGS = HERE / "readings" / "malaspina-1856-headwords.tsv"   # headwords read by eye (headword_tiles.py)
+CAPITALIZED = False
+TARGET = HERE / "malaspina-1856-parmigiano.tsv"
 
 L = "a-zà-öø-ÿ"                       # lower-case letters, accented ones included
 U = "A-ZÀ-ÖØ-Þ"
@@ -54,7 +70,6 @@ def head_form(head: str) -> str:
 REQUIRE_LABEL = True                    # every entry of this book names its part of speech
 PREVIOUS_END = True                     # an entry follows a line that closes a sentence
 GLOSS_MODE = "first"                    # the Italian equivalents open the entry
-SOURCES = [HERE / "raw" / f"vocabolarioparm{n}malagoog_djvu.txt" for n in ("00", "03", "05", "08")]
 # part-of-speech labels at the start of an entry (OCR variants: 8. for s., V. for v.)
 LABEL = globals().get("LABEL") or re.compile(
     r"^(?:(?P<noun>[s8S5]\.\s*[mf]\.?(?:\s*pl\.?)?|n\.(?:\s*[mf]\.)?|sm\b\.?|sf\b\.?|sost\.)"
@@ -91,25 +106,27 @@ def nfc(text: str) -> str:
 
 
 def lines():
-    for raw in (raw for source in globals().get("SOURCES", [SOURCE])
-                for raw in source.read_text(encoding="utf-8", errors="replace").splitlines()):
-        line = nfc(raw).replace("\u00ad", "").strip()
-        line = re.sub(r"\s+", " ", line)
-        if not line or (len(line) <= 8 and not re.search(r"[.,;:)]$", line)):
-            continue             # blank, running head, page number
-        yield line
+    """(scan, line number in its voted text, line) for each line of text."""
+    for scan, source in zip(SCANS, globals().get("SOURCES", [SOURCE])):
+        for number, raw in enumerate(source.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            line = nfc(raw).replace("\u00ad", "").strip()
+            line = re.sub(r"\s+", " ", line)
+            if not line or (len(line) <= 8 and not re.search(r"[.,;:)]$", line)):
+                continue             # blank, running head, page number
+            yield scan, number, line
 
 
 def entries():
     """(headword as printed, text after it) for each line that opens an entry."""
+    heads = voted_tables.LineHeads(HERE / "raw", SCANS, READINGS, capitalized=CAPITALIZED)
     head, body, previous = None, "", "."
-    for line in lines():
+    for scan, number, line in lines():
         match = START.match(line)
         if match and (not PREVIOUS_END or re.search(r"[.!?)\]]\s*$", previous)) and good_head(match.group("head")) \
                 and (not REQUIRE_LABEL or LABEL.match(PREPARE(match.group("rest")))) and match.group("head").lower() not in NOT_HEADS:
             if head:
                 yield head, body
-            head, body = match.group("head"), match.group("rest")
+            head, body = heads(number, head_form(match.group("head")), scan), match.group("rest")
         elif head:
             if body.endswith("-") and re.match(r"[" + L + r"]", line):
                 body = body[:-1] + line
@@ -132,6 +149,18 @@ def italian(word: str) -> bool:
     if word in ITALIAN or word.replace("j", "i") in ITALIAN:
         return True
     return bool(VOWEL_END.search(word)) and not UNITALIAN.search(word) and not LATIN.search(word)
+
+
+_shape_italian = italian
+
+
+def italian(word: str) -> bool:
+    """A word of the word lists (voted_tables.italian adds Wiktionary's Italian forms), or one shaped
+    like Italian that both OCR engines read somewhere in the book (a blot one engine made up is not)."""
+    plain = word.lower().replace("’", "'")
+    if plain in ITALIAN or plain.replace("j", "i") in ITALIAN or voted_tables.italian(plain):
+        return True
+    return plain in voted_tables.engine_words(HERE / "raw", SCANS) and _shape_italian(word)
 
 
 def glosses(text: str) -> tuple[list[str], str]:
@@ -164,13 +193,16 @@ def glosses(text: str) -> tuple[list[str], str]:
         alternatives = ALTERNATIVE.split(piece.strip())
         pieces += alternatives if all(len(part.split()) == 1 for part in alternatives) else [piece]
     for piece in pieces[:MAX_GLOSSES]:
-        piece = re.sub(r"\s+(?:sm|sf|smf|va|vn|vr|ag|avv|s|v)\.?$", "", piece.strip(" ."))   # a label printed after it
+        piece = re.sub(r"\s+(?:sm|sf|smf|va|vn|vr|ag|avv|s|v|n|m|f)\.?$", "", piece.strip(" ."))   # a label printed after it
+        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in piece.split()]   # "Odoralo": Odorato
+        piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent
         words = piece.split()
         if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):
             break                            # "Nel modo ...", "Nella frase ...": prose
-        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words):
+        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words) \
+                or (len(words) > 1 and not voted_tables.italian_phrase(words)):
             break                            # prose or an OCR blot: stop here
-        if CAPITAL_GLOSS and not re.match(r"[" + U + r"]", words[0]) and not found:
+        if CAPITAL_GLOSS and not re.match(r"[" + U + r"]", words[0]):   # every equivalent has a capital: "Via, strade" is a blot
             break                            # equivalents are printed with a capital
         found.append(piece)
     return found, pos
