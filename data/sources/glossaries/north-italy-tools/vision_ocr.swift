@@ -7,7 +7,8 @@
 // height conf text`, `line` numbering the text lines Vision finds (a Vision line may run across
 // two columns: the word boxes tell them apart), the box in pixels from the top-left corner. Language
 // correction is off, so dialect words are not "corrected" into Italian ones. Italian and French
-// models (French for ê, ë, ç). Pages already done are skipped.
+// models (French for ê, ë, ç), or the languages in VISION_LANGS ("de-DE,it-IT"). Pages already done
+// are skipped.
 import AppKit
 import Foundation
 import Vision
@@ -35,7 +36,8 @@ for path in arguments.dropFirst(2) {
     let width = Double(picture.width), height = Double(picture.height)
     let request = VNRecognizeTextRequest()
     request.recognitionLevel = .accurate
-    request.recognitionLanguages = ["it-IT", "fr-FR"]
+    request.recognitionLanguages = (ProcessInfo.processInfo.environment["VISION_LANGS"] ?? "it-IT,fr-FR")
+        .split(separator: ",").map(String.init)      // VISION_LANGS=de-DE,it-IT for a German-glossed book
     request.usesLanguageCorrection = false
     do {
         try VNImageRequestHandler(cgImage: picture, options: [:]).perform([request])
