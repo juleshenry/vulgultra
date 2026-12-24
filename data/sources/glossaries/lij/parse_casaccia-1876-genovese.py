@@ -1,38 +1,40 @@
 #!/usr/bin/env python3
 """Casaccia 1876, *Dizionario genovese-italiano*
-raw/dizionariogenove00casauoft_djvu.txt  ->  casaccia-1876-genovese.doubtful.tsv
+raw/dizionariogenove00casauoft_voted.txt  ->  casaccia-1876-genovese.tsv
 
 Giovanni Casaccia, Dizionario genovese-italiano, 2nd edition, Genova, Schenone, 1876
-(archive.org `dizionariogenove00casauoft`, University of Toronto scan, 890 leaves; the OCR text
-archive.org made with ABBYY FineReader). Variety: Genoese. The printed entry:
+(archive.org `dizionariogenove00casauoft`, University of Toronto scan, 890 leaves). Variety:
+Genoese. The printed entry:
 
     Ciarlon s. m. Ciarlone, Chiacchierone, Cicalone: ...
-    Importo s. m. Importo, Importanza: La somma a che monta una data cosa.
+    Sollevaziōn s. f. Sollevazione, Tumulto, Sedizione: Rumore e Fracasso di popolo ...
     § Ommo d'importansa; Uomo d'importanza ...                  (a phrase: left out)
 
-the headword in bold, the part of speech, the Italian equivalents each with a capital, a colon
-and a definition, then phrases opened by "§". The region note (SOURCES-north-italy.md) found
-the OCR of the bold headwords poor where they hold û, â, æ; in the middle of the book about
-twelve of twenty headwords read right.
+the headword in heavy bold with a capital and the book's marks (â ê î ô û, ë ä ö, ō, æ, ç), the
+part of speech, the Italian equivalents each with a capital, a colon and a definition, then
+phrases opened by "§". The page images are read again by Apple Vision and by Tesseract, column by
+column, and the two readings voted line by line (north-italy-tools/, see SOURCES-north-italy.md);
+archive.org's ABBYY text is the third witness. The headword of every entry
+line the table takes was cut from its page image and read by eye
+(readings/casaccia-1876-headwords.tsv, north-italy-tools/line_tiles.py; each line takes the
+reading of its own tile, voted_tables.LineHeads): the OCR loses the marks and reads æ as "ae"
+or worse ("faeo" for Ræo), and a bold initial C as "o". With every head read, the old repair of
+that last misreading is off (HEAD_REPAIR).
 
-Method (the same in every OCR dictionary parser of this region, built from one template): the
-archive.org OCR text is read line by line; page numbers and running heads (short lines) are
-skipped; a line opens an entry when it matches START below and a part-of-speech label follows;
-the lines after it are joined, hyphenated breaks mended. The label, technical labels ("T. bot.")
-and notes in brackets are read off; an entry that is only a cross-reference ("V. ...") is left
-out. The Italian equivalents are the comma-separated pieces before the first "." ";" ":" or
-dash ("o" and "e" between single words part variants), as long as each piece is one to three
-words, every word looks like Italian (a word of data/sources/frequency/it_50k.txt or
-data/words/it_words.json, or a word ending in a vowel without letter sequences Italian does not
-have) and the first piece starts with a capital; the first piece that fails ends the list.
-Phrase entries are not taken. The headword's first letter is put in lower case.
-Misreadings of the label ("s. ra.", "s, f.") are mended before it is read (see PREPARE), and a past
-participle ("p. pass.") counts as an adjective. One shared misreading of headwords is mended: a bold initial C read as "o" ("oascio" = Cascio), when the first
-Italian equivalent starts with C.
+Method (from the region's OCR template): a line opens an entry when it matches START below and a
+part-of-speech label follows; the lines after it are joined, hyphenated breaks mended.
+Misreadings of the label ("s. ra.", "s, f.") are mended before it is read (see PREPARE), and a
+past participle ("p. pass.") counts as an adjective. Technical labels ("T. bot.") and notes in
+brackets are read off; an entry that is only a cross-reference ("V. ...") is left out. The Italian
+equivalents are the comma-separated pieces before the first "." ";" ":" or dash ("o" and "e"
+between single words part variants), as long as each piece is one to three words, every word
+Italian (voted_tables.italian, or shaped like Italian and read by both engines somewhere in the
+book), and each starts with a capital, as the book prints them; the first piece that fails ends
+the list. Phrase entries are not taken. The headword's first letter is put in lower case.
 
-Sample (2026-12-20, 50 random rows read against the OCR text): about 34 of 50 right before that
-repair, three of the wrong ones being of that kind. Wrong rows: broken headwords ("banclxiere",
-"amatoiilitse"), misread Italian ("Infornala"). Hence .doubtful.
+Sample (2026-12-23, 50 random rows, each read against a crop of its printed line): 49 of 50 right.
+The fault: "negretto = Nerello", the OCR's tt read as ll in "Neretto" (both are words, so nothing
+catches it). The old table, from archive.org's OCR, was about 34 of 50, with 9,490 rows.
 
     python3 parse_casaccia-1876-genovese.py
 """
@@ -41,12 +43,19 @@ from __future__ import annotations
 import csv
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "raw" / "dizionariogenove00casauoft_djvu.txt"
-TARGET = HERE / "casaccia-1876-genovese.doubtful.tsv"
+sys.path.insert(0, str(HERE.parent / "north-italy-tools"))
+import voted_tables  # noqa: E402
+SCANS = ['dizionariogenove00casauoft']
+SOURCES = [HERE / "raw" / f"{scan}_voted.txt" for scan in SCANS]   # vote_ocr.py: Vision and Tesseract, voted
+SOURCE = SOURCES[0]
+READINGS = HERE / "readings" / "casaccia-1876-headwords.tsv"   # headwords read by eye (headword_tiles.py)
+CAPITALIZED = True
+TARGET = HERE / "casaccia-1876-genovese.tsv"
 
 L = "a-zà-öø-ÿ"                       # lower-case letters, accented ones included
 U = "A-ZÀ-ÖØ-Þ"
@@ -64,10 +73,9 @@ def head_form(head: str) -> str:
 
 
 def HEAD_REPAIR(head: str, found: list[str]) -> str:
-    """The bold initial C read as O ("oascio", "oollostorto", "oapposquaddra"): when the head starts
-    with o and a vowel and the first Italian equivalent starts with C, the o is read as c."""
-    if found and re.match(r"o[aeiouàèéìòóùâêîôûæ]", head) and found[0][:1] in "Cc":
-        return "c" + head[1:]
+    """Off: every headword is read by eye now. (The OCR read a bold initial C as O, "oascio" for
+    Cascio, and this put it right when the first Italian equivalent started with C; on read heads
+    it could only turn a true o into c.)"""
     return head
 
 
@@ -115,25 +123,27 @@ def nfc(text: str) -> str:
 
 
 def lines():
-    for raw in (raw for source in globals().get("SOURCES", [SOURCE])
-                for raw in source.read_text(encoding="utf-8", errors="replace").splitlines()):
-        line = nfc(raw).replace("\u00ad", "").strip()
-        line = re.sub(r"\s+", " ", line)
-        if not line or (len(line) <= 8 and not re.search(r"[.,;:)]$", line)):
-            continue             # blank, running head, page number
-        yield line
+    """(scan, line number in its voted text, line) for each line of text."""
+    for scan, source in zip(SCANS, globals().get("SOURCES", [SOURCE])):
+        for number, raw in enumerate(source.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            line = nfc(raw).replace("\u00ad", "").strip()
+            line = re.sub(r"\s+", " ", line)
+            if not line or (len(line) <= 8 and not re.search(r"[.,;:)]$", line)):
+                continue             # blank, running head, page number
+            yield scan, number, line
 
 
 def entries():
     """(headword as printed, text after it) for each line that opens an entry."""
+    heads = voted_tables.LineHeads(HERE / "raw", SCANS, READINGS, capitalized=CAPITALIZED)
     head, body, previous = None, "", "."
-    for line in lines():
+    for scan, number, line in lines():
         match = START.match(line)
         if match and (not PREVIOUS_END or PREVIOUS.search(previous)) and good_head(match.group("head")) \
                 and (not REQUIRE_LABEL or LABEL.match(PREPARE(match.group("rest")))) and match.group("head").lower() not in NOT_HEADS:
             if head:
                 yield head, body
-            head, body = match.group("head"), match.group("rest")
+            head, body = heads(number, head_form(match.group("head")), scan), match.group("rest")
         elif head:
             if body.endswith("-") and re.match(r"[" + L + r"]", line):
                 body = body[:-1] + line
@@ -156,6 +166,18 @@ def italian(word: str) -> bool:
     if word in ITALIAN or word.replace("j", "i") in ITALIAN:
         return True
     return bool(VOWEL_END.search(word)) and not UNITALIAN.search(word) and not LATIN.search(word)
+
+
+_shape_italian = italian
+
+
+def italian(word: str) -> bool:
+    """A word of the word lists (voted_tables.italian adds Wiktionary's Italian forms), or one shaped
+    like Italian that both OCR engines read somewhere in the book (a blot one engine made up is not)."""
+    plain = word.lower().replace("’", "'")
+    if plain in ITALIAN or plain.replace("j", "i") in ITALIAN or voted_tables.italian(plain):
+        return True
+    return plain in voted_tables.engine_words(HERE / "raw", SCANS) and _shape_italian(word)
 
 
 def glosses(text: str) -> tuple[list[str], str]:
@@ -188,13 +210,16 @@ def glosses(text: str) -> tuple[list[str], str]:
         alternatives = ALTERNATIVE.split(piece.strip())
         pieces += alternatives if all(len(part.split()) == 1 for part in alternatives) else [piece]
     for piece in pieces[:MAX_GLOSSES]:
-        piece = re.sub(r"\s+(?:sm|sf|smf|va|vn|vr|ag|avv|s|v)\.?$", "", piece.strip(" ."))   # a label printed after it
+        piece = re.sub(r"\s+(?:sm|sf|smf|va|vn|vr|ag|avv|s|v|n|m|f)\.?$", "", piece.strip(" ."))   # a label printed after it
+        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in voted_tables.unstress(piece).split()]   # "Odoralo": Odorato; "Ronzìo": Ronzio
+        piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent
         words = piece.split()
         if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):
             break                            # "Nel modo ...", "Nella frase ...": prose
-        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words):
+        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words) \
+                or (len(words) > 1 and not voted_tables.italian_phrase(words)):
             break                            # prose or an OCR blot: stop here
-        if CAPITAL_GLOSS and not re.match(r"[" + U + r"]", words[0]) and not found:
+        if CAPITAL_GLOSS and not re.match(r"[" + U + r"]", words[0]):   # every equivalent has a capital: "Via, strade" is a blot
             break                            # equivalents are printed with a capital
         found.append(piece)
     return found, pos
