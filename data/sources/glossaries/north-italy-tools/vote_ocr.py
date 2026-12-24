@@ -13,8 +13,8 @@ Reads `LECT/raw/SCAN_ID_vision/` (Apple Vision, vision_ocr.swift) and `LECT/raw/
                                     the two readings of it
 
 for the book's parser to read in place of archive.org's OCR text. The two readings are paired line
-by line: the words of each are put in their column (left or right of the gutter that
-ocr_columns.py found), joined into lines by their height on the page, and a Vision line is paired
+by line: the words of each are put in their column (between the cuts that
+ocr_columns.py made), joined into lines by their height on the page, and a Vision line is paired
 with the Tesseract line it overlaps most. The headword is the first word of the line. When both
 readings have the same first word, the line is taken as Vision reads it. When they differ, the
 reading that a third witness also has wins: the archive.org OCR text of the same book (ABBYY
@@ -39,7 +39,7 @@ HERE = Path(__file__).resolve().parent
 GLOSSARIES = HERE.parent
 ROOT = GLOSSARIES.parents[2]
 sys.path.insert(0, str(HERE))
-from ocr_columns import gutter, vision_words  # noqa: E402
+from ocr_columns import book_columns, column_cuts, column_of, vision_words  # noqa: E402
 
 csv.field_size_limit(10**8)
 LEAD = re.compile(r"^[\s—–\-|«»“”\"'•*·.,:;()\[\]]*")
@@ -60,13 +60,13 @@ def head_of(text: str) -> str:
     return nfc(match.group(0)).casefold() if match else ""
 
 
-def lines_of(words: list[dict], cut: int | None) -> list[list[dict]]:
+def lines_of(words: list[dict], cuts: list[int]) -> list[list[dict]]:
     """Words -> lines: by column, then by height on the page (pieces of a line that overlap in
     height by half the smaller one are one line), each line left to right."""
     columns: dict[int, list[dict]] = {}
     for word in words:
         centre = word["left"] + word["width"] / 2
-        columns.setdefault(0 if cut is None or centre < cut else 1, []).append(word)
+        columns.setdefault(column_of(centre, cuts), []).append(word)
     found = []
     for column in sorted(columns):
         rows: list[list[dict]] = []
@@ -99,16 +99,18 @@ def text(row: list[dict]) -> str:
     return nfc(" ".join(w["text"] for w in row))
 
 
-def tesseract_words(path: Path) -> tuple[list[dict], int | None]:
+def tesseract_words(path: Path) -> tuple[list[dict], list[int] | None]:
+    """Tesseract's words for a page and the cuts between columns ocr_columns.py made ([] for one
+    column); None for a page it has not read."""
     if not path.is_file():
         return [], None
     with path.open(encoding="utf-8") as stream:
         rows = [row for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE) if (row.get("text") or "").strip()]
-    cut = next((int(row["gutter"]) for row in rows if row.get("gutter")), None)
+    cuts = next(([int(x) for x in row["gutter"].split(",")] for row in rows if row.get("gutter")), [])
     for row in rows:
         for key in ("left", "top", "width", "height"):
             row[key] = int(row[key])
-    return rows, cut
+    return rows, cuts
 
 
 def witnesses(lect: str, book: str, texts: list[Path]) -> set[str]:
@@ -152,15 +154,18 @@ def main() -> None:
     letters = LETTERS.get(arguments.letters, {})
     out, sure, unsure = [], set(), set()
     where = ["line\tleaf\tcolumn\thead_box\tline_box\tkind\tvision\ttesseract"]
+    count = None  # columns of the book, found when a page has no Tesseract reading
     counts = {"agreed": 0, "vision": 0, "tesseract": 0, "unsure": 0, "vision only": 0, "tesseract only": 0}
     for vision_path in sorted(vision_dir.glob("[0-9][0-9][0-9][0-9].tsv")):
         vwords = vision_words(vision_path)
-        twords, cut = tesseract_words(tesseract_dir / vision_path.name)
-        if not twords and cut is None:
-            cut = gutter(vwords, max((w["left"] + w["width"] for w in vwords), default=0))
+        twords, cuts = tesseract_words(tesseract_dir / vision_path.name)
+        if cuts is None:
+            if count is None:
+                count = book_columns(vision_dir)
+            cuts = column_cuts(vwords, max((w["left"] + w["width"] for w in vwords), default=0), count)
         for word in vwords:
             word["text"] = "".join(letters.get(ch, ch) for ch in nfc(word["text"]))
-        vlines, tlines = lines_of(vwords, cut), lines_of(twords, cut)
+        vlines, tlines = lines_of(vwords, cuts), lines_of(twords, cuts)
         used: set[int] = set()
         page = []
         for vline in vlines:

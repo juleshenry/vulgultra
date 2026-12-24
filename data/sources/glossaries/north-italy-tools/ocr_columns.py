@@ -3,18 +3,19 @@
 
 Tesseract's own page layout (--psm 3) runs the two columns of the bitonal Google scans together
 ("Contànt - sm - Contante, e meglio|Contravèdar"). Here the gutter is found first from the word
-boxes Apple Vision gives for the page (vision_ocr.swift): the x in the middle of the page that the
-fewest words cross. Each column is cropped and read with `--psm 4` (one column of text), and the
-word boxes are put back in page coordinates.
+boxes Apple Vision gives for the page (vision_ocr.swift): the x between columns that the fewest
+words cross, as many cuts as the book has columns (found from all its pages, or --columns). Each column is cropped and read with `--psm 4` (one column of text), with the words
+Vision puts in the other columns painted white (columns set close together touch), and the word
+boxes are put back in page coordinates.
 
-    python3 ocr_columns.py pages_dir vision_dir out_dir [--jobs 6] [--langs ita+fra] [--no-umlauts]
+    python3 ocr_columns.py pages_dir vision_dir out_dir [--jobs 6] [--langs ita+fra] [--no-umlauts] [--columns N]
 
 --no-umlauts forbids ä ë ï ö ü to Tesseract, for a book that prints none: on the bitonal Google
 scans the French model reads à as ä and ù as ü.
 
 pages_dir holds `{leaf:04d}.jp2` or `.jpg`, vision_dir the matching `{leaf:04d}.tsv`. Writes
-`out_dir/{leaf:04d}.tsv`: Tesseract's word table with `column` and `gutter` added (gutter empty on
-a page of one column). Pages already done are skipped. About 5 CPU-seconds a page.
+`out_dir/{leaf:04d}.tsv`: Tesseract's word table with `column` and `gutter` added (gutter: the x of
+each cut between columns, joined by commas; empty on a page of one column). Pages already done are skipped. About 5 CPU-seconds a page.
 """
 
 from __future__ import annotations
@@ -28,7 +29,7 @@ import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 TESSDATA = HERE / "tessdata"
@@ -77,23 +78,126 @@ def gutter(words: list[dict], width: int) -> int | None:
     return (a + b) // 2 * step
 
 
-def ocr_page(job: tuple[str, str, str, str, bool]) -> int:
-    image_path, vision_path, out, langs, no_umlauts = job
+def profile(words: list[dict], width: int, step: int) -> tuple[list[int], list[int]]:
+    """How many word boxes cross each strip `step` px wide, and how many word centres lie in it."""
+    bins = width // step + 1
+    crossing, centres = [0] * bins, [0] * bins
+    for word in words:
+        a, b = max(word["left"] // step, 0), min((word["left"] + word["width"]) // step, bins - 1)
+        for i in range(a, b + 1):
+            crossing[i] += 1
+        centres[min(max((word["left"] + word["width"] // 2) // step, 0), bins - 1)] += 1
+    return crossing, centres
+
+
+def column_cuts(words: list[dict], width: int, columns: int) -> list[int]:
+    """The x of each gutter of a page printed in `columns` columns: cut i is looked for in a band
+    around i/columns of the width the text spans, at the strip the fewest word boxes cross. It is
+    kept when at most 4% of the words cross it (a tilted photograph leaves a dozen boxes across even
+    a true gutter), or 8% with many Vision lines starting just right of it (columns set so close
+    that their words touch), and each side holds 0.4/columns of the words; fewer cuts on a page laid out
+    otherwise (a preface, a title), [] for one column."""
+    if columns < 2 or len(words) < 20 or width <= 0:
+        return []
+    step = max(width // 400, 1)
+    crossing, centres = profile(words, width, step)
+    lefts = sorted(word["left"] for word in words)
+    rights = sorted(word["left"] + word["width"] for word in words)
+    low, high = lefts[len(lefts) // 50] // step, rights[-1 - len(rights) // 50] // step
+    span = high - low
+    if span <= columns * 4:
+        return []
+    before = [0]
+    for count in centres:
+        before.append(before[-1] + count)
+    first: dict[int, int] = {}
+    for word in words:
+        if "line" in word:
+            first[word["line"]] = min(first.get(word["line"], word["left"]), word["left"])
+    starts = list(first.values())
+    cuts = []
+    for i in range(1, columns):
+        middle = low + span * i // columns
+        reach = int(span * 0.4 / columns)
+        a, b = max(middle - reach, 0), min(middle + reach, len(crossing) - 1)
+        best = min(range(a, b + 1), key=lambda j: (crossing[j], abs(j - middle)))
+        if crossing[best] > 0.08 * len(words):
+            continue
+        if crossing[best] > 0.04 * len(words):
+            # columns set close together: a margin, many lines starting just right of the cut
+            x = best * step
+            near = sum(x - 0.005 * width <= start <= x + 0.03 * width for start in starts)
+            if near < max(8, 0.1 * len(starts)):
+                continue
+        x, y = best, best
+        while x > a and crossing[x - 1] <= crossing[best]:
+            x -= 1
+        while y < b and crossing[y + 1] <= crossing[best]:
+            y += 1
+        cuts.append((x + y) // 2)
+    edges = [0] + cuts + [len(crossing)]
+    if any(before[min(edges[k + 1], len(crossing))] - before[edges[k]] < 0.4 / columns * len(words) for k in range(len(edges) - 1)):
+        # a side too thin: keep only the cuts that leave every piece its share
+        kept = []
+        for cut in cuts:
+            trial = sorted(kept + [cut])
+            edges = [0] + trial + [len(crossing)]
+            if all(before[edges[k + 1]] - before[edges[k]] >= 0.4 / columns * len(words) for k in range(len(edges) - 1)):
+                kept = trial
+        cuts = kept
+    return [cut * step for cut in cuts]
+
+
+def book_columns(vision_dir: Path, most: int = 4) -> int:
+    """How many columns the book is printed in: the most columns whose every gutter column_cuts
+    finds on at least 60% of the pages with 150 words or more."""
+    pages = []
+    for path in sorted(Path(vision_dir).glob("[0-9][0-9][0-9][0-9].tsv")):
+        words = vision_words(path)
+        if len(words) >= 150:
+            pages.append((words, max(word["left"] + word["width"] for word in words)))
+    best = 1
+    for columns in range(2, most + 1):
+        found = sum(len(column_cuts(words, width, columns)) == columns - 1 for words, width in pages)
+        if pages and found >= 0.6 * len(pages):
+            best = columns
+    return best
+
+
+def page_columns(cuts: list[int], width: int) -> list[tuple[int, int]]:
+    edges = [0] + cuts + [width]
+    return [(edges[k], edges[k + 1]) for k in range(len(edges) - 1)]
+
+
+def column_of(x: float, cuts: list[int]) -> int:
+    return sum(x >= cut for cut in cuts)
+
+
+def ocr_page(job: tuple[str, str, str, str, bool, int]) -> int:
+    image_path, vision_path, out, langs, no_umlauts, count = job
     leaf = int(Path(image_path).stem)
     target = Path(out) / f"{leaf:04d}.tsv"
     if target.is_file() and target.stat().st_size > 50:
         return leaf
     image = Image.open(image_path).convert("L")
     width, height = image.size
-    cut = gutter(vision_words(Path(vision_path)), width)
-    columns = [(0, width)] if cut is None else [(0, cut), (cut, width)]
+    vwords = vision_words(Path(vision_path))
+    cuts = column_cuts(vwords, width, count)
+    columns = page_columns(cuts, width)
     header = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\tcolumn\tgutter\n"
     lines = [header]
     environment = dict(os.environ, OMP_THREAD_LIMIT="1")
     with tempfile.TemporaryDirectory() as scratch:
         for number, (a, b) in enumerate(columns):
             crop = Path(scratch) / f"c{number}.png"
-            image.crop((max(a - 8, 0), 0, min(b + 8, width), height)).save(crop)
+            a, b = max(a - 60, 0) if number else 0, min(b + 60, width) if number < len(columns) - 1 else width
+            piece = image.crop((a, 0, b, height))
+            if cuts:
+                paint = ImageDraw.Draw(piece)
+                for word in vwords:
+                    if column_of(word["left"] + word["width"] / 2, cuts) != number and word["left"] < b and word["left"] + word["width"] > a:
+                        paint.rectangle((word["left"] - a, word["top"], word["left"] + word["width"] - a, word["top"] + word["height"]), fill=255)
+            piece.save(crop)
             result = subprocess.run(
                 ["tesseract", str(crop), str(Path(scratch) / f"c{number}"), "--tessdata-dir", str(TESSDATA),
                  "-l", langs, "--psm", "4", "-c", "tessedit_create_tsv=1", "-c", "tessedit_create_txt=0"]
@@ -107,9 +211,9 @@ def ocr_page(job: tuple[str, str, str, str, bool]) -> int:
                 for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
                     if not (row.get("text") or "").strip():
                         continue
-                    row["left"] = str(int(row["left"]) + max(a - 8, 0))
+                    row["left"] = str(int(row["left"]) + a)
                     values = [row[key] for key in header.split("\t")[:12]]
-                    lines.append("\t".join(values) + f"\t{number}\t{'' if cut is None else cut}\n")
+                    lines.append("\t".join(values) + f"\t{number}\t{','.join(map(str, cuts))}\n")
     partial = target.with_suffix(".part")
     partial.write_text("".join(lines), encoding="utf-8")
     partial.replace(target)
@@ -124,11 +228,14 @@ def main() -> None:
     parser.add_argument("--jobs", type=int, default=6)
     parser.add_argument("--langs", default="ita+fra")
     parser.add_argument("--no-umlauts", action="store_true")
+    parser.add_argument("--columns", type=int, default=0, help="columns the book is printed in (default: found by book_columns)")
     arguments = parser.parse_args()
+    count = arguments.columns or book_columns(Path(arguments.vision))
+    print(f"{arguments.pages}: {count} columns", file=sys.stderr, flush=True)
     Path(arguments.out).mkdir(parents=True, exist_ok=True)
     images = sorted(path for path in Path(arguments.pages).iterdir()
                     if path.suffix in (".jp2", ".jpg") and path.stem.isdigit())
-    jobs = [(str(path), str(Path(arguments.vision) / f"{path.stem}.tsv"), arguments.out, arguments.langs, arguments.no_umlauts) for path in images]
+    jobs = [(str(path), str(Path(arguments.vision) / f"{path.stem}.tsv"), arguments.out, arguments.langs, arguments.no_umlauts, count) for path in images]
     done = 0
     with ProcessPoolExecutor(max_workers=arguments.jobs) as pool:
         for leaf in pool.map(ocr_page, jobs, chunksize=1):
