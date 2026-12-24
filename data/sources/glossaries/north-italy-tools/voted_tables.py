@@ -41,8 +41,8 @@ def nfc(text: str) -> str:
 def italian_words() -> frozenset[str]:
     """Italian word forms: the 50,000 most frequent words and every form of Wiktionary's Italian
     entries (kaikki_full/it_forms.tsv: form, lemma), in lower case. (data/words/it_words.json, which
-    the parsers' template named, holds 25,000 page titles of the Italian Wiktionary dump, English
-    words among them, and its words sit under "entries": the template read only its two keys.)"""
+    the parsers name, holds only 25,000 page titles of the Italian Wiktionary dump, English words
+    among them, under "entries"; the Mattioli and Sant'Albino parsers read its two keys instead.)"""
     words: set[str] = set()
     for path in ITALIAN_LISTS:
         if path.is_file():
@@ -127,3 +127,57 @@ def finish(rows: list[tuple], raw: Path, scans: list[str], readings_path: Path |
                 seen.add(row)
                 out.append(row)
     return out
+
+class LineHeads:
+    """The headword to take for an entry line of a voted text, line by line: the reading of the
+    headword cut from that very line (readings rows name their page and box, which lines.tsv ties to
+    a line), so that two entries the OCR read alike ("Set." for both Set and Màmel) each get their own.
+
+        heads = voted_tables.LineHeads(raw, [scan], readings_path, capitalized=True)
+        head = heads(line_number, ocr_head)     # None: leave the line out
+
+    A line whose headword was read `?`, as several words, as no more than the first of the OCR's two
+    words (the tile is cut from the box of the first), or (capitalized) without a capital or in
+    capitals is left out; so is a line whose OCR headword was read on another line but not on this
+    one (no one has looked at it), and an unread one on the unsure lists of the scans. Other lines
+    keep the OCR headword. Line numbers count the lines of the voted text from 1; with several
+    scans, `scan` picks the text the line is in (heads(number, ocr, scan))."""
+
+    def __init__(self, raw: Path, scans: list[str], readings_path: Path | None, capitalized: bool = False):
+        self.capitalized = capitalized
+        self.by_line: dict[tuple[str, int], str] = {}
+        self.read_ocr: set[str] = set()
+        self.unsure: set[str] = set()
+        boxes: dict[tuple[str, str, str], tuple[str, int]] = {}
+        for scan in scans:
+            path = raw / f"{scan}_lines.tsv"
+            if path.is_file():
+                with path.open(encoding="utf-8") as stream:
+                    for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
+                        if row["head_box"]:
+                            boxes.setdefault((scan, row["leaf"], row["head_box"]), (scan, int(row["line"])))
+            path = raw / f"{scan}_unsure.txt"
+            if path.is_file():
+                self.unsure |= {line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()}
+        if readings_path and readings_path.is_file():
+            with readings_path.open(encoding="utf-8") as stream:
+                for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
+                    self.read_ocr.add(row["ocr"])
+                    for scan in scans:
+                        where = boxes.get((scan, row["leaf"], row["box"]))
+                        if where:
+                            self.by_line[where] = nfc(row["read"])
+                            break
+        self.scans = scans
+
+    def __call__(self, number: int, ocr: str, scan: str | None = None) -> str | None:
+        word = self.by_line.get((scan or self.scans[0], number))
+        if word is not None:
+            if word == "?" or not word or (" " in word.strip() and " " not in ocr) or \
+                    (" " in ocr and " " not in word and len(word) <= len(ocr.split()[0]) + 1) or \
+                    (self.capitalized and (not word[:1].isupper() or (word.isupper() and len(word) > 1))):
+                return None  # the tile held the OCR's first word only: "Strà" of "Strà mb"
+            return word
+        if ocr in self.read_ocr or nfc(ocr).casefold() in self.unsure:
+            return None
+        return ocr

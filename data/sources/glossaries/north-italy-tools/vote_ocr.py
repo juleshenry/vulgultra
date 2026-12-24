@@ -51,6 +51,9 @@ LETTERS = {
 }
 
 
+SPECK = re.compile(r"[,.;:'`’‘\"·•˙¸]+")
+
+
 def nfc(text: str) -> str:
     return unicodedata.normalize("NFC", text)
 
@@ -186,6 +189,9 @@ def main() -> None:
         page += [(None, tline) for index, tline in enumerate(tlines) if index not in used]
         page.sort(key=lambda pair: ((pair[0] or pair[1])[0]["column"], span(pair[0] or pair[1])[0]))
         for vline, tline in page:
+            # a speck at the start of a line read as a comma or a stop ("Increspamen- , to.") is no word
+            vline = [w for k, w in enumerate(vline) if k >= len(vline) - 1 or not all(SPECK.fullmatch(x["text"]) for x in vline[:k + 1])] if vline else vline
+            tline = [w for k, w in enumerate(tline) if k >= len(tline) - 1 or not all(SPECK.fullmatch(x["text"]) for x in tline[:k + 1])] if tline else tline
             vhead = head_of(text(vline)) if vline else ""
             thead = head_of(text(tline)) if tline else ""
             missed = ""
