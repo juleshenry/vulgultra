@@ -3,12 +3,15 @@
 one that reads the voted texts of vote_ocr.py, each entry line taking the headword read by eye
 from that line (voted_tables.LineHeads, readings/{stem}-headwords.tsv).
 
-    python3 convert_parser.py LECT/parse_X.py --scans SCAN[,SCAN...] --stem STEM [--capitalized]
+    python3 convert_parser.py LECT/parse_X.py --scans SCAN[,SCAN...] --stem STEM [--capitalized] [--every-capital]
 
 Edits the parser in place: SOURCE/SOURCES become the voted texts, READINGS is added, lines()
 numbers the lines of each text, entries() asks LineHeads for every line that opens an entry (a
 line it leaves out ends the entry before it and adds none), and a gloss word no word list knows
-is taken only if both OCR engines read it somewhere in the book (voted_tables.engine_words). TARGET keeps its name; the docstring's
+is taken only if both OCR engines read it somewhere in the book (voted_tables.engine_words); a word
+misread by a letter is mended (voted_tables.mend_italian), labels trimmed (trim_piece), and an
+equivalent of several words checked (italian_phrase). With --every-capital an equivalent without a
+capital ends the list, not only a first one. TARGET keeps its name; the docstring's
 first lines and its sample are for the person converting it to rewrite. Refuses a parser whose
 lines() or entries() differ from the template's.
 """
@@ -31,7 +34,11 @@ LINES_OLD = '''def lines():
 CHECK_OLD = '        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words):\n'
 CHECK_NEW = '        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words) \\\n                or (len(words) > 1 and not voted_tables.italian_phrase(words)):\n'
 MEND_OLD = '        words = piece.split()\n        if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):\n'
-MEND_NEW = '        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in piece.split()]   # "Odoralo": Odorato\n        piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent\n        words = piece.split()\n'
+MEND_NEW = '        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in piece.split()]   # "Odoralo": Odorato\n        piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent\n        words = piece.split()\n        if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):\n'
+LABEL_OLD = '(?:sm|sf|smf|va|vn|vr|ag|avv|s|v)\\.?$", "", piece.strip(" ."))   # a label printed after it'
+LABEL_NEW = '(?:sm|sf|smf|va|vn|vr|ag|avv|s|v|n|m|f)\\.?$", "", piece.strip(" ."))   # a label printed after it'
+CAPITAL_OLD = '        if CAPITAL_GLOSS and not re.match(r"[" + U + r"]", words[0]) and not found:\n'
+CAPITAL_NEW = '        if CAPITAL_GLOSS and not re.match(r"[" + U + r"]", words[0]):   # every equivalent has a capital: "Via, strade" is a blot\n'
 LINES_ONE_SOURCE = '''def lines():
     for raw in SOURCE.read_text(encoding="utf-8", errors="replace").splitlines():
         line = nfc(raw).replace("\\u00ad", "").strip()
@@ -87,6 +94,8 @@ def main() -> None:
     parser.add_argument("--scans", required=True)
     parser.add_argument("--stem", required=True)
     parser.add_argument("--capitalized", action="store_true", help="headwords are printed with a capital (not in capitals)")
+    parser.add_argument("--every-capital", action="store_true",
+                        help="the book capitalises every Italian equivalent, not only the first: one without a capital ends the list")
     arguments = parser.parse_args()
     path = Path(arguments.parser)
     text = path.read_text(encoding="utf-8")
@@ -100,6 +109,10 @@ def main() -> None:
         text = text.replace(MEND_OLD, MEND_NEW)
     if text.count(CHECK_OLD) == 1:
         text = text.replace(CHECK_OLD, CHECK_NEW)
+    if text.count(LABEL_OLD) == 1:
+        text = text.replace(LABEL_OLD, LABEL_NEW)                   # "Cassetta f": the gender after the word
+    if arguments.every_capital and text.count(CAPITAL_OLD) == 1:
+        text = text.replace(CAPITAL_OLD, CAPITAL_NEW)
     if text.count(GLOSSES_OLD) == 1 and "_shape_italian" not in text:
         text = text.replace(GLOSSES_OLD, ITALIAN_NEW + GLOSSES_OLD)
     source = re.search(r"^SOURCES? = .*$", text, re.M)
