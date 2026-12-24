@@ -227,9 +227,12 @@ def main() -> None:
             counts[kind] += 1
             row = vline or tline
             first = row[0]
+            heads = [first]
+            while len(heads) < len(row) and not re.search(r"[^\W\d_]", "".join(w["text"] for w in heads)):
+                heads.append(row[len(heads)])  # "* Carpir": the asterisk alone is no headword's box
             box = lambda r: ",".join(str(v) for v in (min(w["left"] for w in r), min(w["top"] for w in r),
                                                        max(w["left"] + w["width"] for w in r), max(w["top"] + w["height"] for w in r)))
-            where.append(f"{len(out) + 1}\t{vision_path.stem}\t{first['column']}\t{box([first])}\t{box(row)}\t{kind}\t{vhead}\t{thead}")
+            where.append(f"{len(out) + 1}\t{vision_path.stem}\t{first['column']}\t{box(heads)}\t{box(row)}\t{kind}\t{vhead}\t{thead}")
             head = head_of(text(chosen))
             (unsure if kind == "unsure" else sure).add(head)
             out.append(text(chosen))
