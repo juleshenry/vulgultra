@@ -14,7 +14,7 @@ The Latin Bible has 8,069 distinct dictionary words ([`bible_lexicon.md`](bible_
 
 Each word is counted once, under the strongest route. A gloss or bridge match is a candidate to check, not a confirmed translation, so the table also counts the words that are **firm**: a form that a reflex, an etymology, a cognate note, a translation table or the lect's Bible gives; or that two separate sources give by a gloss; or that one source gives by a gloss and that has the shape of the word's reflexes in the other lects (a bridge alone never counts). **Share of the text** weighs each word by how often the Bible uses it. The forms, each with its sources, are in `data/bible/lexicon/forms/{lect}.tsv`.
 
-36 of 36 lects have a form for 2,000 words or more; 32 have 2,000 firm.
+36 of 36 lects have a form for 2,000 words or more; 34 have 2,000 firm.
 
 | lect | reflex | etymology | cognate | translation | Bible | gloss | scan | bridge | words with a form | firm | of the 1,000 commonest | share of the text |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -28,32 +28,32 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | French (fr) | 3,514 | 753 | 23 | 245 | 1,208 | 1,756 | 0 | 0 | 7,499 | 6,731 | 1000 | 100% |
 | Portuguese (pt) | 4,187 | 320 | 18 | 202 | 1,055 | 1,645 | 0 | 0 | 7,427 | 6,707 | 1000 | 100% |
 | Friulian (fur) | 1,150 | 297 | 3 | 1,238 | 194 | 4,017 | 15 | 511 | 7,425 | 5,692 | 997 | 100% |
+| Piedmontese (pms) | 1,059 | 178 | 12 | 658 | 2,779 | 1,570 | 0 | 1,091 | 7,347 | 5,695 | 1000 | 100% |
 | Sicilian (scn) | 1,754 | 455 | 15 | 1,096 | 16 | 3,723 | 0 | 273 | 7,332 | 6,098 | 994 | 100% |
 | Asturian (ast) | 1,388 | 310 | 8 | 1,554 | 0 | 3,481 | 0 | 587 | 7,328 | 5,728 | 998 | 100% |
 | Franco-Provençal (frp) | 633 | 255 | 1 | 246 | 38 | 4,755 | 0 | 1,394 | 7,322 | 4,416 | 992 | 99% |
 | Romanian (ro) | 2,754 | 270 | 18 | 336 | 1,629 | 2,310 | 0 | 0 | 7,317 | 5,563 | 1000 | 100% |
-| Piedmontese (pms) | 1,059 | 178 | 12 | 658 | 2,779 | 1,502 | 0 | 1,103 | 7,291 | 5,616 | 1000 | 100% |
 | Aragonese (an) | 537 | 243 | 3 | 984 | 0 | 4,100 | 0 | 1,411 | 7,278 | 4,882 | 997 | 100% |
 | Walloon (wa) | 250 | 301 | 2 | 1,567 | 589 | 3,603 | 0 | 962 | 7,274 | 5,317 | 998 | 100% |
 | Ladino (lad) | 303 | 242 | 3 | 761 | 0 | 5,412 | 0 | 417 | 7,138 | 5,576 | 994 | 99% |
+| Emilian (eml) | 490 | 350 | 0 | 151 | 75 | 4,864 | 7 | 1,193 | 7,130 | 4,220 | 985 | 99% |
+| Lombard (lmo) | 438 | 436 | 5 | 757 | 698 | 4,150 | 0 | 616 | 7,100 | 4,576 | 993 | 99% |
 | Catalan (ca) | 3,525 | 515 | 12 | 260 | 0 | 2,767 | 0 | 0 | 7,079 | 4,914 | 982 | 99% |
 | Aromanian (rup) | 776 | 149 | 11 | 940 | 756 | 4,094 | 0 | 347 | 7,073 | 5,109 | 997 | 99% |
-| Lombard (lmo) | 438 | 436 | 5 | 757 | 698 | 3,922 | 0 | 579 | 6,835 | 4,051 | 990 | 99% |
+| Ligurian (lij) | 399 | 212 | 2 | 418 | 434 | 4,892 | 32 | 648 | 7,037 | 4,396 | 992 | 99% |
 | Istriot (ist) | 357 | 127 | 0 | 276 | 0 | 4,692 | 0 | 1,377 | 6,829 | 3,572 | 978 | 98% |
-| Ligurian (lij) | 399 | 212 | 2 | 418 | 429 | 4,683 | 36 | 601 | 6,780 | 3,689 | 990 | 99% |
+| Venetan (vec) | 911 | 283 | 9 | 1,020 | 471 | 3,683 | 0 | 445 | 6,822 | 4,493 | 991 | 99% |
 | Extremaduran (ext) | 162 | 1 | 0 | 397 | 0 | 3,675 | 0 | 2,505 | 6,740 | 2,596 | 979 | 98% |
+| Romagnol (rgn) | 259 | 121 | 0 | 339 | 384 | 3,993 | 70 | 1,477 | 6,643 | 3,059 | 967 | 98% |
 | Norman (nrf) | 496 | 671 | 2 | 1,357 | 28 | 3,189 | 0 | 831 | 6,574 | 5,180 | 979 | 98% |
 | Picard (pcd) | 82 | 60 | 12 | 494 | 99 | 3,100 | 90 | 2,614 | 6,551 | 2,890 | 980 | 98% |
-| Venetan (vec) | 911 | 283 | 9 | 1,020 | 471 | 3,508 | 0 | 302 | 6,504 | 4,295 | 986 | 99% |
 | Ladin (lld) | 372 | 218 | 2 | 499 | 76 | 4,248 | 0 | 895 | 6,310 | 3,687 | 983 | 98% |
 | Gallo (gallo) | 22 | 10 | 14 | 464 | 0 | 2,819 | 0 | 2,843 | 6,172 | 2,530 | 923 | 96% |
 | Mirandese (mwl) | 355 | 104 | 3 | 585 | 87 | 2,930 | 135 | 1,834 | 6,033 | 2,810 | 970 | 98% |
-| Romansh (rm) | 742 | 539 | 5 | 930 | 186 | 2,833 | 3 | 584 | 5,822 | 4,244 | 965 | 97% |
-| Emilian (eml) | 490 | 350 | 0 | 151 | 75 | 2,496 | 539 | 751 | 4,852 | 1,351 | 880 | 93% |
+| Romansh (rm) | 742 | 539 | 5 | 930 | 186 | 2,840 | 3 | 583 | 5,828 | 4,269 | 965 | 97% |
 | Megleno-Romanian (ruq) | 249 | 121 | 6 | 108 | 0 | 2,153 | 0 | 1,644 | 4,281 | 883 | 825 | 88% |
 | Dalmatian (dlm) | 526 | 145 | 3 | 422 | 30 | 2,364 | 0 | 581 | 4,071 | 2,143 | 835 | 91% |
 | Istro-Romanian (ruo) | 160 | 16 | 2 | 85 | 0 | 1,810 | 372 | 1,241 | 3,686 | 651 | 828 | 90% |
-| Romagnol (rgn) | 259 | 121 | 0 | 339 | 351 | 1,532 | 293 | 16 | 2,911 | 1,481 | 770 | 88% |
 
 ↓ marks a lect below 2,000.
 
@@ -61,7 +61,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 
 - **In no lect at all:** 271 of the 8,069 words, 0% of the text. Among the 1,000 commonest: 0.
 - **In fewer than five lects**, among the 1,000 commonest: 0.
-- **In thirty lects or more:** 5,918 words; in ten or more: 7,519.
+- **In thirty lects or more:** 6,329 words; in ten or more: 7,525.
 
 ### The commonest words with a form in no lect
 
@@ -85,29 +85,29 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | fr | 0 |  |
 | pt | 0 |  |
 | fur | 3 | sion, siclus, desuper |
+| pms | 0 |  |
 | scn | 6 | sion, primogenitus, pharisaeus, siclus, cherub, chananaeus |
 | ast | 2 | numquid, siclus |
 | frp | 8 | christus, holocaustum, sion, aegyptius, syrius, chaldaeus, siclus, chananaeus |
 | ro | 0 |  |
-| pms | 0 |  |
 | an | 3 | mecum, cherub, chananaeus |
 | wa | 2 | chaldaeus, siclus |
 | lad | 6 | pharisaeus, siclus, cherub, suburbanus, decimo, samarium |
+| eml | 15 | holocaustum, sion, idcirco, amplius, aegyptius, pharisaeus, syrius, siclus, libanus, desuper, cur, omnipotens, vicesimus, chananaeus, samarium |
+| lmo | 7 | iniquitas, mecum, idcirco, benedictio, siclus, desuper, samarium |
 | ca | 18 | numquid, tecum, tamquam, mecum, idcirco, vobiscum, plurimus, pharisaeus, parco, oportet, sin, primitia, nobiscum, desuper, nequaquam |
 | rup | 3 | septimus, siclus, decimo |
-| lmo | 10 | iniquitas, mecum, idcirco, benedictio, psalmus, siclus, cherub, suburbanus, desuper, samarium |
+| lij | 8 | holocaustum, tribus, psalmus, siclus, glorior, suburbanus, desuper, omnipotens |
 | ist | 22 | aegyptus, christus, iniquitas, holocaustum, tribus, sion, quinquaginta, septimus, primogenitus, syrius, septuaginta, chaldaeus, siclus, glorior, amorrhaeus |
-| lij | 10 | holocaustum, tribus, laeto, psalmus, siclus, glorior, cherub, suburbanus, desuper, omnipotens |
+| vec | 9 | tribus, idcirco, benedictio, siclus, glorior, cherub, desuper, omnipotens, samarium |
 | ext | 21 | servus, christus, holocaustum, sine, praeceptum, absque, possessio, sion, paulus, pharisaeus, sin, siclus, amorrhaeus, cherub, evangelium |
+| rgn | 33 | cumque, ac, holocaustum, tribus, quare, sive, quisquam, sion, idcirco, victima, aegyptius, quidquid, quartus, chaldaeus, siclus |
 | nrf | 21 | iniquitas, propheta, gratia, holocaustum, tribus, sion, sanctifico, primogenitus, aegyptius, pharisaeus, syrius, siclus, taceo, cherub, glorifico |
 | pcd | 20 | pecco, holocaustum, castra, tribus, flumen, septimus, benedictio, victima, aegyptius, psalmus, chaldaeus, siclus, glorior, cherub, fluvius |
-| vec | 14 | tribus, immolo, idcirco, benedictio, laeto, malitia, dispergo, siclus, glorior, cherub, desuper, omnipotens, simila, samarium |
 | lld | 17 | iniquitas, intro, sion, primogenitus, similiter, syrius, siclus, glorior, incensus, cherub, primitia, suburbanus, desuper, fornicatio, chananaeus |
 | gallo | 77 | populus, aegyptus, christus, regnum, iudaeus, propheta, numquid, septem, misericordia, aurum, viginti, holocaustum, castra, decem, mandatum |
 | mwl | 30 | simul, immolo, misereo, septimus, atrium, quantus, quartus, captivitas, psalmus, chaldaeus, sin, deduco, siclus, glorior, amorrhaeus |
 | rm | 35 | unusquisque, tecum, nuntio, sanctifico, immolo, primogenitus, similiter, profectus, humilio, declino, propheto, dispergo, circumdo, datus, syrius |
-| eml | 120 | usque, ascendo, cumque, offero, inter, iniquitas, timeo, mors, inimicus, altare, sapientia, sub, donec, aeternus, testimonium |
 | ruq | 175 | tuus, meus, rex, populus, sui, respondeo, coram, exercitus, aegyptus, christus, praecipio, iudaeus, iniquitas, propheta, revertor |
 | dlm | 165 | servus, coram, exercitus, aegyptus, habito, christus, offero, iudaeus, iniquitas, tabernaculum, propheta, conspectus, benedico, multitudo, virtus |
 | ruo | 172 | mitto, opus, coram, facies, ascendo, exercitus, aegyptus, christus, iudicium, regnum, iudaeus, iniquitas, tabernaculum, propheta, iudico |
-| rgn | 230 | quasi, exercitus, cunctus, cumque, atque, conspectus, ac, multitudo, itaque, interficio, at, impius, converto, holocaustum, castra |
