@@ -87,7 +87,10 @@ def lines_of(words: list[dict], cuts: list[int]) -> list[list[dict]]:
             for row in rows[-3:]:
                 top = sorted(w["top"] + w["height"] / 2 for w in row)[len(row) // 2]
                 size = sorted(w["height"] for w in row)[len(row) // 2]
-                if abs(middle - top) < 0.5 * min(size, word["height"]) + 1:
+                # a comma or stop printed apart ("Ebanista , che") is short and sits low: measured
+                # against the line's height, not its own, or it makes a line of its own
+                mark = not re.search(r"[^\W_]", word["text"])
+                if abs(middle - top) < (0.75 * size if mark else 0.5 * min(size, word["height"])) + 1:
                     row.append(word)
                     break
             else:
