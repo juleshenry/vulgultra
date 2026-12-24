@@ -1,45 +1,66 @@
 #!/usr/bin/env python3
 """Meschieri 1876, *Vocabolario mirandolese-italiano*
-raw/vocabulariomira00mescgoog_djvu.txt  ->  meschieri-1876-mirandolese.doubtful.tsv
+raw/vocabulariomira00mescgoog_voted.txt + readings/meschieri-1876-headwords.tsv  ->  meschieri-1876-mirandolese.tsv
 
 Eusebio Meschieri, Vocabolario mirandolese-italiano, Bologna, Società tipografica dei compositori,
-1876 (archive.org `vocabulariomira00mescgoog`, Google scan of the Oxford copy, 325 leaves; OCR by
-ABBYY FineReader 8). Variety: Mirandolese (Mirandola, province of Modena). The printed entry:
+1876 (archive.org `vocabulariomira00mescgoog`, Google scan of the Oxford copy, 325 leaves).
+Variety: Mirandolese (Mirandola, province of Modena). The printed entry:
 
     Piruccher — n. Parrucchiere.        Pissér — V. Orinare.   ("V." is verbo here)
 
-Method (the same in every Emilian parser of this folder): the archive.org OCR text is read line
-by line; page numbers and running heads (short lines) are skipped; a line opens an entry when it
-matches START below (and, where PREVIOUS_END is set, the line before closes a sentence); the
-lines after it are joined, hyphenated breaks mended. The part-of-speech label is read off, then
-technical labels ("T. di Cuc.") and notes in brackets; an entry that is only a cross-reference
-("V. ...") is left out. The Italian equivalents are the comma-separated pieces of the first
-sentence (GLOSS_MODE "first") or of the last dash-separated segment (GLOSS_MODE "last"), as long
-as each piece is one to three words, every word looks like Italian (a word of
-data/sources/frequency/it_50k.txt or data/words/it_words.json, or a word ending in a vowel without
-letter sequences Italian does not have) and the first piece starts with a capital; the first
-piece that fails ends the list. Phrase entries (several dialect words) are not taken. Headwords
-are put in lower case.
+the headword in bold with a capital, a dash, the part of speech, the Italian equivalents in italics
+each with a capital. The page images are read again by Apple Vision and by Tesseract, column by
+column, and the two readings voted line by line (north-italy-tools/, see SOURCES-north-italy.md);
+archive.org's ABBYY text is the third witness. The headword of every entry line the table takes
+was cut from its page image and read by eye (readings/meschieri-1876-headwords.tsv,
+north-italy-tools/line_tiles.py; each line takes the reading of its own tile,
+voted_tables.LineHeads): the OCR drops and confuses the book's accents (á à â í ó ú). The bold c
+of this type looks like an o; where the OCR read c in the same place as a reader's o, c is kept.
+A handful the OCR read as o too stay as printed ("Maoolâ").
 
-Sample (2026-12-20, 50 random rows read against the OCR text): about 41 of 50 right ("ubbar" for
-libar, "arnéa" for arnés, "piasér = Es"). Under the bar by a little: .doubtful.
+Method (from the region's OCR template): a line opens an entry when it matches START below (the
+dash after the headword may be lost: "Lèdar n. Ladro." is taken when a label follows); the lines
+after it are joined, hyphenated breaks mended. The part-of-speech label is read off, then technical
+labels ("T. di Cuc.") and notes in brackets; an entry that is only a cross-reference ("V. ...") is
+left out. The Italian equivalents are the comma-separated pieces of the first sentence, as long as
+each piece is one to three words starting with a capital (the book capitalises every equivalent:
+"Via, strade" is a blot) and every word Italian: a word of the word lists (voted_tables.italian),
+or one shaped like Italian that both OCR engines read somewhere in the book
+(voted_tables.engine_words); a word misread by one letter of italic type is put right when
+archive.org's text has the right word and not the wrong one (voted_tables.mend_italian: "Puvone"
+Pavone, "Gircllare" Girellare); labels and "ecc." are no equivalents (voted_tables.trim_piece); an
+equivalent of several words must open with a known Italian word (voted_tables.italian_phrase). The
+first piece that fails ends the list. Headwords are put in lower case.
+
+Sample (2026-12-23, 50 random rows, each read against a crop of its printed line): 47 of 50 right.
+One headword lost a letter in reading (Bacciuch for Bacciucch), one equivalent was a blot with no
+capital ("strade" for Strada, since left out) and one lost the i of its fi ligature ("Smorfe" for
+Smorfie, since mended). The old table, from archive.org's OCR, was about 41 of 50.
 """
 from __future__ import annotations
 
 import csv
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "raw" / "vocabulariomira00mescgoog_djvu.txt"
-TARGET = HERE / "meschieri-1876-mirandolese.doubtful.tsv"
+sys.path.insert(0, str(HERE.parent / "north-italy-tools"))
+import voted_tables  # noqa: E402
+SCANS = ['vocabulariomira00mescgoog']
+SOURCES = [HERE / "raw" / f"{scan}_voted.txt" for scan in SCANS]   # vote_ocr.py: Vision and Tesseract, voted
+SOURCE = SOURCES[0]
+READINGS = HERE / "readings" / "meschieri-1876-headwords.tsv"   # headwords read by eye (headword_tiles.py)
+CAPITALIZED = True
+TARGET = HERE / "meschieri-1876-mirandolese.tsv"
 
 L = "a-zà-öø-ÿ"                       # lower-case letters, accented ones included
 U = "A-ZÀ-ÖØ-Þ"
 # an entry opens a line: the headword (lower case, accents printed), a dash, the part of speech
-START = re.compile(r"^(?P<head>[" + U + r"][" + L + r"'’]*)\s*[-—–]\s*(?P<rest>.+)$")
+START = re.compile(r"^(?P<head>[" + U + r"][" + L + r"'’]*)(?:\s*[-—–]\s*|\s+(?=(?:n|v|ag|avv|s|m|f)\.\s))(?P<rest>.+)$")
+# (the dash after the headword is sometimes lost in the OCR: "Lèdar n. Ladro." is taken when a label follows)
 REQUIRE_LABEL = False
 PREVIOUS_END = True                     # an entry follows a line that closes a sentence
 GLOSS_MODE = "first"                    # the Italian equivalents open the entry
@@ -78,24 +99,27 @@ def nfc(text: str) -> str:
 
 
 def lines():
-    for raw in SOURCE.read_text(encoding="utf-8", errors="replace").splitlines():
-        line = nfc(raw).replace("\u00ad", "").strip()
-        line = re.sub(r"\s+", " ", line)
-        if not line or (len(line) <= 8 and not re.search(r"[.,;:)]$", line)):
-            continue             # blank, running head, page number
-        yield line
+    """(scan, line number in its voted text, line) for each line of text."""
+    for scan, source in zip(SCANS, globals().get("SOURCES", [SOURCE])):
+        for number, raw in enumerate(source.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            line = nfc(raw).replace("\u00ad", "").strip()
+            line = re.sub(r"\s+", " ", line)
+            if not line or (len(line) <= 8 and not re.search(r"[.,;:)]$", line)):
+                continue             # blank, running head, page number
+            yield scan, number, line
 
 
 def entries():
     """(headword as printed, text after it) for each line that opens an entry."""
+    heads = voted_tables.LineHeads(HERE / "raw", SCANS, READINGS, capitalized=CAPITALIZED)
     head, body, previous = None, "", "."
-    for line in lines():
+    for scan, number, line in lines():
         match = START.match(line)
         if match and (not PREVIOUS_END or re.search(r"[.!?)\]]\s*$", previous)) and good_head(match.group("head")) \
                 and (not REQUIRE_LABEL or LABEL.match(match.group("rest"))) and match.group("head").lower() not in NOT_HEADS:
             if head:
                 yield head, body
-            head, body = match.group("head"), match.group("rest")
+            head, body = heads(number, head_form(match.group("head")), scan), match.group("rest")
         elif head:
             if body.endswith("-") and re.match(r"[" + L + r"]", line):
                 body = body[:-1] + line
@@ -118,6 +142,18 @@ def italian(word: str) -> bool:
     if word in ITALIAN or word.replace("j", "i") in ITALIAN:
         return True
     return bool(VOWEL_END.search(word)) and not UNITALIAN.search(word) and not LATIN.search(word)
+
+
+_shape_italian = italian
+
+
+def italian(word: str) -> bool:
+    """A word of the word lists (voted_tables.italian adds Wiktionary's Italian forms), or one shaped
+    like Italian that both OCR engines read somewhere in the book (a blot one engine made up is not)."""
+    plain = word.lower().replace("’", "'")
+    if plain in ITALIAN or plain.replace("j", "i") in ITALIAN or voted_tables.italian(plain):
+        return True
+    return plain in voted_tables.engine_words(HERE / "raw", SCANS) and _shape_italian(word)
 
 
 def glosses(text: str) -> tuple[list[str], str]:
@@ -149,13 +185,16 @@ def glosses(text: str) -> tuple[list[str], str]:
         alternatives = re.split(r"\s+od?\s+", piece.strip())
         pieces += alternatives if all(len(part.split()) == 1 for part in alternatives) else [piece]
     for piece in pieces[:MAX_GLOSSES]:
-        piece = re.sub(r"\s+(?:sm|sf|smf|va|vn|vr|ag|avv|s|v)\.?$", "", piece.strip(" ."))   # a label printed after it
+        piece = re.sub(r"\s+(?:sm|sf|smf|va|vn|vr|ag|avv|s|v|n|m|f)\.?$", "", piece.strip(" ."))   # a label printed after it
+        words = [voted_tables.mend_italian(word, HERE / "raw", SCANS) or word for word in piece.split()]   # "Odoralo": Odorato
+        piece = voted_tables.trim_piece(" ".join(words))    # "Palettata ecc.": Palettata; "Art." is no equivalent
         words = piece.split()
         if words and (words[0].lower() in NOT_GLOSSES or len(piece) < 2):
             break                            # "Nel modo ...", "Nella frase ...": prose
-        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words):
+        if not words or len(words) > 3 or not all(GLOSS_WORD.fullmatch(word) and italian(word) for word in words) \
+                or (len(words) > 1 and not voted_tables.italian_phrase(words)):
             break                            # prose or an OCR blot: stop here
-        if CAPITAL_GLOSS and not re.match(r"[" + U + r"]", words[0]) and not found:
+        if CAPITAL_GLOSS and not re.match(r"[" + U + r"]", words[0]):   # every equivalent has a capital: "Via, strade" is a blot
             break                            # equivalents are printed with a capital
         found.append(piece)
     return found, pos
