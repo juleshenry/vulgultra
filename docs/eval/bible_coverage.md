@@ -19,9 +19,9 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | lect | reflex | etymology | cognate | translation | Bible | gloss | scan | bridge | words with a form | firm | of the 1,000 commonest | share of the text |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Italian (it) | 4,777 | 521 | 18 | 121 | 777 | 1,375 | 0 | 0 | 7,589 | 6,534 | 999 | 100% |
+| Sardinian (sc) | 874 | 594 | 8 | 881 | 75 | 4,874 | 0 | 249 | 7,555 | 5,856 | 998 | 100% |
 | Corsican (co) | 449 | 414 | 3 | 730 | 0 | 5,727 | 0 | 226 | 7,549 | 5,918 | 996 | 100% |
 | Occitan (oc) | 1,595 | 877 | 7 | 1,764 | 0 | 3,105 | 0 | 175 | 7,523 | 6,870 | 999 | 100% |
-| Sardinian (sc) | 874 | 594 | 8 | 881 | 75 | 4,829 | 0 | 260 | 7,521 | 5,495 | 998 | 100% |
 | Spanish (es) | 4,351 | 289 | 26 | 205 | 986 | 1,654 | 0 | 0 | 7,511 | 6,798 | 1000 | 100% |
 | Gascon (gsc) | 0 | 246 | 0 | 4 | 81 | 5,701 | 0 | 1,478 | 7,510 | 5,488 | 999 | 100% |
 | Galician (gl) | 2,806 | 94 | 31 | 2,199 | 0 | 2,295 | 0 | 80 | 7,505 | 7,024 | 999 | 100% |
@@ -61,7 +61,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 
 - **In no lect at all:** 271 of the 8,069 words, 0% of the text. Among the 1,000 commonest: 0.
 - **In fewer than five lects**, among the 1,000 commonest: 0.
-- **In thirty lects or more:** 6,329 words; in ten or more: 7,525.
+- **In thirty lects or more:** 6,329 words; in ten or more: 7,526.
 
 ### The commonest words with a form in no lect
 
@@ -76,9 +76,9 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | lect | missing | the commonest of them |
 |---|---:|---|
 | it | 1 | desuper |
+| sc | 2 | christus, siclus |
 | co | 4 | christus, sion, siclus, chananaeus |
 | oc | 1 | siclus |
-| sc | 2 | christus, siclus |
 | es | 0 |  |
 | gsc | 1 | sion |
 | gl | 1 | chananaeus |
