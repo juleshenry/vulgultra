@@ -45,7 +45,7 @@ Gallurese Jonah). The owner decides; I have not moved them.
 | co | Corsican, by locality (all of Corsica but Bonifacio) | `co/bdlc-2026.tsv` | | | Università di Corsica, BDLC, *Banca di Dati di a Lingua Corsa*, https://bdlc.univ-corse.fr/ (the thematic search pages and the answer JSON its tables load), fetched from 20 Dec 2026. Parser `co/parse_bdlc-2026.py`. Headword = the BDLC's lemma for one locality's answer; gloss = the question's English label (`'tool' used to thresh wheat`) | 50/50 as the source gives them (the gloss is what the atlas asked, so a locality's answer can be a near-synonym: `carru à boii` for 'plough'; labels over eight words are cut to the quoted word: `ommara` 'iron' for "piece of raw 'iron' from which the share is made") |
 | co? | Gallurese (La Maddalena) and Sassarese (Sassari) | `co/bdlc-2026-sardinia.tsv` | | | same, the two Sardinian points; kept apart as with Spano's gall/sass | |
 | lij | Bonifacio (Ligurian) | `co/bdlc-2026-bonifacio.tsv` | | | same, the Bonifacio point: its dialect is Ligurian, so this table belongs to lij if anywhere | |
-| sc | Logudorese (Ozieri) | `sc/casu-2002-vocabolario.tsv` | | | P. Casu, *Vocabolario sardo logudorese-italiano*, ed. G. Paulis (Nuoro: ISRE / Ilisso 2002; Casu wrote it before 1954), online consultation of ISRE, https://www.isresardegna.org/centro-documentale/fondi-storici/vocabolario-casu/consultazione-casu/ (the site's own admin-ajax actions `vocabolario_get_words`, `vocabolario_get_info`), fetched from 20 Dec 2026. Parser `sc/parse_casu-2002-vocabolario.py`. Italian glosses of each sense, ≤4 words; usage notes and example phrases left out | 47/50 on letter A (errors: fragments `al`, `alla ribellione`, the abbreviation `specialm`; the parser now drops all three kinds) |
+| sc | Logudorese (Ozieri) | `sc/casu-2002-vocabolario.tsv` | | | P. Casu, *Vocabolario sardo logudorese-italiano*, ed. G. Paulis (Nuoro: ISRE / Ilisso 2002; Casu wrote it before 1954), online consultation of ISRE, https://www.isresardegna.org/centro-documentale/fondi-storici/vocabolario-casu/consultazione-casu/ (the site's own admin-ajax actions `vocabolario_get_words`, `vocabolario_get_info`), fetched from 20 Dec 2026. Parser `sc/parse_casu-2002-vocabolario.py`. Italian glosses of each sense, ≤4 words; usage notes and example phrases left out | 47/50 on letter A (errors: fragments `al`, `alla ribellione`, the abbreviation `specialm`; the parser now drops all three kinds); 25/25 over all letters after the whole crawl (2026-12-24) |
 | oc | Lengadocian | `oc/dicodoc-2026-lengadocian.tsv` | | | Lo Congrès permanent de la lenga occitana, dicod'Òc, https://dicodoc.eu/oc/diccionaris (the site's own search pages), fetched 20 Dec 2026: rows of Laux, *Dictionnaire occitan–français* (Languedoc), and Lagarde. Parser `oc/parse_dicodoc-2026.py oc` | 50/50 (some ≤3-word example phrases kept as pairs: `tu amb ieu` / `toi et moi`) |
 | oc | Provençal | `oc/dicodoc-2026-provencau.tsv` | | | same: rows of the CREO Provença dictionary | 24/25 (a feminine head paired with the masculine gloss; the parser now pairs `-aire, -arèla` with `celui…, celle…` by position) |
 | oc | Vivaro-Alpine | `oc/dicodoc-2026-vivaroaupenc.tsv` | | | same: rows of Grange (Vivaro-Alpine, with etymologies) | 29/30 read (one fragment, `acaçar` : `d'une couverture`; `s' acautar` with a space, from the page's tags, is now joined) |
@@ -61,11 +61,7 @@ Raw of the crawls: `co/raw/scrape-infcor/swift-mot_corse.jsonl`, `sc/raw/scrape-
 
 ## Not got, and why
 
-- **Casu (sc), the rest of it.** ISRE serves one entry per request (54,683 entries); at one request at a
-  time with 1.1 s between them the crawl takes about 35 hours. `crawl_casu.py` (scratch acq/islands/)
-  is still running and resumes where it stops; re-run `sc/parse_casu-2002-vocabolario.py` when
-  `sc/raw/scrape-isre-casu/entries.jsonl` reaches 54,683 lines. The old host
-  vocabolariocasu.isresardegna.it answers 500 (its certificate is for *.regione.sardegna.it).
+- **Casu (sc)**: got whole since; see *Casu crawl finished* below.
 - **Lo Congrès's API (api.locongres.org)**: needs a personal key from an account. Needs the owner.
   The crawl used the public search pages instead, which give the same entries.
 - **dicod'Òc, oc-oc `CANTAL`** (the Cantal dictionary, Occitan–Occitan): not crawled for want of
@@ -122,7 +118,7 @@ The agent stopped at the usage limit after its last note; the coordinator re-ran
 | `sc/puddu-2026-ditzionariu.tsv` | 164760 | 24879 |
 | `sc/puddu-2026-ditzionariu-crossref.tsv` | 181559 | 25869 |
 | `sc/puddu-2026-ditzionariu-definitions.tsv` | 31086 | 30759 |
-| `sc/casu-2002-vocabolario.tsv` | 10559 | 5254 |
+| `sc/casu-2002-vocabolario.tsv` | 69024 | 37855 |
 | `oc/dicodoc-2026-lengadocian.tsv` | 10078 | 5660 |
 | `oc/dicodoc-2026-provencau.tsv` | 8769 | 5045 |
 | `oc/dicodoc-2026-vivaroaupenc.tsv` | 1056 | 713 |
@@ -144,3 +140,10 @@ All seven configs crawled. Rebuilt: `oc/dicodoc-2026-lengadocian.tsv` 81,520 row
 serves it, is an OCR of the printed page: `oc/dicodoc-2026-tdf.doubtful.tsv` 52,564 rows / 16,206
 headwords, about 30 of 50 right in a sample (garbled heads like `rkdegi`, some glosses that are
 places), so it is kept as doubtful and not counted.
+
+### Casu crawl finished (24 December)
+
+All 54,683 entries of `sc/raw/scrape-isre-casu/entries.jsonl` fetched. Rebuilt:
+`sc/casu-2002-vocabolario.tsv` 69,024 rows / 37,855 headwords (was 10,559 / 5,254 from the first
+7,346 entries). 25 random rows read against their entries: all right (one, `isparinàda` "l'azione di
+rompere", is the head of a longer defining phrase).
