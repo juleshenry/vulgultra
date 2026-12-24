@@ -181,3 +181,27 @@ class LineHeads:
         if ocr in self.read_ocr or nfc(ocr).casefold() in self.unsure:
             return None
         return ocr
+
+_ENGINE_WORDS: dict[tuple, frozenset] = {}
+
+
+def engine_words(raw: Path, scans: list[str]) -> frozenset:
+    """Every word (lower case, stripped of the punctuation around it) that both Apple Vision and
+    Tesseract read somewhere in the scans: a word one engine made up from a blot is seldom read
+    the same by the other, a rare word of the book is. For gloss words no word list knows."""
+    key = (str(raw), tuple(scans))
+    if key not in _ENGINE_WORDS:
+        sets = []
+        for engine in ("vision", "tesseract"):
+            found = set()
+            for scan in scans:
+                for path in sorted((raw / f"{scan}_{engine}").glob("*.tsv")):
+                    with path.open(encoding="utf-8") as stream:
+                        for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
+                            word = nfc(row.get("text") or "").strip(".,;:()[]!?«»\"").replace("’", "'").lower()
+                            if word:
+                                found.add(word)
+            sets.append(found)
+        _ENGINE_WORDS[key] = frozenset(sets[0] & sets[1])
+    return _ENGINE_WORDS[key]
+

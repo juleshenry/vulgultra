@@ -50,6 +50,15 @@ LETTERS = {
     "ercolani": {"ș": "ṣ", "ş": "ṣ", "Ș": "Ṣ", "Ş": "Ṣ"},     # ē and ẓ: no reader has them (read by eye)
 }
 
+# Cyrillic letters Vision reads for Latin ones, small capitals above all ("BіTTER", "BAттEa" for
+# BATTER): no book of the region prints Cyrillic, so they are put back always. Lower-case look-alikes
+# of capitals (т н к м в п) stand for small capitals.
+CYRILLIC = {"а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x", "і": "i", "ї": "ï", "ј": "j",
+            "ѕ": "s", "ԁ": "d", "һ": "h", "ӏ": "l", "т": "T", "н": "H", "к": "K", "м": "M", "в": "B", "п": "n",
+            "г": "r", "и": "u", "л": "n", "ь": "b",
+            "А": "A", "В": "B", "Е": "E", "К": "K", "М": "M", "Н": "H", "О": "O", "Р": "P", "С": "C", "Т": "T",
+            "Х": "X", "І": "I", "Ј": "J", "Ѕ": "S", "У": "Y", "Ү": "Y"}
+
 
 SPECK = re.compile(r"[,.;:'`’‘\"·•˙¸]+")
 
@@ -167,7 +176,7 @@ def main() -> None:
                 count = book_columns(vision_dir)
             cuts = column_cuts(vwords, max((w["left"] + w["width"] for w in vwords), default=0), count)
         for word in vwords:
-            word["text"] = "".join(letters.get(ch, ch) for ch in nfc(word["text"]))
+            word["text"] = "".join(letters.get(ch, CYRILLIC.get(ch, ch)) for ch in nfc(word["text"]))
         vlines, tlines = lines_of(vwords, cuts), lines_of(twords, cuts)
         used: set[int] = set()
         page = []

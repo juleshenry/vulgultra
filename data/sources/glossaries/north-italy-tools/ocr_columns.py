@@ -148,6 +148,31 @@ def column_cuts(words: list[dict], width: int, columns: int) -> list[int]:
     return [cut * step for cut in cuts]
 
 
+def tesseract_cuts(image_path: str, columns: int, langs: str, environment: dict) -> list[int]:
+    """The gutters of a page found from Tesseract's word boxes rather than Vision's (for a page where
+    Vision lost most of a column): one pass of Tesseract over the whole page (automatic layout),
+    its words given to column_cuts; [] when that finds no cut either."""
+    if columns < 2:
+        return []
+    with tempfile.TemporaryDirectory() as scratch:
+        base = Path(scratch) / "page"
+        result = subprocess.run(["tesseract", image_path, str(base), "--tessdata-dir", str(TESSDATA), "-l", langs,
+                                 "--psm", "3", "-c", "tessedit_create_tsv=1", "-c", "tessedit_create_txt=0"],
+                                check=False, env=environment, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        produced = base.with_suffix(".tsv")
+        if result.returncode != 0 or not produced.is_file():
+            return []
+        words = []
+        with produced.open(encoding="utf-8") as stream:
+            for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
+                if (row.get("text") or "").strip() and len(row["text"].strip()) > 1:
+                    words.append({"left": int(row["left"]), "top": int(row["top"]), "width": int(row["width"]),
+                                  "height": int(row["height"]), "text": row["text"],
+                                  "line": int(row["block_num"]) * 100000 + int(row["par_num"]) * 1000 + int(row["line_num"])})
+    width = Image.open(image_path).width
+    return column_cuts(words, width, columns)
+
+
 def book_columns(vision_dir: Path, most: int = 4) -> int:
     """How many columns the book is printed in: the most columns whose every gutter column_cuts
     finds on at least 60% of the pages with 150 words or more."""
@@ -183,10 +208,12 @@ def ocr_page(job: tuple[str, str, str, str, bool, int]) -> int:
     width, height = image.size
     vwords = vision_words(Path(vision_path))
     cuts = column_cuts(vwords, width, count)
+    environment = dict(os.environ, OMP_THREAD_LIMIT="1")
+    if len(cuts) < count - 1:
+        cuts = tesseract_cuts(image_path, count, langs, environment) or cuts   # Vision lost a column
     columns = page_columns(cuts, width)
     header = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\tcolumn\tgutter\n"
     lines = [header]
-    environment = dict(os.environ, OMP_THREAD_LIMIT="1")
     with tempfile.TemporaryDirectory() as scratch:
         for number, (a, b) in enumerate(columns):
             crop = Path(scratch) / f"c{number}.png"
@@ -229,10 +256,23 @@ def main() -> None:
     parser.add_argument("--langs", default="ita+fra")
     parser.add_argument("--no-umlauts", action="store_true")
     parser.add_argument("--columns", type=int, default=0, help="columns the book is printed in (default: found by book_columns)")
+    parser.add_argument("--redo-uncut", action="store_true",
+                        help="read again the pages done before where Vision's words gave too few gutters")
     arguments = parser.parse_args()
     count = arguments.columns or book_columns(Path(arguments.vision))
     print(f"{arguments.pages}: {count} columns", file=sys.stderr, flush=True)
     Path(arguments.out).mkdir(parents=True, exist_ok=True)
+    if arguments.redo_uncut and count > 1:
+        redo = 0
+        for target in sorted(Path(arguments.out).glob("[0-9][0-9][0-9][0-9].tsv")):
+            words = vision_words(Path(arguments.vision) / target.name)
+            image = next((path for path in Path(arguments.pages).glob(f"{target.stem}.*") if path.suffix in (".jpg", ".jp2")), None)
+            if image is None:
+                continue
+            if len(column_cuts(words, Image.open(image).width, count)) < count - 1:
+                target.unlink()
+                redo += 1
+        print(f"{redo} pages to read again", file=sys.stderr, flush=True)
     images = sorted(path for path in Path(arguments.pages).iterdir()
                     if path.suffix in (".jp2", ".jpg") and path.stem.isdigit())
     jobs = [(str(path), str(Path(arguments.vision) / f"{path.stem}.tsv"), arguments.out, arguments.langs, arguments.no_umlauts, count) for path in images]

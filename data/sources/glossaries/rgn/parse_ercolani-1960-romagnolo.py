@@ -23,7 +23,10 @@ takes from that text was cut from the page image and read by eye, letter for let
 mark (headword_tiles.py; 8,771 headwords on 118 sheets, read 2026-12-23), and the reading
 replaces the OCR one: readings/ercolani-1960-headwords.tsv (ocr, leaf, box, read). A cut that held
 no bold headword (a phrase line or a running head taken for an entry) is read "?" and its rows
-dropped. The readings changed about four headwords in ten, nearly all for a dot or a macron.
+dropped. The readings changed about four headwords in ten, nearly all for a dot or a macron. Each
+entry line takes the reading of its own cut (voted_tables.LineHeads): two entries the OCR read
+alike ("Zacval" for both Ẓacval and Ẓàcval, "Taje" for the two Tajê) are read one by one, 432 of
+them in a second pass (north-italy-tools/line_tiles.py).
 
 Method (the same in every OCR dictionary parser of this region, built from one template): the
 text is read line by line; page numbers and running heads (short lines) are skipped; a line opens
@@ -40,7 +43,8 @@ a capital inside ("Calpestio Scalpicio": the "|" between them lost) is cut in tw
 
 Sample (2026-12-23, 50 random rows, each read against a crop of its printed line,
 north-italy-tools/sample_lines.py): 48 of 50 right, every headword right; the two wrong rows were
-two equivalents run together, since cut apart.
+two equivalents run together, since cut apart. The 506 rows the line-by-line readings added: 24
+drawn at random and read against their printed lines, all right.
 """
 from __future__ import annotations
 
@@ -56,6 +60,7 @@ sys.path.insert(0, str(HERE.parent / "north-italy-tools"))
 import voted_tables  # noqa: E402
 
 SCAN = "vocabolarioromag00ercouoft"
+SCANS = [SCAN]
 SOURCE = HERE / "raw" / f"{SCAN}_voted.txt"
 READINGS = HERE / "readings" / "ercolani-1960-headwords.tsv"
 TARGET = HERE / "ercolani-1960-romagnolo.tsv"
@@ -107,24 +112,26 @@ def nfc(text: str) -> str:
 
 
 def lines():
-    for raw in SOURCE.read_text(encoding="utf-8", errors="replace").splitlines():
+    """(scan, line number in the voted text, line) for each line of text."""
+    for number, raw in enumerate(SOURCE.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         line = nfc(raw).replace("\u00ad", "").strip()
         line = re.sub(r"\s+", " ", line)
         if not line or (len(line) <= 8 and not re.search(r"[.,;:)]$", line)):
             continue             # blank, running head, page number
-        yield line
+        yield SCAN, number, line
 
 
 def entries():
     """(headword as printed, text after it) for each line that opens an entry."""
+    heads = voted_tables.LineHeads(HERE / "raw", SCANS, READINGS, capitalized=True)
     head, body, previous = None, "", "."
-    for line in lines():
+    for scan, number, line in lines():
         match = START.match(line)
         if match and (not PREVIOUS_END or re.search(r"[.!?)\]]\s*$", previous)) and good_head(match.group("head")) \
                 and (not REQUIRE_LABEL or LABEL.match(match.group("rest"))) and match.group("head").lower() not in NOT_HEADS:
             if head:
                 yield head, body
-            head, body = match.group("head"), match.group("rest")
+            head, body = heads(number, head_form(match.group("head")), scan), match.group("rest")
         elif head:
             if body.endswith("-") and re.match(r"[" + L + r"]", line):
                 body = body[:-1] + line
@@ -194,13 +201,13 @@ def main() -> None:
     rows, seen = [], set()
     for head, text in entries():
         words, pos = glosses(text)
-        headword = head_form(head)
+        headword = head.lower()
         for word in words:
-            row = (headword, word, "it", pos)
-            if row not in seen:
-                seen.add(row)
-                rows.append(row)
-    rows = voted_tables.finish(rows, HERE / "raw", [SCAN], READINGS, lower=True, capitalized=True, split=True)
+            for piece in voted_tables.split_capitals(word):
+                row = (headword, piece, "it", pos)
+                if row not in seen:
+                    seen.add(row)
+                    rows.append(row)
     with TARGET.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, quotechar=None)
         writer.writerow(["headword", "gloss", "gloss_lang", "pos"])
