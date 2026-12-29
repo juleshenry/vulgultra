@@ -53,7 +53,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | Romansh (rm) | 742 | 539 | 5 | 930 | 186 | 2,840 | 3 | 583 | 5,828 | 4,269 | 965 | 97% |
 | Istro-Romanian (ruo) | 160 | 246 | 1 | 76 | 0 | 2,639 | 49 | 1,329 | 4,500 | 1,242 | 901 | 94% |
 | Megleno-Romanian (ruq) | 249 | 213 | 5 | 96 | 0 | 2,097 | 0 | 1,636 | 4,296 | 931 | 829 | 90% |
-| Dalmatian (dlm) | 526 | 145 | 3 | 422 | 30 | 2,364 | 0 | 581 | 4,071 | 2,143 | 835 | 91% |
+| Dalmatian (dlm) | 526 | 145 | 3 | 422 | 30 | 2,462 | 0 | 645 | 4,233 | 2,306 | 854 | 92% |
 
 ↓ marks a lect below 2,000.
 
@@ -110,4 +110,4 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | rm | 35 | unusquisque, tecum, nuntio, sanctifico, immolo, primogenitus, similiter, profectus, humilio, declino, propheto, dispergo, circumdo, datus, syrius |
 | ruo | 99 | coram, aegyptus, iudicium, iudaeus, iniquitas, aeternus, testimonium, ingressus, holocaustum, habitator, sempiternus, hereditas, sion, triginta, egressus |
 | ruq | 171 | rex, populus, sui, respondeo, coram, exercitus, aegyptus, christus, praecipio, iudaeus, iniquitas, propheta, revertor, itaque, scribo |
-| dlm | 165 | servus, coram, exercitus, aegyptus, habito, christus, offero, iudaeus, iniquitas, tabernaculum, propheta, conspectus, benedico, multitudo, virtus |
+| dlm | 146 | coram, aegyptus, offero, iudaeus, iniquitas, tabernaculum, propheta, conspectus, multitudo, impius, unusquisque, veritas, holocaustum, ira, discipulus |
