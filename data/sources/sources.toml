@@ -577,7 +577,7 @@ url = "https://archive.org/download/iveanticodialettodiveglia/IveAnticoDialettoD
 size = 44353959
 sha256 = "7a9dacc43532a1f9a035f024a63faafe9ee044eb10b7ecc1412be6f53b0eb76f"
 licence = "published 1886; no rights statement on archive.org"
-note = "Ive, Antonio, L Antico Dialetto Di Veglia"
+note = "Ive, Antonio, L Antico Dialetto Di Veglia (AGI IX, 1886). Scans 0052-0072 are the Indice lessicale, pp. 165-185, read by eye for dlm/readings/ive-1886-veglia.tsv."
 
 [[file]]
 path = "data/sources/glossaries/gallo/raw/dictionnairedesl00couluoft.pdf"
@@ -2417,6 +2417,14 @@ name = "{n:04d}.jpg"
 url = "https://archive.org/download/bub_gb_1QKH9Ow6SXkC/page/n{n}.jpg"
 n = [40, 70, 100, 130, 160, 190, 220, 250, 280, 310, 340, 370, 400, 430, 460, 490, 520, 550, 580, 610, 640, 670, 700, 730, 760, 790, 820, 850, 880, 910, 940, 970, 1000, 1030, 1060, 1090, 1120, 1150, 1180, 1210]
 licence = "public domain (19th-century print, Google Books scan)"
+
+[[pages]]
+dir = "data/sources/glossaries/dlm/raw/bartoli-1906-wortverzeichnis-pages"
+name = "n{n}.jpg"
+url = "https://archive.org/download/das-dalmatische/page/n{n}.jpg"
+n = [536, 538, 540, 542, 544, 546, 548, 550, 552, 554, 556, 558, 560, 562, 564, 566, 568, 570, 572, 574, 576, 578, 580, 582, 584, 586, 588, 590, 592, 594, 596, 598, 600, 602]
+licence = "published 1906-01-01; https://creativecommons.org/publicdomain/mark/1.0/"
+note = "M. Bartoli, Das Dalmatische II (1906), cols. 169-236, the Vegliote word list without its proper names: one page of two columns per image (the odd leaves are blank), 4521 x 6314. Read by eye for dlm/readings/bartoli-1906-vegliote.tsv."
 
 
 # ---- Git checkouts
