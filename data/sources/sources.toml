@@ -836,6 +836,14 @@ licence = "published 1983-12-13; no rights statement on archive.org"
 note = "Capidan, Theodor Dictionar Meglenoroman Scan"
 
 [[file]]
+path = "data/sources/glossaries/ruq/raw/capidan_1935_scan/capidan_1935_jp2.zip"
+url = "https://archive.org/download/capidan-theodor-dictionar-meglenoroman-scan_202508/Capidan%2C%20Theodor%20-%20Dictionar%20meglenoroman%20-%20scan_jp2.zip"
+size = 167762719
+sha256 = "48817515e9189fe54c5d3354701d9693de4cea4ad3beb212f35eb7127f53cc6e"
+licence = "author died 1953"
+note = "The 338 page images (jp2, 300 dpi) Capidan's dictionary was read from by eye (ruq/readings/capidan-1935.tsv)"
+
+[[file]]
 path = "data/sources/glossaries/sc/raw/vocabolariosardo00spanuoft_djvu.txt"
 url = "https://archive.org/download/vocabolariosardo00spanuoft/vocabolariosardo00spanuoft_djvu.txt"
 size = 5112234
@@ -4461,7 +4469,7 @@ licence = "as the Romanian-glossed table it is made from; its glosses machine-tr
 
 [[derived]]
 path = "data/sources/glossaries/ruq/capidan-1935.ro-en.tsv"
-size = 53841
+size = 94421
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruq"
 licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
 

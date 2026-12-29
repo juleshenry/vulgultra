@@ -1,114 +1,129 @@
 #!/usr/bin/env python3
-"""Capidan 1935, *Meglenoromânii III: Dicționar meglenoromân*
-raw/capidan_1935_tesseract-latin_hocr/pNNN.txt  ->  capidan-1935.tsv  (+ capidan-1935.doubtful.tsv)
+"""Th. Capidan, *Meglenoromânii* III, *Dicționar meglenoromân* (Academia Română, 1935), from readings
+of the page images:
+
+    raw/capidan_1935_scan/capidan_1935_jp2.zip   archive.org capidan-theodor-dictionar-meglenoroman-scan_202508,
+        the "_jp2.zip" (338 page images, 300 dpi; image NNNN is PDF page NNNN+1)
+    readings/capidan-1935.tsv   every entry read by eye from those images, one line each: image (scan
+        number), col (L/R), top (top of the entry's first line, in image pixels), hom (homograph number),
+        head (first reading), second (the second reading, where it differs), checked (the settled head,
+        where it differs from the first reading), unsure, label as printed, romanian (the meaning as
+        printed), latin (the word after "Din lat.").
+
+How the readings were made. The entries were found with the Tesseract hOCR boxes
+(raw/capidan_1935_tesseract-latin_hocr/): an entry starts where a line carries the first-line indent.
+Every head was read twice, by two readers on differently made sheets: the entry's opening lines and its
+"Din lat." line at 1.5x (first reading: head, label, meaning, Latin), and the head alone at 2x,
+binarised (second reading). Where the two differed, or both were unsure, a third reader looked at the
+head at 3x with both readings in front of them and settled it. The same third look went over every head
+spelt with a plain l, because the first two readers had not been told about Capidan's ł. Meanings that
+ran off the first reader's cut were read again from the entry's first six lines. `unsure` is 1 where
+the third look could not settle a letter or mark.
+
+->  capidan-1935.tsv            headword  gloss  gloss_lang  pos  latin_etymon
+    capidan-1935.doubtful.tsv   the same, for heads the third look could not settle
 
 The printed entry:
 
-    Cárpini m. Carpen. ALR. 1920. Carpingros = n. loc. (Lugunța). [Derivat: ...]. — Din lat. carpĭnus,
-    Cărpés vb. IV. v. corpă.
+    ²Ạmbár a. Hambar. Ambar dă la buric (are inimă largă) 951. — Din tc. hambar, (arom. hămbare).
 
-a capitalised headword with its stress marked, the gender or part of speech, the
-Romanian meaning up to the first full stop, examples with their text references,
-derivatives in square brackets, and after a dash the source word ("Din lat.",
-"Din bg.", "Din tc."). An entry that only says "v. x" sends the reader elsewhere
-and is left out.
+an optional homograph number, the head in bold with its stress marked, the gender or part of speech
+(m. f. a. = ambigen, vb. I-IV, adj. ...), the Romanian meaning up to the first full stop, examples
+with their text references, derivatives in square brackets, and after a dash the source ("Din lat.",
+"Din bg.", "Din tc."). An entry that only says "v. x" sends the reader elsewhere and gives no row.
 
-Rows: `headword  gloss  gloss_lang  pos  latin_etymon`, the headword in lower case
-with Capidan's accents kept. The text is a machine reading (Tesseract), which
-gets plain letters right and Capidan's special ones (ǫ, ę, ạ) wrong. So a headword
-goes to the main table only if it is spelt with letters the reader handles AND
-the other machine reading of the same scan (archive.org's) has the same word;
-everything else goes to the doubtful table, to be read off the page.
+One row per entry with a meaning: the head in lower case with Capidan's letters kept (NFC): ạ (a with
+a dot below; under a bold capital it prints as a small comma), ǫ and ę (hook below), i̯ and u̯ (arc
+below), ł (l with a bar across the stem, Capidan's velar l: cał, stămbół), l' (l with a raised stroke
+after it, the palatal l), š ž ğ, ń, ș (s with comma or cedilla below), the stress accents (acute, and
+grave on some final vowels). The gloss is the meaning as printed, several equivalents separated by ", ".
+A head printed with letters in brackets ("Virín(i)") gives both spellings. The Latin source is the word
+after "Din lat." as printed, lower case, with Capidan's * and quantity marks; letters he restores in
+square brackets are spelt out ("mut[ŭ]lus" -> mutŭlus).
 
     python3 parse_capidan-1935.py
 """
 import csv
-import glob
-import os
 import re
 import unicodedata
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = os.path.join(HERE, "raw", "capidan_1935_tesseract-latin_hocr", "p*.txt")
-SECOND = os.path.join(HERE, "raw", "capidan_1935_archiveorg_djvu.txt")
-CEDILLA = str.maketrans("şţŞŢ", "șțȘȚ")
-SAFE = re.compile(r"[a-zăâîșțáéíóúšžčń'’-]+")
-TAG = (r"(?:m\.|f\.|n\.|a\.|vb\.\s*(?:IV|I{1,3})?\.?|adj\.|adv\.|prep\.|conj\.|interj\.|num\.|pron\.|art\.|"
-       r"s\.|pl\.)")
-ENTRY = re.compile(rf"^(?P<head>[^\s,.;:()\[\]=]+)(?:,\s*-\S+)*\s+(?P<tags>{TAG}(?:\s*{TAG})*)\s*(?P<rest>.*)$", re.S)
-POS = (("vb", "verb"), ("adj", "adj"), ("adv", "adv"), ("prep", "prep"), ("conj", "conj"), ("num", "num"),
-       ("pron", "pron"), ("interj", "other"), ("art", "other"), ("m.", "noun"), ("f.", "noun"), ("n.", "noun"),
-       ("a.", "noun"), ("s.", "noun"))
-LATIN = re.compile(r"[Dd]in\s+lat\.\s*(?:vulg\.\s*|pop\.\s*)?[*#]?\s*([A-Za-zāēīōūăĕĭŏŭäëïöüàèìòùáéíóú]+)")
-
-
-def plain(word):
-    return "".join(ch for ch in unicodedata.normalize("NFD", word.lower()) if not unicodedata.combining(ch))
+HERE = Path(__file__).resolve().parent
+READINGS = HERE / "readings" / "capidan-1935.tsv"
+TARGET = HERE / "capidan-1935.tsv"
+DOUBTFUL = HERE / "capidan-1935.doubtful.tsv"
+HEADER = ("headword", "gloss", "gloss_lang", "pos", "latin_etymon")
+POS = ((r"\bvb\b", "verb"), (r"\badj\b", "adj"), (r"\badv\b", "adv"), (r"\bprep\b", "prep"), (r"\bconj\b", "conj"),
+       (r"\bnum\b", "num"), (r"\bpr(?:on)?\.", "pron"), (r"\b(?:interj|art|part|pref)\b", "other"),
+       (r"^(?:[mfan]|s|subst|pl|plur)\.", "noun"))
+LETTERS = str.maketrans({"ş": "ș", "Ş": "Ș", "ţ": "ț", "Ţ": "Ț", "’": "'", "ʼ": "'", "′": "'"})
+WORD = r"(?:[^\W\d_]|[\u0300-\u036f])+"
+LATIN = re.compile(rf"\*?{WORD}(?:-{WORD})*")
 
 
-def paragraphs():
-    for path in sorted(glob.glob(PAGES)):
-        with open(path, encoding="utf-8") as stream:
-            lines = [line.rstrip() for line in stream]
-        # The running head (page number, "TH. CAPIDAN" or the title) is the first two non-empty lines.
-        body, dropped = [], 0
-        for line in lines:
-            if dropped < 2 and line.strip() and (re.fullmatch(r"[\divxlIVXL .]+", line.strip()) or "CAPIDAN" in line
-                                                 or "DIC" in line.upper() and len(line) < 40):
-                dropped += 1
-                continue
-            body.append(line)
-        block = []
-        for line in body + [""]:
-            if line.strip():
-                block.append(line.strip())
-            elif block:
-                text = " ".join(block)
-                yield re.sub(r"(\w)- (\w)", r"\1\2", text).translate(CEDILLA)
-                block = []
+def nfc(text: str) -> str:
+    return unicodedata.normalize("NFC", (text or "").strip().translate(LETTERS))
 
 
-def main():
-    with open(SECOND, encoding="utf-8", errors="replace") as stream:
-        second = {plain(token.translate(CEDILLA)) for token in re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", stream.read())}
-    # The reader breaks an entry into several blocks; a block that does not open an entry continues the last.
-    entries = []
-    for text in paragraphs():
-        match = ENTRY.match(text)
-        if match and match.group("head")[0].isupper():
-            entries.append(text)
-        elif entries:
-            entries[-1] += " " + text
-    good, doubtful, seen = [], [], 0
-    for text in entries:
-        match = ENTRY.match(re.sub(r"(\w)- (\w)", r"\1\2", text))
-        head = match.group("head")
-        head = head[0].lower() + head[1:]
-        rest = match.group("rest").strip()
-        if re.match(r"v\.\s", rest) or not rest:    # a cross-reference, or a bare derivative with no meaning
+def lower_first(form: str) -> str:
+    return nfc(form[:1].lower() + form[1:])
+
+
+def spellings(head: str) -> list[str]:
+    head = nfc(head).strip(" .,;:")
+    optional = re.fullmatch(r"([^()]*)\(([^()]+)\)([^()]*)", head)
+    found = [optional.group(1) + optional.group(3), optional.group(1) + optional.group(2) + optional.group(3)] if optional else [head]
+    return [lower_first(form) for form in found if form]
+
+
+def pos(label: str) -> str:
+    label = re.sub(r"^\(([^)]*)\)\s*", lambda m: "" if m.end() < len(nfc(label)) else m.group(1), nfc(label).lower())
+    return next((name for pattern, name in POS if re.search(pattern, label)), "")
+
+
+def gloss(text: str) -> str:
+    text = nfc(text)
+    if text.endswith("…"):                # the meaning ran on past what was read: keep only whole words
+        text = text[:-1]
+        if text[-1:].isalpha():
+            text = text.rsplit(None, 1)[0] if " " in text else ""
+    text = re.split(r",?\s+(?:cf|Cf|v)\.\s|\s+Com\.|\s+ALR\b", text)[0]
+    text = re.sub(r"\s+", " ", text).strip(" .,;:")
+    if re.match(r"(?i)acela(?:ș|și|şi) cu\b", text):    # "the same as x": a pointer, not a meaning
+        return ""
+    return "" if text in ("", "-", "?") else text
+
+
+def latin(text: str) -> str:
+    text = nfc(text).split(",")[0].strip(" .").replace("[", "").replace("]", "")
+    return text.lower() if LATIN.fullmatch(text) else ""
+
+
+def main() -> None:
+    with READINGS.open(encoding="utf-8") as stream:
+        entries = list(csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE))
+    rows: dict[bool, list[tuple[str, ...]]] = {False: [], True: []}
+    pointers = 0
+    for entry in entries:
+        meaning = gloss(entry["romanian"])
+        if not meaning:
+            pointers += 1                 # a pointer ("v. x"), a brace, or no meaning printed
             continue
-        seen += 1
-        # A label in brackets before the meaning ("(despre oaie)", "(Țârnareca)") is not the meaning.
-        rest = re.sub(r"^(?:\([^)]*\)[.,]?\s*)+", "", rest)
-        gloss = re.split(r"(?<=[a-zăâîșț)])\.(?:\s|$)", rest, maxsplit=1)[0]
-        # The meaning stops where the references start: "Căptușesc, ALR. 5769", "Scrâșnesc, cf. ...", "Descânt 8/30".
-        gloss = re.split(r",?\s*(?:ALR|Com|[Cc]f)\b|\s*\[|\s+\d+/\d+|:\s", gloss)[0].strip(" .,")
-        if not gloss or len(gloss) > 80 or not re.match(r"[A-ZĂÂÎȘȚ]", gloss) or len(gloss.split()) > 9:
-            continue
-        tags = match.group("tags")
-        pos = next((name for mark, name in POS if mark in tags), "")
-        latin = LATIN.search(rest)
-        etymon = plain(latin.group(1)) if latin else ""
-        row = (head, gloss, "ro", pos, etymon if len(etymon) >= 3 else "")
-        sound = SAFE.fullmatch(head) and plain(head) in second
-        (good if sound else doubtful).append(row)
-    for name, rows in (("capidan-1935.tsv", good), ("capidan-1935.doubtful.tsv", doubtful)):
-        with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="") as out:
-            writer = csv.writer(out, delimiter="\t", quoting=csv.QUOTE_NONE, quotechar=None, escapechar=None)
-            writer.writerow(("headword", "gloss", "gloss_lang", "pos", "latin_etymon"))
-            writer.writerows(tuple(field.replace("\t", " ") for field in row) for row in sorted(set(rows)))
-        print(f"{name}: {len(set(rows))} rows, {sum(1 for row in set(rows) if row[4])} with a Latin source")
-    print(f"entries with a meaning seen: {seen}")
+        head = entry["checked"] or entry["head"]
+        doubtful = entry["unsure"] == "1" or "?" in head or "…" in head
+        forms = [lower_first(head)] if doubtful else spellings(head)
+        for form in forms:
+            rows[doubtful].append((form, meaning, "ro", pos(entry["label"]), latin(entry["latin"])))
+    print(f"{len(entries)} entries read, {pointers} without a meaning of their own")
+    for path, found in ((TARGET, rows[False]), (DOUBTFUL, rows[True])):
+        unique = list(dict.fromkeys(found))
+        with path.open("w", encoding="utf-8", newline="") as out:
+            writer = csv.writer(out, delimiter="\t", quoting=csv.QUOTE_NONE, quotechar=None, escapechar=None,
+                                lineterminator="\n")
+            writer.writerow(HEADER)
+            writer.writerows(tuple(field.replace("\t", " ") for field in row) for row in unique)
+        print(f"{path.name}: {len(unique)} rows, {len({row[0] for row in unique})} headwords, "
+              f"{sum(1 for row in unique if row[4])} with a Latin source")
 
 
 if __name__ == "__main__":
