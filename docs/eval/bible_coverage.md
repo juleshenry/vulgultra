@@ -12,17 +12,17 @@ The Latin Bible has 8,069 distinct dictionary words ([`bible_lexicon.md`](bible_
 - a **gloss**: a dictionary entry of the lect is glossed with a key of the Latin word (in English, one of the word's first senses; in any language, a headword whose translation table lists the Latin word, or a sense that language's Wiktionary gives it; in French, Spanish, Portuguese, Italian, Catalan and Romanian, also that language's reflex of the word and the word its Bible uses for it);
 - a **bridge**: the same in two steps, the key being a French or Spanish word that is itself only a gloss match for the Latin word.
 
-Each word is counted once, under the strongest route. A gloss or bridge match is a candidate to check, not a confirmed translation, so the table also counts the words that are **firm**: a form that a reflex, an etymology, a cognate note, a translation table or the lect's Bible gives; or that two separate sources give by a gloss; or that one source gives by a gloss and that has the shape of the word's reflexes in the other lects (a bridge alone never counts). **Machine** counts the forms a machine-translated gloss gives (glosses in German, Croatian, Italian, French, Spanish and Romanian put into English): such a form is kept only when it has the family's shape, and is firm only if another source's own gloss gives it too. **Share of the text** weighs each word by how often the Bible uses it. The forms, each with its sources, are in `data/bible/lexicon/forms/{lect}.tsv`.
+Each word is counted once, under the strongest route. A gloss or bridge match is a candidate to check, not a confirmed translation, so the table also counts the words that are **firm**: a form that a reflex, an etymology, a cognate note, a translation table or the lect's Bible gives; or that two separate sources give by a gloss; or that one source gives by a gloss and that has the shape of the word's reflexes in the other lects (a bridge alone never counts). **Machine** counts the forms a machine-translated gloss gives (glosses in German, Croatian, Italian, French, Spanish, Romanian, Portuguese, Catalan and Turkish put into English): such a form is kept only when it has the family's shape, and is firm only if another source's own gloss gives it too. **Share of the text** weighs each word by how often the Bible uses it. The forms, each with its sources, are in `data/bible/lexicon/forms/{lect}.tsv`.
 
 36 of 36 lects have a form for 2,000 words or more; 34 have 2,000 firm.
 
 | lect | reflex | etymology | cognate | translation | Bible | gloss | scan | machine | bridge | words with a form | firm | of the 1,000 commonest | share of the text |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Italian (it) | 4,777 | 521 | 18 | 121 | 777 | 1,377 | 0 | 0 | 0 | 7,591 | 6,815 | 999 | 100% |
-| Sardinian (sc) | 874 | 594 | 8 | 923 | 75 | 4,840 | 0 | 132 | 115 | 7,561 | 6,459 | 998 | 100% |
-| Corsican (co) | 449 | 414 | 3 | 752 | 0 | 5,716 | 0 | 118 | 108 | 7,560 | 6,190 | 996 | 100% |
+| Sardinian (sc) | 874 | 594 | 8 | 923 | 75 | 4,840 | 0 | 136 | 111 | 7,561 | 6,491 | 998 | 100% |
+| Corsican (co) | 449 | 414 | 3 | 752 | 0 | 5,716 | 0 | 118 | 108 | 7,560 | 6,192 | 996 | 100% |
 | Occitan (oc) | 1,595 | 877 | 7 | 1,847 | 0 | 3,030 | 0 | 72 | 107 | 7,535 | 7,079 | 999 | 100% |
-| Gascon (gsc) | 0 | 246 | 0 | 4 | 81 | 5,759 | 0 | 1,196 | 236 | 7,522 | 5,685 | 999 | 100% |
+| Gascon (gsc) | 0 | 246 | 0 | 4 | 81 | 5,759 | 0 | 1,220 | 214 | 7,524 | 5,697 | 999 | 100% |
 | Spanish (es) | 4,351 | 289 | 26 | 205 | 986 | 1,656 | 0 | 0 | 0 | 7,513 | 6,893 | 1000 | 100% |
 | Galician (gl) | 2,806 | 94 | 31 | 2,233 | 0 | 2,265 | 0 | 6 | 75 | 7,510 | 7,040 | 999 | 100% |
 | French (fr) | 3,514 | 753 | 23 | 245 | 1,208 | 1,758 | 0 | 0 | 0 | 7,501 | 6,855 | 1000 | 100% |
@@ -37,7 +37,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | Walloon (wa) | 250 | 301 | 2 | 1,627 | 575 | 3,572 | 0 | 559 | 393 | 7,279 | 5,644 | 998 | 100% |
 | Ligurian (lij) | 399 | 212 | 2 | 419 | 448 | 4,904 | 211 | 329 | 295 | 7,219 | 5,233 | 998 | 100% |
 | Emilian (eml) | 490 | 350 | 0 | 151 | 75 | 4,961 | 6 | 594 | 518 | 7,145 | 4,498 | 985 | 99% |
-| Ladino (lad) | 303 | 242 | 3 | 768 | 0 | 5,410 | 0 | 129 | 285 | 7,140 | 5,698 | 994 | 99% |
+| Ladino (lad) | 303 | 242 | 3 | 768 | 0 | 5,410 | 0 | 138 | 277 | 7,141 | 5,743 | 994 | 99% |
 | Lombard (lmo) | 438 | 436 | 5 | 774 | 691 | 4,173 | 0 | 185 | 408 | 7,110 | 4,847 | 993 | 99% |
 | Catalan (ca) | 3,525 | 515 | 12 | 260 | 0 | 2,773 | 0 | 0 | 0 | 7,085 | 5,401 | 983 | 99% |
 | Romagnol (rgn) | 259 | 121 | 0 | 340 | 393 | 4,737 | 30 | 692 | 512 | 7,084 | 4,278 | 987 | 99% |
@@ -50,7 +50,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | Ladin (lld) | 372 | 218 | 2 | 499 | 76 | 4,456 | 0 | 552 | 317 | 6,492 | 4,585 | 986 | 98% |
 | Romansh (rm) | 742 | 539 | 5 | 959 | 183 | 3,000 | 3 | 721 | 244 | 6,396 | 4,971 | 987 | 98% |
 | Gallo (gallo) | 22 | 10 | 14 | 530 | 0 | 2,795 | 0 | 911 | 1,906 | 6,188 | 2,591 | 924 | 96% |
-| Mirandese (mwl) | 355 | 104 | 3 | 596 | 87 | 2,924 | 134 | 0 | 1,842 | 6,045 | 2,811 | 970 | 98% |
+| Mirandese (mwl) | 355 | 104 | 3 | 596 | 88 | 2,923 | 134 | 683 | 1,171 | 6,057 | 3,036 | 971 | 98% |
 | Megleno-Romanian (ruq) | 249 | 230 | 4 | 93 | 0 | 2,366 | 0 | 717 | 1,266 | 4,925 | 1,500 | 893 | 94% |
 | Istro-Romanian (ruo) | 160 | 248 | 1 | 78 | 0 | 2,857 | 45 | 549 | 695 | 4,633 | 1,700 | 912 | 95% |
 | Dalmatian (dlm) | 526 | 145 | 3 | 427 | 30 | 2,493 | 0 | 125 | 526 | 4,275 | 2,452 | 860 | 92% |
@@ -107,7 +107,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | lld | 14 | iniquitas, sion, primogenitus, similiter, syrius, siclus, cherub, primitia, suburbanus, desuper, fornicatio, chananaeus, iustifico, samarium |
 | rm | 13 | unusquisque, tecum, immolo, similiter, opprobrium, amorrhaeus, deprecor, fornicatio, nequaquam, chananaeus, inruo, persecutus, samarium |
 | gallo | 76 | populus, aegyptus, christus, regnum, iudaeus, propheta, numquid, septem, misericordia, aurum, viginti, holocaustum, castra, decem, mandatum |
-| mwl | 30 | simul, immolo, misereo, septimus, atrium, quantus, quartus, captivitas, psalmus, chaldaeus, sin, deduco, siclus, glorior, amorrhaeus |
+| mwl | 29 | simul, immolo, misereo, septimus, atrium, quantus, quartus, captivitas, psalmus, chaldaeus, sin, deduco, siclus, glorior, amorrhaeus |
 | ruq | 107 | populus, christus, praecipio, iniquitas, propheta, scribo, sapientia, aeternus, pecco, gigno, converto, holocaustum, reddo, nihil, foedus |
 | ruo | 88 | coram, aegyptus, iudicium, iudaeus, iniquitas, aeternus, testimonium, ingressus, holocaustum, habitator, sempiternus, hereditas, sion, egressus, immolo |
 | dlm | 140 | coram, aegyptus, offero, iudaeus, iniquitas, tabernaculum, propheta, conspectus, multitudo, impius, unusquisque, veritas, holocaustum, ira, discipulus |

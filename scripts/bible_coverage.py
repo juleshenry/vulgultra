@@ -545,7 +545,7 @@ def main() -> None:
         "that a reflex, an etymology, a cognate note, a translation table or the lect's Bible gives; or that two separate "
         "sources give by a gloss; or that one source gives by a gloss and that has the shape of the word's reflexes "
         "in the other lects (a bridge alone never counts). **Machine** counts the forms a machine-translated gloss "
-        "gives (glosses in German, Croatian, Italian, French, Spanish and Romanian put into English): such a form is kept only when it has the family's shape, and "
+        "gives (glosses in German, Croatian, Italian, French, Spanish, Romanian, Portuguese, Catalan and Turkish put into English): such a form is kept only when it has the family's shape, and "
         "is firm only if another source's own gloss gives it too. **Share of the text** weighs each word by how often the Bible uses it. The forms, "
         "each with its sources, are in `data/bible/lexicon/forms/{lect}.tsv`.", "",
         f"{len(reached)} of {len(SOURCE_LANGS)} lects have a form for {TARGET:,} words or more; "

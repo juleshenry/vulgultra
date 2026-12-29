@@ -164,6 +164,13 @@ for every source. Of 40 words made firm this way, 28 were right, 4 wrong
 +299, Istriot +266, Venetan +266, Aragonese +205, Franco-Provençal +198;
 Megleno-Romanian +71, Extremaduran +52, Picard +42, Gallo +14.
 
+Portuguese (Mirandese, 9,500 gloss parts), Catalan (Sardinian, Gascon, Corsican,
+28,000) and Turkish (Judaeo-Spanish, 16,000; a verb goes in as "gitmek
+istiyoruz.") the same way: Mirandese firm words 2,811 → 3,036, Judaeo-Spanish
++45, Sardinian +32. Of 12 new Mirandese ones, about 7 were right; the misses
+come through English words of two senses (*elicio* "draw out" met *zenhar* "draw
+a picture"; *sabbatizo* "observe" met *mirar*).
+
 | Lect | Source | Rows | Licence basis | Checked |
 |---|---|---:|---|---|
 | Istro-Romanian | Pușcariu, glossary to *Studii istroromâne* I (1929), all 32 pages read from the page images | 1,630 | public domain (d. 1948) | 13 of 13 on one column; no 50-row sample; 25 headwords the readers marked unsure set aside |

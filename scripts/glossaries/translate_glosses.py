@@ -19,6 +19,10 @@ ctranslate2 sentencepiece); beam 4. --machine translates what is not in the cach
         this one translates nothing: its vocabulary does not match its weights)
     fr  OPUS-MT French-English, transformer-big (Tatoeba Challenge, opusTCv20210807+bt, 2022-03-09), the Marian zip
     es  OPUS-MT Spanish-English (Tatoeba Challenge, opus+bt, 2021-04-30), the Marian zip
+    pt  OPUS-MT Portuguese-English (Tatoeba Challenge, opus+bt, 2021-04-30), the Marian zip
+    ca  OPUS-MT Catalan-English (Tatoeba Challenge, opus+bt, 2021-04-30), the Marian zip
+    tr  OPUS-MT Turkish-English (Tatoeba Challenge, opus+bt, 2021-04-30), the Marian zip; a verb goes in as
+        "gitmek istiyoruz." ("We want to go.")
     ro  OPUS-MT Romanian-English (Tatoeba Challenge opus+bt, 2021-04-30), the Marian zip:
         data/sources/opus-mt/ron-eng-opus+bt-2021-04-30.zip (the Romance-English one read semn "sin", veste
         "jacket", pepene verde "green pepper")
@@ -85,6 +89,15 @@ LANGS = {
     "fr": {"model": SOURCES / "opus-mt" / "fra-eng-opusTCv20210807+bt_transformer-big_2022-03-09.zip",
            "ct2": SOURCES / "opus-mt" / "fra-eng-ct2", "engine": "opus-mt", "split": True,
            "frames": {"verb": "Nous voulons {}.", "adj": "très {}", "": "{}"}},
+    "pt": {"model": SOURCES / "opus-mt" / "por-eng-opus+bt-2021-04-30.zip",
+           "ct2": SOURCES / "opus-mt" / "por-eng-ct2", "engine": "opus-mt", "split": True,
+           "frames": {"verb": "Queremos {}.", "adj": "muito {}", "": "{}"}},
+    "ca": {"model": SOURCES / "opus-mt" / "cat-eng-opus+bt-2021-04-30.zip",
+           "ct2": SOURCES / "opus-mt" / "cat-eng-ct2", "engine": "opus-mt", "split": True,
+           "frames": {"verb": "Volem {}.", "adj": "molt {}", "": "{}"}},
+    "tr": {"model": SOURCES / "opus-mt" / "tur-eng-opus+bt-2021-04-30.zip",
+           "ct2": SOURCES / "opus-mt" / "tur-eng-ct2", "engine": "opus-mt", "split": True,
+           "frames": {"verb": "{} istiyoruz.", "adj": "çok {}", "": "{}"}},
     "es": {"model": SOURCES / "opus-mt" / "spa-eng-opus+bt-2021-04-30.zip",
            "ct2": SOURCES / "opus-mt" / "spa-eng-ct2", "engine": "opus-mt", "split": True,
            "frames": {"verb": "Queremos {}.", "adj": "muy {}", "": "{}"}},
@@ -143,6 +156,9 @@ INFINITIVE = {   # an infinitive's ending where the table says verb; where it sa
     "it": (r"(?:are|ere|ire|rre|arsi|ersi|irsi|rsi)$", r"(?:are|ire|arsi|ersi|irsi)$"),
     "fr": (r"(?:er|ir|re|oir)$", r"^(?:s')?.{2,}(?:er|ir|oir)$"),
     "es": (r"(?:ar|er|ir|arse|erse|irse|ír|írse)$", r"(?:ar|ir|arse|erse|irse|ír|írse)$"),
+    "pt": (r"(?:ar|er|ir|or|ar-se|er-se|ir-se)$", r"(?:ar|ir|ar-se|er-se|ir-se)$"),
+    "ca": (r"(?:ar|er|re|ir|ar-se|re's|ir-se)$", r"(?:ar|ir|ar-se|ir-se)$"),
+    "tr": (r"(?:mak|mek)$", r"(?:mak|mek)$"),
 }
 
 

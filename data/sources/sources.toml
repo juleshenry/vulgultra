@@ -2771,6 +2771,30 @@ sha256 = "d07410e1da95ad106ad27ebecfc403f5cccef24e9dd7d1b0adb8c7f7013729e2"
 licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT)"
 note = "OPUS-MT Spanish-English, transformer-align (Tatoeba Challenge, opus+bt, 2021-04-30): Marian's own weights. scripts/glossaries/translate_glosses.py es --machine makes it a CTranslate2 model in spa-eng-ct2/ and runs it locally to fill data/sources/translations/es-en.opus-mt.tsv."
 
+[[file]]
+path = "data/sources/opus-mt/por-eng-opus+bt-2021-04-30.zip"
+url = "https://object.pouta.csc.fi/Tatoeba-MT-models/por-eng/opus+bt-2021-04-30.zip"
+size = 278540064
+sha256 = "e4b4a493483eeb8b91547ce688a109055966558a125921fc577eb72523a80b05"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT)"
+note = "OPUS-MT Portuguese-English (Tatoeba Challenge, opus+bt, 2021-04-30): Marian's own weights. scripts/glossaries/translate_glosses.py pt --machine makes it a CTranslate2 model in por-eng-ct2/ and runs it locally to fill data/sources/translations/pt-en.opus-mt.tsv."
+
+[[file]]
+path = "data/sources/opus-mt/cat-eng-opus+bt-2021-04-30.zip"
+url = "https://object.pouta.csc.fi/Tatoeba-MT-models/cat-eng/opus+bt-2021-04-30.zip"
+size = 258698289
+sha256 = "daf142e32f7c57d421ca2d98e0c5ba40507c497c68e049cde818752fd62887c4"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT)"
+note = "OPUS-MT Catalan-English (Tatoeba Challenge, opus+bt, 2021-04-30): Marian's own weights. scripts/glossaries/translate_glosses.py ca --machine makes it a CTranslate2 model in cat-eng-ct2/ and runs it locally to fill data/sources/translations/ca-en.opus-mt.tsv."
+
+[[file]]
+path = "data/sources/opus-mt/tur-eng-opus+bt-2021-04-30.zip"
+url = "https://object.pouta.csc.fi/Tatoeba-MT-models/tur-eng/opus+bt-2021-04-30.zip"
+size = 278582584
+sha256 = "4844ea3b555e68814e6ebccb5fabc9ac1234c69c53f1004290884de21943d803"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT)"
+note = "OPUS-MT Turkish-English (Tatoeba Challenge, opus+bt, 2021-04-30): Marian's own weights. scripts/glossaries/translate_glosses.py tr --machine makes it a CTranslate2 model in tur-eng-ct2/ and runs it locally to fill data/sources/translations/tr-en.opus-mt.tsv."
+
 # ---- Git checkouts
 
 [[git]]
@@ -2892,6 +2916,240 @@ note = "Aromanian tales sentence-aligned with Romanian, English, French and Span
 
 
 # ---- Rebuilt by a script
+
+[[derived]]
+path = "data/sources/opus-mt/por-eng-ct2/model.bin"
+size = 80130517
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py pt --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/por-eng-ct2/config.json"
+size = 255
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py pt --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/por-eng-ct2/shared_vocabulary.json"
+size = 1059602
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py pt --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/por-eng-ct2/source.spm"
+size = 805638
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py pt --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/por-eng-ct2/target.spm"
+size = 776956
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py pt --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/glossaries/co/apertium-cos-por.pt-en.tsv"
+size = 1201
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt co"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-cismuntincu.pt-en.tsv"
+size = 857
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt co"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-pumuntincu.pt-en.tsv"
+size = 685
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt co"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-unmarked.pt-en.tsv"
+size = 1888
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt co"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-estanbol.pt-en.tsv"
+size = 357
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt lad"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-izmir.pt-en.tsv"
+size = 241
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt lad"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-jeneral.pt-en.tsv"
+size = 16882
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt lad"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-salonik.pt-en.tsv"
+size = 91
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt lad"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/mwl/ferreira-2004-dicionario-m.pt-en.tsv"
+size = 58843
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt mwl"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/mwl/lhenguabase-2026.pt-en.tsv"
+size = 35857
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt mwl"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/mwl/livingdictionaries-2026.pt-en.tsv"
+size = 1935
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt mwl"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/mwl/mirandadodouro-2026.pt-en.tsv"
+size = 210701
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt mwl"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/opus-mt/cat-eng-ct2/model.bin"
+size = 74521797
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py ca --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/cat-eng-ct2/config.json"
+size = 255
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py ca --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/cat-eng-ct2/shared_vocabulary.json"
+size = 829189
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py ca --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/cat-eng-ct2/source.spm"
+size = 792358
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py ca --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/cat-eng-ct2/target.spm"
+size = 751301
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py ca --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-cismuntincu.ca-en.tsv"
+size = 746
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ca co"
+licence = "as the Catalan-glossed table it is made from; its glosses machine-translated (data/sources/translations/ca-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-pumuntincu.ca-en.tsv"
+size = 625
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ca co"
+licence = "as the Catalan-glossed table it is made from; its glosses machine-translated (data/sources/translations/ca-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-unmarked.ca-en.tsv"
+size = 938
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ca co"
+licence = "as the Catalan-glossed table it is made from; its glosses machine-translated (data/sources/translations/ca-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/apertium-oci-cat-aranese.ca-en.tsv"
+size = 62790
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ca gsc"
+licence = "as the Catalan-glossed table it is made from; its glosses machine-translated (data/sources/translations/ca-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/apertium-oci-cat-shared.ca-en.tsv"
+size = 172505
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ca gsc"
+licence = "as the Catalan-glossed table it is made from; its glosses machine-translated (data/sources/translations/ca-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/condo-1915-vocabulari.ca-en.tsv"
+size = 34668
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ca gsc"
+licence = "as the Catalan-glossed table it is made from; its glosses machine-translated (data/sources/translations/ca-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/dicodoc-2026-aranes.ca-en.tsv"
+size = 629443
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ca gsc"
+licence = "as the Catalan-glossed table it is made from; its glosses machine-translated (data/sources/translations/ca-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/apertium-cat-srd-lsc.ca-en.tsv"
+size = 577288
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ca sc"
+licence = "as the Catalan-glossed table it is made from; its glosses machine-translated (data/sources/translations/ca-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/opus-mt/tur-eng-ct2/model.bin"
+size = 80109717
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py tr --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/tur-eng-ct2/config.json"
+size = 255
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py tr --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/tur-eng-ct2/shared_vocabulary.json"
+size = 1178038
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py tr --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/tur-eng-ct2/source.spm"
+size = 837876
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py tr --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/tur-eng-ct2/target.spm"
+size = 793920
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py tr --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/glossaries/ist/wiktionary-kaikki.tr-en.tsv"
+size = 50
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py tr ist"
+licence = "as the Turkish-glossed table it is made from; its glosses machine-translated (data/sources/translations/tr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/anadil-2026.tr-en.tsv"
+size = 181923
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py tr lad"
+licence = "as the Turkish-glossed table it is made from; its glosses machine-translated (data/sources/translations/tr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/perahya-1997-sozluk.tr-en.tsv"
+size = 394270
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py tr lad"
+licence = "as the Turkish-glossed table it is made from; its glosses machine-translated (data/sources/translations/tr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rup/wiktionary-kaikki.tr-en.tsv"
+size = 257
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py tr rup"
+licence = "as the Turkish-glossed table it is made from; its glosses machine-translated (data/sources/translations/tr-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/co/apertium-cos-ita.it-en.tsv"
