@@ -1,125 +1,100 @@
 #!/usr/bin/env python3
 """A. Glavina, "Vocabular istriano-român", in *Calindaru lu Rumeri din Istrie* (1905), pp. 68–78
-(Istro-Romanian -> Romanian).
+(Istro-Romanian -> Romanian), from readings of the page images:
 
     raw/glavina_1905_vocabular/glavina_1905_vocabular.pdf    the scan (no text layer),
-        https://www.istrianet.org/istria/illustri/glavina/works/1905_calindaru/068-vocabular.pdf
-    raw/glavina_1905_vocabular/glavina_1905_tesseract.tsv    our OCR of it (ocr_glavina-1905.py)
+        https://www.istrianet.org/istria/illustri/glavina/works/1905_calindaru/068-vocabular.pdf;
+        the list is on PDF pages 3–11 (printed pp. 70–78), two columns a page
+    readings/glavina-1905-vocabular.tsv    every entry read by eye from the scan (each column cut in two
+        and enlarged 2.4x, and again in three and enlarged 3x): printed page, column, head, the forms
+        printed between the head and the part of speech, the part of speech as printed, the Romanian
+        meaning as printed, unsure, checked. Every head was read twice, from the two cuttings, by two
+        readers; where they differed a third look at the print settled it. Column `checked` is the
+        settled head where it differs from the first reading; unsure is 1 where the print could not
+        settle it.
 
-Two columns of entries; an entry starts at the column's margin, its continuation lines are indented:
-    acmoce, adv., acum
-    adorescu — adoreaĭ — adoreait, v., ador.
+->  glavina-1905-vocabular.tsv            headword  gloss  gloss_lang  pos
+    glavina-1905-vocabular.doubtful.tsv   the same for the unsure heads
+
+An entry is printed "head[ — other forms], pos., meaning[, meaning][; meaning]":
+    adoresc — adoreaĭ — adoreait, v., ador.
     bolăn, f. bolnea, aj., bolnav
-    bandea, s., parte, lature; laobandea, adv., laoparte      (a second headword after ";")
-Written as .doubtful.tsv: a 50-row sample had 41 right (the misses are entries of the two columns
-that the OCR still joins). Rows: the headword (the first form) with its Romanian meaning, the text after the part of speech,
-split at ";". Wherever a "word, pos.," follows inside an entry (after ";", or run on from the other
-column where the OCR joined the two) a new entry starts.
+    bandea, s., parte, lature; laobandea, adv., laoparte    (the sub-entry is read as its own entry)
+The head (a verb's first person present, a noun's article form) is the headword; the other forms are not
+written out. A row per Romanian meaning: the meaning is split at "," and ";", and a parenthesis in it
+("lupt (mă)", "a cidcîdăcĭ (găina)") is dropped. What the meaning says of the forms is not a meaning and
+is dropped: "fem. jalostnea", "plur. mușalĭț", "saŭ mund", the forms printed after the head where the
+part of speech is missing ("obresc — obrì — obrit, a rade"), all that follows "; fem." ("ie, pr. per.,
+el; fem. ia, ea pl. ĭelĭ, ĭale" gives el), and a phrase of the head with its own meaning ("rano, adv.,
+de timpuriu; rano damareața, disde dimineață" gives de timpuriu). A long description stops at its first
+sentence ("munt, saŭ mund, mult. Azĭ e uzitat ..." gives mult). Left out: cross-references ("cmoce vezĭ
+acmoce", "vea — vut... prescurtate din aveà avut"), proper names (n. p.) and phrases ("tot ceale").
+Glavina's letters are kept: ạ (his stressed a), ĭ, lĭ and nĭ (palatal l and n, printed with an italic l
+or n), and the grave of the infinitives (ciudì, cliemà).
 
     python3 parse_glavina-1905-vocabular.py
 """
-import collections
 import csv
-import os
 import re
-import sys
 import unicodedata
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "raw", "glavina_1905_vocabular", "glavina_1905_tesseract.tsv")
-OUT = os.path.join(HERE, "glavina-1905-vocabular.doubtful.tsv")   # sample 41/50: see acq notes
-
-POS = (r"(?:s\.\s?(?:[fmn]|pluralet)\.?|s\.|adv\.?|conj\.?|[vV]\.?|aj\.?|adj\.?|pron\.?(?:\s?pos\.)?|prep\.?|num\.?|"
-       r"interj\.?|part\.?)(?=[,\s])")
-POS_OF = [("s", "noun"), ("adv", "adv"), ("conj", "conj"), ("v", "verb"), ("aj", "adj"), ("adj", "adj"),
-          ("pron", "pron"), ("prep", "prep"), ("num", "num"), ("interj", "other"), ("part", "adj")]
-ENTRY = re.compile(r"(?P<hw>[^\W\d][^,;—]*?)(?:\s*—\s*[^,;]+?)*,\s*(?:(?:f|pl|m)\.\s[^,]+?,?\s+)?"
-                   r"(?P<pos>" + POS + r"(?:\s*și\s*" + POS + r")?)(?:,\s*|\s+)(?P<gloss>.*)")
-
-
-def lines():
-    words = collections.defaultdict(list)
-    widths = {}
-    with open(SRC, encoding="utf-8") as f:
-        next(f)
-        for row in csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
-            if len(row) >= 10 and row[1] == "1":
-                widths[int(row[0])] = int(row[9])
-            if len(row) < 13 or row[1] != "5" or not row[12].strip():
-                continue
-            page, blk, par, ln = int(row[0]), int(row[3]), int(row[4]), int(row[5])
-            words[(page, blk, par, ln)].append((int(row[7]), int(row[8]), row[12]))
-    out = []
-    for key, ws in words.items():
-        ws.sort()
-        out.append({"page": key[0], "width": widths.get(key[0], 0), "left": ws[0][0], "top": min(w[1] for w in ws),
-                    "text": unicodedata.normalize("NFC", " ".join(w[2] for w in ws))})
-    return out
+HERE = Path(__file__).resolve().parent
+READINGS = HERE / "readings" / "glavina-1905-vocabular.tsv"
+TARGET = HERE / "glavina-1905-vocabular.tsv"
+DOUBTFUL = HERE / "glavina-1905-vocabular.doubtful.tsv"
+HEADER = ("headword", "gloss", "gloss_lang", "pos")
+POS = (("s", "noun"), ("sub", "noun"), ("v", "verb"), ("auxiliar", "verb"), ("aj", "adj"), ("adj", "adj"),
+       ("aject", "adj"), ("ad", "adv"), ("adv", "adv"), ("conj", "conj"), ("pr", "pron"), ("pron", "pron"),
+       ("posesiv", "pron"), ("prep", "prep"), ("num", "num"), ("partic", "other"), ("interj", "other"))
+CEDILLA = str.maketrans({"ş": "ș", "Ş": "Ș", "ţ": "ț", "Ţ": "Ț"})
+NOT_A_MEANING = re.compile(r"(?:vezĭ|vezi|v\.|format|formă|dim\.|pl\.|plur\.|f\.|fem\.|cf\.)(?:\s|$)|—|saŭ\s|prescurtat")
 
 
-def entries():
-    ls = lines()
-    for page in sorted({l["page"] for l in ls}):
-        pl = [l for l in ls if l["page"] == page]
-        mid = pl[0]["width"] / 2
-        for col in (0, 1):
-            cl = sorted((l for l in pl if (l["left"] < mid) == (col == 0)), key=lambda l: l["top"])
-            cl = [l for l in cl if not re.fullmatch(r"[—\-–\s\d|]*|[A-ZĂÂÎȘŞȚŢ]\s*\|?", l["text"].strip())]
-            if not cl:
-                continue
-            lefts = sorted(l["left"] for l in cl)
-            margin = lefts[len(lefts) // 10]
-            cur = None
-            for l in cl:
-                t = l["text"].strip(" |")
-                if l["left"] <= margin + 30:
-                    if cur:
-                        yield cur
-                    cur = t
-                elif cur is not None:
-                    cur = cur[:-1] + t if re.search(r"\w-$", cur) else cur + " " + t
-            if cur:
-                yield cur
+def nfc(text: str) -> str:
+    return unicodedata.normalize("NFC", (text or "").strip()).translate(CEDILLA)
 
 
-RUNON = re.compile(r"(?:;\s*|(?<![—-])\s)(?=[^\W\d][^\s,;—]*(?:\s*—\s*[^\s,;]+)*,\s*" + POS + ")")
+def part_of_speech(printed: str) -> str:
+    first = re.match(r"[a-zăâî]+", printed.strip().lower())
+    return next((name for mark, name in POS if first and first.group(0) == mark), "") if first else ""
 
 
-def parse(text, out):
-    """Parse one entry; a second "word, pos.," inside its gloss starts another entry."""
-    m = ENTRY.match(text.strip())
-    if not m:
-        return
-    gloss = m.group("gloss")
-    k = RUNON.search(gloss)
-    if k:
-        parse(gloss[k.end():], out)
-        gloss = gloss[:k.start()]
-    out.append((m.group("hw").strip(), m.group("pos"), gloss))
+def meanings(head: str, text: str) -> list[str]:
+    text = nfc(text)
+    text = re.sub(r"\blatin \S+ \(([^()]*)\)", r"\1", text)          # "latin nonnus (naș)": the meaning is naș
+    text = re.split(r"\.\s+(?=[A-ZĂÂÎȘȚ])", text)[0]                     # a description: its first sentence
+    text = re.split(r";\s*(?:fem|pl|plur)\.", text)[0]                     # "el; fem. ia, ea pl. ĭelĭ": el
+    text = re.sub(r"\([^()]*\)", "", text)
+    found = []
+    for sense in text.split(";"):
+        pieces = [" ".join(piece.split()).strip(" .:?") for piece in sense.split(",")]
+        if pieces and pieces[0].split(" ")[0] == head:                     # "rano damareața, disde dimineață"
+            continue
+        for piece in pieces:
+            if piece and re.search(r"[^\W\d_]{2}", piece) and not NOT_A_MEANING.match(piece):
+                found += [part.strip(" .") for part in re.split(r" — |\. ", piece)]   # "săŭ — sa"; "sulf. pucioasă"
+    return found
 
 
-def main():
-    rows, n = [], 0
-    for e in entries():
-        found = []
-        parse(e, found)
-        for hw, posl, gloss in found:
-            if " " in hw and not re.fullmatch(r"\w+ \(\w+\)", hw):
-                continue
-            n += 1
-            posl = posl.replace(" ", "")
-            pos = next((v for k, v in POS_OF if posl.lower().startswith(k)), "")
-            for g in gloss.split(";"):
-                g = g.strip(" .,|")
-                if re.search(r"[^\W\d_]{2}", g):
-                    rows.append((hw, g, "ro", pos))
-    rows = sorted(set(rows), key=lambda r: (r[0].lower(), r[0], r[1]))
-    with open(OUT, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
-        w.writerow(["headword", "gloss", "gloss_lang", "pos"])
-        w.writerows(rows)
-    print(f"{n} entries; {len(rows)} rows, {len({r[0] for r in rows})} headwords -> {os.path.basename(OUT)}",
-          file=sys.stderr)
+def main() -> None:
+    with READINGS.open(encoding="utf-8") as stream:
+        entries = list(csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE))
+    rows: dict[bool, list[tuple[str, ...]]] = {False: [], True: []}
+    for entry in entries:
+        head = nfc(entry["checked"] or entry["head"]).strip(" ,.;")
+        printed = nfc(entry["pos"])
+        if not head or " " in head or printed.startswith("n. p") or re.match(r"vez[ĭi]\b", nfc(entry["romanian"])):
+            continue
+        for gloss in meanings(head, entry["romanian"]):
+            rows[entry["unsure"] == "1"].append((head, gloss, "ro", part_of_speech(printed)))
+    for path, found in ((TARGET, rows[False]), (DOUBTFUL, rows[True])):
+        unique = list(dict.fromkeys(found))
+        with path.open("w", encoding="utf-8", newline="") as out:
+            writer = csv.writer(out, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, quotechar=None, escapechar=None)
+            writer.writerow(HEADER)
+            writer.writerows(unique)
+        print(f"{path.name}: {len(unique)} rows, {len({row[0] for row in unique})} headwords")
 
 
 if __name__ == "__main__":

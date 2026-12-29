@@ -247,8 +247,9 @@ what is left is old books, or a purchase.
   the 951 Capidan entries whose two machine readings disagree need reading from
   the page; Papahagi 1902 has a machine reading of its glossary pages and no
   parser. (Weigand 1892 is read: `ruq/weigand-1892-glossar.tsv`, 500 rows.)
-- **Istro-Romanian.** Maiorescu 1900 past its machine reading, and Glavina 1905
-  (its table is set aside as doubtful).
+- **Istro-Romanian.** Done (29 December 2026): Maiorescu 1900 and both Glavina
+  lists read by eye. Maiorescu's vocabulary after "vireri" is missing from the
+  only scan found.
 - **Mirandese.** Leite de Vasconcelos's etymological vocabulary (1901; 700
   entries, each with its Latin source): the long s defeats one reading; two
   would do.

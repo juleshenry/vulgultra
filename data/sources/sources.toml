@@ -2141,7 +2141,7 @@ url = ""
 size = 182074
 sha256 = "71d15e3e0be8a50bed9bf41de90ccffc8c5391ce4cbdc25126cae71c3814429f"
 licence = "our own OCR"
-note = "Made by ruo/ocr_glavina-1905.py (Tesseract 5.5, tessdata_best ron from https://github.com/tesseract-ocr/tessdata_best, --psm 3, TSV). Input of ruo/parse_glavina-1905-vocabular.py."
+note = "Made by ruo/ocr_glavina-1905.py (Tesseract 5.5, tessdata_best ron from https://github.com/tesseract-ocr/tessdata_best, --psm 3, TSV). The parser no longer reads it: the list was read by eye (ruo/readings/glavina-1905-vocabular.tsv); kept as the machine reading the eye readings were checked against."
 
 [[file]]
 path = "data/sources/glossaries/ruo/raw/byhan_1899_glossar/byhan_1899_istrorumaenisches_glossar.pdf"
@@ -4406,14 +4406,8 @@ command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
 licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
 
 [[derived]]
-path = "data/sources/glossaries/ruo/glavina-1904-machine.scan.ro-en.tsv"
-size = 6436
-command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
-licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
-
-[[derived]]
 path = "data/sources/glossaries/ruo/glavina-1904.ro-en.tsv"
-size = 4502
+size = 11977
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
 licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
 
@@ -4996,12 +4990,6 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 [[derived]]
 path = "data/sources/glossaries/ruo/byhan-1899-glossar.de-en.tsv"
 size = 76546
-command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ruo"
-licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
-
-[[derived]]
-path = "data/sources/glossaries/ruo/maiorescu-1900.scan.de-en.tsv"
-size = 16959
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ruo"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -6013,4 +6001,22 @@ reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract 
 path = "data/sources/glossaries/ruq/weigand-1892-glossar.de-en.tsv"
 size = 12201
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ruq"
+licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/glavina-1905-vocabular.ro-en.tsv"
+size = 11625
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/maiorescu-1900.ro-en.tsv"
+size = 32154
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/maiorescu-1900.de-en.tsv"
+size = 38396
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ruo"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"

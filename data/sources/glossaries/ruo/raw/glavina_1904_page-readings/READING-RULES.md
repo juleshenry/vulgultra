@@ -44,3 +44,12 @@ diacritic a letter has, give your best reading and append `?` to the `note` fiel
 Pages done, rows per page (III and IV), pages with no list, and any systematic doubt about a letter shape.
 Write each page's file as soon as you finish it (Write tool). Do not write outside `vision_gla/`. No OCR tools,
 no internet: just read the images. Do the pages yourself; do not delegate.
+
+## How the 32 pages (PDF pp. 183–214) were read
+Every page was read twice, by two readers working apart, from two different cuttings of the 300 dpi scan
+(full-width bands; and bands cut again into enlarged left and right parts). Where the two readings differed
+(a letter, a footnote number, how a line was split) a third look at the enlarged print settled it. A head
+the print could not settle carries `?word` in `note` and goes to glavina-1904.doubtful.tsv, as printed
+(`keḿesa`: the acute stands over the m). Later rules than the ones above: footnote numbers may carry a letter
+or be a symbol; Pușcariu's brackets are kept as printed (`hornu[l]`, `[p. 57] magazin`); a long list-IV
+meaning stops at its first sentence. p0213 has the last list-IV entries; p0214 is the editor's prose (empty).

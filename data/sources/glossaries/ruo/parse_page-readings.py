@@ -7,8 +7,9 @@ raw/*/READING-RULES.md (OCR gets two headwords in three). This script only resha
 those readings into `headword  gloss  gloss_lang  pos`; it corrects nothing.
 
   Pușcariu, "Glosar la vol. I"    headword, endings, part of speech, Romanian meaning, unsure
-  Glavina 1904, list III          Romanian word = Istro-Romanian word(s)
-  Glavina 1904, list IV           Istro-Romanian word[, forms] = Romanian meaning
+  Glavina 1904, list III          Romanian word = Istro-Romanian word(s)          PDF pp. 183–201
+  Glavina 1904, list IV           Istro-Romanian word[, forms] = Romanian meaning PDF pp. 202–213
+                                  (all 32 pages, 183–214, are read: 214 is the editor's prose)
 
 Set aside as doubtful: a row the reader marked unsure, and a Glavina entry that
 carries a footnote on either side of the "=" (Pușcariu's notes there mostly say
@@ -77,8 +78,45 @@ def puscariu():
     write("puscariu-1929-glosar.doubtful.tsv", doubtful)
 
 
+GRAMMAR = re.compile(r"\s+(?:pl|art|dem|dim|fem|diminutiv)\b\.?(?:\s|$).*")   # "koza pl. kozile": the form is koza
+
+
+def glavina_forms(printed):
+    """The Istro-Romanian forms of a Glavina entry: "x, y" are two; a grammar label ends a form
+    ("kokot, dim. kokotic" -> kokot); a comment in parentheses is dropped ("kuib (de pasere)" -> kuib).
+    A form Pușcariu completed in brackets ("[mik]ic") is not his to give, and is left out."""
+    printed = re.sub(r"\((?:[^()]*\s[^()]*|!|\?)\)", " ", printed)
+    found = []
+    for form in re.split(r",\s*", printed):
+        form = GRAMMAR.sub("", " " + form.strip()).strip(" .:")
+        if form and " " not in form and "[" not in form and not form.startswith("-"):
+            found += spellings(form)
+    return found
+
+
+def glavina_meanings(meaning):
+    """The Romanian meanings: Pușcariu's brackets resolved ("hornu[l]" -> hornul), page marks of the
+    manuscript ("[p. 57]") and parentheses dropped, split at ";", and at "," where every piece is a
+    word or two (a longer description stays whole)."""
+    meaning = re.sub(r"\[p\.\s*\d+\]", "", meaning)
+    meaning = re.sub(r"\[([^\[\]\s]*)\]", r"\1", meaning)
+    meaning = re.sub(r"\([^()]*\)", "", meaning)
+    for sense in meaning.split(";"):
+        sense = re.sub(r"^este\s+", "", " ".join(sense.split())).strip(" .,:")
+        if not sense:
+            continue
+        pieces = [piece.strip(" .") for piece in sense.split(",")]
+        yield from (pieces if all(len(piece.split()) <= 3 for piece in pieces) else [sense])
+
+
 def glavina():
+    """Glavina 1904. List IV prints the first head of each letter with a capital ("Babă", "Facsol"):
+    it goes out in lower case; a capital elsewhere stays. Names ("Popovics = nume de familie") and
+    cross-references ("misnicse v. fole") are left out. Where list IV equates the head with another
+    Istro-Romanian word before giving the meaning ("sviri = sopi = a zice din fole"), the meaning is
+    what follows the last "=" (or ":")."""
     good, doubtful = [], []
+    previous = ""
     for path in sorted(glob.glob(os.path.join(GLAVINA, "p*.tsv"))):
         with open(path, encoding="utf-8") as stream:
             for line in stream:
@@ -87,15 +125,21 @@ def glavina():
                     continue
                 which, left, right = fields[:3]
                 note = fields[3] if len(fields) > 3 else ""
-                flagged = bool(re.search(r"[LR]\d|\?", note)) or "(!)" in left + right
+                flagged = bool(re.search(r"[LR]\S|\?", note)) or "(!)" in left + right
                 if which == "III":      # Romanian = Istro-Romanian
-                    forms, meaning = spellings(right), left
+                    forms, meaning = glavina_forms(right), left
                 else:                   # Istro-Romanian[, forms] = Romanian; the forms after the first are endings
-                    forms, meaning = spellings(re.split(r",\s*", left)[0]), right
-                for form in forms:
-                    if form.startswith("-"):
+                    meaning = re.split(r"=|:\s", right)[-1].strip()
+                    forms = glavina_forms(re.split(r",|=", left)[0])
+                    initial = left[:1].lower()
+                    if forms and forms[0][:1].isupper() and initial != previous:
+                        forms = [form[:1].lower() + form[1:] for form in forms]
+                    previous = initial or previous
+                    if (re.match(r"v\.\s|vez[iĭ]\b", right) or not meaning
+                            or (left[:1].isupper() and re.search(r"\bnume\b", meaning, re.IGNORECASE))):
                         continue
-                    for sense in senses(meaning):
+                for form in forms:
+                    for sense in glavina_meanings(meaning):
                         (doubtful if flagged else good).append((form, sense.replace("\t", " "), "ro", ""))
     write("glavina-1904.tsv", good)
     write("glavina-1904.doubtful.tsv", doubtful)
