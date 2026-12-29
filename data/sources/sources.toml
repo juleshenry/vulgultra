@@ -2040,6 +2040,22 @@ licence = "none stated"
 note = "FD XXXVII (2018), pp. 183-206: Dicționarul dialectului meglenoromân, letter G (lingv.ro's own FD 2018-17-DictSaramandu.pdf has only its first 4 pages). Input of ruq/parse_saramandu-2011-dmr.py."
 
 [[file]]
+path = "data/sources/glossaries/ruq/raw/saramandu_dmr_bcu/bcu-62395.pdf"
+url = "https://dspace.bcu-iasi.ro/bitstream/handle/123456789/62395/Saramandu%2c%20Nicolae%2c%20Dictionar%20meglenoroman%20%28I%29%2c%20Fonetica%20si%20dialectologie%2c%20Vol.29%2c%202010%2c%20p.52-135.pdf"
+size = 9464896
+sha256 = "3fbd61d9bde634ef3991c34951fa29cb043ae1fe01b1991328a4b0f2d18d50ac"
+licence = "none stated"
+note = "FD XXIX (2010), pp. 52-135: Dicționarul dialectului meglenoromân, letters A-Ă, as scanned by BCU Iași (dspace handle 123456789/62395): 84 page images at 96 dpi with a machine text layer. lingv.ro and Diacronia have no copy."
+
+[[file]]
+path = "data/sources/glossaries/ruq/raw/saramandu_dmr_bcu/bcu-62496.pdf"
+url = "https://dspace.bcu-iasi.ro/bitstream/handle/123456789/62496/Saramandu%2c%20Nicolae%2c%20Dictionar%20meglenoroman%20-%20litera%20C%2c%20Fonetica%20si%20dialectologie%2c%20Vol.31%2c%202012%2c%20p.79-196.pdf"
+size = 12249841
+sha256 = "85e2ea91d8404d02be01ef388034ad870135cc84466c4e858584abb03ffe5258"
+licence = "none stated"
+note = "FD XXXI (2012), pp. 79-196: Dicționarul dialectului meglenoromân, letter C, as scanned by BCU Iași (dspace handle 123456789/62496): 118 page images at 96 dpi with a machine text layer. The lingv.ro volume PDF keeps only its first and last pages."
+
+[[file]]
 path = "data/sources/glossaries/rup/raw/saramandu_2023_glosar/ART_9_NICOLAE-SARAMANDU-Glosar_103-176.pdf"
 url = "https://lingv.ro/wp-content/uploads/2024/06/ART_9_NICOLAE-SARAMANDU-Glosar_103-176.pdf"
 size = 825858
@@ -2426,6 +2442,14 @@ n = [536, 538, 540, 542, 544, 546, 548, 550, 552, 554, 556, 558, 560, 562, 564, 
 licence = "published 1906-01-01; https://creativecommons.org/publicdomain/mark/1.0/"
 note = "M. Bartoli, Das Dalmatische II (1906), cols. 169-236, the Vegliote word list without its proper names: one page of two columns per image (the odd leaves are blank), 4521 x 6314. Read by eye for dlm/readings/bartoli-1906-vegliote.tsv."
 
+
+[[file]]
+path = "data/sources/glossaries/rgn/raw/berti_vocabolario/berti-vocabolario-romagnolo.html"
+url = "https://stupendous-meringue-467811.netlify.app/"
+size = 15185187
+sha256 = "7d67885a9a4feb91969eb2041ce525ac36719b5812588c9e503d9be7b7daaf19"
+licence = "none stated (the Istituto Friedrich Schürr offers the vocabulary as a free download)"
+note = "Enrico Berti, Vocabolario / Enciclopedia Romagnola (Italian to Romagnol), the current edition, as Gianluca Scarpellini's digital edition embeds it: EMBEDDED_FWD (24,999 Italian lemmas) and EMBEDDED_INV (17,084 Romagnol forms). The same page is served at 6ab394357489899f5a53ea2b--stupendous-meringue-467811.netlify.app; the Istituto's site is https://www.dialettoromagnolo.it/. Input of rgn/parse_berti-2026-vocabolario.py."
 
 # ---- Git checkouts
 

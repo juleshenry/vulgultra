@@ -89,7 +89,9 @@ rgn and eml have no table: see "Raw material without a table".
 
 ## Raw material without a table
 
-### rgn Romagnol: nothing usable yet
+### rgn Romagnol
+
+Since this section was written Romagnol has three tables (see `SOURCES-north-italy.md`): Mattioli 1879 and Ercolani 1960, their headwords read by eye, and, from 28 December 2026, Enrico Berti's current *Vocabolario romagnolo* (Italian → Romagnol, Istituto Friedrich Schürr), taken whole from the data its digital edition embeds: `rgn/berti-2026-vocabolario.tsv`, 40,715 rows, 24,002 headwords. What follows is the state before.
 
 `rgn/raw/` holds:
 
