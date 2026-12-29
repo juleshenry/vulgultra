@@ -12,7 +12,7 @@ The Latin Bible has 8,069 distinct dictionary words ([`bible_lexicon.md`](bible_
 - a **gloss**: a dictionary entry of the lect is glossed with a key of the Latin word (in English, one of the word's first senses; in any language, a headword whose translation table lists the Latin word, or a sense that language's Wiktionary gives it; in French, Spanish, Portuguese, Italian, Catalan and Romanian, also that language's reflex of the word and the word its Bible uses for it);
 - a **bridge**: the same in two steps, the key being a French or Spanish word that is itself only a gloss match for the Latin word.
 
-Each word is counted once, under the strongest route. A gloss or bridge match is a candidate to check, not a confirmed translation, so the table also counts the words that are **firm**: a form that a reflex, an etymology, a cognate note, a translation table or the lect's Bible gives; or that two separate sources give by a gloss; or that one source gives by a gloss and that has the shape of the word's reflexes in the other lects (a bridge alone never counts). **Machine** counts the forms a machine-translated gloss gives (German glosses put into English): such a form is kept only when it has the family's shape, and is firm only if another source's own gloss gives it too. **Share of the text** weighs each word by how often the Bible uses it. The forms, each with its sources, are in `data/bible/lexicon/forms/{lect}.tsv`.
+Each word is counted once, under the strongest route. A gloss or bridge match is a candidate to check, not a confirmed translation, so the table also counts the words that are **firm**: a form that a reflex, an etymology, a cognate note, a translation table or the lect's Bible gives; or that two separate sources give by a gloss; or that one source gives by a gloss and that has the shape of the word's reflexes in the other lects (a bridge alone never counts). **Machine** counts the forms a machine-translated gloss gives (German and Croatian glosses put into English): such a form is kept only when it has the family's shape, and is firm only if another source's own gloss gives it too. **Share of the text** weighs each word by how often the Bible uses it. The forms, each with its sources, are in `data/bible/lexicon/forms/{lect}.tsv`.
 
 36 of 36 lects have a form for 2,000 words or more; 34 have 2,000 firm.
 
@@ -22,7 +22,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | Sardinian (sc) | 874 | 594 | 8 | 923 | 75 | 4,840 | 0 | 29 | 214 | 7,557 | 6,001 | 998 | 100% |
 | Corsican (co) | 449 | 414 | 3 | 752 | 0 | 5,716 | 0 | 0 | 218 | 7,552 | 5,960 | 996 | 100% |
 | Occitan (oc) | 1,595 | 877 | 7 | 1,847 | 0 | 3,030 | 0 | 1 | 172 | 7,529 | 6,898 | 999 | 100% |
-| Spanish (es) | 4,351 | 289 | 26 | 205 | 986 | 1,656 | 0 | 0 | 0 | 7,513 | 6,890 | 1000 | 100% |
+| Spanish (es) | 4,351 | 289 | 26 | 205 | 986 | 1,656 | 0 | 0 | 0 | 7,513 | 6,891 | 1000 | 100% |
 | Gascon (gsc) | 0 | 246 | 0 | 4 | 81 | 5,759 | 0 | 3 | 1,420 | 7,513 | 5,561 | 999 | 100% |
 | Galician (gl) | 2,806 | 94 | 31 | 2,233 | 0 | 2,265 | 0 | 0 | 81 | 7,510 | 7,028 | 999 | 100% |
 | French (fr) | 3,514 | 753 | 23 | 245 | 1,208 | 1,758 | 0 | 0 | 0 | 7,501 | 6,856 | 1000 | 100% |
@@ -48,11 +48,11 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | Picard (pcd) | 82 | 60 | 12 | 533 | 99 | 3,143 | 85 | 1 | 2,572 | 6,587 | 2,981 | 983 | 99% |
 | Norman (nrf) | 496 | 671 | 2 | 1,376 | 28 | 3,179 | 0 | 0 | 824 | 6,576 | 5,186 | 979 | 98% |
 | Ladin (lld) | 372 | 218 | 2 | 499 | 76 | 4,456 | 0 | 468 | 398 | 6,489 | 4,571 | 986 | 98% |
-| Romansh (rm) | 742 | 539 | 5 | 959 | 183 | 3,001 | 3 | 717 | 247 | 6,396 | 4,976 | 986 | 98% |
+| Romansh (rm) | 742 | 539 | 5 | 959 | 183 | 3,001 | 3 | 719 | 246 | 6,397 | 4,976 | 987 | 98% |
 | Gallo (gallo) | 22 | 10 | 14 | 530 | 0 | 2,795 | 0 | 0 | 2,812 | 6,183 | 2,577 | 924 | 96% |
 | Mirandese (mwl) | 355 | 104 | 3 | 596 | 87 | 2,925 | 134 | 0 | 1,841 | 6,045 | 2,813 | 970 | 98% |
 | Megleno-Romanian (ruq) | 249 | 230 | 4 | 93 | 0 | 2,368 | 0 | 1 | 1,974 | 4,919 | 1,429 | 892 | 94% |
-| Istro-Romanian (ruo) | 160 | 248 | 1 | 78 | 0 | 2,858 | 45 | 309 | 919 | 4,618 | 1,540 | 912 | 95% |
+| Istro-Romanian (ruo) | 160 | 248 | 1 | 78 | 0 | 2,858 | 45 | 358 | 879 | 4,627 | 1,686 | 912 | 95% |
 | Dalmatian (dlm) | 526 | 145 | 3 | 427 | 30 | 2,494 | 0 | 0 | 638 | 4,263 | 2,358 | 859 | 92% |
 
 ↓ marks a lect below 2,000.
@@ -105,7 +105,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | pcd | 17 | holocaustum, castra, tribus, septimus, benedictio, victima, aegyptius, psalmus, chaldaeus, siclus, glorior, cherub, suburbanus, omnipotens, fornicatio |
 | nrf | 21 | iniquitas, propheta, gratia, holocaustum, tribus, sion, sanctifico, primogenitus, aegyptius, pharisaeus, syrius, siclus, taceo, cherub, glorifico |
 | lld | 14 | iniquitas, sion, primogenitus, similiter, syrius, siclus, cherub, primitia, suburbanus, desuper, fornicatio, chananaeus, iustifico, samarium |
-| rm | 14 | unusquisque, tecum, immolo, similiter, opprobrium, amorrhaeus, deprecor, fornicatio, nequaquam, chananaeus, inruo, persecutus, iustifico, samarium |
+| rm | 13 | unusquisque, tecum, immolo, similiter, opprobrium, amorrhaeus, deprecor, fornicatio, nequaquam, chananaeus, inruo, persecutus, samarium |
 | gallo | 76 | populus, aegyptus, christus, regnum, iudaeus, propheta, numquid, septem, misericordia, aurum, viginti, holocaustum, castra, decem, mandatum |
 | mwl | 30 | simul, immolo, misereo, septimus, atrium, quantus, quartus, captivitas, psalmus, chaldaeus, sin, deduco, siclus, glorior, amorrhaeus |
 | ruq | 108 | populus, christus, praecipio, iniquitas, propheta, scribo, sapientia, aeternus, pecco, gigno, converto, holocaustum, reddo, nihil, foedus |

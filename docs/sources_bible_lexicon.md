@@ -127,7 +127,7 @@ the Latin word's senses in the gloss's own language, and every Bible word has
 English senses but far fewer German ones. So the 352,000 distinct German glosses
 (Romansh, Ladin, Istro-Romanian, the REW, 1.1 million rows) were machine-translated
 into English with the Argos Translate German–English model, run locally
-(`scripts/glossaries/translate_de_en.py`; the translations are kept in
+(`scripts/glossaries/translate_glosses.py`; the translations are kept in
 `data/sources/translations/de-en.argos.tsv`, and each table's English copy,
 `{table}.de-en.tsv`, is rebuilt from them). A one-word gloss goes in a frame
 that fixes its part of speech ("Wir wollen gehen." → "We want to go." → *to go*).
@@ -140,6 +140,15 @@ source's own gloss gives it too. The English copy is the same work as the German
 table and never a second witness to it. Firm words gained: Ladin 3,957 → 4,571,
 Romansh 4,558 → 4,976, Istro-Romanian 1,352 → 1,540, and, through the REW, Catalan
 +432, Italian +265, Romanian +228.
+
+The same was done for Croatian: Kovačec's Istro-Romanian dictionary, the largest
+modern one (3,371 headwords), is glossed only in Croatian, which no Latin word has
+keys in, so it gave nothing. Its glosses were put into English with OPUS-MT's
+Serbo-Croatian–English model (`translate_glosses.py hr`, cache
+`data/sources/translations/hr-en.opus-mt.tsv`), each comma's part alone, in a frame
+from the table's part of speech ("Želimo pokazati." → *to show*). About nine in ten
+read right in a sample of 40 (*jabučica* "Adam's apple" came out "apples").
+Istro-Romanian firm words 1,540 → 1,686.
 
 | Lect | Source | Rows | Licence basis | Checked |
 |---|---|---:|---|---|

@@ -87,8 +87,8 @@ ROUTES = ("reflex", "etymology", "cognate", "translation", "bible", "gloss", "sc
 UNPROOFREAD = {"lij", "fur", "rm-sursilvan", "scn"}
 MISREAD = {"rgn", "pcd-amienois", "mwl-monteiro1894"}
 SCANNED = " (scan)"   # marks the source name of a glossary table read by machine and not proofread
-# marks the source name of a table whose glosses a machine translated ({table}.de-en.tsv, from German:
-# scripts/glossaries/translate_de_en.py). It is the same work as the table it was made from, so it is no
+# marks the source name of a table whose glosses a machine translated ({table}.de-en.tsv from German,
+# .hr-en. from Croatian: scripts/glossaries/translate_glosses.py). It is the same work as the table it was made from, so it is no
 # second witness to it; and a form it alone gives counts only when it has the shape of the word's family:
 # a big dictionary's translated glosses meet some sense of some Latin word by chance.
 MACHINE = " (machine)"
@@ -388,7 +388,7 @@ def lect_evidence(lect: str, forms: dict, words: dict, foreign: list):
                     cited[word].add(head)
                 language = row.get("gloss_lang") or ""
                 source = (glossary_source(path.stem, language) + (SCANNED if ".scan" in path.name else "")
-                          + (MACHINE if ".de-en." in path.name else ""))
+                          + (MACHINE if re.search(r"\.[a-z]{2,3}-en\.", path.name) else ""))
                 for part in parts(row.get("gloss") or "", language):
                     senses[language][part].add((head, word_class(row.get("pos") or ""), source))
     return cited, own_latin, senses
@@ -533,7 +533,7 @@ def main() -> None:
         "that a reflex, an etymology, a cognate note, a translation table or the lect's Bible gives; or that two separate "
         "sources give by a gloss; or that one source gives by a gloss and that has the shape of the word's reflexes "
         "in the other lects (a bridge alone never counts). **Machine** counts the forms a machine-translated gloss "
-        "gives (German glosses put into English): such a form is kept only when it has the family's shape, and "
+        "gives (German and Croatian glosses put into English): such a form is kept only when it has the family's shape, and "
         "is firm only if another source's own gloss gives it too. **Share of the text** weighs each word by how often the Bible uses it. The forms, "
         "each with its sources, are in `data/bible/lexicon/forms/{lect}.tsv`.", "",
         f"{len(reached)} of {len(SOURCE_LANGS)} lects have a form for {TARGET:,} words or more; "
