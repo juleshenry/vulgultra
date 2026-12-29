@@ -150,6 +150,20 @@ from the table's part of speech ("Želimo pokazati." → *to show*). About nine 
 read right in a sample of 40 (*jabučica* "Adam's apple" came out "apples").
 Istro-Romanian firm words 1,540 → 1,686.
 
+Then the Romance gloss languages, because a Latin word has many more English
+keys than Italian, French, Spanish or Romanian ones: 211,000 Italian, 247,000
+French, 240,000 Spanish and 32,000 Romanian gloss parts, each with OPUS-MT's model
+for that language (Italian and French transformer-big; Marian's own weights,
+since Hugging Face's port of the Italian one translates nothing). Italian
+glosses lose the stress marks old dictionaries print inside a word (*lùrido*:
+*lurido*). A translated gloss that is a lone function word ("of", "up", "I") is
+not matched, and English keys of one letter (the "i", "e" of "i.e.") were dropped
+for every source. Of 40 words made firm this way, 28 were right, 4 wrong
+(*mugitus* "fuart"), the rest near (*furo* "matto"). Firm words gained: Ligurian
++671, Sardinian +458, Friulian +432, Asturian +334, Walloon +310, Aromanian
++299, Istriot +266, Venetan +266, Aragonese +205, Franco-Provençal +198;
+Megleno-Romanian +71, Extremaduran +52, Picard +42, Gallo +14.
+
 | Lect | Source | Rows | Licence basis | Checked |
 |---|---|---:|---|---|
 | Istro-Romanian | Pușcariu, glossary to *Studii istroromâne* I (1929), all 32 pages read from the page images | 1,630 | public domain (d. 1948) | 13 of 13 on one column; no 50-row sample; 25 headwords the readers marked unsure set aside |

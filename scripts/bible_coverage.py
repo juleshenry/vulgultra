@@ -88,10 +88,20 @@ UNPROOFREAD = {"lij", "fur", "rm-sursilvan", "scn"}
 MISREAD = {"rgn", "pcd-amienois", "mwl-monteiro1894"}
 SCANNED = " (scan)"   # marks the source name of a glossary table read by machine and not proofread
 # marks the source name of a table whose glosses a machine translated ({table}.de-en.tsv from German,
-# .hr-en. from Croatian: scripts/glossaries/translate_glosses.py). It is the same work as the table it was made from, so it is no
+# .hr-en. .it-en. .fr-en. .es-en. .ro-en. from the others: scripts/glossaries/translate_glosses.py). It is the same work as the table it was made from, so it is no
 # second witness to it; and a form it alone gives counts only when it has the shape of the word's family:
 # a big dictionary's translated glosses meet some sense of some Latin word by chance.
 MACHINE = " (machine)"
+# A machine-translated gloss that is one of these alone (je → "I", di → "of", sciù → "up") meets some sense
+# of many Latin words by chance: it is not matched.
+FUNCTION_WORDS = frozenset("""about above across after again against all also always among an and any
+around as at away back be because before behind below beneath beside between beyond both but by can
+do down during each either even ever every for forth forward from he her here hers him his how if in
+into is it its just less like me more most much my near neither never no nor not now of off on once one
+only onto or other our out over own per since so some still such than that the their them then there
+these they this those though through thus till to too toward towards under unless until up upon us very
+was we were what when where whether which while who whom whose why will with within without yes yet
+you your""".split())
 # Glossary tables on disk that are not counted until their standing is decided (docs/decisions.md): an
 # earlier stage of the lect (medieval Béarnais, Gascon charters), and written standards that are nobody's
 # speech (Ladin Dolomitan, Micurà de Rü's common Ladin of 1833).
@@ -413,7 +423,7 @@ def main() -> None:
     ranked = counts.most_common()
     explained = sum(counts.values())
     english = {word: {part for gloss in words[word]["glosses"][:2] for part in audit.gloss_parts(gloss)
-                      if len(part.split()) <= 3} for word, _ in ranked}
+                      if len(part.split()) <= 3 and len(part) > 1} for word, _ in ranked}   # not "i", "e" of "i.e."
     latin_class = {word: word_class(words[word]["pos"]) for word, _ in ranked}
     tables, bible_keys, cognates = Tables(forms, words), anchor_bible_keys(), named_cognates(forms, words)
     titles = article_titles(words)
@@ -459,6 +469,8 @@ def main() -> None:
                     for route, wanted in (("gloss", keys), ("bridge", stand_ins)):
                         for key in wanted:
                             for form, entry_class, source in senses.get(language, {}).get(key, ()):
+                                if source.endswith(MACHINE) and key in FUNCTION_WORDS:
+                                    continue
                                 if agree(entry_class, latin_class[word]):
                                     kind = ("machine" if route == "gloss" and source.endswith(MACHINE) else
                                             "scan" if route == "gloss" and source.endswith(SCANNED) else route)
@@ -533,7 +545,7 @@ def main() -> None:
         "that a reflex, an etymology, a cognate note, a translation table or the lect's Bible gives; or that two separate "
         "sources give by a gloss; or that one source gives by a gloss and that has the shape of the word's reflexes "
         "in the other lects (a bridge alone never counts). **Machine** counts the forms a machine-translated gloss "
-        "gives (German and Croatian glosses put into English): such a form is kept only when it has the family's shape, and "
+        "gives (glosses in German, Croatian, Italian, French, Spanish and Romanian put into English): such a form is kept only when it has the family's shape, and "
         "is firm only if another source's own gloss gives it too. **Share of the text** weighs each word by how often the Bible uses it. The forms, "
         "each with its sources, are in `data/bible/lexicon/forms/{lect}.tsv`.", "",
         f"{len(reached)} of {len(SOURCE_LANGS)} lects have a form for {TARGET:,} words or more; "

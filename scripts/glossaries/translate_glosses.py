@@ -14,9 +14,16 @@ ctranslate2 sentencepiece); beam 4. --machine translates what is not in the cach
     de  Argos Translate German-English 1.3 (an OPUS-MT transformer), data/sources/argos/translate-de_en-1_3.argosmodel
     hr  OPUS-MT Serbo-Croatian-English, transformer-big (Tatoeba Challenge, 2022-02-25), as Helsinki-NLP
         publishes it on Hugging Face: data/sources/opus-mt/opus-mt-tc-big-sh-en/
-    it  OPUS-MT Italian-English, transformer-big, the same way: data/sources/opus-mt/opus-mt-tc-big-it-en/
-An OPUS-MT model is made a CTranslate2 model once, into its ct2/ folder (int8; this needs pip install
-transformers torch, the translating itself does not).
+    it  OPUS-MT Italian-English, transformer-big (the same series), as the Marian zip OPUS-MT publishes:
+        data/sources/opus-mt/ita-eng-opusTCv20210807+bt_transformer-big_2022-02-25.zip (Hugging Face's port of
+        this one translates nothing: its vocabulary does not match its weights)
+    fr  OPUS-MT French-English, transformer-big (Tatoeba Challenge, opusTCv20210807+bt, 2022-03-09), the Marian zip
+    es  OPUS-MT Spanish-English (Tatoeba Challenge, opus+bt, 2021-04-30), the Marian zip
+    ro  OPUS-MT Romanian-English (Tatoeba Challenge opus+bt, 2021-04-30), the Marian zip:
+        data/sources/opus-mt/ron-eng-opus+bt-2021-04-30.zip (the Romance-English one read semn "sin", veste
+        "jacket", pepene verde "green pepper")
+An OPUS-MT model is made a CTranslate2 model once (int8): the Hugging Face one into its ct2/ folder, which
+needs pip install transformers torch; the zip into ita-eng-ct2/, which needs numpy and pyyaml.
 
 A gloss of one word is put in a frame so the model reads it as the part of speech it is, and the frame is
 taken off the English again:
@@ -25,7 +32,8 @@ taken off the English again:
     noun       "die Lache (Tümpel)" -> "the pool"        -> pool           (bare: Lagmires)
 German: Ding (data/sources/ding/de-en.txt.gz) says which: {vt} {vi} {vr} a verb, {adj} an adjective, {m} {f}
 {n} {pl} a noun and its gender; the table's own pos column decides first where it says verb or adj; the
-whole gloss goes in. Croatian and Italian: the table's pos column decides ("Želimo pokazati.", "Vogliamo
+whole gloss goes in. Romanian: a verb's gloss has its own particle ("a bate") and goes in bare, an
+adjective in "foarte X". Croatian and Italian: the table's pos column decides ("Želimo pokazati.", "Vogliamo
 andare." for a verb, "vrlo X", "molto X" for an adjective), and each comma's part goes in alone, the
 English joined again with "; ". A bracketed note
 goes into the frame with its word, as context. Longer glosses go in bare. Where the English does not keep
@@ -68,10 +76,21 @@ LANGS = {
     "de": {"model": SOURCES / "argos" / "translate-de_en-1_3.argosmodel", "engine": "argos", "split": False,
            "frames": {"verb": "Wir wollen {}.", "adj": "sehr {}", "der": "der {}", "die": "die {}", "das": "das {}",
                       "": "{}"}},
-    "hr": {"model": SOURCES / "opus-mt" / "opus-mt-tc-big-sh-en", "engine": "opus-mt", "split": True,
+    "hr": {"model": SOURCES / "opus-mt" / "opus-mt-tc-big-sh-en", "ct2": SOURCES / "opus-mt" / "opus-mt-tc-big-sh-en" / "ct2",
+           "engine": "opus-mt", "split": True,
            "frames": {"verb": "Želimo {}.", "adj": "vrlo {}", "": "{}"}},
-    "it": {"model": SOURCES / "opus-mt" / "opus-mt-tc-big-it-en", "engine": "opus-mt", "split": True,
+    "it": {"model": SOURCES / "opus-mt" / "ita-eng-opusTCv20210807+bt_transformer-big_2022-02-25.zip",
+           "ct2": SOURCES / "opus-mt" / "ita-eng-ct2", "engine": "opus-mt", "split": True,
            "frames": {"verb": "Vogliamo {}.", "adj": "molto {}", "": "{}"}},
+    "fr": {"model": SOURCES / "opus-mt" / "fra-eng-opusTCv20210807+bt_transformer-big_2022-03-09.zip",
+           "ct2": SOURCES / "opus-mt" / "fra-eng-ct2", "engine": "opus-mt", "split": True,
+           "frames": {"verb": "Nous voulons {}.", "adj": "très {}", "": "{}"}},
+    "es": {"model": SOURCES / "opus-mt" / "spa-eng-opus+bt-2021-04-30.zip",
+           "ct2": SOURCES / "opus-mt" / "spa-eng-ct2", "engine": "opus-mt", "split": True,
+           "frames": {"verb": "Queremos {}.", "adj": "muy {}", "": "{}"}},
+    "ro": {"model": SOURCES / "opus-mt" / "ron-eng-opus+bt-2021-04-30.zip",
+           "ct2": SOURCES / "opus-mt" / "ron-eng-ct2", "engine": "opus-mt", "split": True,
+           "frames": {"adj": "foarte {}", "": "{}"}},
 }
 
 
@@ -120,19 +139,32 @@ def german_frame(gloss: str, pos: str, classes: dict[str, set[str]]) -> str:
     return ""
 
 
+INFINITIVE = {   # an infinitive's ending where the table says verb; where it says nothing
+    "it": (r"(?:are|ere|ire|rre|arsi|ersi|irsi|rsi)$", r"(?:are|ire|arsi|ersi|irsi)$"),
+    "fr": (r"(?:er|ir|re|oir)$", r"^(?:s')?.{2,}(?:er|ir|oir)$"),
+    "es": (r"(?:ar|er|ir|arse|erse|irse|ír|írse)$", r"(?:ar|ir|arse|erse|irse|ír|írse)$"),
+}
+
+
 def part_frame(language: str, part: str, pos: str) -> str:
-    """The frame of one comma's part of a Croatian or Italian gloss: the table's pos says, and the
-    infinitive's ending must agree (an Italian table without pos: the ending alone, -are -ire -rsi)."""
+    """The frame of one comma's part of a gloss cut at its commas: the table's pos says, and the
+    infinitive's ending must agree (a table without pos: the ending alone, Italian -are -ire -rsi). A noun
+    put in a verb's frame by its ending comes out a noun again ("Vogliamo mare." -> "We want sea.")."""
     core = re.sub(r"\s+", " ", re.sub(r"\([^()]*\)", " ", part)).strip()
     words = core.split()
     pos = ("verb" if re.match(r"(?:verb|v\b|v\.|vb|vt|vi|vr)", pos, re.I) else
            "adj" if re.match(r"(?:adj|agg|a\.|ag\.)", pos, re.I) else pos.strip())
+    if language == "ro":   # a verb is glossed with its own particle, "a bate", and goes in bare
+        return "adj" if pos == "adj" and len(words) == 1 else ""
     if language == "hr":
         if pos == "verb" and (len(words) == 1 or len(words) == 2 and words[1] == "se") and re.search(r"(?:ti|ći)$", words[0]):
             return "verb"
-    elif len(words) == 1 and (pos == "verb" and re.search(r"(?:are|ere|ire|rre|arsi|ersi|irsi|rsi)$", words[0])
-                              or not pos and re.search(r"(?:are|ire|arsi|ersi|irsi)$", words[0])):
-        return "verb"
+    else:
+        if language == "fr" and len(words) == 2 and words[0] == "se":   # se laver
+            words = words[1:]
+        with_pos, alone = INFINITIVE[language]
+        if len(words) == 1 and (pos == "verb" and re.search(with_pos, words[0]) or not pos and re.search(alone, words[0])):
+            return "verb"
     if pos == "adj" and len(words) == 1:
         return "adj"
     return ""
@@ -141,6 +173,8 @@ def part_frame(language: str, part: str, pos: str) -> str:
 def framed(language: str, source: str, frame: str) -> str:
     if language == "hr" and frame == "verb" and re.search(r"(?:ti|ći) se\b", source):
         return "Želimo se " + re.sub(r" se\b", "", source, count=1) + "."   # the clitic comes second
+    if language == "fr" and frame == "verb" and re.match(r"s(?:e |')", source):
+        return "Nous voulons nous " + re.sub(r"^s(?:e |')", "", source) + "."   # se laver: nous laver
     return LANGS[language]["frames"][frame].format(source)
 
 
@@ -160,6 +194,8 @@ def tidy(english: str, frame: str) -> str:
     """The cache's English as a gloss: what is left of a frame (a cache line written before unframe knew
     "much ...") taken off, and the end's punctuation."""
     english = english.strip().rstrip(",;:.!?").strip()
+    if "⁇" in english:   # a letter the model does not know: nothing to read
+        return ""
     if frame == "adj":
         english = re.sub(r"^(?:very|really|extremely|much|highly|greatly|quite|so) ", "", english, flags=re.I)
     if frame == "verb" and re.match(r"^we\b", english, re.I):
@@ -181,6 +217,15 @@ def parts(gloss: str) -> list[str]:
             current += char
     found.append(current.strip())
     return [part for part in found if part]
+
+
+STRESS = str.maketrans("àèéìíòóùúâêîôû", "aeeiioouuaeiou")
+
+
+def unstressed(part: str) -> str:
+    """An Italian gloss with the stress marks old dictionaries print inside a word taken off (lùrido,
+    elemòsina: lurido, elemosina); the model knows only the final accent of the standard (città, però)."""
+    return re.sub(r"\w+", lambda word: word.group(0)[:-1].translate(STRESS) + word.group(0)[-1], part)
 
 
 def lowered(part: str) -> str:
@@ -234,13 +279,21 @@ def load(language: str, folder: str):
         pieces = sentencepiece.SentencePieceProcessor(model_file=str(base / "sentencepiece.model"))
         translator = ctranslate2.Translator(str(base / "model"), device="cpu", inter_threads=4, intra_threads=2)
         return translator, lambda text: pieces.encode(text, out_type=str), lambda tokens: pieces.decode(tokens)
-    base = setting["model"]   # a Marian model as Helsinki-NLP gives it on Hugging Face
-    if not (base / "ct2" / "model.bin").is_file():
+    base, ct2 = setting["model"], setting["ct2"]
+    if not (ct2 / "model.bin").is_file() and base.suffix == ".zip":   # Marian's own weights, as OPUS-MT zips them
+        from ctranslate2.converters import OpusMTConverter
+        with zipfile.ZipFile(base) as archive:
+            archive.extractall(folder)
+        OpusMTConverter(folder).convert(str(ct2), quantization="int8")
+        for name in ("source.spm", "target.spm"):
+            (ct2 / name).write_bytes((Path(folder) / name).read_bytes())
+    elif not (ct2 / "model.bin").is_file():   # a Marian model as Helsinki-NLP gives it on Hugging Face
         from ctranslate2.converters import TransformersConverter
-        TransformersConverter(str(base)).convert(str(base / "ct2"), quantization="int8")
-    source = sentencepiece.SentencePieceProcessor(model_file=str(base / "source.spm"))
-    target = sentencepiece.SentencePieceProcessor(model_file=str(base / "target.spm"))
-    translator = ctranslate2.Translator(str(base / "ct2"), device="cpu", inter_threads=4, intra_threads=2)
+        TransformersConverter(str(base)).convert(str(ct2), quantization="int8")
+    pieces = ct2 if (ct2 / "source.spm").is_file() else base
+    source = sentencepiece.SentencePieceProcessor(model_file=str(pieces / "source.spm"))
+    target = sentencepiece.SentencePieceProcessor(model_file=str(pieces / "target.spm"))
+    translator = ctranslate2.Translator(str(ct2), device="cpu", inter_threads=4, intra_threads=2)
     return (translator, lambda text: source.encode(text, out_type=str) + ["</s>"],
             lambda tokens: target.decode([token for token in tokens if token != "</s>"]))
 
@@ -283,7 +336,10 @@ def main() -> None:
         gloss, pos = row["gloss"].strip(), row.get("pos") or ""
         if not LANGS[language]["split"]:
             return [(gloss, german_frame(gloss, pos, classes))]
-        return [(part, part_frame(language, part, pos)) for part in map(lowered, parts(gloss))]
+        cut = [lowered(part) for part in parts(gloss)]
+        if language == "it":
+            cut = [unstressed(part) for part in cut]
+        return [(part, part_frame(language, part, pos)) for part in cut]
 
     keyed = [[keys_of(row) for row in rows] for _, _, _, rows in tables]
     cache = read_cache(language)

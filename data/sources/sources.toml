@@ -2739,6 +2739,38 @@ sha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT)"
 note = "Tokenizer, vocabulary or settings of the model above."
 
+[[file]]
+path = "data/sources/opus-mt/ita-eng-opusTCv20210807+bt_transformer-big_2022-02-25.zip"
+url = "https://object.pouta.csc.fi/Tatoeba-MT-models/ita-eng/opusTCv20210807+bt_transformer-big_2022-02-25.zip"
+size = 862035401
+sha256 = "ef14cc79b2da2c1f8c7d21634c785c1dbbb39a24315c7c74904701bcdc9b3dc9"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT)"
+note = "OPUS-MT Italian-English, transformer-big (Tatoeba Challenge, opusTCv20210807+bt, 2022-02-25): Marian's own weights. scripts/glossaries/translate_glosses.py it --machine makes it a CTranslate2 model in ita-eng-ct2/ and runs it locally to fill data/sources/translations/it-en.opus-mt.tsv. Hugging Face's port (Helsinki-NLP/opus-mt-tc-big-it-en) was tried first and translates nothing: its vocabulary does not match its weights."
+
+[[file]]
+path = "data/sources/opus-mt/ron-eng-opus+bt-2021-04-30.zip"
+url = "https://object.pouta.csc.fi/Tatoeba-MT-models/ron-eng/opus+bt-2021-04-30.zip"
+size = 275066254
+sha256 = "ee38359432101851e788694c0c64665c789e83a3c21ff809cf3b31035c4c2d53"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT)"
+note = "OPUS-MT Romanian-English, transformer-align (Tatoeba Challenge, opus+bt, 2021-04-30): Marian's own weights. scripts/glossaries/translate_glosses.py ro --machine makes it a CTranslate2 model in ron-eng-ct2/ and runs it locally to fill data/sources/translations/ro-en.opus-mt.tsv."
+
+[[file]]
+path = "data/sources/opus-mt/fra-eng-opusTCv20210807+bt_transformer-big_2022-03-09.zip"
+url = "https://object.pouta.csc.fi/Tatoeba-MT-models/fra-eng/opusTCv20210807+bt_transformer-big_2022-03-09.zip"
+size = 856649991
+sha256 = "77f7e6f9cf0fa83b28601ea0aaf7d272972c2e64eaa184f65237c8f02c93698e"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT)"
+note = "OPUS-MT French-English, transformer-big (Tatoeba Challenge, opusTCv20210807+bt, 2022-03-09): Marian's own weights. scripts/glossaries/translate_glosses.py fr --machine makes it a CTranslate2 model in fra-eng-ct2/ and runs it locally to fill data/sources/translations/fr-en.opus-mt.tsv."
+
+[[file]]
+path = "data/sources/opus-mt/spa-eng-opus+bt-2021-04-30.zip"
+url = "https://object.pouta.csc.fi/Tatoeba-MT-models/spa-eng/opus+bt-2021-04-30.zip"
+size = 289458848
+sha256 = "d07410e1da95ad106ad27ebecfc403f5cccef24e9dd7d1b0adb8c7f7013729e2"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT)"
+note = "OPUS-MT Spanish-English, transformer-align (Tatoeba Challenge, opus+bt, 2021-04-30): Marian's own weights. scripts/glossaries/translate_glosses.py es --machine makes it a CTranslate2 model in spa-eng-ct2/ and runs it locally to fill data/sources/translations/es-en.opus-mt.tsv."
+
 # ---- Git checkouts
 
 [[git]]
@@ -2860,6 +2892,1464 @@ note = "Aromanian tales sentence-aligned with Romanian, English, French and Span
 
 
 # ---- Rebuilt by a script
+
+[[derived]]
+path = "data/sources/glossaries/co/apertium-cos-ita.it-en.tsv"
+size = 76801
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it co"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-cismuntincu.it-en.tsv"
+size = 13299
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it co"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-pumuntincu.it-en.tsv"
+size = 11128
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it co"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-unmarked.it-en.tsv"
+size = 31922
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it co"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/infcor-2026.it-en.tsv"
+size = 4807634
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it co"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/dlm/bartoli-1906-vegliote.it-en.tsv"
+size = 52018
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it dlm"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/dlm/ive-1886-veglia.it-en.tsv"
+size = 24495
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it dlm"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/eml/coronedi-berti-1869-bolognese.it-en.tsv"
+size = 331195
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it eml"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/eml/ferrari-1832-reggiano.it-en.tsv"
+size = 72630
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it eml"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/eml/ferrari-1835-bolognese.it-en.tsv"
+size = 88781
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it eml"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/eml/ferrari-1835-bolognese.scan.it-en.tsv"
+size = 73930
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it eml"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/eml/ferri-1889-ferrarese.it-en.tsv"
+size = 255669
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it eml"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/eml/foresti-1836-piacentino.it-en.tsv"
+size = 84445
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it eml"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/eml/malaspina-1856-parmigiano.it-en.tsv"
+size = 244950
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it eml"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/eml/maranesi-1893-modenese.it-en.tsv"
+size = 210137
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it eml"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/eml/meschieri-1876-mirandolese.it-en.tsv"
+size = 92706
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it eml"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/patoisvda-2026.it-en.tsv"
+size = 1559903
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it frp"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/fur/superdizionari-2026.it-en.tsv"
+size = 3763515
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it fur"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ist/balbi-2003-gallesano.it-en.tsv"
+size = 162782
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it ist"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ist/cergna-2016-valle.it-en.tsv"
+size = 190060
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it ist"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ist/dallazonca-1978.it-en.tsv"
+size = 778524
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it ist"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ist/pellizzer-1992-rovigno.it-en.tsv"
+size = 577281
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it ist"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lij/casaccia-1876-genovese.it-en.tsv"
+size = 385796
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lij"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lij/deize-2026.it-en.tsv"
+size = 704116
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lij"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.anpezan.it-en.tsv"
+size = 82353
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.badia.it-en.tsv"
+size = 104667
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.badiot.it-en.tsv"
+size = 111813
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.brach.it-en.tsv"
+size = 51918
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.cazet.it-en.tsv"
+size = 32429
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.col.it-en.tsv"
+size = 40499
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.fascian.it-en.tsv"
+size = 95677
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.fodom.it-en.tsv"
+size = 98142
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.gherdeina.it-en.tsv"
+size = 95071
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.mareo.it-en.tsv"
+size = 76151
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/videsott-2020-vll1.moenat.it-en.tsv"
+size = 31176
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lmo/angiolini-1897-milanese.it-en.tsv"
+size = 321137
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lmo"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lmo/banfi-1870-milanese.it-en.tsv"
+size = 262821
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lmo"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lmo/zappettini-1859-bergamasco.it-en.tsv"
+size = 146324
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lmo"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pms/piemonteis-2026.it-en.tsv"
+size = 427333
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it pms"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pms/pmswikisource-dissionari.it-en.tsv"
+size = 608169
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it pms"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pms/santalbino-1859-piemontese.it-en.tsv"
+size = 262676
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it pms"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pms/zalli-1830-piemontese.it-en.tsv"
+size = 150186
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it pms"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rgn/berti-2026-vocabolario.it-en.tsv"
+size = 794983
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it rgn"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rgn/ercolani-1960-romagnolo.it-en.tsv"
+size = 311318
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it rgn"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rgn/mattioli-1879-romagnolo.it-en.tsv"
+size = 190206
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it rgn"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/byhan-1899-glossar.it-en.tsv"
+size = 640
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it ruo"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/popovici-1909-glosar.it-en.tsv"
+size = 93
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it ruo"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/apertium-srd-ita-lsc.it-en.tsv"
+size = 649702
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/casu-2002-vocabolario.it-en.tsv"
+size = 1885786
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/puddu-2026-ditzionariu-crossref.it-en.tsv"
+size = 817533
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/puddu-2026-ditzionariu.it-en.tsv"
+size = 827278
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/spano-1851-common.it-en.tsv"
+size = 232410
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/spano-1851-gall.it-en.tsv"
+size = 41368
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/spano-1851-log.it-en.tsv"
+size = 670471
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/spano-1851-mer.it-en.tsv"
+size = 440179
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/spano-1851-sass.it-en.tsv"
+size = 1184
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/spano-1851-sett.it-en.tsv"
+size = 176964
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/spano-1851-untagged.it-en.tsv"
+size = 50066
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it sc"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/scn/biundi-1851-vocabolario.it-en.tsv"
+size = 150948
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it scn"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/scn/dieli-2011-vocabulary.it-en.tsv"
+size = 277674
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it scn"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/scn/traina-1868-vocabolario.it-en.tsv"
+size = 385998
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it scn"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/vec/barcon-2026.it-en.tsv"
+size = 37798
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it vec"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/vec/boerio-1829-veneziano.it-en.tsv"
+size = 275928
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it vec"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/vec/brunelli-2006-dizsionario.it-en.tsv"
+size = 63106
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it vec"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/vec/gamba-1845-vocabolario-veneto-toscano.venexian.it-en.tsv"
+size = 8699
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it vec"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/derom-2026.fr-en.tsv"
+size = 2375
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr an"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ast/derom-2026.fr-en.tsv"
+size = 9890
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr ast"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ca/derom-2026.fr-en.tsv"
+size = 10265
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr ca"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-cismuntincu.fr-en.tsv"
+size = 12900
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr co"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-pumuntincu.fr-en.tsv"
+size = 10766
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr co"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-unmarked.fr-en.tsv"
+size = 30227
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr co"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/derom-2026.fr-en.tsv"
+size = 126
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr co"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/infcor-2026.fr-en.tsv"
+size = 4903973
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr co"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/dlm/derom-2026.fr-en.tsv"
+size = 3804
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr dlm"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/es/derom-2026.fr-en.tsv"
+size = 9015
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr es"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/fr/derom-2026.fr-en.tsv"
+size = 8664
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr fr"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/brachet-1883-albertville.fr-en.tsv"
+size = 68323
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/bridel-1866-suisse-romande.fr-en.tsv"
+size = 350796
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/cerlogne-1907-valdotain.fr-en.tsv"
+size = 240507
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/derom-2026.fr-en.tsv"
+size = 8164
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/fenouillet-1903-savoyard.fr-en.tsv"
+size = 254564
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/frwikt-2026-kaikki.fr-en.tsv"
+size = 101641
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/haefelin-1879-fribourg.fr-en.tsv"
+size = 3723
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/odin-1910-blonay.fr-en.tsv"
+size = 63037
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/patoisvda-2026.fr-en.tsv"
+size = 1544187
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/stich-2001-inventaire.fr-en.tsv"
+size = 72094
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/frp/viret-2023-savoyard.fr-en.tsv"
+size = 4623260
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr frp"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/fur/derom-2026.fr-en.tsv"
+size = 9554
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr fur"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gallo/chubri-2026-articles.fr-en.tsv"
+size = 291904
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gallo"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gallo/chubri-2026.fr-en.tsv"
+size = 70063
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gallo"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gallo/lecomte-1910-dol.fr-en.tsv"
+size = 27818
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gallo"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gallo/motier-2019-heric.fr-en.tsv"
+size = 17391
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gallo"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gallo/orain-1886-ille-et-vilaine.fr-en.tsv"
+size = 43467
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gallo"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gallo/ricaud-2011-canepin.fr-en.tsv"
+size = 100383
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gallo"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gl/derom-2026.fr-en.tsv"
+size = 8895
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gl"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/apertium-oci-fra-aranese.fr-en.tsv"
+size = 15012
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gsc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/apertium-oci-fra-gascon.fr-en.tsv"
+size = 385941
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gsc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/apertium-oci-fra-shared.fr-en.tsv"
+size = 599725
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gsc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/cenac-moncaut-1863-gers-dastros.fr-en.tsv"
+size = 14439
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gsc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/cenac-moncaut-1863-gers.fr-en.tsv"
+size = 57751
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gsc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/derom-2026.fr-en.tsv"
+size = 9033
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gsc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/dicodoc-2026-gascon.fr-en.tsv"
+size = 318911
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gsc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/dicodoc-2026-palay.fr-en.tsv"
+size = 376908
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gsc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/lespy-raymond-1887-bearnais-other-forms.fr-en.tsv"
+size = 90202
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gsc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/lespy-raymond-1887-bearnais.fr-en.tsv"
+size = 276023
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr gsc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ist/derom-2026.fr-en.tsv"
+size = 6014
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr ist"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/it/derom-2026.fr-en.tsv"
+size = 10158
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr it"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-balkanes.fr-en.tsv"
+size = 49
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr lad"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-estanbol.fr-en.tsv"
+size = 663
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr lad"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-izmir.fr-en.tsv"
+size = 481
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr lad"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-jeneral.fr-en.tsv"
+size = 18109
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr lad"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-salonik.fr-en.tsv"
+size = 284
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr lad"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/nehama-1977-dictionnaire.fr-en.tsv"
+size = 827173
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr lad"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lij/barral-1983-monegasque.scan.fr-en.tsv"
+size = 236074
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr lij"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lij/derom-2026.fr-en.tsv"
+size = 68
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr lij"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lld/derom-2026.fr-en.tsv"
+size = 7562
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr lld"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lmo/derom-2026.fr-en.tsv"
+size = 481
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr lmo"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/nrf/decorde-1852-bray.fr-en.tsv"
+size = 86705
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr nrf"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/nrf/delboulle-1876-yeres.fr-en.tsv"
+size = 52331
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr nrf"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/nrf/derom-2026.fr-en.tsv"
+size = 106
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr nrf"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/nrf/dubois-travers-1856-mainland.fr-en.tsv"
+size = 289733
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr nrf"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/nrf/metivier-1870-guernesiais.fr-en.tsv"
+size = 41551
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr nrf"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/nrf/moisy-1887-mainland.fr-en.tsv"
+size = 115390
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr nrf"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/nrf/robin-1882-eure.fr-en.tsv"
+size = 66136
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr nrf"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/nrf/romdahl-1881-val-de-saire.fr-en.tsv"
+size = 8301
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr nrf"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/nrf/vasnier-1862-pont-audemer.fr-en.tsv"
+size = 5857
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr nrf"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/oc/derom-2026.fr-en.tsv"
+size = 10957
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr oc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/oc/dicodoc-2026-auvernhat.fr-en.tsv"
+size = 237104
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr oc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/oc/dicodoc-2026-lemosin.fr-en.tsv"
+size = 441918
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr oc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/oc/dicodoc-2026-lengadocian.fr-en.tsv"
+size = 2007028
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr oc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/oc/dicodoc-2026-provencau.fr-en.tsv"
+size = 1802230
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr oc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/oc/dicodoc-2026-vivaroaupenc.fr-en.tsv"
+size = 149002
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr oc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/agence-picard-2025-informatique.fr-en.tsv"
+size = 2616
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/arlp-2018-ecole.fr-en.tsv"
+size = 4744
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/bauduin-waxin-quievy.fr-en.tsv"
+size = 9129
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/carnoy-1880-warloy.fr-en.tsv"
+size = 33875
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/chesdiseux-2010-amienois.fr-en.tsv"
+size = 90419
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/chesdiseux-2026-argot.fr-en.tsv"
+size = 6046
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/chesdiseux-2026-viux-francais.fr-en.tsv"
+size = 14487
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/dawson-2020-dffp-extract.fr-en.tsv"
+size = 7242
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/derom-2026.fr-en.tsv"
+size = 43
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/estaires-2026-patois.fr-en.tsv"
+size = 29132
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/haignere-1903-boulonnais.fr-en.tsv"
+size = 208745
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/jouancoux-1880-amienois.fr-en.tsv"
+size = 17738
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/lecointe-1988-cultivateur.fr-en.tsv"
+size = 41488
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/restaure-2018-picud.fr-en.tsv"
+size = 53478
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/sigart-1870-mons.fr-en.tsv"
+size = 27683
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/tiot-2003-chti-laplouve.fr-en.tsv"
+size = 14984
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/tiot-2003-chti.fr-en.tsv"
+size = 12791
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/vermandois-2002-glossaire.fr-en.tsv"
+size = 14585
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pcd/vermesse-1867-flandre.fr-en.tsv"
+size = 120283
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pcd"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pms/derom-2026.fr-en.tsv"
+size = 253
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pms"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/pt/derom-2026.fr-en.tsv"
+size = 9246
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr pt"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rm/derom-2026.fr-en.tsv"
+size = 12802
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr rm"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ro/derom-2026.fr-en.tsv"
+size = 9908
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr ro"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/derom-2026.fr-en.tsv"
+size = 4565
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr ruo"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rup/bara-2024-dixi.fr-en.tsv"
+size = 34115
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr rup"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rup/cunia-2008-fr.fr-en.tsv"
+size = 1575883
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr rup"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rup/derom-2026.fr-en.tsv"
+size = 7296
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr rup"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruq/derom-2026.fr-en.tsv"
+size = 5979
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr ruq"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/derom-2026.fr-en.tsv"
+size = 11219
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr sc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/puddu-2026-ditzionariu-crossref.fr-en.tsv"
+size = 747780
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr sc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/puddu-2026-ditzionariu.fr-en.tsv"
+size = 784898
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr sc"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/scn/derom-2026.fr-en.tsv"
+size = 545
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr scn"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/vec/derom-2026.fr-en.tsv"
+size = 259
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr vec"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/wa/derom-2026.fr-en.tsv"
+size = 64
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr wa"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/wa/dtw-2026.fr-en.tsv"
+size = 1835686
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr wa"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/wa/grandgagnage-1845-liege.fr-en.tsv"
+size = 13242
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr wa"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/wa/haust-1933-liege.fr-en.tsv"
+size = 267784
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr wa"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/wa/haust-1948-francais-liegeois.fr-en.tsv"
+size = 54021
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr wa"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/wa/pirsoul-1934-namur.fr-en.tsv"
+size = 124258
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr wa"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026-ansotano.es-en.tsv"
+size = 56203
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026-bajorribagorzano.es-en.tsv"
+size = 70486
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026-belsetan.es-en.tsv"
+size = 34865
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026-benasques.es-en.tsv"
+size = 89636
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026-cheso.es-en.tsv"
+size = 96411
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026-chistabin.es-en.tsv"
+size = 39909
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026-habla-de-sobrepuerto.es-en.tsv"
+size = 115946
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026-somontanos.es-en.tsv"
+size = 396116
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026-tensino-panticuto.es-en.tsv"
+size = 14595
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026-tensino.es-en.tsv"
+size = 131850
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/an/aragonario-2026.es-en.tsv"
+size = 2084278
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es an"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ast/garcia-arias-2002-dgla.es-en.tsv"
+size = 5807113
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es ast"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/apertium-spa-cos.es-en.tsv"
+size = 1069
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es co"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-cismuntincu.es-en.tsv"
+size = 14075
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es co"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-pumuntincu.es-en.tsv"
+size = 11932
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es co"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/co/cowiktionary-unmarked.es-en.tsv"
+size = 33377
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es co"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ext/cabrera-1916-voces-extremenas.es-en.tsv"
+size = 14233
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es ext"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ext/diccionariovirtual-2026.es-en.tsv"
+size = 1450132
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es ext"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ext/rodriguez-plasencia-2010-cilleros.es-en.tsv"
+size = 34717
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es ext"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ext/viudas-camarasa-1980-diccionario.es-en.tsv"
+size = 193571
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es ext"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gl/galnet-2026-omw.es-en.tsv"
+size = 1714647
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es gl"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/gsc/dicodoc-2026-aranes.es-en.tsv"
+size = 6762511
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es gsc"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/collectivat-2025-lad-spa.es-en.tsv"
+size = 113455
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es lad"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/guler-portal-tinoco-2003-diksionaryo.es-en.tsv"
+size = 46277
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es lad"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-balkanes.es-en.tsv"
+size = 95
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es lad"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-estanbol.es-en.tsv"
+size = 1666
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es lad"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-gresia.es-en.tsv"
+size = 80
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es lad"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-izmir.es-en.tsv"
+size = 1361
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es lad"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-jeneral.es-en.tsv"
+size = 73343
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es lad"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-salonik.es-en.tsv"
+size = 323
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es lad"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/kantoniko-sarayevo.es-en.tsv"
+size = 48
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es lad"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/lad/orgun-portal-tinoco-2018-diksionario.es-en.tsv"
+size = 68710
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es lad"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/mwl/lhenguabase-2026.es-en.tsv"
+size = 56
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es mwl"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/puddu-2026-ditzionariu-crossref.es-en.tsv"
+size = 786032
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es sc"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/sc/puddu-2026-ditzionariu.es-en.tsv"
+size = 829103
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py es sc"
+licence = "as the Spanish-glossed table it is made from; its glosses machine-translated (data/sources/translations/es-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/dlm/wiktionary-ro.ro-en.tsv"
+size = 2007
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro dlm"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ist/wiktionary-ro.ro-en.tsv"
+size = 128
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ist"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/byhan-1899-glossar.ro-en.tsv"
+size = 597
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/glavina-1904-machine.scan.ro-en.tsv"
+size = 6436
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/glavina-1904.ro-en.tsv"
+size = 4502
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/popovici-1909-glosar.ro-en.tsv"
+size = 48528
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/puscariu-1929-glosar.ro-en.tsv"
+size = 42282
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruo/wiktionary-ro.ro-en.tsv"
+size = 51
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruo"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rup/bara-2024-dixi.ro-en.tsv"
+size = 45701
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro rup"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rup/cunia-2008-ro.ro-en.tsv"
+size = 1543350
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro rup"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rup/nicolae-2014-dixi.ro-en.tsv"
+size = 497115
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro rup"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rup/saramandu-2023-glosar.ro-en.tsv"
+size = 47540
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro rup"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rup/wiktionary-ro.ro-en.tsv"
+size = 15888
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro rup"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruq/capidan-1935.ro-en.tsv"
+size = 53841
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruq"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruq/saramandu-2010-dmr.ro-en.tsv"
+size = 113807
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruq"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruq/saramandu-2011-dmr.ro-en.tsv"
+size = 165997
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruq"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruq/wiktionary-ro.ro-en.tsv"
+size = 54
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruq"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/opus-mt/fra-eng-ct2/model.bin"
+size = 240604301
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py fr --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/fra-eng-ct2/config.json"
+size = 255
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py fr --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/fra-eng-ct2/shared_vocabulary.json"
+size = 971990
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py fr --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/fra-eng-ct2/source.spm"
+size = 819955
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py fr --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/fra-eng-ct2/target.spm"
+size = 802408
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py fr --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/spa-eng-ct2/model.bin"
+size = 82713357
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py es --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/spa-eng-ct2/config.json"
+size = 255
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py es --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/spa-eng-ct2/shared_vocabulary.json"
+size = 1276136
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py es --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/spa-eng-ct2/source.spm"
+size = 825924
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py es --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/spa-eng-ct2/target.spm"
+size = 801636
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py es --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/ron-eng-ct2/model.bin"
+size = 78917357
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py ro --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/ron-eng-ct2/config.json"
+size = 255
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py ro --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/ron-eng-ct2/shared_vocabulary.json"
+size = 1060955
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py ro --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/ron-eng-ct2/source.spm"
+size = 817751
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py ro --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/ron-eng-ct2/target.spm"
+size = 789169
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py ro --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/ita-eng-ct2/model.bin"
+size = 242054261
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py it --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/ita-eng-ct2/config.json"
+size = 255
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py it --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/ita-eng-ct2/shared_vocabulary.json"
+size = 969793
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py it --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/ita-eng-ct2/source.spm"
+size = 820134
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py it --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
+
+[[derived]]
+path = "data/sources/opus-mt/ita-eng-ct2/target.spm"
+size = 802852
+command = "PYTHON_WITH_CTRANSLATE2_NUMPY_PYYAML -I scripts/glossaries/translate_glosses.py it --machine"
+licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTranslate2, int8"
 
 [[derived]]
 path = "data/sources/opus-mt/opus-mt-tc-big-sh-en/ct2/model.bin"
