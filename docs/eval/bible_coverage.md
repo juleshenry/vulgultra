@@ -40,11 +40,11 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | Lombard (lmo) | 438 | 436 | 5 | 774 | 691 | 4,173 | 0 | 591 | 7,108 | 4,649 | 993 | 99% |
 | Catalan (ca) | 3,525 | 515 | 12 | 260 | 0 | 2,773 | 0 | 0 | 7,085 | 4,957 | 983 | 99% |
 | Aromanian (rup) | 776 | 173 | 11 | 936 | 749 | 4,083 | 0 | 349 | 7,077 | 5,115 | 997 | 99% |
+| Romagnol (rgn) | 259 | 121 | 0 | 340 | 393 | 4,739 | 30 | 1,190 | 7,072 | 4,071 | 987 | 99% |
 | Ligurian (lij) | 399 | 212 | 2 | 419 | 434 | 4,919 | 31 | 630 | 7,046 | 4,550 | 992 | 99% |
 | Istriot (ist) | 357 | 127 | 0 | 277 | 0 | 4,831 | 0 | 1,252 | 6,844 | 3,717 | 978 | 98% |
 | Venetan (vec) | 911 | 283 | 9 | 1,062 | 460 | 3,676 | 0 | 429 | 6,830 | 4,535 | 991 | 99% |
 | Extremaduran (ext) | 162 | 1 | 0 | 403 | 0 | 3,675 | 0 | 2,503 | 6,744 | 2,598 | 979 | 98% |
-| Romagnol (rgn) | 259 | 121 | 0 | 340 | 384 | 4,168 | 67 | 1,325 | 6,664 | 3,092 | 967 | 98% |
 | Norman (nrf) | 496 | 671 | 2 | 1,376 | 28 | 3,179 | 0 | 824 | 6,576 | 5,186 | 979 | 98% |
 | Picard (pcd) | 82 | 60 | 12 | 533 | 99 | 3,109 | 89 | 2,574 | 6,558 | 2,940 | 981 | 99% |
 | Ladin (lld) | 372 | 218 | 2 | 499 | 76 | 4,456 | 0 | 762 | 6,385 | 3,957 | 985 | 98% |
@@ -61,7 +61,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 
 - **In no lect at all:** 270 of the 8,069 words, 0% of the text. Among the 1,000 commonest: 0.
 - **In fewer than five lects**, among the 1,000 commonest: 0.
-- **In thirty lects or more:** 6,355 words; in ten or more: 7,532.
+- **In thirty lects or more:** 6,388 words; in ten or more: 7,536.
 
 ### The commonest words with a form in no lect
 
@@ -97,11 +97,11 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | lmo | 7 | iniquitas, mecum, idcirco, benedictio, siclus, desuper, samarium |
 | ca | 17 | numquid, tecum, tamquam, mecum, idcirco, vobiscum, plurimus, pharisaeus, oportet, sin, primitia, nobiscum, desuper, nequaquam, melius |
 | rup | 3 | septimus, siclus, decimo |
+| rgn | 13 | holocaustum, sion, victima, aegyptius, chaldaeus, siclus, amorrhaeus, cherub, suburbanus, desuper, cur, vicesimus, samarium |
 | lij | 8 | holocaustum, tribus, psalmus, siclus, glorior, suburbanus, desuper, omnipotens |
 | ist | 22 | aegyptus, christus, iniquitas, holocaustum, tribus, sion, quinquaginta, septimus, primogenitus, syrius, septuaginta, chaldaeus, siclus, glorior, amorrhaeus |
 | vec | 9 | tribus, idcirco, benedictio, siclus, glorior, cherub, desuper, omnipotens, samarium |
 | ext | 21 | servus, christus, holocaustum, sine, praeceptum, absque, possessio, sion, paulus, pharisaeus, sin, siclus, amorrhaeus, cherub, evangelium |
-| rgn | 33 | cumque, ac, holocaustum, tribus, quare, sive, quisquam, sion, idcirco, victima, aegyptius, quidquid, quartus, chaldaeus, siclus |
 | nrf | 21 | iniquitas, propheta, gratia, holocaustum, tribus, sion, sanctifico, primogenitus, aegyptius, pharisaeus, syrius, siclus, taceo, cherub, glorifico |
 | pcd | 19 | holocaustum, castra, tribus, flumen, septimus, benedictio, victima, aegyptius, psalmus, chaldaeus, siclus, glorior, cherub, fluvius, suburbanus |
 | lld | 15 | iniquitas, sion, primogenitus, similiter, syrius, siclus, incensus, cherub, primitia, suburbanus, desuper, fornicatio, chananaeus, iustifico, samarium |
