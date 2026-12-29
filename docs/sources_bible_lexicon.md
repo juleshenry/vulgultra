@@ -186,10 +186,10 @@ record what each source states.
 
 In order of what it would buy:
 
-- **Istro-Romanian.** Popovici 1909 (72 pages, 2,748 words) and Byhan 1899
-  (224 pages) can only be read from the page images. Ten pages of Pușcariu
-  cost about 240,000 tokens of reading, so Popovici would be about 1.7
-  million and Byhan about 5 million.
+- **Istro-Romanian.** Done for Popovici 1909 and Byhan 1899 (28 December
+  2026): both read from the page images, every head twice, with a third look
+  where the two readings differed (`ruo/readings/`). What is left is
+  Maiorescu 1900 past its machine reading, and Glavina 1905.
 - **Megleno-Romanian.** The 951 Capidan entries set aside need reading from
   the page. Papahagi 1902 has a machine reading of its glossary pages and no
   parser. Weigand 1892 is a PDF only.

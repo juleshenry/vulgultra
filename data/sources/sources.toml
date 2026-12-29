@@ -772,6 +772,22 @@ licence = "date not given; no rights statement on archive.org"
 note = "Josif Popovici Dialectele Romane In Istria Partea 1 si 2, 1909"
 
 [[file]]
+path = "data/sources/glossaries/ruo/raw/popovici_1909/partea_1_jp2.zip"
+url = "https://archive.org/download/josif-popovici-dialectele-romane-in-istria-partea-1-1909/Josif%20Popovici%20-%20Dialectele%20romane%20in%20Istria%20partea%201%20-%201909_jp2.zip"
+size = 50933147
+sha256 = "ff44234894c543676a3dd1cd5d3acd659e73f3833cb9b8ff8366fb164adef2a8"
+licence = "published 1909; author died 1928"
+note = "The same scan's page images, about 1583 x 2669 (the PDF's are 150 ppi): the glossary is on images 0114-0195. Read by eye for ruo/readings/popovici-1909-glosar.tsv."
+
+[[file]]
+path = "data/sources/glossaries/ruo/raw/popovici_1909/partea_1_-_1909_djvu.txt"
+url = "https://archive.org/download/josif-popovici-dialectele-romane-in-istria-partea-1-1909/Josif%20Popovici%20-%20Dialectele%20romane%20in%20Istria%20partea%201%20-%201909_djvu.txt"
+size = 424641
+sha256 = "a052524d145f3481c6c6b8c6e39720f57eeae7c21cd1fa661a112d73b1295712"
+licence = "published 1909; author died 1928"
+note = "archive.org's OCR of the scan: misreads the italic headwords (å as â, ę as e); kept for finding entries, not used for the table."
+
+[[file]]
 path = "data/sources/glossaries/ruo/raw/puscariu_1929_studii-istroromane-3.pdf"
 url = "https://archive.org/download/sextil-puscariu-studii-istroromane-vol.-3-1929/Sextil%20Puscariu%20-%20Studii%20istroromane%20vol.%203%20-%201929.pdf"
 size = 39895140
@@ -2117,7 +2133,7 @@ url = "https://www.istro-romanian.com/literature/documents/1897_byhan_glossar.pd
 size = 3946943
 sha256 = "10d54f9dcc477d4acc09c6643b4989c6183c231fdb2a4542ecdcf92faba2e852"
 licence = "public domain (1899; Google Books scan)"
-note = "A. Byhan, 'Istrorumänisches Glossar', 6. Jahresbericht des Instituts für rumänische Sprache zu Leipzig, 1899, pp. 174-396: 227-page Google Books scan, no text layer. Input of ruo/ocr_byhan-1899.py."
+note = "A. Byhan, 'Istrorumänisches Glossar', 6. Jahresbericht des Instituts für rumänische Sprache zu Leipzig, 1899, pp. 174-396: 227-page Google Books scan, no text layer. Read by eye, page by page, for ruo/readings/byhan-1899-glossar.tsv; also the input of ruo/ocr_byhan-1899.py."
 
 [[file]]
 path = "data/sources/glossaries/ruo/raw/byhan_1899_glossar/byhan_1899_tesseract.txt"
@@ -2125,7 +2141,7 @@ url = ""
 size = 425806
 sha256 = "42fd7ca4111cf7eb1fe5c22a42cad4917b2de83358b571902caf265deb6a5559"
 licence = "our own OCR"
-note = "Made by ruo/ocr_byhan-1899.py (Tesseract 5.5, tessdata_best deu+hrv, 400 dpi, --psm 6), all 227 pages. Input of ruo/parse_byhan-1899-glossar.py."
+note = "Made by ruo/ocr_byhan-1899.py (Tesseract 5.5, tessdata_best deu+hrv, 400 dpi, --psm 6), all 227 pages. No longer used for the table: its headwords lack Byhan's letters, so the table is read from the page images."
 
 [[file]]
 path = "data/sources/glossaries/rup/raw/papahagi_1974_dda/papahagi-1974-dda.pdf"
