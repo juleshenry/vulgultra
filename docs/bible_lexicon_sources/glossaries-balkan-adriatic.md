@@ -85,7 +85,11 @@ All four books are public domain: Pușcariu (died 1948) and Glavina (died 1925),
 | I. Popovici, *Dialectele romîne din Istria* II (texte și glosar), Halle 1909. https://archive.org/details/josif-popovici-dialectele-romane-in-istria-partea-1-1909 (the file named "partea 1 - 1909") | printed pp. 87–168 (82 scans, two columns), Romanian and German glosses | All of it, 28 December 2026: 2,604 entries read by eye from the archive's page images (the `_jp2.zip`, each column cut in two and enlarged), every head read twice and the 503 disagreements settled by a third look; table `ruo/popovici-1909-glosar.tsv` (2,538 headwords), cognates in `ruq/` and `rup/` | `ruo/readings/popovici-1909-glosar.tsv`, `ruo/parse_popovici-1909-glosar.py`; scans pinned in `sources.toml` | 22 heads doubtful (`.doubtful.tsv`). Readers took his ringed å for â and his circumflex ŝ ẑ for š ž: the parser writes them back (see its docstring) |
 | A. Byhan, "Istrorumänisches Glossar", *Jahresbericht des Instituts für rumänische Sprache zu Leipzig* VI, 1899. https://archive.org/details/jahresberichtde24unkngoog | printed pp. 182–398 (217 pages) | All of it, 28 December 2026: 2,913 entries read by eye from the page images (each page cut in three and enlarged), every head read twice, the 319 disagreements settled by a third look, the ž/ẑ and é/ó heads looked at again; table `ruo/byhan-1899-glossar.tsv` (2,653 headwords), cognates in `ruq/` and `rup/` | `ruo/readings/byhan-1899-glossar.tsv`, `ruo/parse_byhan-1899-glossar.py` | 9 heads doubtful (`.doubtful.tsv`) |
 
-### Megleno-Romanian (ruq): no table from the books
+### Megleno-Romanian (ruq)
+
+The modern dictionary, Saramandu et al. (2010-2018), is now whole for A-G: the born-digital instalments in `ruq/saramandu-2011-dmr.tsv`, and A-Ă and C, which exist only as the Iași library's scans, read by eye into `ruq/saramandu-2010-dmr.tsv` (3,395 rows; 45/50 against the print). The rest of the dictionary (vol. I A-C 2013, vol. II C-K) is sold as e-books (ebookuri.ro). The books below stay unread.
+
+#### The old books: no table
 
 | Source | Pages | Done | Where | What is left |
 |---|---|---|---|---|
