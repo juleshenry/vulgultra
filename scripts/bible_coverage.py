@@ -185,6 +185,32 @@ def latin_words(form: str, forms: dict, words: dict) -> set[str]:
     return ({latin} & words.keys()) or (forms.get(latin, set()) & words.keys())
 
 
+# The German, Dutch, Czech, Italian and French Wiktionaries file a Latin verb under its infinitive (nuntiare),
+# the Latin dictionary under its first person (nuntio).
+INFINITIVE_ENDINGS = (("are", ("o",)), ("ere", ("eo", "o", "io")), ("ire", ("io",)), ("ari", ("or",)),
+                      ("eri", ("eor", "or")), ("iri", ("ior",)), ("i", ("or", "ior")))
+IRREGULAR_INFINITIVES = {"esse": "sum", "posse": "possum", "velle": "volo", "nolle": "nolo", "malle": "malo",
+                         "ire": "eo", "ferre": "fero", "fieri": "fio", "edere": "edo"}
+
+
+def latin_verb(form: str, forms: dict, verbs: set[str]) -> set[str]:
+    """The Bible verb a Latin infinitive names: the one verb the Bible's own inflected forms make it a form of,
+    else the one its ending points to (circumdare → circumdo); nothing when that is not a single verb."""
+    latin = bible.plain(form).strip("*- ")
+    if not latin.endswith(("re", "ri", "i")):
+        return set()
+    found = forms.get(latin, set()) & verbs
+    if len(found) != 1:
+        found = {IRREGULAR_INFINITIVES[latin]} if latin in IRREGULAR_INFINITIVES else {
+            latin[: -len(end)] + ending for end, endings in INFINITIVE_ENDINGS if latin.endswith(end) for ending in endings}
+        found &= verbs
+    return found if len(found) == 1 else set()
+
+
+def bible_verbs(words: dict) -> set[str]:
+    return {word for word, entry in words.items() if "verb" in entry["pos"]}
+
+
 class Tables:
     """The translation tables of every edition on disk."""
 
@@ -193,6 +219,7 @@ class Tables:
         self.keys: dict[str, dict[str, set[str]]] = {}                  # edition → Latin word → headwords
         self.listed: dict[str, dict[str, dict[str, set[str]]]] = {}    # edition → lect → headword → forms
         self.classes: dict[str, dict[str, frozenset[str]]] = {}         # edition → headword → kinds of its entries
+        verbs = bible_verbs(words)
         for path in sorted(TABLES.glob("*.tsv")):
             edition = path.stem
             groups: dict[tuple[str, str], dict[str, set[str]]] = collections.defaultdict(lambda: collections.defaultdict(set))
@@ -213,8 +240,11 @@ class Tables:
                         seen[head.lower()] = seen.get(head.lower(), frozenset()) | word_class(pos)
             keys = self.keys.setdefault(edition, collections.defaultdict(set))
             listed = self.listed.setdefault(edition, collections.defaultdict(lambda: collections.defaultdict(set)))
-            for (head, _), by_code in groups.items():
-                latin = set().union(*(latin_words(form, {}, words) for form in by_code.get("la", ())))
+            for (head, sense), by_code in groups.items():
+                pos = sense.split(":")[0] if ":" in sense else ""
+                verb_table = not pos or "V" in word_class(pos)
+                latin = set().union(*(latin_words(form, {}, words) or (latin_verb(form, forms, verbs) if verb_table else set())
+                                      for form in by_code.get("la", ())))
                 for word in latin:
                     keys[word].add(head.lower())
                 for code, found in by_code.items():
@@ -225,8 +255,9 @@ class Tables:
                         self.same.setdefault(code, {}).setdefault(word, {}).setdefault(edition, set()).update(found)
 
 
-def other_editions(words: dict):
+def other_editions(words: dict, forms: dict):
     """(Edition → Latin word → the senses that edition gives it, lect → that edition's entries for its words)."""
+    verbs = bible_verbs(words)
     keys: dict[str, dict[str, set[str]]] = collections.defaultdict(lambda: collections.defaultdict(set))
     entries: dict[str, list[tuple[str, str, str, str]]] = collections.defaultdict(list)
     for path in sorted(ENTRIES.glob("*.tsv")):
@@ -234,7 +265,8 @@ def other_editions(words: dict):
             for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
                 if row["code"] == "la":
                     word = bible.plain(row["word"])
-                    if word in words:
+                    found = {word} & words.keys() or (latin_verb(word, forms, verbs) if row["pos"] == "verb" else set())
+                    for word in found:
                         keys[path.stem][word] |= parts(row["gloss"], path.stem)
                 else:
                     entries[row["code"]].append((path.stem, audit.nfc(row["word"]), row["pos"], row["gloss"]))
@@ -379,7 +411,7 @@ def main() -> None:
     latin_class = {word: word_class(words[word]["pos"]) for word, _ in ranked}
     tables, bible_keys, cognates = Tables(forms, words), anchor_bible_keys(), named_cognates(forms, words)
     titles = article_titles(words)
-    entry_keys, foreign_entries = other_editions(words)
+    entry_keys, foreign_entries = other_editions(words, forms)
     POOL.mkdir(parents=True, exist_ok=True)
     has: dict[str, dict[str, str]] = {}    # lect → Latin word → the strongest route that gives a form
     firm: dict[str, set[str]] = {}         # lect → Latin words with a stated form, or one two sources give
