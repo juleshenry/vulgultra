@@ -255,8 +255,9 @@ In order of what it would buy:
 - **Dalmatian.** Done: Bartoli and Ive read from the page (December 2026).
 - **Mirandese.** Leite de Vasconcelos's etymological vocabulary (700 entries,
   each with its Latin source): the long s defeats one reading; two would do.
-- **Ladin.** The Videsott dictionary names the Latin source of most entries;
-  the parser does not keep it yet.
+- **Ladin.** Done (29 December 2026): the Videsott tables keep the Latin
+  source the dictionary names (1,595 of 3,767 Badiot heads); the etymology
+  route for Ladin went from 218 to 834 words.
 - **Piedmontese, Ligurian.** Sant'Albino 1859 and Casaccia 1876 are on disk
   unread.
 - **Live dictionary sites not touched**, each needing permission or a bulk

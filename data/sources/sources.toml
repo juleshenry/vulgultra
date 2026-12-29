@@ -3297,67 +3297,67 @@ licence = "as the Italian-glossed table it is made from; its glosses machine-tra
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.anpezan.it-en.tsv"
-size = 82353
+size = 97994
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.badia.it-en.tsv"
-size = 104667
+size = 123196
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.badiot.it-en.tsv"
-size = 111813
+size = 131322
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.brach.it-en.tsv"
-size = 51918
+size = 62336
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.cazet.it-en.tsv"
-size = 32429
+size = 39383
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.col.it-en.tsv"
-size = 40499
+size = 48724
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.fascian.it-en.tsv"
-size = 95677
+size = 113096
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.fodom.it-en.tsv"
-size = 98142
+size = 116151
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.gherdeina.it-en.tsv"
-size = 95071
+size = 112558
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.mareo.it-en.tsv"
-size = 76151
+size = 91411
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.moenat.it-en.tsv"
-size = 31176
+size = 37740
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it lld"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
 
@@ -4647,7 +4647,7 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/ca/rewonline-2026.de-en.tsv"
-size = 163038
+size = 162967
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ca"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -4677,7 +4677,7 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/es/rewonline-2026.de-en.tsv"
-size = 241463
+size = 241322
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de es"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -4689,13 +4689,13 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/fr/rewonline-2026.de-en.tsv"
-size = 246212
+size = 246122
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de fr"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/frp/rewonline-2026.de-en.tsv"
-size = 56879
+size = 56859
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de frp"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -4707,7 +4707,7 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/fur/rewonline-2026.de-en.tsv"
-size = 74683
+size = 74673
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de fur"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -4737,7 +4737,7 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/it/rewonline-2026.de-en.tsv"
-size = 277451
+size = 277391
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de it"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -4755,13 +4755,13 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/lld/micura-2026.badiot.de-en.tsv"
-size = 2854340
+size = 2852345
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/micura-2026.gherdeina.de-en.tsv"
-size = 1950056
+size = 1949166
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -4773,73 +4773,73 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.anpezan.de-en.tsv"
-size = 94033
+size = 110423
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.badia.de-en.tsv"
-size = 120260
+size = 139895
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.badiot.de-en.tsv"
-size = 128113
+size = 148757
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.brach.de-en.tsv"
-size = 60568
+size = 71761
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.cazet.de-en.tsv"
-size = 37682
+size = 45211
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.col.de-en.tsv"
-size = 47409
+size = 56273
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.fascian.de-en.tsv"
-size = 109534
+size = 127901
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.fodom.de-en.tsv"
-size = 112024
+size = 130844
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.gherdeina.de-en.tsv"
-size = 109267
+size = 127673
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.mareo.de-en.tsv"
-size = 87826
+size = 104100
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lld/videsott-2020-vll1.moenat.de-en.tsv"
-size = 35789
+size = 42830
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lld"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/lmo/rewonline-2026.de-en.tsv"
-size = 117631
+size = 117591
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de lmo"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -4851,13 +4851,13 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/nrf/rewonline-2026.de-en.tsv"
-size = 14042
+size = 14031
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de nrf"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/oc/rewonline-2026.de-en.tsv"
-size = 225561
+size = 225501
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de oc"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -4869,13 +4869,13 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/pms/rewonline-2026.de-en.tsv"
-size = 41200
+size = 41170
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de pms"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/pt/rewonline-2026.de-en.tsv"
-size = 230317
+size = 230266
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de pt"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -4935,79 +4935,79 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/rm/dicziunaris-ladins-2026.puter.de-en.tsv"
-size = 3695043
+size = 3692107
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de rm"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/rm/dicziunaris-ladins-2026.vallader.de-en.tsv"
-size = 4271522
+size = 4268464
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de rm"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/rm/drg-2026.de-en.tsv"
-size = 1014022
+size = 1013007
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de rm"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/rm/pallioppi-1895-dizionari.de-en.tsv"
-size = 617970
+size = 617800
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de rm"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/rm/pledarigrond-2026.rumantschgrischun.de-en.tsv"
-size = 9055367
+size = 9048317
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de rm"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/rm/pledarigrond-2026.surmiran.de-en.tsv"
-size = 2148166
+size = 2143818
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de rm"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/rm/pledarigrond-2026.sursilvan.de-en.tsv"
-size = 4615913
+size = 4607968
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de rm"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/rm/pledarigrond-2026.sutsilvan.de-en.tsv"
-size = 1768042
+size = 1764471
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de rm"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/rm/rewonline-2026.de-en.tsv"
-size = 99240
+size = 99200
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de rm"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/ro/rewonline-2026.de-en.tsv"
-size = 88471
+size = 88389
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ro"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/ruo/byhan-1899-glossar.de-en.tsv"
-size = 76566
+size = 76546
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ruo"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/ruo/maiorescu-1900.scan.de-en.tsv"
-size = 16969
+size = 16959
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ruo"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/ruo/popovici-1909-glosar.de-en.tsv"
-size = 66461
+size = 66421
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ruo"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -5049,25 +5049,25 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/sc/puddu-2026-ditzionariu-crossref.de-en.tsv"
-size = 890589
+size = 889339
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de sc"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/sc/puddu-2026-ditzionariu.de-en.tsv"
-size = 919868
+size = 918504
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de sc"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/sc/rewonline-2026.de-en.tsv"
-size = 142002
+size = 141922
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de sc"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/scn/rewonline-2026.de-en.tsv"
-size = 46578
+size = 46558
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de scn"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
@@ -5079,20 +5079,20 @@ licence = "as the German-glossed table it is made from; its glosses machine-tran
 
 [[derived]]
 path = "data/sources/glossaries/vec/rewonline-2026.de-en.tsv"
-size = 62423
+size = 62383
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de vec"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/sources/glossaries/wa/rewonline-2026.de-en.tsv"
-size = 33084
+size = 33074
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de wa"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
 
 [[derived]]
 path = "data/bible/lects/oc-provencal.tsv"
 size = 209605
-command = ".venv/bin/python3 scripts/bible_lects/fetch_west_balkan.py oc-provencal"
+command = ".venv/bin/python3 data/bible/lects/fetch_west_balkan.py oc-provencal"
 licence = "Mistral 1910 is public domain, but this is the CIEL d'Oc e-text, 'Tous droits réservés'; not republished"
 
 [[derived]]

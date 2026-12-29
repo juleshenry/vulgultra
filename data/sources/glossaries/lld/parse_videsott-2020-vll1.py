@@ -20,6 +20,11 @@ participle used as adjective or noun ("p.p. come agg."), because the idiom
 line holds the infinitive; and entries with no line of idiom forms.
 Place and personal names (topon., antrop.) get pos "other".
 
+The etymology after Ⓔ gives the Latin source in capitals ("abus Ⓔ it. abuso ‹ ABŪSUS"); where it names one
+Latin word (not a phrase, "AD + MALE HABITUS"; not a Germanic or other word, "got. *…"), it goes in the
+latin_etymon column, lower case and without its long marks: abusus. An Italian or other loan with no Latin
+word named, a derivative of a Ladin word, leave it empty.
+
     python3 data/sources/glossaries/lld/parse_videsott-2020-vll1.py
 """
 
@@ -132,6 +137,26 @@ def clean_form(text: str) -> str:
     return re.sub(r"\s+", " ", text)
 
 
+NOT_LATIN = re.compile(r"\b(?:got|germ|longob|bav|ted|aat|ahd|mhd|nhd|tirol|celt|gall|prerom|preromano|gr|ar|"
+                       r"slav|sloven|ingl|fr|provenz|ven|it|trent|friul|lomb)\.\s*$", re.I)
+LATIN_WORD = re.compile(r"\*?[A-ZĀĒĪŌŪȲĂĔĬŎŬÆŒ][A-ZĀĒĪŌŪȲĂĔĬŎŬÆŒ]+")
+MARKS = str.maketrans("ĀĒĪŌŪȲĂĔĬŎŬāēīōūȳăĕĭŏŭ", "AEIOUYAEIOUaeiouyaeiou")
+
+
+def latin_of(etymology: str) -> str:
+    """The one Latin word an etymology names, lower case: "it. abuso ‹ ABŪSUS (EWD 1, 36)" -> abusus."""
+    text = etymology.replace("Ⓔ", " ")
+    text = re.sub(r"\([^()]*\)", " ", text)                     # the reference: (GsellMM), (EWD 1, 36)
+    segment = text.split("‹")[-1] if "‹" in text else text
+    match = LATIN_WORD.search(segment)
+    if not match:
+        return ""
+    before, after = segment[:match.start()], segment[match.end():]
+    if NOT_LATIN.search(before) or re.match(r"\s*(?:\+|\*?[A-ZĀĒĪŌŪĂĔĬŎŬ]{2,}|-)", after) or LATIN_WORD.search(before):
+        return ""
+    return match.group(0).translate(MARKS).lower()
+
+
 def entries() -> list[dict]:
     """Every lemma: {lemma, forms: {idiom: [text pieces]}, senses: [{pos, idioms, it, de, phrase}]}."""
     stream = list(tokens())
@@ -145,6 +170,7 @@ def entries() -> list[dict]:
     pos = ""
     phrase = False
     since_def: list[str] = []     # Arial text since the last definition: holds the idioms of the sense
+    etymology = False             # reading the etymology after Ⓔ, in Arial Unicode and Noto italic
 
     def close_sense() -> None:
         nonlocal sense, mode, buffer
@@ -187,8 +213,8 @@ def entries() -> list[dict]:
                 continue
             if entry is not None:
                 found.append(entry)
-            entry = {"lemma": clean_form(text), "forms": collections.OrderedDict(), "senses": []}
-            mode, pos, phrase, idiom, since_def = "head", "", False, "", []
+            entry = {"lemma": clean_form(text), "forms": collections.OrderedDict(), "senses": [], "etym": ""}
+            mode, pos, phrase, idiom, since_def, etymology = "head", "", False, "", [], False
             index += 1
             continue
         if entry is None:
@@ -198,6 +224,12 @@ def entries() -> list[dict]:
             entry["lemma"] = clean_form(entry["lemma"] + text)       # lemma continued in a second span
             index += 1
             continue
+        if etymology:
+            if token in ("MARK", "X"):
+                entry["etym"] += " " + text
+                index += 1
+                continue
+            etymology = False
         if mode == "head" and token != "HEAD":
             mode = "body"
         if token == "IDIOM":
@@ -242,7 +274,9 @@ def entries() -> list[dict]:
             index += 1
             continue
         if token == "MARK":
-            if "◆" in text:
+            if "Ⓔ" in text and not entry["etym"]:
+                entry["etym"], etymology = text, True
+            elif "◆" in text:
                 close_sense()
                 phrase = True
                 since_def = []
@@ -329,7 +363,7 @@ def main() -> None:
                         gloss = clean_gloss(sense[language])
                         if not gloss:
                             continue
-                        row = (form, gloss, language, part)
+                        row = (form, gloss, language, part, latin_of(entry["etym"]))
                         if row not in seen[idiom]:
                             seen[idiom].add(row)
                             rows[idiom].append(row)
@@ -337,7 +371,7 @@ def main() -> None:
         path = HERE / f"{SLUG}.{name}.tsv"
         with path.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
-            writer.writerow(["headword", "gloss", "gloss_lang", "pos"])
+            writer.writerow(["headword", "gloss", "gloss_lang", "pos", "latin_etymon"])
             writer.writerows(rows.get(idiom, []))
         heads = len({row[0] for row in rows.get(idiom, [])})
         print(f"{name:16s} {len(rows.get(idiom, [])):6d} rows  {heads:5d} headwords")
