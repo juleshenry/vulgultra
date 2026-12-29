@@ -4629,7 +4629,7 @@ licence = "CC BY 4.0 (Helsinki-NLP, OPUS-MT): the model above, converted to CTra
 
 [[derived]]
 path = "data/sources/glossaries/ruo/vlaski-zejanski-2026.hr-en.tsv"
-size = 106607
+size = 106089
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py hr ruo"
 licence = "as the Croatian-glossed table it is made from; its glosses machine-translated (data/sources/translations/hr-en.opus-mt.tsv)"
 
@@ -6008,3 +6008,9 @@ reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract 
 [[local]]
 path = "data/sources/glossaries/eml/raw/vocabolarioparm03malagoog_lines.tsv"
 reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (malaspina-1856)"
+
+[[derived]]
+path = "data/sources/glossaries/ruq/weigand-1892-glossar.de-en.tsv"
+size = 12201
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ruq"
+licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"

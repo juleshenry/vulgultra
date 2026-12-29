@@ -246,7 +246,7 @@ what is left is old books, or a purchase.
   2013, vol. II C-K) is sold only as e-books (ebookuri.ro). Of the old books:
   the 951 Capidan entries whose two machine readings disagree need reading from
   the page; Papahagi 1902 has a machine reading of its glossary pages and no
-  parser; Weigand 1892 is a PDF only.
+  parser. (Weigand 1892 is read: `ruq/weigand-1892-glossar.tsv`, 500 rows.)
 - **Istro-Romanian.** Maiorescu 1900 past its machine reading, and Glavina 1905
   (its table is set aside as doubtful).
 - **Mirandese.** Leite de Vasconcelos's etymological vocabulary (1901; 700
