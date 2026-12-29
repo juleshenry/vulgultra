@@ -105,7 +105,14 @@ dictionary (no glosses).
 
 ## Extremaduran (ext)
 
-No table; `ext/raw/` is empty. Nothing that meets the terms was found (see the report).
+Four tables now (the licence terms that once kept this section empty are dropped). The largest:
+
+| table | variety | source | licence basis | rows / headwords | sample |
+|---|---|---|---|---|---|
+| `diccionariovirtual-2026.tsv` | Cáceres and Badajoz, about 150 towns; Santos Coco 1940; vernacular names of birds, mammals, reptiles, plants | *Diccionario Virtual de Extremadura*, https://diccionariovirtualextremadura.blogspot.com/, all 201 posts from its JSON feed, 28 December 2026 | none stated | 48,169 / 29,466, es | 47/50 traced to their posts; the 3 wrong mended since. Fala towns and posts on America left out |
+
+The others (Viudas Camarasa 1980, Cabrera 1916, Rodríguez Plasencia 2010) are described in
+`data/sources/glossaries/SOURCES-iberia-2026.md`.
 
 ## Picard (pcd)
 

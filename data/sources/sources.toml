@@ -2451,6 +2451,78 @@ sha256 = "7d67885a9a4feb91969eb2041ce525ac36719b5812588c9e503d9be7b7daaf19"
 licence = "none stated (the Istituto Friedrich Schürr offers the vocabulary as a free download)"
 note = "Enrico Berti, Vocabolario / Enciclopedia Romagnola (Italian to Romagnol), the current edition, as Gianluca Scarpellini's digital edition embeds it: EMBEDDED_FWD (24,999 Italian lemmas) and EMBEDDED_INV (17,084 Romagnol forms). The same page is served at 6ab394357489899f5a53ea2b--stupendous-meringue-467811.netlify.app; the Istituto's site is https://www.dialettoromagnolo.it/. Input of rgn/parse_berti-2026-vocabolario.py."
 
+[[file]]
+path = "data/sources/glossaries/ext/raw/diccionariovirtual/feed-001.json"
+url = "https://diccionariovirtualextremadura.blogspot.com/feeds/posts/default?max-results=25&start-index=1&alt=json"
+size = 2097095
+sha256 = "507383c118eca13f4969f5870f75eb07f993f17141880af64170fd2f48ca453f"
+licence = "none stated (a blog gathering published and unpublished town vocabularies)"
+note = "Diccionario Virtual de Extremadura, the blog's JSON feed, posts 1-25 of 201 (newest first) as served on 2026-12-28; a post added later shifts the pages, so the sha256 pins this copy. Input of ext/parse_diccionariovirtual-2026.py."
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/diccionariovirtual/feed-026.json"
+url = "https://diccionariovirtualextremadura.blogspot.com/feeds/posts/default?max-results=25&start-index=26&alt=json"
+size = 2184341
+sha256 = "e2c109ceff1a1e11994520a9dce1ee8a7152cda414f4b4e2b4c48e89014535b7"
+licence = "none stated (a blog gathering published and unpublished town vocabularies)"
+note = "Diccionario Virtual de Extremadura, the blog's JSON feed, posts 26-50 of 201 (newest first) as served on 2026-12-28; a post added later shifts the pages, so the sha256 pins this copy. Input of ext/parse_diccionariovirtual-2026.py."
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/diccionariovirtual/feed-051.json"
+url = "https://diccionariovirtualextremadura.blogspot.com/feeds/posts/default?max-results=25&start-index=51&alt=json"
+size = 2055806
+sha256 = "6125d1e363bbd6ee47c30075223ac34ab870ed2b78204a7510d930a5ad0176a4"
+licence = "none stated (a blog gathering published and unpublished town vocabularies)"
+note = "Diccionario Virtual de Extremadura, the blog's JSON feed, posts 51-75 of 201 (newest first) as served on 2026-12-28; a post added later shifts the pages, so the sha256 pins this copy. Input of ext/parse_diccionariovirtual-2026.py."
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/diccionariovirtual/feed-076.json"
+url = "https://diccionariovirtualextremadura.blogspot.com/feeds/posts/default?max-results=25&start-index=76&alt=json"
+size = 2434838
+sha256 = "42ca0eb0a6ef69f5859f73f316ff4d7100392c74d3ffcc1133a16f4613c689a5"
+licence = "none stated (a blog gathering published and unpublished town vocabularies)"
+note = "Diccionario Virtual de Extremadura, the blog's JSON feed, posts 76-100 of 201 (newest first) as served on 2026-12-28; a post added later shifts the pages, so the sha256 pins this copy. Input of ext/parse_diccionariovirtual-2026.py."
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/diccionariovirtual/feed-100.json"
+url = "https://diccionariovirtualextremadura.blogspot.com/feeds/posts/default?max-results=25&start-index=100&alt=json"
+size = 2522449
+sha256 = "975849ede0394b6431bdec6fd15b22ed9caede542ec86483685535e832e5519f"
+licence = "none stated (a blog gathering published and unpublished town vocabularies)"
+note = "Diccionario Virtual de Extremadura, the blog's JSON feed, posts 100-124 of 201 (newest first) as served on 2026-12-28; a post added later shifts the pages, so the sha256 pins this copy. Input of ext/parse_diccionariovirtual-2026.py."
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/diccionariovirtual/feed-120.json"
+url = "https://diccionariovirtualextremadura.blogspot.com/feeds/posts/default?max-results=25&start-index=120&alt=json"
+size = 2276517
+sha256 = "aac80924dfbff58b80fd301c59deaab7d5dc57cb062a27772935d51575ff1406"
+licence = "none stated (a blog gathering published and unpublished town vocabularies)"
+note = "Diccionario Virtual de Extremadura, the blog's JSON feed, posts 120-144 of 201 (newest first) as served on 2026-12-28; a post added later shifts the pages, so the sha256 pins this copy. Input of ext/parse_diccionariovirtual-2026.py."
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/diccionariovirtual/feed-145.json"
+url = "https://diccionariovirtualextremadura.blogspot.com/feeds/posts/default?max-results=25&start-index=145&alt=json"
+size = 1579807
+sha256 = "905df1da82137aa4bac4ae5a56ad8cfab2628821aadecd7ee1522cba52370380"
+licence = "none stated (a blog gathering published and unpublished town vocabularies)"
+note = "Diccionario Virtual de Extremadura, the blog's JSON feed, posts 145-169 of 201 (newest first) as served on 2026-12-28; a post added later shifts the pages, so the sha256 pins this copy. Input of ext/parse_diccionariovirtual-2026.py."
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/diccionariovirtual/feed-170.json"
+url = "https://diccionariovirtualextremadura.blogspot.com/feeds/posts/default?max-results=25&start-index=170&alt=json"
+size = 2621323
+sha256 = "372b0adce29982e939021da5f8dab5458318e8aa6b3eafd5e100650b0758eac2"
+licence = "none stated (a blog gathering published and unpublished town vocabularies)"
+note = "Diccionario Virtual de Extremadura, the blog's JSON feed, posts 170-194 of 201 (newest first) as served on 2026-12-28; a post added later shifts the pages, so the sha256 pins this copy. Input of ext/parse_diccionariovirtual-2026.py."
+
+[[file]]
+path = "data/sources/glossaries/ext/raw/diccionariovirtual/feed-191.json"
+url = "https://diccionariovirtualextremadura.blogspot.com/feeds/posts/default?max-results=25&start-index=191&alt=json"
+size = 1466605
+sha256 = "fad5a1c4238a119fdad83f01b4e10612d4d65498f1a8e754cd3139337c651997"
+licence = "none stated (a blog gathering published and unpublished town vocabularies)"
+note = "Diccionario Virtual de Extremadura, the blog's JSON feed, posts 191-215 of 201 (newest first) as served on 2026-12-28; a post added later shifts the pages, so the sha256 pins this copy. Input of ext/parse_diccionariovirtual-2026.py."
+
 # ---- Git checkouts
 
 [[git]]
