@@ -122,6 +122,25 @@ Provenance, sample checks and rejected sources:
 [`glossaries-islands-iberia-oil.md`](bible_lexicon_sources/glossaries-islands-iberia-oil.md).
 "Checked" is the share of 50 random rows with the right headword and gloss.
 
+**German glosses, put into English by machine.** A gloss is matched against
+the Latin word's senses in the gloss's own language, and every Bible word has
+English senses but far fewer German ones. So the 352,000 distinct German glosses
+(Romansh, Ladin, Istro-Romanian, the REW, 1.1 million rows) were machine-translated
+into English with the Argos Translate German–English model, run locally
+(`scripts/glossaries/translate_de_en.py`; the translations are kept in
+`data/sources/translations/de-en.argos.tsv`, and each table's English copy,
+`{table}.de-en.tsv`, is rebuilt from them). A one-word gloss goes in a frame
+that fixes its part of speech ("Wir wollen gehen." → "We want to go." → *to go*).
+Looking each German word up in a dictionary was tried first and thrown out: it
+gave *latro* a form meaning "deposit" and *tignum* the form *rapresentant*. A big dictionary's translated
+glosses still meet some sense of some Latin word by chance, so the count gives
+them their own route, **machine**: a form only they give is kept when it has the
+shape of the word's family in the other lects, and is firm only when another
+source's own gloss gives it too. The English copy is the same work as the German
+table and never a second witness to it. Firm words gained: Ladin 3,957 → 4,571,
+Romansh 4,558 → 4,976, Istro-Romanian 1,352 → 1,540, and, through the REW, Catalan
++432, Italian +265, Romanian +228.
+
 | Lect | Source | Rows | Licence basis | Checked |
 |---|---|---:|---|---|
 | Istro-Romanian | Pușcariu, glossary to *Studii istroromâne* I (1929), all 32 pages read from the page images | 1,630 | public domain (d. 1948) | 13 of 13 on one column; no 50-row sample; 25 headwords the readers marked unsure set aside |

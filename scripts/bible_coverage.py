@@ -78,7 +78,7 @@ TOP = 1000
 TARGET = 2000
 LATIN_CODES = {"la", "la-vul", "la-lat", "la-med", "la-ecc", "la-cla", "LL.", "VL.", "ML."}
 ETYMOLOGY = {"inh", "inh+", "bor", "bor+", "der", "der+", "lbor", "slbor", "uder", "inh-lite"}
-ROUTES = ("reflex", "etymology", "cognate", "translation", "bible", "gloss", "scan", "bridge")
+ROUTES = ("reflex", "etymology", "cognate", "translation", "bible", "gloss", "scan", "machine", "bridge")
 # Bible texts that are a scan's text layer, not proofread (data/bible/lects/SOURCES-*.md). Where the reading
 # is clean but for stray slips (Genoese and Friulian Matthew, Sursilvan John, Sicilian Song of Songs), a
 # form read the same way in two verses is taken as read right. Where it goes wrong the same way every time
@@ -87,6 +87,11 @@ ROUTES = ("reflex", "etymology", "cognate", "translation", "bible", "gloss", "sc
 UNPROOFREAD = {"lij", "fur", "rm-sursilvan", "scn"}
 MISREAD = {"rgn", "pcd-amienois", "mwl-monteiro1894"}
 SCANNED = " (scan)"   # marks the source name of a glossary table read by machine and not proofread
+# marks the source name of a table whose glosses a machine translated ({table}.de-en.tsv, from German:
+# scripts/glossaries/translate_de_en.py). It is the same work as the table it was made from, so it is no
+# second witness to it; and a form it alone gives counts only when it has the shape of the word's family:
+# a big dictionary's translated glosses meet some sense of some Latin word by chance.
+MACHINE = " (machine)"
 # Glossary tables on disk that are not counted until their standing is decided (docs/decisions.md): an
 # earlier stage of the lect (medieval Béarnais, Gascon charters), and written standards that are nobody's
 # speech (Ladin Dolomitan, Micurà de Rü's common Ladin of 1833).
@@ -167,7 +172,7 @@ def witnesses(via: set[str]) -> int:
         elif source.removesuffix(".wiktionary") in COPIES:
             names.add("en.wiktionary")
         else:
-            names.add(source or route)
+            names.add((source or route).removesuffix(MACHINE))
     return len(names)
 
 
@@ -382,7 +387,8 @@ def lect_evidence(lect: str, forms: dict, words: dict, foreign: list):
                 for word in latin_words(row.get("latin_etymon") or "", forms, words) if row.get("latin_etymon") else ():
                     cited[word].add(head)
                 language = row.get("gloss_lang") or ""
-                source = glossary_source(path.stem, language) + (SCANNED if ".scan" in path.name else "")
+                source = (glossary_source(path.stem, language) + (SCANNED if ".scan" in path.name else "")
+                          + (MACHINE if ".de-en." in path.name else ""))
                 for part in parts(row.get("gloss") or "", language):
                     senses[language][part].add((head, word_class(row.get("pos") or ""), source))
     return cited, own_latin, senses
@@ -454,7 +460,8 @@ def main() -> None:
                         for key in wanted:
                             for form, entry_class, source in senses.get(language, {}).get(key, ()):
                                 if agree(entry_class, latin_class[word]):
-                                    kind = "scan" if route == "gloss" and source.endswith(SCANNED) else route
+                                    kind = ("machine" if route == "gloss" and source.endswith(MACHINE) else
+                                            "scan" if route == "gloss" and source.endswith(SCANNED) else route)
                                     given[form].add(f"{kind}:{language}:{source}")
                             if agree(tables.classes.get(language, {}).get(key, frozenset()), latin_class[word]):
                                 for form in tables.listed.get(language, {}).get(lect, {}).get(key, ()):
@@ -462,7 +469,8 @@ def main() -> None:
                 # A candidate with one witness gets a second from its shape, if it looks like the family.
                 family = None
                 for form, via in given.items():
-                    if any(label.startswith(STATED) for label in via) or witnesses(via) != 1:
+                    machine_only = all(label.startswith("machine:") for label in via)
+                    if not machine_only and (any(label.startswith(STATED) for label in via) or witnesses(via) != 1):
                         continue
                     if family is None:
                         stem = word[:-2] if len(word) > 4 else word
@@ -470,6 +478,9 @@ def main() -> None:
                                                         for reflex in reflexes[:2]]
                     if max(align.resemblance(align.shape(form), seen) for seen in family) >= COGNATE_SHAPE:
                         via.add("shape:family")
+                for form in [form for form, via in given.items()
+                             if all(label.startswith("machine:") for label in via)]:
+                    del given[form]   # a machine-translated gloss alone, without the family's shape
                 # Last, so that a form read off an unproofread scan can be checked against the dictionaries.
                 for form, proofread in from_text.get(word, {}).items():
                     label = "bible:text" if proofread or form in given else "scan:text"   # before given[form] makes the key
@@ -521,13 +532,15 @@ def main() -> None:
         "check, not a confirmed translation, so the table also counts the words that are **firm**: a form "
         "that a reflex, an etymology, a cognate note, a translation table or the lect's Bible gives; or that two separate "
         "sources give by a gloss; or that one source gives by a gloss and that has the shape of the word's reflexes "
-        "in the other lects (a bridge alone never counts). **Share of the text** weighs each word by how often the Bible uses it. The forms, "
+        "in the other lects (a bridge alone never counts). **Machine** counts the forms a machine-translated gloss "
+        "gives (German glosses put into English): such a form is kept only when it has the family's shape, and "
+        "is firm only if another source's own gloss gives it too. **Share of the text** weighs each word by how often the Bible uses it. The forms, "
         "each with its sources, are in `data/bible/lexicon/forms/{lect}.tsv`.", "",
         f"{len(reached)} of {len(SOURCE_LANGS)} lects have a form for {TARGET:,} words or more; "
         f"{len(firmly)} have {TARGET:,} firm.", "",
-        f"| lect | reflex | etymology | cognate | translation | Bible | gloss | scan | bridge | words with a form | firm "
+        f"| lect | reflex | etymology | cognate | translation | Bible | gloss | scan | machine | bridge | words with a form | firm "
         f"| of the {TOP:,} commonest | share of the text |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     table_start = len(lines) - 2
     order = sorted(SOURCE_LANGS, key=lambda lect: -len(has[lect]))

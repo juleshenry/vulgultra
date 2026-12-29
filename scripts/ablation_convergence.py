@@ -66,7 +66,7 @@ CLI = ROOT / "vulgultra-cli"
 
 OPEN_CLASS = ("noun", "verb", "adj", "adv")
 # Strongest first, as scripts/bible_coverage.py lists them.
-ROUTES = ("reflex", "etymology", "cognate", "translation", "bible", "gloss", "scan", "bridge")
+ROUTES = ("reflex", "etymology", "cognate", "translation", "bible", "gloss", "scan", "machine", "bridge")
 # What competes in every arm but the route ablation: TODO step 6 checks gloss and
 # two-step (bridge) candidates by sense before they compete, and a scan is unproofread.
 BASE_ROUTES = frozenset(ROUTES[:5])
