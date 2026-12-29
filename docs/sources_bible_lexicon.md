@@ -250,9 +250,8 @@ what is left is old books, or a purchase.
 - **Istro-Romanian.** Done (29 December 2026): Maiorescu 1900 and both Glavina
   lists read by eye. Maiorescu's vocabulary after "vireri" is missing from the
   only scan found.
-- **Mirandese.** Leite de Vasconcelos's etymological vocabulary (1901; 700
-  entries, each with its Latin source): the long s defeats one reading; two
-  would do.
+- **Mirandese.** Done (29 December 2026): Leite de Vasconcelos's etymological
+  vocabulary read by eye, 837 rows, 381 with their Latin source.
 - **Romagnol.** Morri 1840: the machine reading gets the Italian side right and
   the Romagnol headwords wrong.
 - **Machine-translated glosses.** About one in ten of the words they make firm

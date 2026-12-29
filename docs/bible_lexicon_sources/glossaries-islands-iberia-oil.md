@@ -46,25 +46,26 @@ d. 1836). Both are archive.org OCR whose small-capital headwords are badly misre
 
 ## Mirandese (mwl)
 
-No table. `mwl/raw/` holds:
+`mwl/leite-1901-vocabulario.tsv` (parser `mwl/parse_leite-1901-vocabulario.py`, readings
+`mwl/readings/leite-1901-vocabulario.tsv`): J. Leite de Vasconcellos, *Estudos de philologia
+mirandesa* II (1901), pp. 149–225, "Vocabulario etymologico" (author d. 1941; NOT_IN_COPYRIGHT).
+826 entries read by eye (29 December 2026) from archive.org's page images n158–n234 of
+`estudosdephilolo02vascuoft` (n235 is blank), every head and Latin source twice; the 81 heads and
+10 Latin sources the two readings differed on were settled by a third look (66 of the heads only in
+how the marks under e and o are written). 837 rows, 832 heads, glosses pt; 381 rows carry the
+Latin source of the head in latin_etymon (empty where Leite derives the word from another
+Mirandese word, or names a phrase or a non-Latin source). Long s is written s. 2 heads set aside
+in `.doubtful.tsv` (çasa, sọla: a mark that may be a misprint or dirt). A blind 50-row check: heads
+50/50, glosses 50/50, Latin 46/50 (the 4 differ only on the rule for derived words).
+
+Also in `mwl/raw/`:
 
 - `estudosdephilolo01vascuoft_djvu.txt`, `estudosdephilolo02vascuoft_djvu.txt`: archive.org OCR of
-  J. Leite de Vasconcelos, Estudos de philologia mirandesa, 2 vols, 1900-01 (author d. 1941;
-  NOT_IN_COPYRIGHT). Vol. 2 pp. 149-227 is a "Vocabulário etymologico" of about 700 entries, each
-  `headword — Portuguese gloss` followed by `Hist. Lat. etymon`.
-- `V.IIESTUDOSDEPHILOLOGIAMIRANDESAVOL.2_djvu.txt`: a better OCR (ABBYY 9) of vol. 2 from the
-  archive.org item of that name.
-- `leite-1901-vol2-vocabulary-pages/`: 69 of the 79 page images of that vocabulary (leaves
-  n158-n236 of `estudosdephilolo02vascuoft`) with my Tesseract `por` reading of each. The run was
-  cut off; leaves are missing at the end.
-
-State: the headwords are in bold italic with long s (`ſ`) and tildes. Every OCR reads `ſ` as
-`f`, `j` or `/` (`acuſar` -> `acufar`, `acujar`), drops cedillas in italics and reads initial
-`lh` as `Ih`. Tesseract is clearly the best reading but single-witness precision is below 85 %.
-The plan I did not finish: accept a headword only where Tesseract and an ABBYY text agree letter
-for letter, and drop headwords with a medial `f` unless the Portuguese gloss has one.
-`draft_parse_leite-1901-vocabulary.UNFINISHED.py` is the prototype entry splitter (prints, writes
-nothing); `ocr_leite-1901-vocabulary.UNFINISHED.sh` is the download-and-OCR loop.
+  both volumes.
+- `V.IIESTUDOSDEPHILOLOGIAMIRANDESAVOL.2_djvu.txt`: an ABBYY 9 OCR of vol. 2.
+- `leite-1901-vol2-vocabulary-pages/`: the 77 page images of the vocabulary (n158–n234, pinned in
+  sources.toml as `[[pages]]`), with a Tesseract `por` reading of n158–n226. Every OCR reads `ſ` as
+  `f`, `j` or `/`, which is why the vocabulary was read by eye.
 
 ## Ladino (lad)
 
@@ -203,7 +204,7 @@ printed.
 | `pcd/parse_corblet-1851.py` | Runs; it had written no table when the helper died. I ran it at wrap-up: tables above. Not checked against the scan. |
 | `pcd/parse_ledieu-1893-demuin.py` | Same: runs, table written at wrap-up, about 84 % on a read. Needs a rule for truncated headwords. |
 | `gallo/parse_coulabin-1891-rennes.py` | Same: runs, table written at wrap-up. Drops a third of the entries it finds (390 with no usable gloss, 123 where the two OCR readings disagree). |
-| `mwl/draft_parse_leite-1901-vocabulary.UNFINISHED.py` | Prototype, prints only. See Mirandese. |
+| `mwl/parse_leite-1901-vocabulario.py` | Builds the table from the readings. See Mirandese. |
 
 `*/ocr_*.py`, `pcd/reocr.py`, `nrf/ocr_tesseract.py`: the helpers' Tesseract loops (they fetch
 page images from archive.org; the images are not kept). `gallo/ocr/`, `gsc/ocr/`: their OCR text.

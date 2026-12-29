@@ -2424,7 +2424,7 @@ licence = "public domain (published 1906)"
 dir = "data/sources/glossaries/mwl/raw/leite-1901-vol2-vocabulary-pages"
 name = "n{n}.jpg"
 url = "https://archive.org/download/estudosdephilolo02vascuoft/page/n{n}.jpg"
-n = [158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226]
+n = [158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234]
 licence = "public domain (Leite de Vasconcellos, 1901; d. 1941)"
 
 [[pages]]
@@ -6020,3 +6020,9 @@ path = "data/sources/glossaries/ruo/maiorescu-1900.de-en.tsv"
 size = 38396
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ruo"
 licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/mwl/leite-1901-vocabulario.pt-en.tsv"
+size = 19232
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt mwl"
+licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
