@@ -239,28 +239,21 @@ record what each source states.
 
 ## What is left to do
 
-In order of what it would buy:
+In order of what it would buy. The free modern sources are in for every lect;
+what is left is old books, or a purchase.
 
-- **Istro-Romanian.** Done for Popovici 1909 and Byhan 1899 (28 December
-  2026): both read from the page images, every head twice, with a third look
-  where the two readings differed (`ruo/readings/`). What is left is
-  Maiorescu 1900 past its machine reading, and Glavina 1905.
-- **Megleno-Romanian.** The 951 Capidan entries set aside need reading from
-  the page. Papahagi 1902 has a machine reading of its glossary pages and no
-  parser. Weigand 1892 is a PDF only.
-- **Romagnol.** Morri 1840 and Mattioli 1879 are on disk; the machine reading
-  gets the Italian side right and the Romagnol headwords wrong. They need a
-  person, or a reader, on the page images.
-- **Emilian.** Ferrari's accents: the same.
-- **Dalmatian.** Done: Bartoli and Ive read from the page (December 2026).
-- **Mirandese.** Leite de Vasconcelos's etymological vocabulary (700 entries,
-  each with its Latin source): the long s defeats one reading; two would do.
-- **Ladin.** Done (29 December 2026): the Videsott tables keep the Latin
-  source the dictionary names (1,595 of 3,767 Badiot heads); the etymology
-  route for Ladin went from 218 to 834 words.
-- **Piedmontese, Ligurian.** Sant'Albino 1859 and Casaccia 1876 are on disk
-  unread.
-- **Live dictionary sites not touched**, each needing permission or a bulk
-  file: Casu's Logudorese dictionary, INFCOR for Corsican, Lo Congrès for
-  Gascon, DEIZE for Genoese, the Rovigno Istriot dictionaries. PanLex now
-  states CC BY-NC-SA and offers no file.
+- **Megleno-Romanian.** The rest of Saramandu's modern dictionary (vol. I A-C
+  2013, vol. II C-K) is sold only as e-books (ebookuri.ro). Of the old books:
+  the 951 Capidan entries whose two machine readings disagree need reading from
+  the page; Papahagi 1902 has a machine reading of its glossary pages and no
+  parser; Weigand 1892 is a PDF only.
+- **Istro-Romanian.** Maiorescu 1900 past its machine reading, and Glavina 1905
+  (its table is set aside as doubtful).
+- **Mirandese.** Leite de Vasconcelos's etymological vocabulary (1901; 700
+  entries, each with its Latin source): the long s defeats one reading; two
+  would do.
+- **Romagnol.** Morri 1840: the machine reading gets the Italian side right and
+  the Romagnol headwords wrong.
+- **Machine-translated glosses.** About one in ten of the words they make firm
+  is wrong, mostly through an English word of two senses ("draw", "observe").
+  PanLex, which links senses across languages directly, offers no bulk file.

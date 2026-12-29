@@ -4,6 +4,7 @@ machine translation.
 
     .venv/bin/python3 -I scripts/glossaries/translate_glosses.py LANG [LECT ...]             the tables, from the cache
     PYTHON_WITH_CTRANSLATE2 -I scripts/glossaries/translate_glosses.py LANG --machine         fill the cache first
+    .venv/bin/python3 -I scripts/glossaries/translate_glosses.py LANG --prune                 drop what no table uses
 
 LANG is a gloss language below. A gloss is matched against a Latin word's senses in its own language, and
 every Bible word has English senses but far fewer in German or Croatian: so the glosses are put into
@@ -359,6 +360,19 @@ def main() -> None:
 
     keyed = [[keys_of(row) for row in rows] for _, _, _, rows in tables]
     cache = read_cache(language)
+    if "--prune" in sys.argv:   # keep only the lines the tables use now (a gloss since reworded, or unstressed)
+        if args[1:]:
+            sys.exit("--prune reads every lect's tables: give no lect")
+        used = {key for keys in keyed for row_keys in keys for key in row_keys}
+        kept = {key: english for key, english in cache.items() if key in used}
+        path = cache_path(language)
+        with path.open(encoding="utf-8") as stream:
+            header = stream.readline()
+        with path.open("w", encoding="utf-8") as out:
+            out.write(header)
+            out.writelines(f"{source}\t{frame}\t{english}\n" for (source, frame), english in kept.items())
+        print(f"{path.name}: {len(cache) - len(kept)} of {len(cache)} lines dropped")
+        cache = kept
     if "--machine" in sys.argv:
         machine(language, [key for keys in keyed for row_keys in keys for key in row_keys
                            if len(key[0].split()) <= 8], cache)

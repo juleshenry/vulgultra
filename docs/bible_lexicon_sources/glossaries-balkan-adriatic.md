@@ -87,13 +87,13 @@ All four books are public domain: Pușcariu (died 1948) and Glavina (died 1925),
 
 ### Megleno-Romanian (ruq)
 
-The modern dictionary, Saramandu et al. (2010-2018), is now whole for A-G: the born-digital instalments in `ruq/saramandu-2011-dmr.tsv`, and A-Ă and C, which exist only as the Iași library's scans, read by eye into `ruq/saramandu-2010-dmr.tsv` (3,395 rows; 45/50 against the print). The rest of the dictionary (vol. I A-C 2013, vol. II C-K) is sold as e-books (ebookuri.ro). The books below stay unread.
+The modern dictionary, Saramandu et al. (2010-2018), is now whole for A-G: the born-digital instalments in `ruq/saramandu-2011-dmr.tsv`, and A-Ă and C, which exist only as the Iași library's scans, read by eye into `ruq/saramandu-2010-dmr.tsv` (3,395 rows; 45/50 against the print). The rest of the dictionary (vol. I A-C 2013, vol. II C-K) is sold as e-books (ebookuri.ro). Of the books below, Capidan is read by machine; the others stay unread.
 
-#### The old books: no table
+#### The old books
 
 | Source | Pages | Done | Where | What is left |
 |---|---|---|---|---|
-| Th. Capidan, *Meglenoromânii* III, *Dicționar meglenoromân*, Academia Română, 1935 (Commons dates its copy 1933). https://archive.org/details/capidan-theodor-dictionar-meglenoroman-scan_202508 | 338 PDF pages | The helper re-ran Tesseract (Latin model, 600 dpi, hOCR with character boxes) on all 338 pages. The archive.org OCR (Tesseract 5.3) and scan are saved too | `ruq/raw/capidan_1935_tesseract-latin_hocr/` (338 `.hocr.gz` + 338 `.txt`), `ruq/raw/capidan_1935_archiveorg_*` | No parser, no table. In the archive.org OCR, headwords with special letters are wrong ("Anvâts", "AnvirzQs"); plain-letter headwords and the Romanian glosses read well. I have not looked at the new OCR. Licence: author died 1953, public domain where the term is life + 70 since 1 January 2024; United States status not checked |
+| Th. Capidan, *Meglenoromânii* III, *Dicționar meglenoromân*, Academia Română, 1935 (Commons dates its copy 1933). https://archive.org/details/capidan-theodor-dictionar-meglenoroman-scan_202508 | 338 PDF pages | The helper re-ran Tesseract (Latin model, 600 dpi, hOCR with character boxes) on all 338 pages. The archive.org OCR (Tesseract 5.3) and scan are saved too | `ruq/raw/capidan_1935_tesseract-latin_hocr/` (338 `.hocr.gz` + 338 `.txt`), `ruq/raw/capidan_1935_archiveorg_*` | `ruq/capidan-1935.tsv` (1,832 rows, `parse_capidan-1935.py`): a head is kept where it is spelt in letters the reader handles and the archive.org OCR reads the same word; the 951 others are in `capidan-1935.doubtful.tsv`, to be read off the page. Licence: author died 1953 |
 | Pericle Papahagi (died 1943), *Megleno-Românii*, 1902. https://archive.org/details/pericle-papahagi-megleno-romanii-1902 | 136 PDF pages | Tesseract (Latin) for PDF pp. 50–125 (76) | `ruq/raw/papahagi_1902_tesseract-latin_hocr_pdfpp50-125/`, PDF in `ruq/raw/` | No parser. Which of those pages hold the glossary: not recorded |
 | G. Weigand (died 1930), *Vlacho-Meglen*, 1892. https://archive.org/details/vlachomeglenein00weiggoog | 131 PDF pages | PDF saved | `ruq/raw/weigand_1892_vlacho-meglen.pdf` | Everything |
 
