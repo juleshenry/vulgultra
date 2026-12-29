@@ -39,7 +39,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | Emilian (eml) | 490 | 350 | 0 | 151 | 75 | 4,864 | 7 | 1,193 | 7,130 | 4,220 | 985 | 99% |
 | Lombard (lmo) | 438 | 436 | 5 | 757 | 698 | 4,150 | 0 | 616 | 7,100 | 4,576 | 993 | 99% |
 | Catalan (ca) | 3,525 | 515 | 12 | 260 | 0 | 2,767 | 0 | 0 | 7,079 | 4,914 | 982 | 99% |
-| Aromanian (rup) | 776 | 149 | 11 | 940 | 756 | 4,094 | 0 | 347 | 7,073 | 5,109 | 997 | 99% |
+| Aromanian (rup) | 776 | 173 | 11 | 930 | 751 | 4,085 | 0 | 347 | 7,073 | 5,110 | 997 | 99% |
 | Ligurian (lij) | 399 | 212 | 2 | 418 | 434 | 4,892 | 32 | 648 | 7,037 | 4,396 | 992 | 99% |
 | Istriot (ist) | 357 | 127 | 0 | 276 | 0 | 4,692 | 0 | 1,377 | 6,829 | 3,572 | 978 | 98% |
 | Venetan (vec) | 911 | 283 | 9 | 1,020 | 471 | 3,683 | 0 | 445 | 6,822 | 4,493 | 991 | 99% |
@@ -51,9 +51,9 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | Gallo (gallo) | 22 | 10 | 14 | 464 | 0 | 2,819 | 0 | 2,843 | 6,172 | 2,530 | 923 | 96% |
 | Mirandese (mwl) | 355 | 104 | 3 | 585 | 87 | 2,930 | 135 | 1,834 | 6,033 | 2,810 | 970 | 98% |
 | Romansh (rm) | 742 | 539 | 5 | 930 | 186 | 2,840 | 3 | 583 | 5,828 | 4,269 | 965 | 97% |
-| Megleno-Romanian (ruq) | 249 | 121 | 6 | 108 | 0 | 2,153 | 0 | 1,644 | 4,281 | 883 | 825 | 88% |
+| Istro-Romanian (ruo) | 160 | 246 | 1 | 76 | 0 | 2,639 | 49 | 1,329 | 4,500 | 1,242 | 901 | 94% |
+| Megleno-Romanian (ruq) | 249 | 213 | 5 | 96 | 0 | 2,097 | 0 | 1,636 | 4,296 | 931 | 829 | 90% |
 | Dalmatian (dlm) | 526 | 145 | 3 | 422 | 30 | 2,364 | 0 | 581 | 4,071 | 2,143 | 835 | 91% |
-| Istro-Romanian (ruo) | 160 | 16 | 2 | 85 | 0 | 1,810 | 372 | 1,241 | 3,686 | 651 | 828 | 90% |
 
 ↓ marks a lect below 2,000.
 
@@ -61,7 +61,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 
 - **In no lect at all:** 271 of the 8,069 words, 0% of the text. Among the 1,000 commonest: 0.
 - **In fewer than five lects**, among the 1,000 commonest: 0.
-- **In thirty lects or more:** 6,329 words; in ten or more: 7,526.
+- **In thirty lects or more:** 6,343 words; in ten or more: 7,526.
 
 ### The commonest words with a form in no lect
 
@@ -108,6 +108,6 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | gallo | 77 | populus, aegyptus, christus, regnum, iudaeus, propheta, numquid, septem, misericordia, aurum, viginti, holocaustum, castra, decem, mandatum |
 | mwl | 30 | simul, immolo, misereo, septimus, atrium, quantus, quartus, captivitas, psalmus, chaldaeus, sin, deduco, siclus, glorior, amorrhaeus |
 | rm | 35 | unusquisque, tecum, nuntio, sanctifico, immolo, primogenitus, similiter, profectus, humilio, declino, propheto, dispergo, circumdo, datus, syrius |
-| ruq | 175 | tuus, meus, rex, populus, sui, respondeo, coram, exercitus, aegyptus, christus, praecipio, iudaeus, iniquitas, propheta, revertor |
+| ruo | 99 | coram, aegyptus, iudicium, iudaeus, iniquitas, aeternus, testimonium, ingressus, holocaustum, habitator, sempiternus, hereditas, sion, triginta, egressus |
+| ruq | 171 | rex, populus, sui, respondeo, coram, exercitus, aegyptus, christus, praecipio, iudaeus, iniquitas, propheta, revertor, itaque, scribo |
 | dlm | 165 | servus, coram, exercitus, aegyptus, habito, christus, offero, iudaeus, iniquitas, tabernaculum, propheta, conspectus, benedico, multitudo, virtus |
-| ruo | 172 | mitto, opus, coram, facies, ascendo, exercitus, aegyptus, christus, iudicium, regnum, iudaeus, iniquitas, tabernaculum, propheta, iudico |
