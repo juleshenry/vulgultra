@@ -254,7 +254,7 @@ def nominal(root: list[str], table: list[list[str]], slot: int, pos: str = "noun
     half, cell = divmod(slot, HALF)
     base = root
     if pos == "adj" and half == 1:
-        adds_vowel = bool(lects) and all(lang in FEMININE_VOWEL for lang in lects)
+        adds_vowel = bool(lects) and all(_adds_vowel(root, lang) for lang in lects)
         base = _feminine(root, list(table[HALF + SG]), adds_vowel, lects)
     if cell == SG:
         return base                       # the singular is the root itself
@@ -303,6 +303,10 @@ ES_PLURAL = frozenset({"es", "pt", "gl", "ext", "lad", "mwl", "ast"})
 S_PLURAL = frozenset({"ca", "oc", "gsc", "rm", "fur", "lld", "an", "sc"})
 FEMININE_VOWEL = frozenset({"ca", "oc", "gsc", "rm", "fur", "lld", "lmo", "pms", "eml", "rgn", "vec", "ist",
                             "ro", "rup", "ruo", "ruq"})
+# The same for an adjective that ends in a stressed vowel, usually because its
+# masculine lost a consonant: Catalan bo, bona; Galician bo, boa; Portuguese nu,
+# nua. The feminine is a syllable longer, so the lost consonant saves nothing.
+CLIPPED_FEMININE_VOWEL = FEMININE_VOWEL | {"gl", "pt"}
 # S_PLURAL lects where a noun in a hissing sound is as long in the plural as in
 # the singular (Romansh nas, nas; Friulian nâs, nâs; Ladin changes the s itself).
 # The others add a syllable (Catalan nassos, Occitan nases, Aragonese meses).
@@ -328,21 +332,28 @@ def plural(singular: list[str], lang: str) -> list[str]:
     return singular
 
 
+def _adds_vowel(root: list[str], lang: str) -> bool:
+    """Whether ``lang`` gives a root with no theme vowel a feminine vowel."""
+    return lang in (CLIPPED_FEMININE_VOWEL if root and is_vowel(root[-1]) else FEMININE_VOWEL)
+
+
 def _feminine(root: list[str], vowel: list[str], adds_vowel: bool, lects: Iterable[str] = ()) -> list[str]:
     """An adjective's feminine; the root is its masculine. ``vowel``: the
     feminine ending. ``adds_vowel``: whether a root that ends in a consonant
-    takes it."""
+    or a stressed vowel takes it."""
     root = list(root)
     own = theme(root, lects)
     if own:
         return _replace(root[:-1], vowel) if theme_class(own) == "o" else root
-    if adds_vowel and root and not is_vowel(root[-1]):
-        return _said(root, vowel)
+    if adds_vowel and root:
+        # a stressed vowel stays: bo, boa (CLIPPED_FEMININE_VOWEL)
+        return root + list(vowel) if is_vowel(root[-1]) else _said(root, vowel)
     return root
 
 
 def feminine(root: list[str], lang: str, lects: Iterable[str] = ()) -> list[str]:
     """An adjective's feminine as ``lang`` forms it; the root is its masculine.
     A root in o or u takes a (frio, fria); one in e or a is the same for both
-    (grande); one that ends in a consonant, see FEMININE_VOWEL."""
-    return _feminine(root, ["a"], lang in FEMININE_VOWEL, lects)
+    (grande); one that ends in a consonant or a stressed vowel, see
+    FEMININE_VOWEL and CLIPPED_FEMININE_VOWEL."""
+    return _feminine(root, ["a"], _adds_vowel(list(root), lang), lects)

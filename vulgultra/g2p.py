@@ -75,6 +75,15 @@ def final_am(word: str, lang: str, seq: list[str]) -> list[str]:
     return seq[:-2] + ["a", "m"]
 
 
+def final_n(word: str, lang: str, seq: list[str]) -> list[str]:
+    """``seq`` with the final nasal of a word written -n read as n. Mirandese
+    is read by the Portuguese voice, whose final nasal is m because Portuguese
+    writes one (bom); Mirandese writes pan, lion, bien."""
+    if lang in ("pt", "mwl") and seq[-1:] == ["m"] and word.lower().endswith("n"):
+        return seq[:-1] + ["n"]
+    return seq
+
+
 class UntranscribedError(ValueError):
     """The backend left letters that are not IPA; the form cannot compete."""
 
@@ -90,7 +99,7 @@ def transcribe_and_repair(word: str, lang: str, pos: str = "") -> tuple[str, lis
     leftovers = unknown_segments(seq)
     if leftovers:
         raise UntranscribedError(word, lang, ipa, leftovers)
-    seq = final_am(word, lang, overlay_spelling_contrasts(word, seq))
+    seq = final_n(word, lang, final_am(word, lang, overlay_spelling_contrasts(word, seq)))
     # Stress tells a hiatus from a diphthong; it is only needed where two vowels meet.
     pair = any(is_vowel(x) and is_vowel(y) for x, y in zip(seq, seq[1:]))
     stressed = stressed_segments(word, lang, pos) if pair else None

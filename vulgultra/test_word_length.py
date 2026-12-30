@@ -216,6 +216,12 @@ class DaughterForms(unittest.TestCase):
         self.assertEqual(counted("grond", "rm", "adj")[:2], ["grond", "gronda"])
         self.assertEqual(counted("bun", "ro", "adj")[:2], ["bun", "buna"])
 
+    def test_a_clipped_masculine_is_no_shorter_in_the_feminine(self):
+        bo = ["b", "o"]
+        for lect in ("gl", "pt", "ca"):                                  # boa, boa, bona
+            self.assertEqual(feminine(bo, lect, (lect,)), ["b", "o", "a"])
+        self.assertEqual(feminine(bo, "fr", ("fr",)), bo)                # joli, jolie: said alike
+
     def test_a_consonant_adjective_takes_a_only_where_the_lect_adds_a_vowel(self):
         bom = from_orthography("bom")
         self.assertEqual(feminine(bom, "es"), bom)                   # azul, azul

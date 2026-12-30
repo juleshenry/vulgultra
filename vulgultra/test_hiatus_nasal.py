@@ -80,6 +80,12 @@ class PortugueseNasals(unittest.TestCase):
             with self.subTest(word=word):
                 self.assertEqual(transcribe_and_repair(word, "pt")[1], seq.split())
 
+    def test_a_final_nasal_written_n_is_n(self) -> None:
+        for lang, word, seq in (("mwl", "pan", "p a n"), ("mwl", "lion", "l j o n"), ("mwl", "fum", "f u m"),
+                                ("pt", "hífen", "i f e n")):
+            with self.subTest(lang=lang, word=word):
+                self.assertEqual(transcribe_and_repair(word, lang)[1], seq.split())
+
     def test_a_verb_ending_written_am_is_am(self) -> None:
         for word, seq in (("cantam", "k a n t a m"), ("nadam", "n a d a m"), ("comem", "k o m e m")):
             with self.subTest(word=word):
