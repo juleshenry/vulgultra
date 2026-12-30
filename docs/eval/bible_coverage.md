@@ -36,11 +36,11 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | Aragonese (an) | 537 | 243 | 3 | 1,012 | 0 | 4,081 | 0 | 895 | 515 | 7,286 | 5,097 | 997 | 100% |
 | Walloon (wa) | 250 | 301 | 2 | 1,627 | 575 | 3,572 | 0 | 559 | 393 | 7,279 | 5,644 | 998 | 100% |
 | Ligurian (lij) | 399 | 212 | 2 | 419 | 448 | 4,904 | 211 | 329 | 295 | 7,219 | 5,233 | 998 | 100% |
+| Romagnol (rgn) | 259 | 121 | 0 | 340 | 431 | 4,869 | 26 | 716 | 424 | 7,186 | 4,697 | 990 | 99% |
 | Emilian (eml) | 490 | 350 | 0 | 151 | 75 | 4,961 | 6 | 594 | 518 | 7,145 | 4,498 | 985 | 99% |
 | Ladino (lad) | 303 | 242 | 3 | 768 | 0 | 5,410 | 0 | 138 | 277 | 7,141 | 5,743 | 994 | 99% |
 | Lombard (lmo) | 438 | 436 | 5 | 774 | 691 | 4,173 | 0 | 185 | 408 | 7,110 | 4,847 | 993 | 99% |
 | Catalan (ca) | 3,525 | 515 | 12 | 260 | 0 | 2,773 | 0 | 0 | 0 | 7,085 | 5,401 | 983 | 99% |
-| Romagnol (rgn) | 259 | 121 | 0 | 340 | 393 | 4,737 | 30 | 692 | 512 | 7,084 | 4,278 | 987 | 99% |
 | Aromanian (rup) | 776 | 173 | 11 | 936 | 749 | 4,083 | 0 | 96 | 253 | 7,077 | 5,416 | 997 | 99% |
 | Istriot (ist) | 357 | 127 | 0 | 277 | 0 | 4,831 | 0 | 668 | 594 | 6,854 | 3,984 | 979 | 98% |
 | Extremaduran (ext) | 162 | 1 | 0 | 403 | 0 | 3,818 | 0 | 872 | 1,586 | 6,842 | 3,029 | 984 | 99% |
@@ -50,9 +50,9 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | Ladin (lld) | 372 | 834 | 1 | 401 | 55 | 3,978 | 0 | 542 | 314 | 6,497 | 4,614 | 986 | 98% |
 | Romansh (rm) | 742 | 539 | 5 | 959 | 183 | 3,000 | 3 | 721 | 244 | 6,396 | 4,971 | 987 | 98% |
 | Gallo (gallo) | 22 | 10 | 14 | 530 | 0 | 2,795 | 0 | 911 | 1,906 | 6,188 | 2,591 | 924 | 96% |
-| Mirandese (mwl) | 355 | 104 | 3 | 596 | 88 | 2,923 | 134 | 683 | 1,171 | 6,057 | 3,036 | 971 | 98% |
-| Megleno-Romanian (ruq) | 249 | 230 | 4 | 93 | 0 | 2,366 | 0 | 717 | 1,266 | 4,925 | 1,500 | 893 | 94% |
-| Istro-Romanian (ruo) | 160 | 248 | 1 | 78 | 0 | 2,857 | 45 | 549 | 695 | 4,633 | 1,700 | 912 | 95% |
+| Mirandese (mwl) | 355 | 226 | 3 | 579 | 88 | 2,875 | 128 | 718 | 1,149 | 6,121 | 3,141 | 975 | 98% |
+| Megleno-Romanian (ruq) | 249 | 270 | 3 | 92 | 0 | 2,662 | 0 | 748 | 1,207 | 5,231 | 1,733 | 923 | 95% |
+| Istro-Romanian (ruo) | 160 | 248 | 1 | 78 | 0 | 2,957 | 0 | 605 | 768 | 4,817 | 1,804 | 922 | 95% |
 | Dalmatian (dlm) | 526 | 145 | 3 | 427 | 30 | 2,493 | 0 | 125 | 526 | 4,275 | 2,452 | 860 | 92% |
 
 ↓ marks a lect below 2,000.
@@ -61,7 +61,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 
 - **In no lect at all:** 267 of the 8,069 words, 0% of the text. Among the 1,000 commonest: 0.
 - **In fewer than five lects**, among the 1,000 commonest: 0.
-- **In thirty lects or more:** 6,466 words; in ten or more: 7,537.
+- **In thirty lects or more:** 6,499 words; in ten or more: 7,538.
 
 ### The commonest words with a form in no lect
 
@@ -93,11 +93,11 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | an | 3 | mecum, cherub, chananaeus |
 | wa | 2 | chaldaeus, siclus |
 | lij | 2 | siclus, desuper |
+| rgn | 10 | holocaustum, sion, aegyptius, chaldaeus, siclus, amorrhaeus, desuper, cur, vicesimus, samarium |
 | eml | 15 | holocaustum, sion, idcirco, amplius, aegyptius, pharisaeus, syrius, siclus, libanus, desuper, cur, omnipotens, vicesimus, chananaeus, samarium |
 | lad | 6 | pharisaeus, siclus, cherub, suburbanus, decimo, samarium |
 | lmo | 7 | iniquitas, mecum, idcirco, benedictio, siclus, desuper, samarium |
 | ca | 17 | numquid, tecum, tamquam, mecum, idcirco, vobiscum, plurimus, pharisaeus, oportet, sin, primitia, nobiscum, desuper, nequaquam, melius |
-| rgn | 13 | holocaustum, sion, victima, aegyptius, chaldaeus, siclus, amorrhaeus, cherub, suburbanus, desuper, cur, vicesimus, samarium |
 | rup | 3 | septimus, siclus, decimo |
 | ist | 21 | aegyptus, christus, iniquitas, holocaustum, tribus, sion, septimus, primogenitus, syrius, septuaginta, chaldaeus, siclus, glorior, amorrhaeus, suburbanus |
 | ext | 16 | christus, holocaustum, praeceptum, possessio, sion, pharisaeus, sin, siclus, amorrhaeus, cherub, evangelium, synagoga, glorifico, resurgo, chananaeus |
@@ -107,7 +107,7 @@ Each word is counted once, under the strongest route. A gloss or bridge match is
 | lld | 14 | iniquitas, sion, primogenitus, similiter, syrius, siclus, cherub, primitia, suburbanus, desuper, fornicatio, chananaeus, iustifico, samarium |
 | rm | 13 | unusquisque, tecum, immolo, similiter, opprobrium, amorrhaeus, deprecor, fornicatio, nequaquam, chananaeus, inruo, persecutus, samarium |
 | gallo | 76 | populus, aegyptus, christus, regnum, iudaeus, propheta, numquid, septem, misericordia, aurum, viginti, holocaustum, castra, decem, mandatum |
-| mwl | 29 | simul, immolo, misereo, septimus, atrium, quantus, quartus, captivitas, psalmus, chaldaeus, sin, deduco, siclus, glorior, amorrhaeus |
-| ruq | 107 | populus, christus, praecipio, iniquitas, propheta, scribo, sapientia, aeternus, pecco, gigno, converto, holocaustum, reddo, nihil, foedus |
-| ruo | 88 | coram, aegyptus, iudicium, iudaeus, iniquitas, aeternus, testimonium, ingressus, holocaustum, habitator, sempiternus, hereditas, sion, egressus, immolo |
+| mwl | 25 | simul, immolo, septimus, atrium, quartus, captivitas, psalmus, chaldaeus, sin, siclus, glorior, amorrhaeus, tribuo, spolio, nobiscum |
+| ruq | 77 | praecipio, iniquitas, sapientia, pecco, gigno, converto, holocaustum, reddo, foedus, appareo, sabbatum, habitator, sempiternus, hereditas, sion |
+| ruo | 78 | coram, iudicium, iniquitas, aeternus, testimonium, ingressus, holocaustum, habitator, sempiternus, hereditas, sion, immolo, leo, idcirco, tribulatio |
 | dlm | 140 | coram, aegyptus, offero, iudaeus, iniquitas, tabernaculum, propheta, conspectus, multitudo, impius, unusquisque, veritas, holocaustum, ira, discipulus |

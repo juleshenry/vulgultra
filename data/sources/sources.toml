@@ -748,6 +748,14 @@ licence = "published 1840; NOT_IN_COPYRIGHT"
 note = "Morri, Antonio, Vocabolario romagnolo-italiano"
 
 [[file]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00morruoft_jp2.zip"
+url = "https://archive.org/download/vocabolarioromag00morruoft/vocabolarioromag00morruoft_jp2.zip"
+size = 533627200
+sha256 = "bdbc3774449585216dcf10ffcb8789b1a24cd7cb7f8d50fc4a1b7a5276c1de0a"
+licence = "published 1840; NOT_IN_COPYRIGHT"
+note = "Morri, Antonio, Vocabolario romagnolo-italiano: the 910 page images, from which every headword was read by eye (morri-1840)"
+
+[[file]]
 path = "data/sources/glossaries/ruo/raw/byhan_1899_jahresbericht-6.pdf"
 url = "https://archive.org/download/jahresberichtde24unkngoog/jahresberichtde24unkngoog.pdf"
 size = 10512996
@@ -6058,3 +6066,35 @@ path = "data/sources/glossaries/rup/papahagi-1902-cognates.ro-en.tsv"
 size = 9141
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro rup"
 licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+# ---- Morri 1840: page images, their two readings and the vote (2026-12-29)
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00morruoft_pages/"
+reason = "page images of archive.org vocabolarioromag00morruoft: its vocabolarioromag00morruoft_jp2.zip, converted to JPEG (morri-1840)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00morruoft_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best ita, by columns) of the page images (morri-1840)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00morruoft_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (morri-1840)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00morruoft_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (morri-1840)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00morruoft_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (morri-1840)"
+
+[[local]]
+path = "data/sources/glossaries/rgn/raw/vocabolarioromag00morruoft_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (morri-1840)"
+
+[[derived]]
+path = "data/sources/glossaries/rgn/morri-1840-romagnolo.it-en.tsv"
+size = 589059
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it rgn"
+licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"

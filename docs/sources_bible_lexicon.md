@@ -251,8 +251,9 @@ what is left is old books, or a purchase.
   only scan found.
 - **Mirandese.** Done (29 December 2026): Leite de Vasconcelos's etymological
   vocabulary read by eye, 837 rows, 381 with their Latin source.
-- **Romagnol.** Morri 1840: the machine reading gets the Italian side right and
-  the Romagnol headwords wrong.
+- **Romagnol.** Done (29 December 2026): Morri 1840, every headword read by eye
+  (27,980 rows). A second reading of the 333 read-once heads whose marks
+  disagree with the same word elsewhere in the book would catch more è/ê slips.
 - **Machine-translated glosses.** About one in ten of the words they make firm
   is wrong, mostly through an English word of two senses ("draw", "observe").
   PanLex, which links senses across languages directly, offers no bulk file.
