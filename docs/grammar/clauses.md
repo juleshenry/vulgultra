@@ -101,20 +101,42 @@ In the code this is `--measure word`. The two-language mixtures can be built wit
 ## Choosing among equally short forms {#ties}
 status: open
 open: 0.2
-picked: tier order; sound-pair variety
-ask: Where do the form most languages share and sound shares close to the average language rank, after "no homophones" and sound diversity? | Today the 36-language build still picks at random among equal forms.; Is a root you approve pinned, so that adding words cannot change it? | Today nothing is pinned.
+picked: the rule for roots; tier order; sound-pair variety
+ask: Which breaks a tie first, recognisability or sound-pair variety, where do sound shares go, and does the same rule hold for the small words? | Today recognisability goes first, weighed against near misses, and sound-pair variety comes last, as a draft.; Is a root you approve pinned, so that adding words cannot change it? | Today nothing is pinned.; Which sounds count as close, and how much recognition may be given up to keep two words apart? | Today a draft table, and at most 5 daughters for each near miss.
 stage: rules
 set: the pool and the ranking
+after: smoothing | which sounds are close is defined on the sounds that are kept
 
-Many meanings have several forms of the same shortest length. Two tie-breakers are decided, in
-this order: a form that would sound the same as a word already chosen loses, then the form that
-brings more variety of sound pairs wins. The number of sounds in a form is not counted at all:
-*sol* is not worse than *su*. What ranks after these two is open.
+Many meanings have several forms of the same shortest length. The order that chooses among them
+is mostly settled: fewest syllables, counted on the built words; then fewest words that sound
+alike; then fewest words that [nearly sound alike](#near-misses), weighed against how many
+daughters recognise the form; then more variety of sound pairs. The number of sounds in a form is not counted at all: *sol* is not worse than *su*. The commonest words choose
+first. Recognisability ahead of sound-pair variety is a draft, and whether a picked root is
+pinned is open.
 
-The 36-language build does not apply them yet. Its choice among equal forms is still the random
-one that decision 0.2 describes, so it has words that sound alike.
+The word list on this page was built before this rule and does not follow it, so it has words
+that sound alike:
 
 {{homophones}}
+
+## Words are kept apart by sound {#near-misses}
+status: decided
+picked: ties between equally short forms
+
+Two forms of the same length are not equally good if one of them is easily misheard as another
+word. So a tie goes to the form that sounds least like the words around it.
+
+The measure is Jakobson and Halle's (*Fundamentals of Language*, 1956): a sound is a bundle of
+yes/no properties, and two sounds are as far apart as the properties they differ in. *P* and *b*
+differ in voice alone, *s* and *a* in nearly everything. Two words of the same length that differ
+in one sound by one property are a **near miss**, and the choice among equally short forms keeps
+these as few as it can. It never takes a longer form, or a homophone, to avoid one.
+
+{{near_sounds}}
+
+The table and the limit on what a near miss may cost are drafts, asked about under
+[choosing among equally short forms](#ties). The word list on this page was built before this rule
+and does not follow it; the [shared words](../eval/shared_words.html) do.
 
 ## Nothing is invented {#attested}
 status: decided
@@ -550,7 +572,7 @@ name takes a plural or a gender.
 # Adjectives
 part: Parts of speech
 
-## Forms {#adjective-forms}
+## Adjective forms {#adjective-forms}
 status: build
 said: 19 December 2026 | "you declensed grand-e ? it's grande in both languages!"
 ask: Does an adjective that ends in a consonant take a feminine vowel only where every source that has the word does (Romansh *grond*, *gronda*)? | Today the build does this.
@@ -571,7 +593,7 @@ The plural is formed as for nouns (see [the plural](#plural)). In the current bu
 
 {{adj_table}}
 
-## Agreement {#agreement}
+## Adjective agreement {#agreement}
 status: draft
 ask: Does an adjective agree with its noun in gender and number, also after *to be*? | Today yes.
 ia: 32
@@ -583,7 +605,7 @@ An adjective agrees with its noun in gender and number, also after *to be*: *a a
 the Spanish and Portuguese mixture. It is in the chapter and in the sentence printer. You have
 not been asked about it.
 
-## Position {#adjective-position}
+## Adjective position {#adjective-position}
 status: draft
 picked: a phrase agrees
 ask: Does the adjective follow its noun (*gato roho*)? | Today yes, and the decision on phrases relies on it.
@@ -1083,8 +1105,9 @@ decided.
 part: Appendices
 
 Other pages: the open and settled decisions as a flow ([decision flow](../decision_flow.html)),
-the decisions log ([decisions.md](../decisions.md)), the roadmap ([TODO.md](../../TODO.md)), the
-chapter this page draws on ([grammar.tex](grammar.tex)).
+the decisions log ([decisions.md](../decisions.md)), the order of the decisions as a form to fill
+in ([decision_order.html](../decision_order.html)), the roadmap ([TODO.md](../../TODO.md)), the chapter
+this page draws on ([grammar.tex](grammar.tex)).
 
 ## Sample sentences {#sample-sentences}
 status: build
@@ -1127,7 +1150,13 @@ decision of yours. Two things make one clause wait on another:
   the length of every noun, so no noun can be picked before it.
 - **Claim.** Two words may not sound alike, and a word that is picked keeps its form. So
   whichever is picked first takes the form, and the commonest words go first: the small words
-  before the lexicon.
+  before the lexicon. A picked word also crowds the forms
+  [one property of one sound away](#near-misses): once *sol* is taken, *sor* is a worse choice
+  than it was.
+
+The shortest forms are the scarcest, and several meanings want each of them:
+
+{{claims}}
 
 A clause in a dashed box waits on others but holds nothing up. In each stage the clauses are
 grouped by the set they are settled with; a set that is *closed on itself* needs nothing but the

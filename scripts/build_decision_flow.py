@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-AS_OF = "2026-12-20"
+AS_OF = "2026-12-21"
 
 BLOCKS = "eval/building_block_candidates.md"
 
@@ -92,18 +92,23 @@ STAGES = [
                 "sub": "the rule the anneal (S.A.) follows",
                 "ref": "0.2",
                 "status": "partly",
-                "line": "Order so far: no homophones, then fewer sounds. The rest of the order, and pinning, are open.",
+                "line": "Words 10 or more daughters share, in forms 5 or more recognise; fewest syllables first, homophones at most 1.2%, and ties to the form that sounds least like another word. Pinning is open.",
                 "decided": [
-                    ("2026-12-19", "The tier order starts: no homophones, then fewer sounds."),
-                    ("2026-12-19", "Sound-pair variety is a tie-breaker for density (being measured)."),
+                    ("2026-12-21", "Roots come from the words 10 or more daughters share, in a form 5 or more recognise."),
+                    ("2026-12-21", "Homophones: at most 1.2% of the words, near the standard languages' own rate (1.1%)."),
+                    ("2026-12-21", "The order: fewest syllables, then fewest homophones. The commonest words choose first."),
+                    ("2026-12-21", "Ties go to the form that sounds least like another word, by the properties its sounds share (Jakobson and Halle): fewer near misses, such as sor and sol."),
+                    ("2026-12-20", "Sounds are never counted; syllables are."),
+                    ("2026-12-19", "Sound-pair variety is a tie-breaker for density."),
                 ],
                 "open": [
-                    "Where recognisability and sound shares go after that.",
+                    "What to do with a word fewer than 10 daughters share.",
+                    "Which breaks a tie first, recognisability (the present draft) or sound-pair variety, and where sound shares go.",
+                    "Which sounds count as close (a draft table), and how much recognition to give up to avoid a near miss (the present draft: 5 daughters).",
                     "Whether a root you approve is pinned, so that adding words cannot change it.",
-                    "Why it matters: under the old rule another random seed changes about two thirds of the 213 roots.",
                 ],
                 "waits": [("sounds", "the smoothed inventory")],
-                "evidence": [("Root selection", "eval/root_selection.md")],
+                "evidence": [("Words ten or more daughters share", "eval/shared_words.html"), ("Root selection", "eval/root_selection.md")],
             },
         ],
     },

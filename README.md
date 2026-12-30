@@ -25,6 +25,10 @@ the code's tables and the current lexicon.
   (`index.html#waiting`); `python scripts/build_grammar_page.py --waiting` prints it.
 - What must be settled before what is on the page too (`index.html#order`): each undecided clause
   names the clauses it waits on, and the build refuses an order that runs in a circle.
+- [`docs/decision_order.html`](docs/decision_order.html), which the same script writes, is that
+  order as a form: an answer box under every question, and a Save button that writes the page with
+  the answers in it. The answers live in that file. A build reads them out and writes them back;
+  `--answers` prints them, and `--take FILE` takes in a copy saved somewhere else.
 - The page is modelled on the Interlingua grammar. Each of that grammar's 167 numbered clauses is
   matched to a clause here (`index.html#interlingua`), from
   [`docs/grammar/interlingua_outline.tsv`](docs/grammar/interlingua_outline.tsv) and

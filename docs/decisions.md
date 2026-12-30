@@ -15,10 +15,11 @@ Nothing picked later can be written down, or stay picked, until these two are se
 
 - **0.1 A letter for each sound that has none** (39 of 62).
   ([`eval/orthography_gaps.md`](eval/orthography_gaps.md), with a proposal per sound)
-- **0.2 How to choose among equally short forms.** Today the choice is random: another random seed
-  changes 138 of 213 roots. Three parts: what ranks equals (most lects? fewest sounds?), whether a
-  homophone costs anything, and whether a root you approve is pinned so that adding words cannot
-  change it. Whatever rule you pick here is probably the rule for the small words too.
+- **0.2 How to choose among equally short forms.** Mostly settled on 21 December (the
+  rule for roots, under "Picked so far"). Still open: whether a root you approve is pinned so that
+  adding words cannot change it, whether recognisability or sound-pair variety breaks a tie first,
+  which sounds count as close and how much recognition may be given up to keep two words apart, and
+  whether the same rule holds for the small words.
 
 ## Step 1. Verbs
 
@@ -182,8 +183,8 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     asked for syllable minimisation with sound diversity as the tie-breaker, never for counting
     sounds. I had read "homophone → fewer sound" as a count of sounds and put that tier second; it
     picked *su*, *fo*, *bo* over *sol*, *fok*, *bon*, and gave the only two-sound word for "sky"
-    (Ligurian *çê*) priority over "if". The sound count is out of the order. Where recognisability
-    and sound shares go after sound diversity is still open.
+    (Ligurian *çê*) priority over "if". The sound count is out of the order. The rule of 21 December
+    (below) completes the order.
   - **"Isolating" means density, not dropping inflection.** Vulgultra reverses Vulgar Latin; it is not
     fully isolating. Verbs keep all six person forms, and the grammar still comes from the sources.
     What "isolating" asks for is words that carry a lot in few sounds.
@@ -263,3 +264,56 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     equal forms is ordered by sounds, not by spelling, so respelling changed no root.
   - Not decided by this: a letter for each sound that has none, and the mark for stress, which may
     be the same acute.
+
+- **21 December 2026, the rule for roots (0.2): the words ten or more daughters share, in forms five
+  or more recognise, with homophones at most 1.2%.** You asked for "the k-intersection where at
+  least say 10 daughters have a word available to us", to "focus on these", and then "yea down to
+  1.2 ceiling, okay".
+  - **The words:** those of the Bible's list that 10 or more daughters share, by recorded descent or,
+    where none is recorded, by likeness of form.
+  - **The forms:** one at least 5 daughters recognise (have within one sound of theirs); where a word
+    has none, its best recognised form.
+  - **The order:** fewest syllables, counted on the built words › fewest homophones › fewest near
+    misses (the entry below), weighed against recognisability › sound-pair variety. The commonest
+    words of today choose first. Recognisability ahead of sound-pair variety is a draft of mine: you
+    named sound diversity as the tie-breaker and have not said which of the two goes first.
+  - **The ceiling:** at most 1.2% of the words share their form with another, at every size of the
+    list. Two words that three or more daughters also say alike are one word with two senses and do
+    not count. It stands beside the daughters' own rate: on the same words the median of the eight
+    standard languages is 1.1%.
+  - **Corrected the same day:** an adjective whose masculine had lost its last consonant was counted as
+    if its feminine had too, so *bo*, *du* and *gro* passed for shorter words than *bon*, *dur* and
+    *gros*. The feminine now adds its syllable (Galician *boa*, Catalan *bona*).
+  - Where it is: `scripts/shared_words.py`; the words and their draft forms are on the page
+    [`eval/shared_words.html`](eval/shared_words.html).
+  - Not decided by this: whether a root you approve is pinned; where sound shares go in the order;
+    what to do with a word fewer than 10 daughters share; and any single root on the page.
+
+- **21 December 2026, ties between equally short forms (0.2): the form that sounds least like another
+  word.** In your words: "we use the IPA clustering to increase sonoric difference in tie breakers!
+  lovely".
+  - **The method** is Jakobson and Halle's (*Fundamentals of Language*, 1956). A sound is a bundle of
+    yes/no properties (voice, place, nose, stopped or flowing, how open), and two sounds are as far
+    apart as the properties they differ in. *P* and *b* differ in voice alone; *s* and *a* differ in
+    nearly everything.
+  - **A near miss** is two words of the same length that differ in one sound by one property: *sor* and
+    *sol*, *lun* and *lum*. *Sol* and *sal* are not one, since *o* and *a* are two steps apart.
+  - **Its place in the order:** after syllables and homophones, before sound-pair variety. It is never
+    paid for with a syllable or a homophone.
+  - **What it does:** on the 3,529 shared words, near misses fall from 350 pairs to 202, at the same
+    2.49 syllables a root. On the same words 7.4% of Vulgultra's roots have one, against 8.3% of the
+    daughters' own words (both medians over 24 lects).
+  - **What it means for the order of the decisions:** a word that is picked takes its form and now also
+    crowds the forms one property away. Of the seven words that are one vowel long, only three can be
+    used with no near miss among them (*a, i, o*), so the small words press on one another harder than
+    homophones alone showed. And what counts as close is defined on the sounds that are kept, so this
+    rule waits on the smoothing table.
+  - **Two drafts of mine**, yours to change:
+    - *The table of close sounds* (`vulgultra/near_sounds.py`). The rows most open to doubt matter
+      little: without *i/u, e/o, ɛ/ɔ* 23 roots change, and with *b/v* added 7 do.
+    - *The limit:* being rid of a near miss may cost at most 5 daughters' recognition, the number that
+      already makes a form eligible. Ranked strictly ahead of recognisability, as I had proposed, it
+      turned *part* (34 daughters) into *puart* (10) and *art* (33) into *ɛrt* (9).
+  - Where it is: `scripts/shared_words.py`. The 36-language build (`scripts/run_vulgultra.py`) does not
+    follow it yet.
+  - Not decided by this: whether the small words follow the same rule.

@@ -16,6 +16,16 @@ What the page says comes from four places, and each clause says which:
   data/vulgultra_lexicon.json   what the current build picks: roots, endings
 
     python scripts/build_grammar_page.py            # writes docs/grammar/index.html
+    python scripts/build_grammar_page.py --waiting  # every question left to the user, as text
+
+Beside it the script writes docs/decision_order.html: the same questions in the
+order they depend on one another, as a form. The user fills it in and saves it
+from the browser, so that file holds their answers. A build reads them out
+first and writes them back; it never drops one.
+
+    python scripts/build_grammar_page.py --answers          # print the answers given so far
+    python scripts/build_grammar_page.py --take ~/Downloads/decision_order.html
+                                                    # take in a copy saved elsewhere
 """
 
 from __future__ import annotations
@@ -38,8 +48,10 @@ DECISIONS = ROOT / "docs" / "decisions.md"
 OUTPUT = ROOT / "docs" / "grammar" / "index.html"
 LEXICON = ROOT / "data" / "vulgultra_lexicon.json"
 CANDIDATES = ROOT / "data" / "candidates.json"
+SHARED_WORDS = ROOT / "data" / "shared_words.json"
 SOUND_NORMS = ROOT / "data" / "sound_norms.json"
 VERB_NOTES = ROOT / "docs" / "eval" / "verb_ending_notes.txt"
+ORDER_DOC = ROOT / "docs" / "decision_order.html"
 IA_OUTLINE = ROOT / "docs" / "grammar" / "interlingua_outline.tsv"
 IA_CLAUSES = ROOT / "docs" / "grammar" / "interlingua_gist.tsv"
 
@@ -658,6 +670,97 @@ def t_homophones(d: Data, _: dict) -> str:
             + table(["Word", "Meanings", "From"], rows))
 
 
+def t_near_sounds(d: Data, _: dict) -> str:
+    """The table of close sounds, each property with the commonest pair of shared words still that close."""
+    from vulgultra.near_sounds import ONE_APART, PROPERTY, near_misses
+    words = json.loads(SHARED_WORDS.read_text(encoding="utf-8"))["words"] if SHARED_WORDS.exists() else {}
+    left: dict[str, tuple[str, str]] = {}
+    pairs = near_misses({w: tuple(o["sounds"]) for w, o in words.items()})
+    for a, b in sorted(pairs, key=lambda pair: (max(words[w]["rank"] for w in pair), pair)):
+        x, y = next((s, t) for s, t in zip(words[a]["sounds"], words[b]["sounds"]) if s != t)
+        left.setdefault(PROPERTY[frozenset((x, y))], (a, b))
+    said = lambda w: f'{vu(words[w]["spelling"])} {esc(re.sub("^(The|A|An) ", "", re.split("[,;(]", words[w]["gloss"])[0].strip(" .")))}'
+    rows = [[esc(name[0].upper() + name[1:]), " · ".join(esc(p.replace("/", " ~ ")) for p in sounds.split()),
+             " · ".join(said(w) for w in left[name]) if name in left else "none"] for name, sounds in ONE_APART.items()]
+    if not words:
+        return table(["The property they differ in", "Close sounds"], [row[:2] for row in rows])
+    return (table(["The property they differ in", "Close sounds", "A pair the draft roots still have"], rows)
+            + f'<p class="note">{len(pairs)} pairs of the {len(words):,} shared words are still a near miss, where '
+              'keeping them apart would cost a syllable, a homophone or too much recognition.</p>')
+
+
+def most_apart(sounds: list[str]) -> list[str]:
+    """The largest set of these sounds with no two one property apart, the first in the order given."""
+    from itertools import combinations
+    from vulgultra.near_sounds import one_apart
+    return next(list(some) for n in range(len(sounds), -1, -1) for some in combinations(sounds, n)
+                if not any(one_apart(a, b) for a, b in combinations(some, 2)))
+
+
+def one_sound_claims(d: Data) -> dict:
+    """The candidates that are one sound long: which meanings want each vowel of
+    the inventory, and how many more are sounds outside it."""
+    from vulgultra.phonology import is_vowel
+    if not CANDIDATES.exists() or not d.norms.get("consensus"):
+        return {}
+    concepts = json.loads(CANDIDATES.read_text(encoding="utf-8"))["concepts"]
+    vowels = [s for s in d.norms["consensus"] if is_vowel(s)]
+    wants: dict[str, list[str]] = {v: [] for v in vowels}
+    outside: dict[str, set[tuple[str, ...]]] = {}        # outside sound -> what the draft smoothing makes of it
+    having = set()
+    import smoothing
+    norm = smoothing.norm_inventory(d.norms["consensus"])
+    for cid, options in concepts.items():
+        for o in options:
+            if len(o["vulgultra_phonemes"]) != 1:
+                continue
+            sound = o["vulgultra_phonemes"][0]
+            having.add(cid)
+            if sound in wants:
+                if cid not in wants[sound]:
+                    wants[sound].append(cid)
+            else:
+                outside.setdefault(sound, set()).add(tuple(smoothing.smooth([sound], o["source_lang"], norm)))
+    return {"wants": wants, "outside": outside, "meanings": len(concepts), "having": len(having)}
+
+
+def claims_rows(d: Data) -> tuple[list[tuple[str, list[str]]], str]:
+    """(one-sound form, the meanings that want it), most wanted first, and a line on the count."""
+    found = one_sound_claims(d)
+    if not found:
+        return [], ""
+    rows = sorted(((sound, [d.gloss(c) for c in ids]) for sound, ids in found["wants"].items()),
+                  key=lambda row: (-len(row[1]), row[0]))
+    free = [sound for sound, names in rows if not names]
+    note = (f"{found['having']} of the {found['meanings']} meanings have a candidate that is one sound long. "
+            f"The inventory has {len(rows)} such forms, its vowels"
+            + (f"; no meaning of this list wants {' or '.join('/' + s + '/' for s in free)} yet" if free else "") + ". "
+            )
+    apart = most_apart(sorted(found["wants"], key="aiueoɛɔ".find))
+    note += (f"Only {len(apart)} of the {len(rows)} can be used with no near miss among them, for example "
+             + ", ".join(f"/{s}/" for s in apart) + ". ")
+    vowels = set(found["wants"])
+    lands = sorted(s for s, made in found["outside"].items() if all(len(m) == 1 and m[0] in vowels for m in made))
+    grows = sorted(set(found["outside"]) - set(lands))
+    slashed = lambda sounds: ", ".join("/" + s + "/" for s in sounds)
+    if found["outside"]:
+        note += f"{len(found['outside'])} more one-sound candidates are sounds outside the inventory. "
+        if lands:
+            note += f"The draft smoothing table moves {slashed(lands)} onto these same vowels, so still more meanings want them. "
+        if grows:
+            note += f"It turns {slashed(grows)} into two sounds, a vowel and a consonant."
+    return [row for row in rows if row[1]], note.strip()
+
+
+def t_claims(d: Data, _: dict) -> str:
+    rows, note = claims_rows(d)
+    if not rows:
+        return '<p class="missing">data/candidates.json is missing: run scripts/run_vulgultra.py.</p>'
+    return (table(["One-sound form", "Meanings that have it as a candidate"],
+                  [[f"/{esc(sound)}/", ", ".join(f"<em>{esc(name)}</em>" for name in names)] for sound, names in rows],
+                  "small") + f'<p class="note">{esc(note)}</p>')
+
+
 def _examples(d: Data, pos: str, classes: list[tuple[str, str]]) -> list[tuple[str, dict]]:
     """One root of each kind, the first in the word list's order."""
     found: dict[str, tuple[str, dict]] = {}
@@ -842,10 +945,12 @@ def t_wordlist(d: Data, _: dict) -> str:
 
 TABLES = {
     "lects": t_lects, "letters": t_letters, "norm_sounds": t_norm_sounds, "unlettered": t_unlettered, "outside": t_outside, "homophones": t_homophones,
+    "near_sounds": t_near_sounds,
     "noun_table": t_noun_table, "adj_table": t_adj_table, "articles": t_articles, "copula": t_copula,
     "roots": t_roots, "tenses": t_tenses, "verb_picks": t_verb_picks, "verb_build": t_verb_build, "verb_nonfinite": t_verb_nonfinite,
     "sentences": t_sentences, "wordlist": t_wordlist,
     # these two are filled in by render(), which knows which clause cites which decision
+    "claims": t_claims,
     "waiting": None, "open_decisions": None, "picked_list": None, "interlingua": None, "order": None,
 }
 _DIRECTIVE = re.compile(r"^\{\{([a-z_]+)((?:\s+[a-z]+=\S+)*)\s*\}\}$")
@@ -1004,6 +1109,296 @@ def waiting(chapters: list[Chapter]) -> list[tuple[int, Chapter, Clause, str, st
     return out
 
 
+# --- the order of the decisions, as a form the user fills in and saves ------
+#
+# docs/decision_order.html holds the questions in the order they depend on one
+# another, an answer box under each, and the answers themselves in one block
+# of JSON. The browser rewrites that block when the user saves the page, so
+# the file is the user's as much as this script's: a rebuild reads the answers
+# out of it first and writes them back in.
+
+NOTE_KEY = "_note"                      # the box at the end, for anything no question covers
+_ANSWERS = re.compile(r'<script\b[^>]*\bid="answers"[^>]*>(.*?)</script>', re.S)
+_BUILT_FROM = re.compile(r'<meta name="built-from" content="([0-9a-f]*)"')
+
+
+def no_answers() -> dict:
+    return {"version": 1, "saved": None, "answers": {}, "kept": []}
+
+
+def answered(answer: dict | None) -> bool:
+    return bool(answer and ((answer.get("text") or "").strip() or answer.get("keep")))
+
+
+def read_answers(path: Path = ORDER_DOC) -> dict:
+    """The answers a copy of the form holds, whether this script wrote the
+    file or the browser saved it. A file whose answers cannot be read stops
+    the build: it is never written over."""
+    if not path.exists():
+        return no_answers()
+    text = path.read_text(encoding="utf-8")
+    m = _ANSWERS.search(text)
+    if not m:
+        if 'id="answers"' in text:
+            raise SystemExit(f"{path}: it holds answers that cannot be found. Not writing over it.")
+        return no_answers()
+    try:
+        found = json.loads(m.group(1))
+        answers = {str(key): dict(value) for key, value in found.get("answers", {}).items()}
+        kept = [dict(value) for value in found.get("kept", [])]
+    except (ValueError, TypeError, AttributeError) as error:
+        raise SystemExit(f"{path}: the answers in it cannot be read ({error}). Not writing over it.")
+    return {"version": 1, "saved": found.get("saved"), "answers": answers, "kept": kept}
+
+
+def newer(mine: dict, other: dict) -> dict:
+    """Two saved copies as one: for each question, the answer written last."""
+    out = {"version": 1, "saved": max(mine.get("saved") or "", other.get("saved") or "") or None,
+           "answers": dict(mine["answers"]), "kept": list(mine["kept"])}
+    for key, answer in other["answers"].items():
+        have = out["answers"].get(key)
+        if have is None or (answer.get("at") or "") > (have.get("at") or ""):
+            out["answers"][key] = answer
+    out["kept"] += [answer for answer in other["kept"] if answer not in out["kept"]]
+    return out
+
+
+def ask_keys(chapters: list[Chapter]) -> dict[str, tuple[int, Clause, str, str]]:
+    """Every question under a name that stays when the list is renumbered:
+    "gender/1", "gender/2". The value is (number, clause, question, what stands today)."""
+    out, nth = {}, Counter()
+    for n, _, c, question, today in waiting(chapters):
+        nth[c.id] += 1
+        out[f"{c.id}/{nth[c.id]}"] = (n, c, question, today)
+    return out
+
+
+def place_answers(chapters: list[Chapter], found: dict) -> dict:
+    """Each answer under the question it was given to: by the question's own
+    words first, then by its place in the clause. An answer whose question is
+    no longer asked (the clause is settled, or gone) moves to ``kept`` and is
+    shown at the end of the page. Nothing the user wrote is dropped."""
+    asks = ask_keys(chapters)
+    by_words = {(c.id, question): key for key, (_, c, question, _) in asks.items()}
+    placed: dict[str, dict] = {}
+    rest = []
+    for key, answer in found["answers"].items():
+        if not answered(answer):
+            continue
+        home = NOTE_KEY if key == NOTE_KEY else by_words.get((key.partition("/")[0], answer.get("question", "")))
+        if home and home not in placed:
+            placed[home] = answer
+        else:
+            rest.append((key, answer))
+    kept = list(found["kept"])
+    for key, answer in rest:
+        if key in asks and key not in placed:
+            placed[key] = answer                 # the question was reworded since: the page says so
+        else:
+            kept.append({**answer, "key": key})
+    return {"version": 1, "saved": found.get("saved"), "answers": placed, "kept": kept}
+
+
+def keep_label(today: str) -> str:
+    return "Take the suggestion" if today.lower().startswith("my suggestion") else "Leave it as it stands"
+
+
+def answers_text(chapters: list[Chapter], found: dict) -> str:
+    """The answers of a saved form as text, in the order of the questions."""
+    found = place_answers(chapters, found)
+    asks = ask_keys(chapters)
+    given = [(asks[key], answer) for key, answer in found["answers"].items() if key in asks]
+    out = [f"{len(given)} of {len(asks)} questions answered"
+           + (f" (saved {found['saved']})" if found.get("saved") else "") + "."]
+    for (n, c, question, today), answer in sorted(given, key=lambda pair: pair[0][0]):
+        out += ["", f"{n}. {question} (§{c.number} #{c.id})"]
+        if answer.get("question") and answer["question"] != question:
+            out.append(f"   [answered when the question read: {answer['question']}]")
+        if answer.get("keep"):
+            out.append(f"   [{keep_label(today)}: {today}]")
+        out += [f"   {line}" for line in (answer.get("text") or "").strip().splitlines()]
+    note = found["answers"].get(NOTE_KEY)
+    if answered(note):
+        out += ["", "Anything else:"] + [f"   {line}" for line in note["text"].strip().splitlines()]
+    if found["kept"]:
+        out += ["", "Answers to questions that are no longer asked:"]
+        for answer in found["kept"]:
+            out += ["", f"- {answer.get('question', answer.get('key', ''))}"]
+            if answer.get("keep"):
+                out.append("   [as it stood, or as suggested]")
+            out += [f"   {line}" for line in (answer.get("text") or "").strip().splitlines()]
+    return "\n".join(out)
+
+
+def answers_json(found: dict) -> str:
+    """The block of JSON as it stands in the page. "<" is written as an escape,
+    so that no answer can close the block."""
+    return json.dumps(found, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
+def _field(key: str, question: str, answer: dict | None, rows: int = 2) -> str:
+    text = (answer or {}).get("text") or ""
+    return (f'<textarea id="a-{key.replace("/", "-")}" rows="{rows}" autocomplete="off" spellcheck="true" '
+            f'placeholder="Your answer">{chr(10) if text.startswith(chr(10)) else ""}{esc(text)}</textarea>')
+
+
+def _order_html(chapters: list[Chapter], data: "Data | None", found: dict, mark: str) -> str:
+    order = order_of(chapters)
+    asked = waiting(chapters)
+    asks = ask_keys(chapters)
+    key_of = {n: key for key, (n, *_) in asks.items()}
+    numbers: dict[str, list[int]] = {}
+    for n, _, c, _, _ in asked:
+        numbers.setdefault(c.id, []).append(n)
+    home = next(c for ch in chapters for c in ch.clauses if c.id == "order")
+    base, grammar = "grammar/", "grammar/index.html"
+
+    def there(markup: str) -> str:
+        """A clause's words link to other clauses as "#id": from here that is the grammar page."""
+        return markup.replace('href="#', f'href="{grammar}#')
+
+    def words(text: str) -> str:
+        return there(inline(text, base))
+
+    def nums(ids) -> str:
+        return spans([n for cid in ids for n in numbers.get(cid, [])]) or "none"
+
+    def links(ids) -> str:
+        return ", ".join(f'<a href="#q{n}">{n}</a>' for cid in ids for n in numbers.get(cid, [])) or "none"
+
+    def name(c: Clause) -> str:
+        return f'<a href="{grammar}#{c.id}">{inline(c.title)}</a>'
+
+    def label(k: int, stage: str) -> str:
+        return STAGES[stage][0] if stage == "anytime" else f"{k}. {STAGES[stage][0]}"
+
+    def slug(stage: str, group: str) -> str:
+        return f"set-{stage}-" + re.sub(r"[^a-z0-9]+", "-", group.lower()).strip("-")
+
+    def question_box(n: int, question: str, today: str) -> str:
+        key = key_of[n]
+        answer = found["answers"].get(key)
+        tick = (f'<label class="keep"><input type="checkbox"{" checked" if answer and answer.get("keep") else ""}> '
+                f'{keep_label(today)}</label>') if today else ""
+        return (f'<div class="q{" answered" if answered(answer) else ""}" id="q{n}" data-key="{key}" '
+                f'data-q="{html.escape(question)}">'
+                f'<p class="line"><a class="qn" href="#q{n}">{n}</a><label for="a-{key.replace("/", "-")}">'
+                f'{words(question)}</label></p>'
+                f'<p class="today">{words(today)}</p>'
+                f'{_field(key, question, answer)}{tick}<p class="was" hidden></p></div>')
+
+    # why one decision waits on another: the clause's own words, up to its first table
+    intro = []
+    for line in home.body:
+        if _DIRECTIVE.match(line.strip()):
+            break
+        intro.append(line)
+    why = there(blocks(intro, base=base)) + (t_claims(data, {}) if data is not None else "")
+
+    glance = table(["Stage", "Questions", "What it is"], [
+        [f'<a href="#stage-{stage}">{esc(label(k, stage))}</a>',
+         nums([c.id for c in order.staged if c.stage == stage]),
+         esc(text.split(". ")[0].rstrip(".") + ".")]
+        for k, (stage, (_, text)) in enumerate(STAGES.items(), 1)])
+
+    top = sorted((c for c in order.staged if numbers.get(c.id) and order.holds[c.id]),
+                 key=lambda c: (-len(order.holds[c.id]), c.number))[:12]
+    first = table(["Clause", "Questions", "Holds up", "Waits on"], [
+        [name(c), links([c.id]), str(len(order.holds[c.id])),
+         ", ".join(inline(o.title) for o, _ in order.said.get(c.id, [])) or "nothing"] for c in top], "small")
+
+    sets_rows = []
+    for group, members in order.groups("sets"):
+        beyond = order.outside(group)
+        sets_rows.append([f'<a href="#{slug("sets", group)}">{esc(group[:1].upper() + group[1:])}</a>',
+                          links([c.id for c in members]),
+                          ", ".join(name(c) for c in beyond) if beyond else '<span class="done">nothing: closed on itself</span>'])
+    feeds = [(c, o, why_) for c in order.staged if c.stage == "sets" for o, why_ in order.said.get(c.id, [])
+             if o.stage == "sets" and o.meta.get("set") != c.meta.get("set")]
+    closed = table(["Set", "Questions", "Outside itself it waits on"], sets_rows, "small")
+    if feeds:
+        closed += "<p>One set feeds another: " + "; ".join(
+            f"{name(c)} waits on {name(o)} ({words(why_)})" for c, o, why_ in feeds) + ".</p>"
+
+    side = ['<div class="part">The order</div><ol>',
+            '<li><a href="#why"><span class="t">Why one waits on another</span></a></li>',
+            '<li><a href="#glance"><span class="t">The stages at a glance</span></a></li>',
+            '<li><a href="#first"><span class="t">What to answer first</span></a></li>',
+            '<li><a href="#closed"><span class="t">The closed sets</span></a></li></ol>',
+            '<div class="part">The questions</div>']
+    body = []
+    for k, (stage, (title, text)) in enumerate(STAGES.items(), 1):
+        side.append(f'<details open><summary><a href="#stage-{stage}">{esc(label(k, stage))}</a> '
+                    f'<span class="n" data-live data-tally="{stage}"></span></summary><ol>')
+        body.append(f'<section class="chapter stage" id="stage-{stage}" data-stage="{stage}">'
+                    f'<h2>{esc(label(k, stage))}</h2><p>{esc(text)}</p>')
+        if stage in AFTER_THE_RULES:
+            body.append('<p class="note">Every clause here also waits on all the rules of the game.</p>')
+        for group, members in order.groups(stage):
+            beyond = order.outside(group) if stage == "sets" else []
+            shut = "" if stage != "sets" else (
+                '<small class="done">closed on itself</small>' if not beyond else
+                "<small>outside itself it waits on " + ", ".join(inline(c.title) for c in beyond) + "</small>")
+            body.append(f'<section class="set" id="{slug(stage, group)}">')
+            if group.lower() != title.lower():
+                heading = esc(group[:1].upper() + group[1:])
+                body.append(f"<h3>{heading}{shut}</h3>")
+                side.append(f'<li><a href="#{slug(stage, group)}"><span class="t">{heading}</span></a></li>')
+            for c in members:
+                held = len(order.holds[c.id])
+                said = "; ".join(f"{inline(o.title)} ({words(why_)})" if why_ else inline(o.title)
+                                 for o, why_ in order.said.get(c.id, []))
+                waits = (f"Waits on: {said}. " if said else
+                         "Waits only on the rules. " if stage in AFTER_THE_RULES else "Waits on nothing. ")
+                body.append(f'<div class="cl" id="c-{c.id}"><h4>{name(c)}<small>§{c.number}</small></h4>'
+                            f'<p class="waits">{waits}{f"Holds up {held}." if held else "Nothing waits on it."}</p>')
+                mine = [row for row in asked if row[2] is c]
+                body += [question_box(n, question, today) for n, _, _, question, today in mine]
+                if not mine:
+                    body.append('<p class="waits">No question of its own: this is the building of the lexicon itself.</p>')
+                body.append("</div>")
+            body.append("</section>")
+        body.append("</section>")
+        side.append("</ol></details>")
+
+    note = found["answers"].get(NOTE_KEY)
+    body.append('<section class="chapter" id="else"><h2>Anything else</h2>'
+                f'<div class="q free{" answered" if answered(note) else ""}" data-key="{NOTE_KEY}" data-q="Anything else">'
+                '<p class="line"><label for="a-_note">A decision none of the questions covers, or a question that '
+                'is put wrongly.</label></p>' + _field(NOTE_KEY, "", note, rows=4) + '<p class="was" hidden></p></div></section>')
+    side.append('<ol><li><a href="#else"><span class="t">Anything else</span></a></li></ol>')
+    if found["kept"]:
+        body.append('<section class="chapter" id="kept"><h2>Answers to questions no longer asked</h2>'
+                    '<p class="note">A question leaves the list when its clause is settled or rewritten. '
+                    'What you answered stays here.</p>')
+        for answer in found["kept"]:
+            said = ('<p class="today">As it stood, or as suggested.</p>' if answer.get("keep") else "") + \
+                   (f'<p class="said">{esc(answer.get("text") or "")}</p>' if (answer.get("text") or "").strip() else "")
+            body.append(f'<div class="q answered old"><p class="line"><span>'
+                        f'{words(answer.get("question") or answer.get("key", ""))}</span></p>{said}</div>')
+        body.append("</section>")
+        side.append('<ol><li><a href="#kept"><span class="t">No longer asked</span></a></li></ol>')
+
+    return ORDER_PAGE.format(
+        style=STYLE + ORDER_STYLE, script=ORDER_SCRIPT, mark=mark, total=len(asked), side="".join(side),
+        grammar=grammar, why=why, glance=glance, first=first, closed=closed, body="".join(body),
+        answers=answers_json(found))
+
+
+def order_fingerprint(chapters: list[Chapter]) -> str:
+    """What the page is built from, as a short number: the page with no answers
+    and no build data. A copy the browser saved keeps it, so a test can tell a
+    page that lags behind the clauses from one the user has only filled in."""
+    import hashlib
+    return hashlib.sha256(_order_html(chapters, None, no_answers(), "").encode("utf-8")).hexdigest()[:16]
+
+
+def order_page(chapters: list[Chapter], data: "Data | None" = None, found: dict | None = None) -> str:
+    """docs/decision_order.html: the order of the decisions, as a form."""
+    return _order_html(chapters, data, place_answers(chapters, found or no_answers()), order_fingerprint(chapters))
+
+
+
 def waiting_text(chapters: list[Chapter]) -> str:
     """The same list as plain Markdown, for a terminal or a message."""
     lines, chapter = [], None
@@ -1038,6 +1433,10 @@ def render(chapters: list[Chapter], decisions: Decisions, data: Data | None, ia:
     asked = waiting(chapters)
     ask_number = {(c.id, question): n for n, _, c, question, _ in asked}
 
+    def answer_link(n: int) -> str:
+        """To the question's box in the form (docs/decision_order.html)."""
+        return f'<a class="answer" href="../{ORDER_DOC.name}#q{n}" title="Write your answer in the form">Answer</a>'
+
     def fill(name: str, args: dict) -> str:
         if name == "waiting":
             items, chapter = [], None
@@ -1046,7 +1445,7 @@ def render(chapters: list[Chapter], decisions: Decisions, data: Data | None, ia:
                     chapter = ch
                     items.append(f'<li class="step">{esc(ch.title)}</li>')
                 items.append(f'<li data-status="{c.status}"><b>{n}</b> {inline(question)} '
-                             f'<span class="now">{inline(today)}</span> <span class="where">'
+                             f'<span class="now">{inline(today)}</span> {answer_link(n)} <span class="where">'
                              f'<span class="dot s-{c.status}" title="{STATUS[c.status][0]}"></span>{back([c])}</span></li>')
             return f'<ul class="decisions waiting">{"".join(items)}</ul>'
         if name == "order":
@@ -1146,7 +1545,7 @@ def render(chapters: list[Chapter], decisions: Decisions, data: Data | None, ia:
             asks = "".join(
                 f'<p class="ask"><a class="tag" href="#waiting" title="The list of everything waiting on you">'
                 f'Yours to decide · {ask_number[(c.id, question)]}</a> {inline(question)} '
-                f'<span class="now">{inline(today)}</span></p>'
+                f'<span class="now">{inline(today)}</span> {answer_link(ask_number[(c.id, question)])}</p>'
                 for question, today in c.asks())
             content = asks + blocks(c.body, fill) + provenance(c, decisions, ia, order)
             clauses.append(
@@ -1310,6 +1709,7 @@ ul.decisions li.step { border: 0; margin-top: 0.9rem; font-size: 0.7rem; font-we
 ul.waiting li > b { display: inline-block; min-width: 1.7rem; color: var(--soft); font-variant-numeric: tabular-nums; }
 ul.waiting li { overflow: hidden; }
 .lede a.todo { font-weight: 600; }
+a.answer { font: 600 0.76rem -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; white-space: nowrap; }
 .stagetag { font-weight: 600; text-decoration: none; margin-right: 0.3rem; }
 .flow { display: flex; flex-direction: column; gap: 1.6rem; margin: 1rem 0; }
 .flow .stage { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem 0.9rem;
@@ -1475,7 +1875,8 @@ PAGE = """<!doctype html>
   <h1>Vulgultra grammar</h1>
   <p class="lede">{total} clauses in {chapters} chapters, all on this page and all listed here. Every clause has a
   link of its own: its number. <a class="todo" href="#waiting">{asked} questions are waiting on you</a>, listed
-  in one place, and <a class="todo" href="#order">in the order they depend on one another</a>.</p>
+  in one place, and <a class="todo" href="#order">in the order they depend on one another</a>. To answer them,
+  <a class="todo" href="../decision_order.html">fill in the form</a>.</p>
   <ul class="explain">{explain}</ul>
   <div class="index">{index}</div>
   <p class="empty" id="none">No clause matches.</p>
@@ -1489,11 +1890,301 @@ PAGE = """<!doctype html>
 """
 
 
+ORDER_STYLE = """
+/* the order of the decisions, as a form */
+header.bar .grow { flex: 1; }
+header.bar button { font: inherit; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--ink); cursor: pointer; }
+header.bar button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+header.bar button.save { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+header.bar #state.wait { color: var(--draft); font-weight: 600; }
+aside summary { display: flex; gap: 0.4rem; align-items: baseline; }
+aside summary a { flex: 1; }
+.howto { max-width: 46rem; font-size: 0.95rem; }
+.howto li { margin: 0.2rem 0; }
+kbd { font: 0.82em ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px;
+  padding: 0.05em 0.35em; background: var(--panel); }
+.set > h3 { font-size: 1.12rem; margin: 2rem 0 0.2rem; }
+.set > h3 small { font-size: 0.78rem; font-weight: 400; color: var(--soft); margin-left: 0.6rem; }
+.set > h3 small.done { color: var(--decided); }
+.cl { padding: 0.3rem 0 0.8rem; border-top: 1px solid var(--line); }
+.cl h4 { margin: 0.7rem 0 0.1rem; font-size: 1.02rem; }
+.cl h4 a { color: var(--ink); text-decoration: none; }
+.cl h4 a:hover { color: var(--accent); text-decoration: underline; }
+.cl h4 small { font-weight: 400; color: var(--soft); margin-left: 0.5rem; font-size: 0.8rem; }
+.waits, .keep, .qn, .was, .set > h3 small, .cl h4 small, .said, kbd {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.waits { margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--soft); }
+.q { margin: 0.6rem 0; padding: 0.6rem 0.9rem 0.7rem; border-left: 3px solid var(--draft); border-radius: 0 8px 8px 0;
+  background: var(--code); }
+.q.answered { border-left-color: var(--decided); background: var(--decided-bg); }
+.q:target { box-shadow: 0 0 0 2px var(--draft); }
+.q .line { margin: 0; display: flex; gap: 0.7rem; align-items: baseline; }
+.q .qn { flex: none; min-width: 1.7rem; font-weight: 700; font-size: 0.9rem; color: var(--draft); text-decoration: none;
+  font-variant-numeric: tabular-nums; }
+.q.answered .qn { color: var(--decided); }
+.q.fresh .qn::after { content: "•"; margin-left: 0.1rem; color: var(--draft); }     /* not in the file yet */
+.q label { cursor: text; }
+.q .today, .q textarea, .q .keep, .q .was, .q .said { margin-left: 2.4rem; }
+.q.free .today, .q.free textarea, .q.free .was, .q.old .today, .q.old .said { margin-left: 0; }
+.q .today { margin-top: 0.1rem; margin-bottom: 0.45rem; font-size: 0.88rem; color: var(--soft); }
+.q textarea { display: block; width: calc(100% - 2.4rem); min-height: 2.6rem; padding: 0.45rem 0.6rem; resize: vertical;
+  field-sizing: content; font: inherit; font-size: 0.95rem; line-height: 1.45; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; }
+.q.free textarea { width: 100%; margin-top: 0.4rem; }
+.q textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.q .keep { display: inline-flex; gap: 0.4rem; align-items: center; margin-top: 0.45rem; font-size: 0.84rem;
+  color: var(--soft); cursor: pointer; }
+.q .was { margin-top: 0.35rem; margin-bottom: 0; font-size: 0.82rem; color: var(--open); }
+.q .said { margin-top: 0.3rem; margin-bottom: 0; font-size: 0.95rem; white-space: pre-wrap; }
+.gone { display: none !important; }
+@media print { header.bar button, .keep input { display: none; } .q { break-inside: avoid; } }
+"""
+
+ORDER_SCRIPT = """
+(function () {
+  var NOTE = '_note';
+  var LOCAL = 'vulgultra.decision_order.answers';
+  var store = document.getElementById('answers');
+  var file = JSON.parse(store.textContent);            // what this file holds
+  var fields = {};
+  document.querySelectorAll('.q[data-key]').forEach(function (el) { fields[el.dataset.key] = el; });
+  var answers = {};                                    // what the page shows
+  var fresh = {};                                      // answers this file does not hold yet
+  var state = document.getElementById('state');
+  var handle = null;                                   // the file the last save went to
+
+  function given(a) { return !!a && !!((a.text && a.text.trim()) || a.keep); }
+  function same(a, b) { return !!a && !!b && (a.text || '') === (b.text || '') && !!a.keep === !!b.keep; }
+
+  // an answer belongs under the question it was given to: by its words, then by its place
+  function home(key, a) {
+    var clause = key.split('/')[0], found = null;
+    Object.keys(fields).forEach(function (k) {
+      if (k.split('/')[0] === clause && fields[k].dataset.q === a.question) found = k;
+    });
+    return found || (fields[key] ? key : null);
+  }
+
+  Object.keys(file.answers || {}).forEach(function (k) { if (fields[k]) answers[k] = file.answers[k]; });
+  // what was typed here and never saved into this file is kept by the browser
+  var local = {};
+  try { local = JSON.parse(localStorage.getItem(LOCAL) || '{}') || {}; } catch (e) { local = {}; }
+  Object.keys(local).forEach(function (k) {
+    var mine = local[k], at = home(k, mine || {});
+    if (!mine || !at) return;
+    var theirs = answers[at];
+    if (same(mine, theirs)) return;
+    if (theirs ? (mine.at || '') > (theirs.at || '') : given(mine)) { answers[at] = mine; fresh[at] = true; }
+  });
+
+  function remember() {
+    try { localStorage.setItem(LOCAL, JSON.stringify(answers)); } catch (e) {}
+  }
+
+  function mark(key) {
+    var el = fields[key], a = answers[key], was = el.querySelector('.was');
+    el.classList.toggle('answered', given(a));
+    el.classList.toggle('fresh', !!fresh[key]);
+    if (was) {
+      var reworded = given(a) && key !== NOTE && !!a.question && a.question !== el.dataset.q;
+      was.hidden = !reworded;
+      was.textContent = reworded ? 'You answered when the question read: ' + a.question.replace(/[*`]/g, '') : '';
+    }
+  }
+
+  function when(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function tally() {
+    var keys = Object.keys(fields).filter(function (k) { return k !== NOTE; });
+    var done = keys.filter(function (k) { return given(answers[k]); }).length;
+    document.getElementById('tally').textContent = done + ' of ' + keys.length + ' answered';
+    document.querySelectorAll('[data-tally]').forEach(function (out) {
+      var all = document.querySelectorAll('section.stage[data-stage="' + out.dataset.tally + '"] .q');
+      var n = document.querySelectorAll('section.stage[data-stage="' + out.dataset.tally + '"] .q.answered').length;
+      out.textContent = n + '/' + all.length;
+    });
+    var waiting = Object.keys(fresh).length;
+    state.classList.toggle('wait', waiting > 0);
+    state.textContent = waiting
+      ? waiting + (waiting === 1 ? ' answer is' : ' answers are') + ' not in the file yet'
+      : (file.saved ? 'Saved ' + when(file.saved) : '');
+  }
+
+  Object.keys(fields).forEach(function (key) {
+    var el = fields[key], text = el.querySelector('textarea'), box = el.querySelector('input[type=checkbox]');
+    var a = answers[key];
+    text.value = a ? a.text || '' : '';
+    if (box) box.checked = !!(a && a.keep);
+    function changed() {
+      answers[key] = { question: el.dataset.q, text: text.value, keep: box ? box.checked : false,
+                       at: new Date().toISOString() };
+      fresh[key] = true;
+      remember(); mark(key); tally();
+    }
+    text.addEventListener('input', changed);
+    if (box) box.addEventListener('change', changed);
+    mark(key);
+  });
+
+  // the page as a file: this document, with the answers written into it
+  function page() {
+    var out = { version: 1, saved: new Date().toISOString(), answers: {}, kept: file.kept || [] };
+    Object.keys(answers).forEach(function (k) { if (given(answers[k])) out.answers[k] = answers[k]; });
+    var doc = document.documentElement.cloneNode(true);
+    doc.querySelector('#answers').textContent = '\\n' + JSON.stringify(out, null, 1).replace(/</g, '\\\\u003c') + '\\n';
+    doc.querySelectorAll('.q[data-key]').forEach(function (el) {
+      var a = out.answers[el.dataset.key], box = el.querySelector('input[type=checkbox]');
+      el.querySelector('textarea').textContent = a ? a.text || '' : '';
+      if (box) { if (a && a.keep) box.setAttribute('checked', ''); else box.removeAttribute('checked'); }
+      el.classList.remove('fresh');
+    });
+    doc.querySelectorAll('.gone').forEach(function (el) { el.classList.remove('gone'); });
+    doc.querySelectorAll('[data-live]').forEach(function (el) { el.textContent = ''; });
+    doc.querySelector('#only').setAttribute('aria-pressed', 'false');
+    return { text: '<!doctype html>\\n' + doc.outerHTML + '\\n', data: out };
+  }
+  window.decisionForm = { page: page };                // for a check from outside
+
+  function saved(made, where) {
+    file = made.data;
+    fresh = {};
+    Object.keys(fields).forEach(mark);
+    tally();
+    state.textContent = 'Saved ' + where;
+  }
+
+  async function save() {
+    var made = page();
+    if (window.showSaveFilePicker) {
+      try {
+        if (!handle) {
+          handle = await window.showSaveFilePicker({
+            suggestedName: 'decision_order.html',
+            types: [{ description: 'Web page', accept: { 'text/html': ['.html'] } }]
+          });
+        }
+        var out = await handle.createWritable();
+        await out.write(made.text);
+        await out.close();
+        saved(made, 'to ' + handle.name);
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;        // the user closed the dialogue
+        handle = null;                                   // no leave to write there: hand the file over instead
+      }
+    }
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([made.text], { type: 'text/html' }));
+    link.download = 'decision_order.html';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 2000);
+    saved(made, 'as decision_order.html in your downloads');
+  }
+
+  document.getElementById('save').addEventListener('click', save);
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
+  });
+
+  // "only unanswered" hides what is answered at the moment it is pressed, not while you type
+  var only = document.getElementById('only');
+  only.addEventListener('click', function () {
+    var on = only.getAttribute('aria-pressed') !== 'true';
+    only.setAttribute('aria-pressed', on ? 'true' : 'false');
+    Object.keys(fields).forEach(function (k) {
+      if (k !== NOTE) fields[k].classList.toggle('gone', on && given(answers[k]));
+    });
+    document.querySelectorAll('.cl, section.set').forEach(function (box) {
+      box.classList.toggle('gone', on && !box.querySelector('.q:not(.gone)'));
+    });
+  });
+
+  // a question opened by its link is shown, whatever is hidden
+  function reveal() {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && (target.classList.contains('gone') || target.closest('.gone'))) {
+      document.querySelectorAll('.gone').forEach(function (el) { el.classList.remove('gone'); });
+      only.setAttribute('aria-pressed', 'false');
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', reveal);
+
+  tally();
+  reveal();
+})();
+"""
+
+ORDER_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Written by scripts/build_grammar_page.py from docs/grammar/clauses.md. The questions and their order
+     come from there: change them there. The ANSWERS are the reader's, kept in the block of JSON at the end
+     of this file; the script reads them out before it writes the page again, and puts them back. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="built-from" content="{mark}">
+<title>The order of the decisions</title>
+<style>{style}</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top">The order of the decisions</a>
+  <span class="count" id="tally" data-live></span>
+  <span class="grow"></span>
+  <span class="count" id="state" data-live></span>
+  <button type="button" id="only" aria-pressed="false">Only unanswered</button>
+  <button type="button" id="save" class="save">Save</button>
+</header>
+<div class="layout">
+<aside aria-label="The questions by stage">{side}</aside>
+<main>
+<section class="root" id="top">
+  <h1>The order of the decisions</h1>
+  <p class="lede">The grammar leaves {total} questions to you. Here they stand in the order they depend on one
+  another, with a box under each for your answer.</p>
+  <ul class="howto">
+    <li>Write under a question, or tick its box to leave the matter as it stands. Skip what you like.</li>
+    <li><strong>Save</strong> (or <kbd>⌘S</kbd>) writes this page, with your answers in it, as one file. Save it over
+    this one or anywhere else. Nothing is sent anywhere.</li>
+    <li>Until you save, what you type is kept by this browser, so closing the page loses nothing.</li>
+    <li>Each clause's name leads to the clause in the <a href="{grammar}">grammar</a>, where it is explained in
+    full.</li>
+  </ul>
+</section>
+<section class="chapter" id="why"><h2>Why one decision waits on another</h2>{why}</section>
+<section class="chapter" id="glance"><h2>The stages at a glance</h2>{glance}</section>
+<section class="chapter" id="first"><h2>What to answer first</h2>
+<p>The clauses that hold up the most. <em>Holds up</em> counts every clause further down that waits on it.</p>{first}</section>
+<section class="chapter" id="closed"><h2>The closed sets, and which can be worked on alone</h2>
+<p>A set is settled as a whole, from one scan across the 36 languages. <em>Closed on itself</em> means it needs
+nothing but the rules of the game.</p>{closed}</section>
+{body}
+</main>
+</div>
+<script type="application/json" id="answers">
+{answers}
+</script>
+<script>{script}</script>
+</body>
+</html>
+"""
+
+
 # lists the page draws from its own clauses and the log, with no build data
 PAGE_LISTS = {"waiting", "open_decisions", "picked_list", "interlingua", "order"}
 
 
-def build(output: Path = OUTPUT) -> Path:
+def build(output: Path = OUTPUT, take: Path | None = None) -> Path:
+    """Write the grammar page and, beside it, the order of the decisions as a
+    form. The answers the form holds are read first and written back; ``take``
+    names another saved copy of the form whose answers come in as well."""
     chapters = parse_clauses()
     decisions = parse_decisions()
     check_references(chapters, decisions)
@@ -1502,7 +2193,14 @@ def build(output: Path = OUTPUT) -> Path:
     order_of(chapters)
     needs = directives(chapters) - PAGE_LISTS
     data = Data() if needs else None
+    found = read_answers(ORDER_DOC) if output == OUTPUT else None      # before anything is written
+    if take is not None:
+        if not take.exists():
+            raise SystemExit(f"{take}: no such file")
+        found = newer(found or no_answers(), read_answers(take))
     output.write_text(render(chapters, decisions, data, ia), encoding="utf-8")
+    if found is not None:
+        ORDER_DOC.write_text(order_page(chapters, data, found), encoding="utf-8")
     return output
 
 
@@ -1511,13 +2209,24 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--waiting", action="store_true",
                         help="print every question waiting on the user, as text, and write nothing")
+    parser.add_argument("--answers", type=Path, nargs="?", const=ORDER_DOC, metavar="FILE",
+                        help="print the answers a saved copy of the form holds (default: docs/decision_order.html), "
+                             "and write nothing")
+    parser.add_argument("--take", type=Path, metavar="FILE",
+                        help="build, and take in the answers of a copy of the form saved somewhere else")
     args = parser.parse_args()
+    if args.answers:
+        print(answers_text(parse_clauses(), read_answers(args.answers)))
+        return
     if args.waiting:
         chapters = parse_clauses()
         check_references(chapters, parse_decisions())
         print(waiting_text(chapters))
         return
-    out = build(args.output)
+    out = build(args.output, args.take)
+    if args.output == OUTPUT or args.take:
+        held = place_answers(parse_clauses(), read_answers(ORDER_DOC))
+        print(f"Wrote {ORDER_DOC}: {sum(1 for k in held['answers'] if k != NOTE_KEY)} answers in it")
     chapters = parse_clauses()
     counts = Counter(c.status for ch in chapters for c in ch.clauses)
     print(f"Wrote {out}: {sum(counts.values())} clauses in {len(chapters)} chapters "

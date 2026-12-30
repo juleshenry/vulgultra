@@ -44,8 +44,8 @@ lect.
 The packing problem begins with a meaning-aligned grid: each concept/sense
 is a row and each daughter lect is a column. A cell may contain several
 attested forms, or remain unknown. Stage one keeps the shortest legal
-syllable count per row. Simulated annealing then chooses only among those
-ties, maximizing the union of IPA segments in the selected roots.
+syllable count per row. Stage two chooses only among those ties, keeping
+words apart by sound (axiom~4).
 
 \section{Axioms (priority order)}
 
@@ -63,11 +63,20 @@ ties, maximizing the union of IPA segments in the selected roots.
         Repair may alter a candidate; it may not mint a
         new lexeme. Empty cells are legal: that lect simply does not
         compete for that concept.
-  \item \textbf{Maximize root contrast on the $\sigma$-slice.}
-        There is no prescribed inventory size. Every selected root segment must
+  \item \textbf{Keep words apart by sound.} Among equally short forms:
+        fewest homophones (at most 1.2\% of the words); then fewest
+        \emph{near misses}, weighed against how many daughters recognise
+        the form; then the most variety of sound pairs. A sound is a
+        bundle of yes/no properties (Jakobson and Halle,
+        \emph{Fundamentals of Language}, 1956), and a near miss is two
+        words of the same length that differ in one sound by one
+        property: \texttt{sor} and \texttt{sol}, /r/ and /l/. The table is
+        \texttt{vulgultra/near\_sounds.py}. Avoiding a near miss never
+        costs a syllable or a homophone.
+        Every selected root segment must
         occur in a candidate form from the active grid. Missing data is not
-        a lexical gap. Source spread and morpheme uniformity are not scoring
-        criteria. Endings are selected separately after roots, so productive
+        a lexical gap. Morpheme uniformity is not a scoring
+        criterion. Endings are selected separately after roots, so productive
         endings cannot pre-fill the root inventory.
   \item \textbf{One-syllable nominal endings.} Every noun and adjective
         ending is $1\sigma$; a $2\sigma$ ending is clipped to its last
@@ -106,6 +115,10 @@ candidate from lect $\ell$''.
 \sum_{\ell} x_{c,\ell}=1,
 \quad x_{c,\ell}=0 \text{ if } c,\ell \text{ is unrepairable.}
 \end{equation}
+
+The 36-language build does not follow axiom~4 yet. What this section and
+the energy below describe is its older tie-break, the union of segments;
+\texttt{scripts/shared\_words.py} follows the axiom.
 
 The $\sigma$-layer \textbf{still has a unique minimum}: independently
 take a legal shortest candidate per concept. Among those $\sigma$-optimal

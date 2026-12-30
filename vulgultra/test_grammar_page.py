@@ -4,6 +4,7 @@ docs/decisions.md says, not a copy that can go stale."""
 
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -71,6 +72,10 @@ class Clauses(unittest.TestCase):
                 with self.subTest(clause=c.id, target=target):
                     self.assertIn(target, ids)
 
+    def test_the_most_vowels_that_can_be_told_apart_at_a_glance(self):
+        self.assertEqual(page.most_apart(list("aiueoɛɔ")), ["a", "i", "o"])
+        self.assertEqual(page.most_apart(["p", "b"]), ["p"])
+
     def test_every_table_asked_for_exists(self):
         self.assertLessEqual(page.directives(self.chapters), set(page.TABLES))
 
@@ -137,6 +142,155 @@ class OrderOfTheDecisions(unittest.TestCase):
             page.order_of(self.chapter(self.clause("a", "sets", "nowhere | x")))
         with self.assertRaisesRegex(ValueError, "stage"):
             page.order_of(self.chapter(page.Clause("a", "a", {"status": "open", "ask": "Which? | None."}, [])))
+
+
+class TheOrderAsAForm(unittest.TestCase):
+    """docs/decision_order.html: the questions in their order, an answer box
+    under each. The user saves it from the browser with their answers in it,
+    so the file is theirs too: a build must find the answers and keep them."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.chapters = page.parse_clauses()
+        cls.asked = page.waiting(cls.chapters)
+        cls.blank = page.order_page(cls.chapters)
+
+    @staticmethod
+    def chapter(*asks, cid="gender"):
+        meta = {"status": "open", "stage": "shapes", "ask": "; ".join(f"{q} | Today none." for q in asks)}
+        return [page.Chapter("ch-x", "X", "", [], [page.Clause(cid, cid, meta, [])])]
+
+    @staticmethod
+    def answer(question, text="", keep=False, at="2026-12-23T10:00:00.000Z"):
+        return {"question": question, "text": text, "keep": keep, "at": at}
+
+    def holding(self, **answers):
+        return {**page.no_answers(), "answers": dict(answers)}
+
+    def test_the_page_on_disk_is_built_from_the_clauses_of_today(self):
+        """Compared by what it was built from, not letter for letter: a copy
+        the browser saved is written differently and holds answers."""
+        written = page.ORDER_DOC.read_text(encoding="utf-8")
+        self.assertEqual(page._BUILT_FROM.search(written).group(1), page.order_fingerprint(self.chapters),
+                         "run scripts/build_grammar_page.py: docs/decision_order.html is out of date")
+        page.read_answers(page.ORDER_DOC)                     # and its answers can be read
+
+    def test_every_question_stands_once_under_its_number_with_a_box(self):
+        numbers = [int(n) for n in re.findall(r'<div class="q[^"]*" id="q(\d+)"', self.blank)]
+        self.assertEqual(numbers and sorted(numbers), [n for n, *_ in self.asked])
+        keys = re.findall(r'data-key="([^"]+)"', self.blank)
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(len(keys), len(self.asked) + 1)      # and the box for anything else
+        self.assertEqual(self.blank.count("<textarea"), len(keys))
+        for n, _, c, question, today in self.asked:
+            with self.subTest(question=n):
+                self.assertIn(page.plain(page.inline(question)), page.plain(self.blank))
+                self.assertIn(page.plain(page.inline(today)), page.plain(self.blank))
+        for stage in page.STAGES:
+            self.assertIn(f'id="stage-{stage}"', self.blank)
+
+    def test_every_link_of_the_form_leads_somewhere(self):
+        """A clause's words link to other clauses as "#id"; in the form those
+        must lead to the grammar page, and the grammar page's "Answer" links
+        must find their question here."""
+        ids = lambda text: set(re.findall(r'\bid="([^"]+)"', text))
+        docs = page.ORDER_DOC.parent
+        form = page.order_page(self.chapters, page.Data())
+        for href in set(re.findall(r'href="([^"]+)"', form)):
+            path, _, mark = href.partition("#")
+            with self.subTest(link=href):
+                if re.match(r"[a-z]+:", href):
+                    continue
+                target = form if not path else (docs / path).read_text(encoding="utf-8")
+                if mark:
+                    self.assertIn(mark, ids(target))
+        grammar = page.OUTPUT.read_text(encoding="utf-8")
+        back = re.findall(rf'href="\.\./{re.escape(page.ORDER_DOC.name)}#([^"]+)"', grammar)
+        self.assertEqual(len(set(back)), len(self.asked))
+        self.assertLessEqual(set(back), ids(form))
+
+    def test_a_question_keeps_its_name_when_the_list_is_renumbered(self):
+        keys = page.ask_keys(self.chapters)
+        self.assertEqual(len(keys), len(self.asked))
+        for key, (n, c, question, _) in keys.items():
+            self.assertRegex(key, rf"^{re.escape(c.id)}/\d+$")
+
+    def test_answers_come_back_out_of_the_page_as_they_went_in(self):
+        hard = 'Two.\nNot three: </script> <b>x</b> & "so" ã ɛ <!-- -->'
+        key = next(iter(page.ask_keys(self.chapters)))
+        question = page.ask_keys(self.chapters)[key][2]
+        found = self.holding(**{key: self.answer(question, hard), page.NOTE_KEY: self.answer("Anything else", "And this.")})
+        text = page.order_page(self.chapters, None, found)
+        with tempfile.TemporaryDirectory() as folder:
+            copy = Path(folder) / "saved.html"
+            copy.write_text(text, encoding="utf-8")
+            back = page.read_answers(copy)
+        self.assertEqual(back["answers"], found["answers"])
+        self.assertEqual(text.count("</script>"), 2)          # the answer did not close the block
+        self.assertIn(page.esc(hard) + "</textarea>", text)   # and it is in its box without the script
+        self.assertIn("1 of", page.answers_text(self.chapters, back))
+
+    def test_a_copy_the_browser_saved_is_read_too(self):
+        """The browser writes the page out its own way; only the block of answers has to be found."""
+        saved = '<!doctype html>\n<html lang="en"><head></head><body><script id="answers" type="application/json">\n' \
+                '{"version": 1, "saved": "2026-12-23T10:00:00.000Z", "answers": {"gender/1": {"question": "Two?", ' \
+                '"text": "Two \\u003c three", "keep": false, "at": "2026-12-23T09:00:00.000Z"}}, "kept": []}\n</script></body></html>'
+        with tempfile.TemporaryDirectory() as folder:
+            copy = Path(folder) / "saved.html"
+            copy.write_text(saved, encoding="utf-8")
+            self.assertEqual(page.read_answers(copy)["answers"]["gender/1"]["text"], "Two < three")
+            self.assertEqual(page.read_answers(Path(folder) / "none.html"), page.no_answers())
+
+    def test_a_page_whose_answers_cannot_be_read_is_not_written_over(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = Path(folder) / "saved.html"
+            copy.write_text('<script type="application/json" id="answers">{"answers": {"a/1": </script>', encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                page.read_answers(copy)
+            copy.write_text('<div id="answers">moved</div>', encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                page.read_answers(copy)
+
+    def test_an_answer_follows_its_question(self):
+        two, three = "Two genders or three?", "Is gender read from the source?"
+        found = self.holding(**{"gender/1": self.answer(two, "Two."), "gender/2": self.answer(three, "Yes.")})
+        # the questions change places
+        placed = page.place_answers(self.chapter(three, two), found)
+        self.assertEqual(placed["answers"]["gender/1"]["text"], "Yes.")
+        self.assertEqual(placed["answers"]["gender/2"]["text"], "Two.")
+        # one is reworded: the answer stays in its place, and still says what it answered
+        placed = page.place_answers(self.chapter("How many genders?", three), found)
+        self.assertEqual(placed["answers"]["gender/1"]["text"], "Two.")
+        self.assertEqual(placed["answers"]["gender/1"]["question"], two)
+        self.assertIn("answered when the question read", page.answers_text(self.chapter("How many genders?", three), found))
+
+    def test_an_answer_to_a_question_no_longer_asked_is_kept(self):
+        two = "Two genders or three?"
+        found = self.holding(**{"gender/1": self.answer(two, "Two."), "gender/2": self.answer("Gone?", keep=True)})
+        placed = page.place_answers(self.chapter(two), found)
+        self.assertEqual(list(placed["answers"]), ["gender/1"])
+        self.assertEqual([(a["key"], a["question"]) for a in placed["kept"]], [("gender/2", "Gone?")])
+        settled = page.place_answers(self.chapter("Another matter?", cid="plural"), found)
+        self.assertEqual(settled["answers"], {})
+        self.assertEqual(len(settled["kept"]), 2)
+        self.assertEqual(page.place_answers(self.chapter("Another matter?", cid="plural"), settled)["kept"], settled["kept"])
+        # an empty answer is no answer
+        self.assertEqual(page.place_answers(self.chapter(two), self.holding(**{"gender/1": self.answer(two, "  ")}))["answers"], {})
+
+    def test_kept_answers_are_shown_on_the_page(self):
+        found = {**page.no_answers(), "kept": [{**self.answer("An old question?", "An old answer."), "key": "old/1"}]}
+        text = page.order_page(self.chapters, None, found)
+        self.assertIn("An old question?", text)
+        self.assertIn("An old answer.", text)
+
+    def test_of_two_copies_the_answer_written_last_stands(self):
+        early = self.holding(**{"a/1": self.answer("A?", "first", at="2026-12-23T09:00:00.000Z"),
+                                "b/1": self.answer("B?", "only here")})
+        late = self.holding(**{"a/1": self.answer("A?", "second", at="2026-12-23T11:00:00.000Z")})
+        for one, other in ((early, late), (late, early)):
+            both = page.newer(one, other)
+            self.assertEqual(both["answers"]["a/1"]["text"], "second")
+            self.assertEqual(both["answers"]["b/1"]["text"], "only here")
 
 
 class InterlinguaOutline(unittest.TestCase):
