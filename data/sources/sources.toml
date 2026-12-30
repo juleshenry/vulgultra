@@ -1020,6 +1020,14 @@ licence = "GPL-3.0 (Apertium)"
 note = "Apertium Occitan monolingual dictionary"
 
 [[file]]
+path = "data/sources/glossaries/north-italy-tools/tessdata/deu.traineddata"
+url = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/deu.traineddata"
+size = 8628461
+sha256 = "8407331d6aa0229dc927685c01a7938fc5a641d1a9524f74838cdac599f0d06e"
+licence = "Apache-2.0"
+note = "Tesseract's best German model, for the German-glossed books (Weigand, Byhan)"
+
+[[file]]
 path = "data/sources/glossaries/north-italy-tools/tessdata/ita.traineddata"
 url = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ita.traineddata"
 size = 8863635
@@ -6098,3 +6106,77 @@ path = "data/sources/glossaries/rgn/morri-1840-romagnolo.it-en.tsv"
 size = 589059
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py it rgn"
 licence = "as the Italian-glossed table it is made from; its glosses machine-translated (data/sources/translations/it-en.opus-mt.tsv)"
+
+# ---- Casaccia, Zalli and Pallioppi: page images, their two readings and the vote (2026-12-29)
+
+[[local]]
+path = "data/sources/glossaries/lij/raw/dizionariogenove00casauoft_pages/"
+reason = "page images of archive.org dizionariogenove00casauoft, converted to JPEG (casaccia-1876)"
+
+[[local]]
+path = "data/sources/glossaries/lij/raw/dizionariogenove00casauoft_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best, by columns) of the page images (casaccia-1876)"
+
+[[local]]
+path = "data/sources/glossaries/lij/raw/dizionariogenove00casauoft_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (casaccia-1876)"
+
+[[local]]
+path = "data/sources/glossaries/lij/raw/dizionariogenove00casauoft_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (casaccia-1876)"
+
+[[local]]
+path = "data/sources/glossaries/lij/raw/dizionariogenove00casauoft_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (casaccia-1876)"
+
+[[local]]
+path = "data/sources/glossaries/lij/raw/dizionariogenove00casauoft_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (casaccia-1876)"
+
+[[local]]
+path = "data/sources/glossaries/pms/raw/dizionariopiemo00zallgoog_pages/"
+reason = "page images of archive.org dizionariopiemo00zallgoog, converted to JPEG (zalli-1830)"
+
+[[local]]
+path = "data/sources/glossaries/pms/raw/dizionariopiemo00zallgoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best, by columns) of the page images (zalli-1830)"
+
+[[local]]
+path = "data/sources/glossaries/pms/raw/dizionariopiemo00zallgoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (zalli-1830)"
+
+[[local]]
+path = "data/sources/glossaries/pms/raw/dizionariopiemo00zallgoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (zalli-1830)"
+
+[[local]]
+path = "data/sources/glossaries/pms/raw/dizionariopiemo00zallgoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (zalli-1830)"
+
+[[local]]
+path = "data/sources/glossaries/pms/raw/dizionariopiemo00zallgoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (zalli-1830)"
+
+[[local]]
+path = "data/sources/glossaries/rm/raw/dizionaridelsid00pallgoog_pages/"
+reason = "page images of archive.org dizionaridelsid00pallgoog, converted to JPEG (pallioppi-1895)"
+
+[[local]]
+path = "data/sources/glossaries/rm/raw/dizionaridelsid00pallgoog_tesseract/"
+reason = "OCR (Tesseract 5, tessdata_best, by columns) of the page images (pallioppi-1895)"
+
+[[local]]
+path = "data/sources/glossaries/rm/raw/dizionaridelsid00pallgoog_vision/"
+reason = "OCR (Apple Vision, north-italy-tools/vision_ocr.swift) of the page images (pallioppi-1895)"
+
+[[local]]
+path = "data/sources/glossaries/rm/raw/dizionaridelsid00pallgoog_voted.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (pallioppi-1895)"
+
+[[local]]
+path = "data/sources/glossaries/rm/raw/dizionaridelsid00pallgoog_unsure.txt"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (pallioppi-1895)"
+
+[[local]]
+path = "data/sources/glossaries/rm/raw/dizionaridelsid00pallgoog_lines.tsv"
+reason = "made by north-italy-tools/vote_ocr.py from the _vision and _tesseract readings of the scan (pallioppi-1895)"
