@@ -6034,3 +6034,27 @@ path = "data/sources/glossaries/mwl/leite-1901-vocabulario.pt-en.tsv"
 size = 19232
 command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py pt mwl"
 licence = "as the Portuguese-glossed table it is made from; its glosses machine-translated (data/sources/translations/pt-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruq/papahagi-1902-glosar.de-en.tsv"
+size = 452
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py de ruq"
+licence = "as the German-glossed table it is made from; its glosses machine-translated (data/sources/translations/de-en.argos.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruq/papahagi-1902-glosar.fr-en.tsv"
+size = 177
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py fr ruq"
+licence = "as the French-glossed table it is made from; its glosses machine-translated (data/sources/translations/fr-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/ruq/papahagi-1902-glosar.ro-en.tsv"
+size = 94937
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro ruq"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"
+
+[[derived]]
+path = "data/sources/glossaries/rup/papahagi-1902-cognates.ro-en.tsv"
+size = 9141
+command = ".venv/bin/python3 -I scripts/glossaries/translate_glosses.py ro rup"
+licence = "as the Romanian-glossed table it is made from; its glosses machine-translated (data/sources/translations/ro-en.opus-mt.tsv)"

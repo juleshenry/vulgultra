@@ -243,9 +243,9 @@ In order of what it would buy. The free modern sources are in for every lect;
 what is left is old books, or a purchase.
 
 - **Megleno-Romanian.** The rest of Saramandu's modern dictionary (vol. I A-C
-  2013, vol. II C-K) is sold only as e-books (ebookuri.ro). Capidan 1935 is
-  now read by eye whole (2,998 rows). Papahagi 1902 has a machine reading of its glossary pages and no
-  parser. (Weigand 1892 is read: `ruq/weigand-1892-glossar.tsv`, 500 rows.)
+  2013, vol. II C-K) is sold only as e-books (ebookuri.ro). The old books are
+  all read by eye (29 December 2026): Capidan 1935 (2,998 rows), Papahagi 1902
+  (3,997) and Weigand 1892 (500).
 - **Istro-Romanian.** Done (29 December 2026): Maiorescu 1900 and both Glavina
   lists read by eye. Maiorescu's vocabulary after "vireri" is missing from the
   only scan found.
