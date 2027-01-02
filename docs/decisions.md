@@ -317,3 +317,289 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   - Where it is: `scripts/shared_words.py`. The 36-language build (`scripts/run_vulgultra.py`) does not
     follow it yet.
   - Not decided by this: whether the small words follow the same rule.
+
+- **1 January 2027, verbs: "you (plural)" always ends in *-tz*, and double consonants are allowed.**
+  - *-tz*: you said "normalize" to one ending for the 2nd person plural. In *stare*: *tatz, tavatz,
+    tietz, taretz, tubiratz, teatz, tesetz, tubiretz, tarbatz*.
+  - *stare*, subjunctive imperfect: one stem, *te-*, through the row: *tessi, tesses, tesse, tessimo,
+    tessetz, tessen* (it had *tases, tase, tasez, tasen* in four of the six).
+  - *Double consonants*: in your words, "double consonants fly". I read that as yes, they are allowed.
+    *stare* no longer has any: later that day you said "might as well remove 'ss' and 'mm' from
+    estare", so *tarbemo* and *tesi, teses, tese, tesimo, tesetz, tesen*.
+  - *stare*, subjunctive present: *tea, teas, tea, team, teatz, tean* (Asturian of Somiedo *tea*, Galician
+    *estea*), since *te* is also "you" and *ten, tem* "has". The imperative takes *tea, team, tean* from it.
+  - *havere*, subjunctive present: *aja, ajas, aja, ajam, ajatz, ajan* (Occitan, Gascon), in place of
+    *am, ai, aij, ajam*. The imperative takes *aja, ajam, ajan* from it, so *haja* loses its *h*.
+  - *stare*, "we stood": *tiemo* (Aragonese *estiemos*), since *temo* is also "I fear".
+  - *stare*, "he stood": *teit* in place of *tèt*, to keep it apart from *tetz* (since replaced by *teatz*).
+  - *The conditional in -arba is for stare only* (Aragonese *estarba*). You: "i was just focused on
+    estare for arba". Regular Aragonese verbs have *-aría*.
+  - *Tentative, not decided:* the *-are* endings, marked (?) in the picker
+    (`eval/verb_ending_candidates.html`): six rows read off *stare*; the preterite, pluperfect and
+    subjunctive future suggested by me; the conditional is *-arei, -aries, -arie,
+    -ariemo, -arietz, -arien*, your pick of Italian for "I" and Mirandese for the rest, a syllable
+    shorter than *-aría*. *-aretz* stands in both the future and the subjunctive future.
+  - *tenere*, "I have": *teño* (Galician), your pick.
+  - *Also tentative:* *-er*, *-ir* and *-ere* built on the *-are* table at your request (*-ere* takes the
+    *-er* endings), and the rest of *tenere*: *teño, tiens, tien, tenemo, tenetz, tienen*, past stem
+    *tiv-*, future *tendr-*, subjunctive *teña*, and an irregular imperfect, *tiña*, because you asked
+    for fewer syllables there (*teneva* has one more). *esse*: *soi, es, est, som, sotz, son*,
+    imperfect *era*, the other pasts on *fu-*, future *serò*, conditional *serei*, subjunctive *sia*.
+    "We were" is *fuimo*, your pick: *fumo* is also "I smoke". "He was" is *fu* (Italian), confirmed by you.
+    "We are" is *som*, your pick: French *sommes* as it is said, Catalan *som* as it is written.
+    *havere*, built round your seven picks: *hò, has, ha, hemo, hetz, han*, imperfect *heba*, past
+    *hub-*, future *habrò*. Your *haja* and *hetz* moved to "he, she" and "you all" in the imperative,
+    which you agreed to. All forms on one page: `eval/verb_forms.html`.
+
+- **1 January 2027, the whole form answered: 72 of 72.** Your words, unedited. An answer that says
+  "tbd" or asks for a table leaves its question open. The form: `docs/decision_order.html`. Not yet
+  written into the clauses of the grammar.
+  - **1** (§2 #sources) Do an earlier stage of a language, a written standard nobody speaks, an unproofread scan and "shared" Occitan count as a language's forms?
+    → "keep out"
+  - **2** (§3 #meanings) Is the Latin Bible the list of meanings, with five modern Bibles as the guide where no Latin word survived?
+    → "yes, but will continue to remaining dictionaries"
+  - **3** (§3 #meanings) Which list supplies the modern meanings, and how far down it?
+    → "sure ... down the line we shall go to 50,000+ words though , recall"
+  - **4** (§6 #ties) Which breaks a tie first, recognisability or sound-pair variety, where do sound shares go, and does the same rule hold for the small words?
+    → "recognisability -> sound pair variety -> near misses"
+  - **5** (§6 #ties) Is a root you approve pinned, so that adding words cannot change it?
+    → "yes, the verb stems are to be chosen as I lay out"
+  - **6** (§6 #ties) Which sounds count as close, and how much recognition may be given up to keep two words apart?
+    → "rough ipa classification distance"
+  - **7** (§10 #smoothing) Which sound of the inventory does each outside sound move to? The table is yours to comb row by row.
+    → "tbd"
+  - **8** (§11 #no-letter) Which letter, pair of letters or context rule writes each sound that has none? Inside the inventory these are /ɛ/, /ɔ/ and /d͡ʒ/.
+    → "phonetic in brakcets is fine"
+  - **9** (§13 #r-sounds) Is *ř* a letter of the language for a back r, or do all r sounds become one *r*?
+    → "ř is trilled r. not sure how useful."
+  - **10** (§14 #letters) Do you confirm the letter table, with *x* for "sh", *c* for "ch", and *k* and *g* always hard?
+    → "for my eyes, please use sh and ch. that way, we can simplify later."
+  - **11** (§17 #hiatus-spelling) Is a vowel of its own beside another vowel marked with an acute (*fría*), and is /j/ between two vowels written *y* (*oyes*)?
+    → "sure, but dipthongs exist. accent breaks dipthong. sure, 'y' is fine but dipthongs should subsume. naturally, oyes must be inferred from /j/ in orthography. 'oes' wouldn't imply a /j/ sensibly"
+  - **12** (§18 #double-consonants) May a word have a double consonant, written twice (*akkua*)?
+    → "yes"
+  - **13** (§19 #capitals) Which words take a capital letter: names only, or also the first word of a sentence?
+    → "follow the rules of the major romance . capitalize sentence starts and proper nouns while keeping days, months, seasons, languages, and nationalities lowercase [Fin del texto destacado]"
+  - **14** (§20 #punctuation) Which punctuation marks does Vulgultra use?
+    → "{,-?!}"
+  - **15** (§21 #syllable) Do you confirm which groups of consonants may begin and end a syllable?
+    → "no, that is open ended"
+  - **16** (§22 #repair) Is a form with a group of consonants no syllable allows repaired with an *e* (French *quatre*, *katre*), or dropped?
+    → "don't auto-repair, because we are not blocking anything apriori, musicality must under go epethesis after lexicon established"
+  - **17** (§23 #merges) Do the merges recorded on 5 October stand (/ʎ/ to /lj/, /ɲ/ to /nj/ and the rest)?
+    → "yes, for now"
+  - **18** (§24 #stress) Where does stress fall, and what marks it in a word that departs from the rule?
+    → "paroxyton is the default stress pattern in orthography"
+  - **19** (§25 #elision) When a word that ends in a vowel meets one that begins with one, is a vowel dropped or are the two said as one syllable (French *l'ami*)?
+    → "see 22. we have articles:= {u,a,us,as} with optional "l'+noun" if starting with vowel/h muet. Elision when convenient"
+  - **20** (§26 #definite-article) Does Vulgultra have a definite article, and which forms?
+    → "o, a, os, as. keep in mind it's [u],[u]s sounding. maybe, we rewrite as 'u' for now"
+  - **21** (§27 #indefinite-article) Does Vulgultra have an indefinite article, and which forms?
+    → "yes, as yet to be determined tbh. for sure sing.-f,sing-m,plur-f,plur-m variations. i'd have to see a table to analyze"
+  - **22** (§28 #article-contraction) Does an article fuse with a preposition before it (Portuguese *do*, Italian *del*)?
+    → "hell yea"
+  - **23** (§29 #article-use) Where does an article stand and where is it left out: before a name, before a title, before a whole kind (*man is mortal*)?
+    → "no articles before names/title . before whole kind, always. e.g. 'L'homme est cruel' ; We bake in an retrograde elision 'L' into nouns starting with vowels/"h muet"  e.g. to the effect of  " o chat "= the cat  ; "l'hom = the man" .  For simplicity!"
+  - **24** (§31 #gender) Two genders or three?
+    → "two"
+  - **25** (§31 #gender) Is a noun's gender read from its source word?
+    → "yes"
+  - **26** (§32 #sex-pairs) Is the female of a person or an animal a word of its own, or the male's root with a feminine ending (*gato*, *gata*)?
+    → "ofc it depends. nuera/ yerno"
+  - **27** (§33 #plural) How does a noun form its plural: with *-s* (18 languages), with a vowel (9), or not at all (3)?
+    → "s"
+  - **28** (§35 #possession) Which preposition marks the owner (*of*)?
+    → "not sure, sing.-f,sing-m,plur-f,plur-m variations for sure though. i'd have to see a table to analyze"
+  - **29** (§36 #apposition) May a noun stand right after another to describe it, with nothing between (*virgin forest*, *the river Po*)?
+    → "tbd. what's the overwhelming norm?"
+  - **30** (§37 #proper-names) Does a name's form come from the daughters like any word, or from one fixed source adapted by rule?
+    → "from daughters, adopted sound-wise to vulgultra inventory"
+  - **31** (§37 #proper-names) Does a name take a plural or a gender?
+    → "yes. as determined by daughter"
+  - **32** (§38 #adjective-forms) Does an adjective that ends in a consonant take a feminine vowel only where every source that has the word does (Romansh *grond*, *gronda*)?
+    → "yes"
+  - **33** (§39 #agreement) Does an adjective agree with its noun in gender and number, also after *to be*?
+    → "yes"
+  - **34** (§40 #adjective-position) Does the adjective follow its noun (*gato roho*)?
+    → "yes, and  emphasis can be formed with ADJ - NOUN ."
+  - **35** (§41 #comparison) How are *more*, *most*, *less* and *as ... as* said?
+    → "tbd via table"
+  - **36** (§42 #adjective-as-noun) May an adjective stand alone as a noun (*the good*, *the small one*), and does it then take an article and a plural?
+    → "requires articles/plurality"
+  - **37** (§43 #adverb-formation) How is an adverb made from an adjective (the *-mente* kind)?
+    → "table needed. ~ment most likely"
+  - **38** (§44 #small-adverbs) Which words for *now, here, there, also, already, still, never, always*?
+    → "sure, go for it."
+  - **39** (§45 #personal-pronouns) Which subject pronouns, and are there words for *she* and *it*?
+    → "haha! of course we need 'she' . i'd have to see a table to analyze"
+  - **40** (§46 #polite-you) Is there a polite *you* apart from the familiar one (Spanish *usted*, French *vous*)?
+    → "yes, but must be"
+    → finished in chat the same evening: "yes, but must be based on all langs" I feel Lei is the right
+    one , homage to latin
+  - **41** (§47 #pronoun-roles) Does a pronoun keep separate subject, object and indirect forms (Spanish *yo, me, mí*)?
+    → "yes. requires table to analyze"
+  - **42** (§48 #pro-drop) May the subject pronoun be left out?
+    → "definitely"
+  - **43** (§49 #reflexive) Is there a reflexive pronoun (*se*)?
+    → "yes, probably 'se' . depends on competing homophones"
+  - **44** (§50 #impersonal) How is an unnamed subject said (*one says*, French *on dit*, Spanish *se dice*)?
+    → "the former. one says,"
+  - **45** (§51 #pronoun-position) Does an object pronoun stand before the verb or after it (Spanish *lo veo*, *verlo*), and in what order do two of them go?
+    → "io do verb, like italian/es/pt"
+  - **46** (§52 #possessives) Which words for *my, your, his, her, our, their*, and do they agree like adjectives?
+    → "yes, and yes"
+  - **47** (§53 #demonstratives) Which words for *this* and *that*?
+    → "i'd have to see a table to analyze."
+  - **48** (§54 #relative) Is the relative one word that never changes (*ke*)?
+    → "no, it has variations."
+  - **49** (§55 #question-words) Which words for *who, what, where, when, how, why*?
+    → "i'd have to see a table to analyze"
+  - **50** (§58 #tenses) Which tenses and moods does a verb have: the ten rows of your notes?
+    → "pretty much all of the above"
+  - **51** (§59 #verb-picks) Which forms for the verbs your notes have not finished?
+    → "still working on all."
+  - **52** (§60 #verb-endings) Which endings does a regular verb take in each tense and person?
+    → "still working on it"
+  - **53** (§61 #nonfinite) Which endings for the infinitive, the participles and the imperative?
+    → "infinitive: -ar,-ir,-er,-ere ; needs table for analysis; imperative is ongoing via verb table"
+  - **54** (§62 #infinitive-uses) Which small word, if any, stands before an infinitive (*easy to open*, *in order to see*), and may an infinitive be used as a noun?
+    → "none needed. "j'aime etre". yes, as a noun"
+  - **55** (§63 #to-be) Which forms does *to be* have?
+    → "ser"
+  - **56** (§64 #compound-tenses) Is there a past made of *have* and a participle (Spanish *he comido*)?
+    → "yes"
+  - **57** (§64 #compound-tenses) Is there a progressive made of *stare* and a participle (Spanish *está comiendo*)?
+    → "yes"
+  - **58** (§65 #passive) Is the passive *to be* and a participle, with no endings of its own?
+    → "yes"
+  - **59** (§66 #cardinals) Which words for nought to ten?
+    → "picked like any word, but needs special care for concordance. 1-20 are special cases also in ordinal form, but extends"
+  - **60** (§67 #higher-numbers) Which words for the tens, hundred and thousand, and is *eleven* one word or *ten and one*?
+    → "tbd by analysis. mil for sure is 1000; eleven one word. ..."
+  - **61** (§68 #ordinals) Is an ordinal a word of its own or built from its cardinal?
+    → "built from cardinal"
+  - **62** (§69 #fractions) How are fractions (*a half*, *three quarters*), multiples (*double*) and groups (*a dozen*) said?
+    → "developed based on ordinal..."
+  - **63** (§70 #number-writing) How are decimals, sums, dates and the time of day written and said?
+    → "pi would be 3,14152 ... ; to be determined by analyzing usage across languages. should be simple tho. ~Oggi é ...."
+  - **64** (§71 #prepositions) Which words for *in, to, of, from, with, on, for, by, without*?
+    → "i'd have to see a table to analyze"
+  - **65** (§72 #conjunctions) Which words for *and, or, but, if, because*?
+    → "i'd have to see a table to analyze"
+  - **66** (§73 #yes-no) Which words for *yes*, *no* and *not*?
+    → "i'd have to see a table to analyze"
+  - **67** (§74 #word-order) Is the order subject, verb, object, and in a noun phrase article, noun, adjective?
+    → "yes, yes"
+  - **68** (§75 #negation) Is a sentence negated by one short word before the verb?
+    → "yes"
+  - **69** (§76 #questions) How is a question formed: by word order, by a word of its own, or by the voice alone?
+    → "Word order as pt/it/es"
+  - **70** (§77 #subordinate-clauses) Does one word, *ke*, introduce every clause inside a sentence?
+    → "yes"
+  - **71** (§79 #derivation) Must a derived word share its parent's root (*solar* and *sun*)?
+    → "yes, of course, and this is so difficult"
+  - **72** (§80 #loans) Does a loan from outside Romance (*computer*) or a learned coinage (*televisione*) count as a daughter's form?
+    → "yes, coinages are fine"
+
+- **1 January 2027, tables to decide from.** You asked for "separate table.htmls for the tbd analysing":
+  one picker page for each closed set is at `docs/tables/index.html` (`scripts/build_word_tables.py`).
+  Nothing in them is decided until you pick it; the few boxes filled in come from your form answers, and
+  *(?)* marks those you left open.
+
+- **1 January 2027, your picks from seven tables.** As saved; *(?)* is tentative. *Where* and *when*
+  are mine, at your request ("select per your knowledge question words").
+  - *Articles:* the masculine *u (?)*, the feminine *a (?)*, the masc. plural *us (?)*, the fem. plural *as (?)*, the, before a vowel masculine *l' (?)*, the, before a vowel feminine *l' (?)*, the, before a vowel masc. plural *gl*, the, before a vowel fem. plural *gl*, a, some masculine *un*, a, some feminine *une*, a, some masc. plural *uns*, a, some fem. plural *unes*.
+  - *Question words and relatives:* who *chi*, whom *qui*, what *che*, which *que*, whose *cui*, where *on (?)*, when *quand (?)*, how *comme*, why *porque*, how much *quant*, how many *quant*, the relative (the man who, that) *que*.
+  - *Conjunctions:* and *e*, or *ou*, but *ma*, if *se*, because *că*, that *ke*, while *dun*, as *com*, than *que*, nor *ni*, although *quoique*, so *tan*, then *poi*, therefore *donc*.
+  - *Yes, no, not:* yes *sì*, no *no*, not *nu*, nothing *rien*, nobody *nion*, none, not any *no*, never *mai*.
+  - *More, most, less, as:* more *mais*, most *mais*, less *meno*, least *minim*, as (as big as) *tan*, than *che*, better *miôr*, worse *pior*, much *molt*, too much *trop*, enough *basta*.
+  - *Adverbs from adjectives:* -ly *-ment*.
+  - *Numbers:* 0 *nul*, 1 *um*, 2 *dos*, 3 *trei*, 4 *quate*, 5 *cinq*, 6 *seis*, 7 *sèt*, 8 *ot*, 9 *nóv*, 10 *dix*, 11 *onze*, 12 *douze*, 13 *treize*, 14 *quatorze*, 15 *quinze*, 16 *seize*, 17 *dixet*, 18 *dixòt*, 19 *dixnov*, 20 *vingt*, 30 *trente*, 40 *quarante*, 50 *cinquante*, 60 *seisante*, 70 *septante*, 80 *huitante*, 90 *nonante*, 100 *cent*, 1000 *mil*, million *millón*, 1st *prim[a]*, 2nd *segond[a]*, 3rd *tercer[a]*, 9th *novè*, 10th *dixième*, half *mez*, quarter *quart.*, double *doble*, dozen *douzia*.
+
+- **1 January 2027, *ki* and *ke*.** You: "on / quand are good . also, repition of que is okay. it's
+  overloaded in many languages yes, go ahead". So, over the picks above:
+  - *ki* is who and whom; *ke* is what, which, that (relative and conjunction) and than. One word with
+    several jobs is fine here.
+  - Where *on*, when *quand*: decided.
+  - *esse*, "is": *est*, not *et*, to keep it apart from *e* (and).
+  - Ordinals in *-è*: 4th *quatrè*, 5th *cinquè*, 6th *seisè*, 7th *setè*, 8th *otè*, 9th *novè*, 10th *dixè*.
+  - *Open:* the spelling of the ordinals. You: "also may need to normalize orthography of ordinals but
+    gist is there!" The forms stand; their letters wait on the spelling rules (*qu* or *k*, soft *c*,
+    *x*, and what an accent marks), and the cardinals need the same pass.
+  - *Numbers respelled:* you: "dix->diz ; sinq, please". 5 *sinq*, 10 *diz*; and, following them, 17
+    *dizet*, 18 *dizòt*, 19 *diznov*, 50 *sinquante*, 5th *sinquè*, 10th *dizè*.
+  - *Accents in the numbers normalized*, as you asked: an accent marks stress only, never an open or
+    closed vowel, and only where the stress is not where the rule puts it. One mark, the grave. So 7
+    *set*, 9 *nov*, 18 *dizot*, million *millòn*; the ordinals in *-è* keep theirs.
+    *My proposal, not yet confirmed:* a word ending in a vowel, *-s* or *-n* is stressed on the last
+    syllable but one (your rule), and one ending in another consonant on the last (*dizet, tercer,
+    cantar*), so that no infinitive needs an accent. The other tables and the verbs are not respelled yet.
+  - 100 is *cent*, said "sent". You: "keep as 'cent', irregular orthography but proununced 'sent'".
+    A spelling exception: elsewhere the s-sound is written *s* (*sinq*).
+
+- **1 January 2027, stress and its accent (18): decided.** You: "yes, simplest orthopgrahy preferred".
+  - A word ending in a vowel, *-s* or *-n* is stressed on the last syllable but one; ending in any other
+    consonant, on the last (*cantar, dizet*).
+  - An accent marks stress only, never an open or closed vowel; only where the stress is elsewhere; always
+    the grave (*setè, taràs, tubìramo*). A word of one syllable has none (*te, ho, si, so*).
+  - *My reading, for you to check:* a final *-ei, -oi* ends in the glide /j/, a consonant, so *tarbei* and
+    *cantarei* are stressed on the last with no accent. And every *-tz* is stressed last (*tavatz*).
+  - Applied to the numbers, the verbs (54 forms) and the small words.
+- **1 January 2027, small adverbs: picked.** now *ya*, here *ca*, there *la*, already *ya*, still *gia*,
+  never *mai*, always *sempre*, again *core*, only *so*, very *mui*, well *bien*, almost *quasi*, perhaps
+  *begna*, today *oi*, yesterday *ier*, tomorrow *demàn*. Also *anca*. (Saved as *cá, là, già,
+  só, bègna, ièr, deman*; respelled by the rule above.)
+  - *begna* stays over *forse*. You: "just for fun we choose it. it sounds like bem-ya aka portuguese
+    'good-well'".
+- **1 January 2027, this and that (47): *kest, kesta, kestes, kestas; kel, kela, keles, kelas*.** Two
+  words, not three. Chosen for recognisability and for the match between them: *-st-* near, *-l-* far,
+  the endings the same. *Ke* is not shortened before *est*, or "that is" would sound like *kest*.
+- **1 January 2027, tentative sets of mine, not decided** (marked (?) in their tables, made at your request
+  for "maximal recognisability / symmetry"):
+  - *Possessives:* *meu, mia, meus, mias; teu, tua, teus, tuas; seu, sua, seus, suas; nostre, nostra,
+    nostres, nostras; vostre* likewise; *lor, lors* with no feminine. The feminines were *meua, teua,
+    seua* until you asked "teuas? tuas, you mean".
+  - *Past participle:* *-at, -ut, -ut, -it* for *-ar, -er, -ere, -ir*; it agrees as *kest* does (*cantat,
+    cantata, cantates, cantatas*). *-ing form:* *-and, -end, -end, -ind*.
+- **1 January 2027, "their": *lor*, plural *lors*, no feminine. Withdrawn the same evening, see below.** You: "thats fine feminin their not
+  existing". (*As suas*, which you recalled from Portuguese, is the *seu* word: *suas* is in the table
+  under his / her.)
+- **1 January 2027, my / your / his: *meu, mia; teu, tua; seu, sua*.** You: "should be meu/mia ;teu/tua;
+  seu/sua". Plurals in *-s*: *meus, mias; teus, tuas; seus, suas*. *Nostre* and *vostre* are still
+  tentative.
+- **1 January 2027, participles and the -ing form (53): decided.** You: "i'm happy with it". Past
+  participle *-at, -ut, -it* (*cantat, vendut, dormit*) for *-ar*, *-er / -ere*, *-ir*; -ing form *-and,
+  -end, -ind* (*cantand, vendend, dormind*). Irregular participles are still to pick, word by word.
+- **1 January 2027, "their" is the *seu* word: *seu, sua, seus, suas*. No *lor*.** You: "i just dont agree
+  with lor/lor. seus/suas, right?" As in Spanish and Portuguese, one word serves his, her, its and
+  their, and it agrees with the thing owned. *His house* and *their house* are then said alike; where it
+  matters, *of them* after the noun tells them apart (Portuguese *a casa deles*), once the pronouns are picked.
+- **1 January 2027, our and your (several): *nostre, nostra, nostres, nostras; vostre, vostra, vostres,
+  vostras*.** You: "nostre/vostre fine". The possessives (46) are all picked.
+- **1 January 2027, three words changed: still *core*, none *nul*, 0 *zero*.** You: "agreed with all 3 of
+  your suggestions". *Core* is now *still* and *again* (French *encore*, Italian *ancora* are both); it
+  was *gia*, which is *already* in Italian. *Nul* is French "no, none"; it was 0. So the earlier lists
+  of picks above are out of date for these three. Where each word comes from: `docs/word_origins.md`.
+- **1 January 2027, *-tz* for "you all" stays.** You: "want to keep 'tz'". It is Occitan and Gascon
+  (*cantatz*), from Latin *-tis* (*cantatis*).
+  - *Open, for the smoothing table:* its draft rule /ts/ → /s/ would make 52 of the 80 *-tz* forms the same as
+    "you" singular (*tatz, tas*), so *-tz* needs an exception there.
+- **1 January 2027, pronouns.** *We* is *noi*: you, "i like noi". The rest of the table is a tentative set
+  of mine around *el / ela* (which you asked to "satisfy more langs"), marked (?) in
+  `tables/pronouns.html`: *io, tu, lei, el, ela, noi, voi, eles, elas*; objects *me, te, lo, la, nos, vos,
+  los, las*; indirect *li, lis*; after a preposition *mi, ti*; reflexive *se*.
+  - *He, after a preposition: el.* You first asked for *il*, then: "oh , shit nvm 'with him' => 'con el'".
+- **1 January 2027, "with": *con*.** You: "yea, con". It stays apart from *com* (as). *Con el* is
+  "with him".
+- **1 January 2027, prepositions (28, 64) read again.** You: "honestly prepositions were poorly translated".
+  The page listed any word whose dictionary entry names the meaning anywhere (French *à* under *with*);
+  `build_word_tables.py` now keeps a word only where the meaning leads its entry (`leading`), and each row
+  says what it is asked for (*by: made by her*). To "review and revise with me": a tentative set of mine,
+  marked (?): *de* (of, from), *a* (to, at), *en*, *con* (yours), *sur* (on), *por* (for), *per* (by,
+  through), *sen*, *entre*, *sot*, *sobre* (over, about), *avant*, *dopo*, *fin*, *contra*, *vers*, *pres*,
+  *dre*, *durant*, *des* (since).
+- **1 January 2027, contractions (22, 28): joined as tightly as they go.** You: "i think contractions should
+  be maximally elided/combined. have at it". The rule I built from that, tentative: the preposition keeps
+  its first consonant and takes the article. *du da dus das; au à aus às; nu na nus nas; su sa sus sas;
+  pu pa pus pas; cu cua cus cuas; pelu pela pelus pelas*. Open: *nu* is also *not*; *à* sounds as *a*
+  (the); *cua* and *pel-* step aside from the rule to keep clear of *ca* (here) and *pu, pa*.

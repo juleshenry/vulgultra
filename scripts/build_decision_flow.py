@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-AS_OF = "2026-12-21"
+AS_OF = "2027-01-01"
 
 BLOCKS = "eval/building_block_candidates.md"
 
@@ -130,7 +130,8 @@ STAGES = [
                     ("2026-12-19", "Verbs keep all six person forms, and their endings are taken from the daughters."),
                 ],
                 "open": [
-                    "The endings for each class, person and tense: ten tenses and moods in the shortlist.",
+                    "The endings for each class, person and tense: ten tenses and moods in the picker. "
+                    "All four classes have tentative ones in all ten.",
                     "What later steps need from here: the final tense and person names, whether the "
                     "subject pronoun can be dropped, whether participles decline like adjectives, and "
                     "what a verb's lexicon entry is.",
@@ -146,19 +147,21 @@ STAGES = [
                 "title": "Irregular verbs",
                 "ref": "step 1",
                 "status": "partly",
-                "line": "*stare* is picked in full. *havere* is started. *esse* is not.",
+                "line": "*stare* is picked in full. *havere*, *esse* and *tenere* are mostly tentative.",
                 "decided": [
                     ("2026-10-17", "*stare*: every tense and mood picked (59 forms: 53 found in the harvest, 6 built)."),
+                    ("2027-01-01", "The 2nd person plural always ends in *-tz*. In *stare*: *tubiratz* in the "
+                     "pluperfect, *teit* in the preterite, *te-* all through the subjunctive imperfect. Double consonants are allowed, but *stare* has none (*tesi, tarbemo*)."),
                 ],
                 "open": [
-                    "Inside *stare*: whether its picks carry over to *tener* and *andar*, and the 2pl "
-                    "*-etz* of the pluperfect, which your notes flag as impulsive.",
-                    "*havere* (*habere*): the subjunctive present has four of six forms (*am, ai, aij, "
-                    "ajam*), the indicative present one (*hò*), the imperative two (*haja, hetz*).",
-                    "*esse*: not started. *To be* is the Bible's third commonest word.",
+                    "Inside *stare*: whether its picks carry over to *tener* and *andar*.",
+                    "*tenere*: *teño* is picked; the rest of its table is tentative.",
+                    "*havere*: the subjunctive (*aja*) is picked; most of the table is tentative.",
+                    "*esse*: a tentative table in the picker. *To be* is the Bible's third commonest word.",
                     "The other irregulars, lect by lect, at the end of the shortlist.",
                 ],
                 "evidence": [
+                    ("All forms on one page", "eval/verb_forms.html"),
                     ("Your notes", "eval/verb_ending_notes.txt"),
                     ("Picks as tables", "eval/verb_picks.html"),
                     ("Shortlist", "eval/verb_ending_candidates.html"),

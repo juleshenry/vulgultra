@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<!-- Written by scripts/build_grammar_page.py from docs/grammar/clauses.md. The questions and their order
+     come from there: change them there. The ANSWERS are the reader's, kept in the block of JSON at the end
+     of this file; the script reads them out before it writes the page again, and puts them back. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="built-from" content="6f7362e41956d28f">
+<title>The order of the decisions</title>
+<style>
+:root {
+  --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1b16; --soft: #5f5a4f; --line: #e3dfd5; --accent: #7a3b1e;
+  --vu: #5b2a86; --code: #f1eee6;
+  --decided: #1f7a4d; --build: #1f5fa8; --draft: #a86a00; --open: #b3261e; --none: #7a766c;
+  --decided-bg: #e8f4ec; --open-bg: #fbeceb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15140f; --panel: #1d1b16; --ink: #ece8dc; --soft: #a8a290; --line: #34312a; --accent: #e0a07c;
+    --vu: #cfa8f5; --code: #26231c;
+    --decided: #6fcf97; --build: #7fb2f0; --draft: #e3b04b; --open: #f28b82; --none: #9a958a;
+    --decided-bg: #17271d; --open-bg: #2c1a18;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 4.2rem; }   /* a link jumps: sliding across a long page is slow */
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+a { color: var(--accent); }
+code { font: 0.86em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); padding: 0.05em 0.3em; border-radius: 4px; }
+.ui, header.bar, aside, .badge, .tag, .card, .status, table, .note, .see, .ref, h3 .up, .gap, .chip, small {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+
+header.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;
+  padding: 0.55rem 1.2rem; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line); font-size: 0.86rem; }
+header.bar .brand { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: 0.01em; }
+header.bar input { flex: 1 1 14rem; max-width: 24rem; font: inherit; padding: 0.4rem 0.7rem; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--panel); color: var(--ink); }
+header.bar .count { color: var(--soft); }
+.status { font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.status b { color: var(--soft); font-weight: 600; }
+.status[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; flex: none; }
+.s-decided { --c: var(--decided); } .s-build { --c: var(--build); } .s-draft { --c: var(--draft); }
+.s-open { --c: var(--open); } .s-none { --c: var(--none); }
+.dot { background: var(--c); }
+.dot.s-none { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.badge { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c);
+  border: 1px solid var(--c); border-radius: 4px; padding: 0.1em 0.45em; vertical-align: 0.15em; white-space: nowrap; }
+
+.layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); max-width: 86rem; margin: 0 auto; }
+aside { position: sticky; top: 3.1rem; align-self: start; height: calc(100vh - 3.1rem); overflow: auto;
+  padding: 1rem 0.6rem 3rem 1.2rem; font-size: 0.82rem; border-right: 1px solid var(--line); }
+aside .part { margin: 1rem 0 0.2rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+aside details { margin: 0.1rem 0; }
+aside summary { cursor: pointer; padding: 0.15rem 0; font-weight: 600; }
+aside summary a { color: var(--ink); text-decoration: none; }
+aside ol, .card ol { list-style: none; margin: 0; padding: 0; }
+aside li a, .card li a { display: flex; gap: 0.45rem; align-items: baseline; padding: 0.12rem 0.3rem; border-radius: 5px;
+  color: var(--ink); text-decoration: none; }
+aside li a:hover, .card li a:hover { background: var(--code); }
+aside li a.here { background: var(--code); font-weight: 600; }
+.n { color: var(--soft); font-variant-numeric: tabular-nums; min-width: 2.1rem; flex: none; font-size: 0.92em; }
+.t { flex: 1; }
+li .dot { align-self: center; }
+
+main { padding: 0 2rem 6rem; min-width: 0; }
+.root h1 { font-size: 2.3rem; line-height: 1.1; margin: 2rem 0 0.4rem; }
+.root .lede { font-size: 1.08rem; color: var(--soft); max-width: 46rem; margin: 0 0 1rem; }
+.root .explain { list-style: none; padding: 0; margin: 0 0 1.4rem; font-size: 0.9rem; max-width: 50rem; }
+.root .explain li { margin: 0.25rem 0; display: flex; gap: 0.6rem; align-items: baseline; }
+.root .explain .badge { flex: none; min-width: 7.6rem; text-align: center; }
+.index { columns: 3 17rem; column-gap: 1rem; }
+.index h3.part { column-span: all; margin: 1.3rem 0 0.5rem; font-size: 0.72rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--soft); border-bottom: 1px solid var(--line); padding-bottom: 0.25rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.card { break-inside: avoid; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.7rem 0.7rem 0.6rem; margin: 0 0 1rem; font-size: 0.85rem; }
+.card h4 { margin: 0 0 0.35rem 0.3rem; font-size: 0.98rem; display: flex; justify-content: space-between; align-items: baseline; }
+.card h4 a { color: var(--ink); text-decoration: none; }
+.card h4 small { color: var(--soft); font-weight: 400; }
+.empty { display: none; color: var(--soft); font-style: italic; }
+
+.chapter { max-width: 50rem; }
+.chapter > h2 { font-size: 1.7rem; margin: 3.5rem 0 0.6rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.clause { padding: 0.4rem 0 1.2rem; border-top: 1px solid var(--line); }
+.clause:target > h3 .title { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--draft) 35%, transparent) 60%); }
+.clause h3 { font-size: 1.12rem; margin: 0.9rem 0 0.4rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.clause h3 .num { color: var(--soft); text-decoration: none; font-variant-numeric: tabular-nums; }
+.clause h3 .num:hover { color: var(--accent); }
+.clause h3 .up { margin-left: auto; font-size: 0.72rem; font-weight: 400; color: var(--soft); text-decoration: none; }
+.clause h3 .up:hover { color: var(--accent); }
+.clause h4 { margin: 1rem 0 0.3rem; font-size: 1rem; }
+.clause h4 small { font-weight: 400; color: var(--soft); margin-left: 0.4rem; }
+.clause p, .clause ul, .clause ol { margin: 0.5rem 0; }
+.vu { color: var(--vu); font-weight: 600; }
+em { color: inherit; }
+.note, .see { font-size: 0.82rem; color: var(--soft); }
+.missing { color: var(--open); }
+.gap { color: var(--soft); font-size: 0.8em; font-style: italic; }
+.prov { margin: 0.8rem 0; padding: 0.55rem 0.8rem 0.6rem; border-left: 3px solid var(--c); border-radius: 0 6px 6px 0;
+  font-size: 0.92rem; }
+.prov.decided { --c: var(--decided); background: var(--decided-bg); }
+.prov.open { --c: var(--open); background: var(--open-bg); }
+.prov .tag { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--c); }
+.prov p { margin: 0.25rem 0 0; }
+.prov ul { margin: 0.25rem 0; padding-left: 1.2rem; }
+.prov li p { margin: 0.1rem 0; }
+
+.scroll { overflow-x: auto; margin: 0.7rem 0; }
+table { border-collapse: collapse; font-size: 0.86rem; min-width: 60%; }
+table.small { min-width: 0; }
+th, td { text-align: left; padding: 0.32rem 0.8rem 0.32rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); font-weight: 600; white-space: nowrap; }
+td small { color: var(--soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chip { display: inline-flex; align-items: baseline; gap: 0.3rem; padding: 0.1rem 0.5rem; border-radius: 6px;
+  background: var(--code); font-size: 0.95rem; }
+.chip.bare { background: transparent; box-shadow: inset 0 0 0 1px var(--none); }
+.chip small { font-size: 0.66rem; color: var(--soft); }
+ol.cols { columns: 2 14rem; padding-left: 1.4rem; }
+details > summary { cursor: pointer; }
+.sentence { margin: 0.9rem 0 1.2rem; }
+.sentence .line { font-size: 1.2rem; margin: 0; }
+.sentence .ref { margin: 0.1rem 0 0.4rem; font-size: 0.84rem; color: var(--soft); }
+.gloss { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.8rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.gloss .g { display: flex; flex-direction: column; }
+.gloss .g i { color: var(--soft); font-style: normal; font-size: 0.72rem; }
+ul.decisions { list-style: none; padding: 0; font-size: 0.92rem; }
+ul.decisions li { padding: 0.25rem 0; border-bottom: 1px solid var(--line); }
+ul.decisions li.sub { padding-left: 1.4rem; font-size: 0.88rem; }
+ul.decisions li.step { border: 0; margin-top: 0.9rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--soft); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.where { float: right; font-size: 0.8rem; }
+.where .dot { margin-right: 0.2rem; vertical-align: 0.02em; }
+.done { color: var(--decided); font-weight: 600; }
+.now { color: var(--soft); }
+.ask { margin: 0.5rem 0 0.8rem; padding: 0.5rem 0.8rem 0.55rem; border-left: 3px solid var(--draft);
+  border-radius: 0 6px 6px 0; background: var(--code); font-size: 0.95rem; }
+.ask + .ask { margin-top: -0.4rem; }
+.ask .tag { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--draft); text-decoration: none; }
+.ask .tag:hover { text-decoration: underline; }
+ul.waiting li > b { display: inline-block; min-width: 1.7rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+ul.waiting li { overflow: hidden; }
+.lede a.todo { font-weight: 600; }
+a.answer { font: 600 0.76rem -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; white-space: nowrap; }
+.stagetag { font-weight: 600; text-decoration: none; margin-right: 0.3rem; }
+.flow { display: flex; flex-direction: column; gap: 1.6rem; margin: 1rem 0; }
+.flow .stage { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem 0.9rem;
+  background: var(--panel); }
+.flow .stage + .stage:not(.side)::before { content: "↓"; position: absolute; top: -1.45rem; left: 1.2rem;
+  color: var(--soft); font-size: 1.1rem; }
+.flow .stage.side { border-style: dashed; }
+.flow h4 { margin: 0; font-size: 1.05rem; }
+.flow h4 .k { display: inline-block; min-width: 1.4rem; color: var(--soft); }
+.flow .stage > p { margin: 0.3rem 0 0.6rem; font-size: 0.9rem; color: var(--soft); max-width: 46rem; }
+.flow .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.4rem 1.6rem; }
+.flow h5 { margin: 0.5rem 0 0.2rem; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.flow .shut { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--decided); margin-left: 0.3rem; }
+.flow .shut.open { color: var(--draft); }
+.flow ul { list-style: none; margin: 0; padding: 0; font-size: 0.88rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.flow li { padding: 0.12rem 0; }
+.flow li > a { text-decoration: none; color: var(--ink); }
+.flow li > a:hover { text-decoration: underline; }
+.flow li .dot { margin-right: 0.4rem; }
+.flow li .n { color: var(--soft); }
+.flow .after, .flow .holds { font-size: 0.76rem; color: var(--soft); margin-left: 0.3rem; white-space: nowrap; }
+.flow .holds { color: var(--accent); }
+table.concord { min-width: 100%; }
+table.concord td.n { white-space: nowrap; color: var(--soft); font-variant-numeric: tabular-nums; }
+table.concord td.here { white-space: nowrap; text-align: right; }
+table.concord tr.sec th { padding-top: 0.9rem; font-size: 0.8rem; text-transform: none; letter-spacing: 0; color: var(--ink);
+  white-space: normal; }
+table.concord tr.sec.d0 th, table.concord tr.sec.d1 th { font-size: 0.95rem; }
+table.concord tr.sec td { font-size: 0.82rem; vertical-align: bottom; }
+table.concord tr.sec small { color: var(--soft); font-weight: 400; margin-left: 0.3rem; }
+.ref { margin-left: 0.3rem; }
+input.tablefilter { font: inherit; font-size: 0.86rem; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--ink); width: min(22rem, 100%); }
+.hidden { display: none !important; }
+
+@media (max-width: 62rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  aside { display: none; }
+  main { padding: 0 1rem 5rem; }
+  .root h1 { font-size: 1.8rem; }
+}
+@media print {
+  header.bar, aside, h3 .up { display: none; }
+  .layout { display: block; }
+}
+
+/* the order of the decisions, as a form */
+header.bar .grow { flex: 1; }
+header.bar button { font: inherit; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--ink); cursor: pointer; }
+header.bar button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+header.bar button.save { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+header.bar #state.wait { color: var(--draft); font-weight: 600; }
+aside summary { display: flex; gap: 0.4rem; align-items: baseline; }
+aside summary a { flex: 1; }
+.howto { max-width: 46rem; font-size: 0.95rem; }
+.howto li { margin: 0.2rem 0; }
+kbd { font: 0.82em ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px;
+  padding: 0.05em 0.35em; background: var(--panel); }
+.set > h3 { font-size: 1.12rem; margin: 2rem 0 0.2rem; }
+.set > h3 small { font-size: 0.78rem; font-weight: 400; color: var(--soft); margin-left: 0.6rem; }
+.set > h3 small.done { color: var(--decided); }
+.cl { padding: 0.3rem 0 0.8rem; border-top: 1px solid var(--line); }
+.cl h4 { margin: 0.7rem 0 0.1rem; font-size: 1.02rem; }
+.cl h4 a { color: var(--ink); text-decoration: none; }
+.cl h4 a:hover { color: var(--accent); text-decoration: underline; }
+.cl h4 small { font-weight: 400; color: var(--soft); margin-left: 0.5rem; font-size: 0.8rem; }
+.waits, .keep, .qn, .was, .set > h3 small, .cl h4 small, .said, kbd {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.waits { margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--soft); }
+.q { margin: 0.6rem 0; padding: 0.6rem 0.9rem 0.7rem; border-left: 3px solid var(--draft); border-radius: 0 8px 8px 0;
+  background: var(--code); }
+.q.answered { border-left-color: var(--decided); background: var(--decided-bg); }
+.q:target { box-shadow: 0 0 0 2px var(--draft); }
+.q .line { margin: 0; display: flex; gap: 0.7rem; align-items: baseline; }
+.q .qn { flex: none; min-width: 1.7rem; font-weight: 700; font-size: 0.9rem; color: var(--draft); text-decoration: none;
+  font-variant-numeric: tabular-nums; }
+.q.answered .qn { color: var(--decided); }
+.q.fresh .qn::after { content: "•"; margin-left: 0.1rem; color: var(--draft); }     /* not in the file yet */
+.q label { cursor: text; }
+.q .today, .q textarea, .q .keep, .q .was, .q .said { margin-left: 2.4rem; }
+.q.free .today, .q.free textarea, .q.free .was, .q.old .today, .q.old .said { margin-left: 0; }
+.q .today { margin-top: 0.1rem; margin-bottom: 0.45rem; font-size: 0.88rem; color: var(--soft); }
+.q textarea { display: block; width: calc(100% - 2.4rem); min-height: 2.6rem; padding: 0.45rem 0.6rem; resize: vertical;
+  field-sizing: content; font: inherit; font-size: 0.95rem; line-height: 1.45; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; }
+.q.free textarea { width: 100%; margin-top: 0.4rem; }
+.q textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.q .keep { display: inline-flex; gap: 0.4rem; align-items: center; margin-top: 0.45rem; font-size: 0.84rem;
+  color: var(--soft); cursor: pointer; }
+.q .was { margin-top: 0.35rem; margin-bottom: 0; font-size: 0.82rem; color: var(--open); }
+.q .said { margin-top: 0.3rem; margin-bottom: 0; font-size: 0.95rem; white-space: pre-wrap; }
+.gone { display: none !important; }
+@media print { header.bar button, .keep input { display: none; } .q { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top">The order of the decisions</a>
+  <span class="count" id="tally" data-live=""></span>
+  <span class="grow"></span>
+  <span class="count wait" id="state" data-live=""></span>
+  <button type="button" id="only" aria-pressed="false">Only unanswered</button>
+  <button type="button" id="save" class="save">Save</button>
+</header>
+<div class="layout">
+<aside aria-label="The questions by stage"><div class="part">The order</div><ol><li><a href="#why"><span class="t">Why one waits on another</span></a></li><li><a href="#glance"><span class="t">The stages at a glance</span></a></li><li><a href="#first"><span class="t">What to answer first</span></a></li><li><a href="#closed"><span class="t">The closed sets</span></a></li></ol><div class="part">The questions</div><details open=""><summary><a href="#stage-rules">1. The rules of the game</a> <span class="n" data-live="" data-tally="rules"></span></summary><ol><li><a href="#set-rules-the-pool-and-the-ranking"><span class="t">The pool and the ranking</span></a></li><li><a href="#set-rules-sounds-and-syllables"><span class="t">Sounds and syllables</span></a></li></ol></details><details open=""><summary><a href="#stage-shapes">2. The shape of the tables</a> <span class="n" data-live="" data-tally="shapes"></span></summary><ol><li><a href="#set-shapes-nouns-and-adjectives"><span class="t">Nouns and adjectives</span></a></li><li><a href="#set-shapes-pronouns"><span class="t">Pronouns</span></a></li><li><a href="#set-shapes-verbs"><span class="t">Verbs</span></a></li></ol></details><details open=""><summary><a href="#stage-sets">3. The closed sets</a> <span class="n" data-live="" data-tally="sets"></span></summary><ol><li><a href="#set-sets-articles"><span class="t">Articles</span></a></li><li><a href="#set-sets-small-words"><span class="t">Small words</span></a></li><li><a href="#set-sets-names"><span class="t">Names</span></a></li><li><a href="#set-sets-pointing-and-asking-words"><span class="t">Pointing and asking words</span></a></li><li><a href="#set-sets-pronouns"><span class="t">Pronouns</span></a></li><li><a href="#set-sets-verbs"><span class="t">Verbs</span></a></li><li><a href="#set-sets-numerals"><span class="t">Numerals</span></a></li></ol></details><details open=""><summary><a href="#stage-lexicon">4. The lexicon</a> <span class="n" data-live="" data-tally="lexicon"></span></summary><ol></ol></details><details open=""><summary><a href="#stage-anytime">Any time</a> <span class="n" data-live="" data-tally="anytime"></span></summary><ol><li><a href="#set-anytime-spelling"><span class="t">Spelling</span></a></li><li><a href="#set-anytime-the-sentence"><span class="t">The sentence</span></a></li></ol></details><ol><li><a href="#else"><span class="t">Anything else</span></a></li></ol></aside>
+<main>
+<section class="root" id="top">
+  <h1>The order of the decisions</h1>
+  <p class="lede">The grammar leaves 72 questions to you. Here they stand in the order they depend on one
+  another, with a box under each for your answer.</p>
+  <ul class="howto">
+    <li>Write under a question, or tick its box to leave the matter as it stands. Skip what you like.</li>
+    <li><strong>Save</strong> (or <kbd>⌘S</kbd>) writes this page, with your answers in it, as one file. Save it over
+    this one or anywhere else. Nothing is sent anywhere.</li>
+    <li>Until you save, what you type is kept by this browser, so closing the page loses nothing.</li>
+    <li>Each clause's name leads to the clause in the <a href="grammar/index.html">grammar</a>, where it is explained in
+    full.</li>
+  </ul>
+</section>
+<section class="chapter" id="why"><h2>Why one decision waits on another</h2><p>What has to be settled before what. This order is my reading of how the method works, not a decision of yours. Two things make one clause wait on another:</p><ul><li><strong>Shape.</strong> One fixes how many forms the other has, or what is counted in its length. The number of genders is the number of columns in the article's table. The plural is counted in the length of every noun, so no noun can be picked before it.</li><li><strong>Claim.</strong> Two words may not sound alike, and a word that is picked keeps its form. So whichever is picked first takes the form, and the commonest words go first: the small words before the lexicon. A picked word also crowds the forms <a href="grammar/index.html#near-misses">one property of one sound away</a>: once <em>sol</em> is taken, <em>sor</em> is a worse choice than it was.</li></ul><p>The shortest forms are the scarcest, and several meanings want each of them:</p><div class="scroll"><table class="small"><thead><tr><th>One-sound form</th><th>Meanings that have it as a candidate</th></tr></thead><tbody><tr><td>/i/</td><td><em>I</em>, <em>he</em>, <em>they</em>, <em>and</em></td></tr><tr><td>/o/</td><td><em>bone</em>, <em>water</em>, <em>with</em>, <em>the</em></td></tr><tr><td>/u/</td><td><em>where</em>, <em>egg</em>, <em>the</em></td></tr><tr><td>/a/</td><td><em>wing</em>, <em>at</em></td></tr><tr><td>/e/</td><td><em>and</em></td></tr><tr><td>/ɛ/</td><td><em>and</em></td></tr></tbody></table></div><p class="note">15 of the 213 meanings have a candidate that is one sound long. The inventory has 7 such forms, its vowels; no meaning of this list wants /ɔ/ yet. Only 3 of the 7 can be used with no near miss among them, for example /a/, /i/, /o/. 6 more one-sound candidates are sounds outside the inventory. The draft smoothing table moves /y/, /ø/, /ə/ onto these same vowels, so still more meanings want them. It turns /œ̃/, /ɑ̃/, /ɛ̃/ into two sounds, a vowel and a consonant.</p></section>
+<section class="chapter" id="glance"><h2>The stages at a glance</h2><div class="scroll"><table class=""><thead><tr><th>Stage</th><th>Questions</th><th>What it is</th></tr></thead><tbody><tr><td><a href="#stage-rules">1. The rules of the game</a></td><td>1, 4–7, 12, 15–17</td><td>Every word that is picked depends on these: which forms may compete, how a form is put into syllables, and how a tie is broken.</td></tr><tr><td><a href="#stage-shapes">2. The shape of the tables</a></td><td>24–25, 27, 32–34, 41, 50</td><td>How many forms a word has.</td></tr><tr><td><a href="#stage-sets">3. The closed sets</a></td><td>20–21, 28, 30–31, 38–40, 43, 46–49, 51–53, 55, 59–62, 64–66</td><td>The words that are few and fixed in number.</td></tr><tr><td><a href="#stage-lexicon">4. The lexicon</a></td><td>2–3, 26, 71–72</td><td>Every other word.</td></tr><tr><td><a href="#stage-anytime">Any time</a></td><td>8–11, 13–14, 18–19, 22–23, 29, 35–37, 42, 44–45, 54, 56–58, 63, 67–70</td><td>Nothing in the stages above waits on these.</td></tr></tbody></table></div></section>
+<section class="chapter" id="first"><h2>What to answer first</h2>
+<p>The clauses that hold up the most. <em>Holds up</em> counts every clause further down that waits on it.</p><div class="scroll"><table class="small"><thead><tr><th>Clause</th><th>Questions</th><th>Holds up</th><th>Waits on</th></tr></thead><tbody><tr><td><a href="grammar/index.html#smoothing">Sounds outside the inventory</a></td><td><a href="#q7">7</a></td><td>45</td><td>nothing</td></tr><tr><td><a href="grammar/index.html#syllable">The syllable</a></td><td><a href="#q15">15</a></td><td>44</td><td>nothing</td></tr><tr><td><a href="grammar/index.html#sources">The source languages</a></td><td><a href="#q1">1</a></td><td>42</td><td>nothing</td></tr><tr><td><a href="grammar/index.html#ties">Choosing among equally short forms</a></td><td><a href="#q4">4</a>, <a href="#q5">5</a>, <a href="#q6">6</a></td><td>42</td><td>Sounds outside the inventory</td></tr><tr><td><a href="grammar/index.html#double-consonants">Double consonants</a></td><td><a href="#q12">12</a></td><td>42</td><td>The syllable</td></tr><tr><td><a href="grammar/index.html#repair">Repairing a form</a></td><td><a href="#q16">16</a></td><td>42</td><td>The syllable</td></tr><tr><td><a href="grammar/index.html#merges">Merged sounds</a></td><td><a href="#q17">17</a></td><td>42</td><td>nothing</td></tr><tr><td><a href="grammar/index.html#gender">Gender</a></td><td><a href="#q24">24</a>, <a href="#q25">25</a></td><td>22</td><td>nothing</td></tr><tr><td><a href="grammar/index.html#plural">The plural</a></td><td><a href="#q27">27</a></td><td>12</td><td>nothing</td></tr><tr><td><a href="grammar/index.html#tenses">Tenses and moods</a></td><td><a href="#q50">50</a></td><td>9</td><td>nothing</td></tr><tr><td><a href="grammar/index.html#agreement">Adjective agreement</a></td><td><a href="#q33">33</a></td><td>7</td><td>Gender</td></tr><tr><td><a href="grammar/index.html#pronoun-roles">Subject, object and indirect forms</a></td><td><a href="#q41">41</a></td><td>7</td><td>nothing</td></tr></tbody></table></div></section>
+<section class="chapter" id="closed"><h2>The closed sets, and which can be worked on alone</h2>
+<p>A set is settled as a whole, from one scan across the 36 languages. <em>Closed on itself</em> means it needs
+nothing but the rules of the game.</p><div class="scroll"><table class="small"><thead><tr><th>Set</th><th>Questions</th><th>Outside itself it waits on</th></tr></thead><tbody><tr><td><a href="#set-sets-articles">Articles</a></td><td><a href="#q20">20</a>, <a href="#q21">21</a></td><td><a href="grammar/index.html#gender">Gender</a>, <a href="grammar/index.html#plural">The plural</a>, <a href="grammar/index.html#cardinals">One to ten</a></td></tr><tr><td><a href="#set-sets-small-words">Small words</a></td><td><a href="#q28">28</a>, <a href="#q64">64</a>, <a href="#q65">65</a>, <a href="#q66">66</a></td><td><span class="done">nothing: closed on itself</span></td></tr><tr><td><a href="#set-sets-names">Names</a></td><td><a href="#q30">30</a>, <a href="#q31">31</a></td><td><a href="grammar/index.html#gender">Gender</a>, <a href="grammar/index.html#plural">The plural</a></td></tr><tr><td><a href="#set-sets-pointing-and-asking-words">Pointing and asking words</a></td><td><a href="#q38">38</a>, <a href="#q47">47</a>, <a href="#q48">48</a>, <a href="#q49">49</a></td><td><a href="grammar/index.html#gender">Gender</a></td></tr><tr><td><a href="#set-sets-pronouns">Pronouns</a></td><td><a href="#q39">39</a>, <a href="#q40">40</a>, <a href="#q43">43</a>, <a href="#q46">46</a></td><td><a href="grammar/index.html#gender">Gender</a></td></tr><tr><td><a href="#set-sets-verbs">Verbs</a></td><td><a href="#q51">51</a>, <a href="#q52">52</a>, <a href="#q53">53</a>, <a href="#q55">55</a></td><td><span class="done">nothing: closed on itself</span></td></tr><tr><td><a href="#set-sets-numerals">Numerals</a></td><td><a href="#q59">59</a>, <a href="#q60">60</a>, <a href="#q61">61</a>, <a href="#q62">62</a></td><td><a href="grammar/index.html#gender">Gender</a>, <a href="grammar/index.html#adjective-forms">Adjective forms</a></td></tr></tbody></table></div><p>One set feeds another: <a href="grammar/index.html#indefinite-article">The indefinite article</a> waits on <a href="grammar/index.html#cardinals">One to ten</a> (in every daughter it is the numeral <em>one</em>).</p></section>
+<section class="chapter stage" id="stage-rules" data-stage="rules"><h2>1. The rules of the game</h2><p>Every word that is picked depends on these: which forms may compete, how a form is put into syllables, and how a tie is broken. A word picked before they are settled can change.</p><section class="set" id="set-rules-the-pool-and-the-ranking"><h3>The pool and the ranking</h3><div class="cl" id="c-sources"><h4><a href="grammar/index.html#sources">The source languages</a><small>§2</small></h4><p class="waits">Waits on nothing. Holds up 42.</p><div class="q answered" id="q1" data-key="sources/1" data-q="Do an earlier stage of a language, a written standard nobody speaks, an unproofread scan and &quot;shared&quot; Occitan count as a language's forms?"><p class="line"><a class="qn" href="#q1">1</a><label for="a-sources-1">Do an earlier stage of a language, a written standard nobody speaks, an unproofread scan and "shared" Occitan count as a language's forms?</label></p><p class="today">Today all four are kept out of root-picking, and my suggestion in the log is to keep them out.</p><textarea id="a-sources-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">keep out</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-ties"><h4><a href="grammar/index.html#ties">Choosing among equally short forms</a><small>§6</small></h4><p class="waits">Waits on: Sounds outside the inventory (which sounds are close is defined on the sounds that are kept). Holds up 42.</p><div class="q answered" id="q4" data-key="ties/1" data-q="Which breaks a tie first, recognisability or sound-pair variety, where do sound shares go, and does the same rule hold for the small words?"><p class="line"><a class="qn" href="#q4">4</a><label for="a-ties-1">Which breaks a tie first, recognisability or sound-pair variety, where do sound shares go, and does the same rule hold for the small words?</label></p><p class="today">Today recognisability goes first, weighed against near misses, and sound-pair variety comes last, as a draft.</p><textarea id="a-ties-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">recognisability -&gt; sound pair variety -&gt; near misses</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div><div class="q answered" id="q5" data-key="ties/2" data-q="Is a root you approve pinned, so that adding words cannot change it?"><p class="line"><a class="qn" href="#q5">5</a><label for="a-ties-2">Is a root you approve pinned, so that adding words cannot change it?</label></p><p class="today">Today nothing is pinned.</p><textarea id="a-ties-2" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, the verb stems are to be chosen as I lay out</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div><div class="q answered" id="q6" data-key="ties/3" data-q="Which sounds count as close, and how much recognition may be given up to keep two words apart?"><p class="line"><a class="qn" href="#q6">6</a><label for="a-ties-3">Which sounds count as close, and how much recognition may be given up to keep two words apart?</label></p><p class="today">Today a draft table, and at most 5 daughters for each near miss.</p><textarea id="a-ties-3" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">rough ipa classification distance</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section><section class="set" id="set-rules-sounds-and-syllables"><h3>Sounds and syllables</h3><div class="cl" id="c-smoothing"><h4><a href="grammar/index.html#smoothing">Sounds outside the inventory</a><small>§10</small></h4><p class="waits">Waits on nothing. Holds up 45.</p><div class="q answered" id="q7" data-key="smoothing/1" data-q="Which sound of the inventory does each outside sound move to? The table is yours to comb row by row."><p class="line"><a class="qn" href="#q7">7</a><label for="a-smoothing-1">Which sound of the inventory does each outside sound move to? The table is yours to comb row by row.</label></p><p class="today">Today a draft table, applied only in the two-language mixtures.</p><textarea id="a-smoothing-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">tbd</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-double-consonants"><h4><a href="grammar/index.html#double-consonants">Double consonants</a><small>§18</small></h4><p class="waits">Waits on: The syllable (a double consonant is a group like any other). Holds up 42.</p><div class="q answered" id="q12" data-key="double-consonants/1" data-q="May a word have a double consonant, written twice (*akkua*)?"><p class="line"><a class="qn" href="#q12">12</a><label for="a-double-consonants-1">May a word have a double consonant, written twice (<em>akkua</em>)?</label></p><p class="today">Today yes.</p><textarea id="a-double-consonants-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-syllable"><h4><a href="grammar/index.html#syllable">The syllable</a><small>§21</small></h4><p class="waits">Waits on nothing. Holds up 44.</p><div class="q answered" id="q15" data-key="syllable/1" data-q="Do you confirm which groups of consonants may begin and end a syllable?"><p class="line"><a class="qn" href="#q15">15</a><label for="a-syllable-1">Do you confirm which groups of consonants may begin and end a syllable?</label></p><p class="today">Today the chapter's draft. The code allows more at the end of a syllable than the chapter says.</p><textarea id="a-syllable-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">no, that is open ended</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-repair"><h4><a href="grammar/index.html#repair">Repairing a form</a><small>§22</small></h4><p class="waits">Waits on: The syllable (it puts a form into the syllables that are allowed). Holds up 42.</p><div class="q answered" id="q16" data-key="repair/1" data-q="Is a form with a group of consonants no syllable allows repaired with an *e* (French *quatre*, *katre*), or dropped?"><p class="line"><a class="qn" href="#q16">16</a><label for="a-repair-1">Is a form with a group of consonants no syllable allows repaired with an <em>e</em> (French <em>quatre</em>, <em>katre</em>), or dropped?</label></p><p class="today">Today repaired, and dropped only if it is still not legal.</p><textarea id="a-repair-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">don't auto-repair, because we are not blocking anything apriori, musicality must under go epethesis after lexicon established</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-merges"><h4><a href="grammar/index.html#merges">Merged sounds</a><small>§23</small></h4><p class="waits">Waits on nothing. Holds up 42.</p><div class="q answered" id="q17" data-key="merges/1" data-q="Do the merges recorded on 5 October stand (/ʎ/ to /lj/, /ɲ/ to /nj/ and the rest)?"><p class="line"><a class="qn" href="#q17">17</a><label for="a-merges-1">Do the merges recorded on 5 October stand (/ʎ/ to /lj/, /ɲ/ to /nj/ and the rest)?</label></p><p class="today">Today they are applied when a word is transcribed.</p><textarea id="a-merges-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, for now</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section></section><section class="chapter stage" id="stage-shapes" data-stage="shapes"><h2>2. The shape of the tables</h2><p>How many forms a word has. A table cannot be filled before its rows and columns are known. And length is counted on whole words, so a noun's plural and an adjective's feminine are part of how long its root is.</p><section class="set" id="set-shapes-nouns-and-adjectives"><h3>Nouns and adjectives</h3><div class="cl" id="c-gender"><h4><a href="grammar/index.html#gender">Gender</a><small>§31</small></h4><p class="waits">Waits on nothing. Holds up 22.</p><div class="q answered" id="q24" data-key="gender/1" data-q="Two genders or three?"><p class="line"><a class="qn" href="#q24">24</a><label for="a-gender-1">Two genders or three?</label></p><p class="today">Today two.</p><textarea id="a-gender-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">two</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div><div class="q answered" id="q25" data-key="gender/2" data-q="Is a noun's gender read from its source word?"><p class="line"><a class="qn" href="#q25">25</a><label for="a-gender-2">Is a noun's gender read from its source word?</label></p><p class="today">Today it is guessed from the root's ending.</p><textarea id="a-gender-2" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-plural"><h4><a href="grammar/index.html#plural">The plural</a><small>§33</small></h4><p class="waits">Waits on nothing. Holds up 12.</p><div class="q answered" id="q27" data-key="plural/1" data-q="How does a noun form its plural: with *-s* (18 languages), with a vowel (9), or not at all (3)?"><p class="line"><a class="qn" href="#q27">27</a><label for="a-plural-1">How does a noun form its plural: with <em>-s</em> (18 languages), with a vowel (9), or not at all (3)?</label></p><p class="today">Today the build adds <em>-s</em>.</p><textarea id="a-plural-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">s</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-adjective-forms"><h4><a href="grammar/index.html#adjective-forms">Adjective forms</a><small>§38</small></h4><p class="waits">Waits on: Adjective agreement (with no agreement an adjective has one form); The plural (its plural forms). Holds up 6.</p><div class="q answered" id="q32" data-key="adjective-forms/1" data-q="Does an adjective that ends in a consonant take a feminine vowel only where every source that has the word does (Romansh *grond*, *gronda*)?"><p class="line"><a class="qn" href="#q32">32</a><label for="a-adjective-forms-1">Does an adjective that ends in a consonant take a feminine vowel only where every source that has the word does (Romansh <em>grond</em>, <em>gronda</em>)?</label></p><p class="today">Today the build does this.</p><textarea id="a-adjective-forms-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-agreement"><h4><a href="grammar/index.html#agreement">Adjective agreement</a><small>§39</small></h4><p class="waits">Waits on: Gender (it is what an adjective agrees with). Holds up 7.</p><div class="q answered" id="q33" data-key="agreement/1" data-q="Does an adjective agree with its noun in gender and number, also after *to be*?"><p class="line"><a class="qn" href="#q33">33</a><label for="a-agreement-1">Does an adjective agree with its noun in gender and number, also after <em>to be</em>?</label></p><p class="today">Today yes.</p><textarea id="a-agreement-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-adjective-position"><h4><a href="grammar/index.html#adjective-position">Adjective position</a><small>§40</small></h4><p class="waits">Waits on nothing. Holds up 1.</p><div class="q answered" id="q34" data-key="adjective-position/1" data-q="Does the adjective follow its noun (*gato roho*)?"><p class="line"><a class="qn" href="#q34">34</a><label for="a-adjective-position-1">Does the adjective follow its noun (<em>gato roho</em>)?</label></p><p class="today">Today yes, and the decision on phrases relies on it.</p><textarea id="a-adjective-position-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, and  emphasis can be formed with ADJ - NOUN . </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section><section class="set" id="set-shapes-pronouns"><h3>Pronouns</h3><div class="cl" id="c-pronoun-roles"><h4><a href="grammar/index.html#pronoun-roles">Subject, object and indirect forms</a><small>§47</small></h4><p class="waits">Waits on nothing. Holds up 7.</p><div class="q answered" id="q41" data-key="pronoun-roles/1" data-q="Does a pronoun keep separate subject, object and indirect forms (Spanish *yo, me, mí*)?"><p class="line"><a class="qn" href="#q41">41</a><label for="a-pronoun-roles-1">Does a pronoun keep separate subject, object and indirect forms (Spanish <em>yo, me, mí</em>)?</label></p><p class="today">Today the word list has subject forms only.</p><textarea id="a-pronoun-roles-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes. requires table to analyze</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section><section class="set" id="set-shapes-verbs"><h3>Verbs</h3><div class="cl" id="c-tenses"><h4><a href="grammar/index.html#tenses">Tenses and moods</a><small>§58</small></h4><p class="waits">Waits on nothing. Holds up 9.</p><div class="q answered" id="q50" data-key="tenses/1" data-q="Which tenses and moods does a verb have: the ten rows of your notes?"><p class="line"><a class="qn" href="#q50">50</a><label for="a-tenses-1">Which tenses and moods does a verb have: the ten rows of your notes?</label></p><p class="today">Today the build's own table has six.</p><textarea id="a-tenses-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">pretty much all of the above</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section></section><section class="chapter stage" id="stage-sets" data-stage="sets"><h2>3. The closed sets</h2><p>The words that are few and fixed in number. Each set is one scan across the 36 languages and is settled as a whole. The sets do not need one another's words. They only compete for the same short forms, so the order among them is who takes a form first: the commonest words.</p><p class="note">Every clause here also waits on all the rules of the game.</p><section class="set" id="set-sets-articles"><h3>Articles<small>outside itself it waits on Gender, The plural, One to ten</small></h3><div class="cl" id="c-definite-article"><h4><a href="grammar/index.html#definite-article">The definite article</a><small>§26</small></h4><p class="waits">Waits on: Gender (a form for each gender); The plural (its plural forms). Holds up 5.</p><div class="q answered" id="q20" data-key="definite-article/1" data-q="Does Vulgultra have a definite article, and which forms?"><p class="line"><a class="qn" href="#q20">20</a><label for="a-definite-article-1">Does Vulgultra have a definite article, and which forms?</label></p><p class="today">Today the code's placeholder <em>o, a, os, as</em>.</p><textarea id="a-definite-article-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">o, a, os, as. keep in mind it's [u],[u]s sounding. maybe, we rewrite as 'u' for now</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-indefinite-article"><h4><a href="grammar/index.html#indefinite-article">The indefinite article</a><small>§27</small></h4><p class="waits">Waits on: Gender (a form for each gender); One to ten (in every daughter it is the numeral <em>one</em>). Holds up 2.</p><div class="q answered" id="q21" data-key="indefinite-article/1" data-q="Does Vulgultra have an indefinite article, and which forms?"><p class="line"><a class="qn" href="#q21">21</a><label for="a-indefinite-article-1">Does Vulgultra have an indefinite article, and which forms?</label></p><p class="today">Today none.</p><textarea id="a-indefinite-article-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, as yet to be determined tbh. for sure sing.-f,sing-m,plur-f,plur-m variations. i'd have to see a table to analyze</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section><section class="set" id="set-sets-small-words"><h3>Small words<small class="done">closed on itself</small></h3><div class="cl" id="c-possession"><h4><a href="grammar/index.html#possession">Possession</a><small>§35</small></h4><p class="waits">Waits on: Prepositions (it is one of them). Nothing waits on it.</p><div class="q answered" id="q28" data-key="possession/1" data-q="Which preposition marks the owner (*of*)?"><p class="line"><a class="qn" href="#q28">28</a><label for="a-possession-1">Which preposition marks the owner (<em>of</em>)?</label></p><p class="today">Today none is picked.</p><textarea id="a-possession-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">not sure, sing.-f,sing-m,plur-f,plur-m variations for sure though. i'd have to see a table to analyze</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-prepositions"><h4><a href="grammar/index.html#prepositions">Prepositions</a><small>§71</small></h4><p class="waits">Waits only on the rules. Holds up 5.</p><div class="q answered" id="q64" data-key="prepositions/1" data-q="Which words for *in, to, of, from, with, on, for, by, without*?"><p class="line"><a class="qn" href="#q64">64</a><label for="a-prepositions-1">Which words for <em>in, to, of, from, with, on, for, by, without</em>?</label></p><p class="today">Today three are picked like any other word.</p><textarea id="a-prepositions-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">i'd have to see a table to analyze</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-conjunctions"><h4><a href="grammar/index.html#conjunctions">Conjunctions</a><small>§72</small></h4><p class="waits">Waits only on the rules. Holds up 2.</p><div class="q answered" id="q65" data-key="conjunctions/1" data-q="Which words for *and, or, but, if, because*?"><p class="line"><a class="qn" href="#q65">65</a><label for="a-conjunctions-1">Which words for <em>and, or, but, if, because</em>?</label></p><p class="today">Today three are picked like any other word.</p><textarea id="a-conjunctions-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">i'd have to see a table to analyze</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-yes-no"><h4><a href="grammar/index.html#yes-no">Yes, no and not</a><small>§73</small></h4><p class="waits">Waits only on the rules. Holds up 2.</p><div class="q answered" id="q66" data-key="yes-no/1" data-q="Which words for *yes*, *no* and *not*?"><p class="line"><a class="qn" href="#q66">66</a><label for="a-yes-no-1">Which words for <em>yes</em>, <em>no</em> and <em>not</em>?</label></p><p class="today">Today only <em>not</em>.</p><textarea id="a-yes-no-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">i'd have to see a table to analyze</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section><section class="set" id="set-sets-names"><h3>Names<small>outside itself it waits on Gender, The plural</small></h3><div class="cl" id="c-proper-names"><h4><a href="grammar/index.html#proper-names">Proper names</a><small>§37</small></h4><p class="waits">Waits on: The plural (whether a name takes one); Gender (whether a name has one). Nothing waits on it.</p><div class="q answered" id="q30" data-key="proper-names/1" data-q="Does a name's form come from the daughters like any word, or from one fixed source adapted by rule?"><p class="line"><a class="qn" href="#q30">30</a><label for="a-proper-names-1">Does a name's form come from the daughters like any word, or from one fixed source adapted by rule?</label></p><p class="today">My suggestion in the log: the daughters.</p><textarea id="a-proper-names-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">from daughters, adopted sound-wise to vulgultra inventory</textarea><label class="keep"><input type="checkbox"> Take the suggestion</label><p class="was" hidden=""></p></div><div class="q answered" id="q31" data-key="proper-names/2" data-q="Does a name take a plural or a gender?"><p class="line"><a class="qn" href="#q31">31</a><label for="a-proper-names-2">Does a name take a plural or a gender?</label></p><p class="today">Nothing is harvested yet.</p><textarea id="a-proper-names-2" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes. as determined by daughter</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section><section class="set" id="set-sets-pointing-and-asking-words"><h3>Pointing and asking words<small>outside itself it waits on Gender</small></h3><div class="cl" id="c-small-adverbs"><h4><a href="grammar/index.html#small-adverbs">Adverbs of place, time and manner</a><small>§44</small></h4><p class="waits">Waits only on the rules. Holds up 1.</p><div class="q answered" id="q38" data-key="small-adverbs/1" data-q="Which words for *now, here, there, also, already, still, never, always*?"><p class="line"><a class="qn" href="#q38">38</a><label for="a-small-adverbs-1">Which words for <em>now, here, there, also, already, still, never, always</em>?</label></p><p class="today">Today the build picks some like any other word.</p><textarea id="a-small-adverbs-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">sure, go for it. </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-demonstratives"><h4><a href="grammar/index.html#demonstratives">Demonstratives</a><small>§53</small></h4><p class="waits">Waits on: Gender (a form for each gender). Holds up 1.</p><div class="q answered" id="q47" data-key="demonstratives/1" data-q="Which words for *this* and *that*?"><p class="line"><a class="qn" href="#q47">47</a><label for="a-demonstratives-1">Which words for <em>this</em> and <em>that</em>?</label></p><p class="today">Today two, picked like any other word.</p><textarea id="a-demonstratives-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">i'd have to see a table to analyze. </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-relative"><h4><a href="grammar/index.html#relative">The relative pronoun</a><small>§54</small></h4><p class="waits">Waits only on the rules. Holds up 2.</p><div class="q answered" id="q48" data-key="relative/1" data-q="Is the relative one word that never changes (*ke*)?"><p class="line"><a class="qn" href="#q48">48</a><label for="a-relative-1">Is the relative one word that never changes (<em>ke</em>)?</label></p><p class="today">Today the chapter's draft says so.</p><textarea id="a-relative-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">no, it has variations.      </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-question-words"><h4><a href="grammar/index.html#question-words">Question words</a><small>§55</small></h4><p class="waits">Waits only on the rules. Holds up 2.</p><div class="q answered" id="q49" data-key="question-words/1" data-q="Which words for *who, what, where, when, how, why*?"><p class="line"><a class="qn" href="#q49">49</a><label for="a-question-words-1">Which words for <em>who, what, where, when, how, why</em>?</label></p><p class="today">Today five picked like any other word, and no <em>why</em>.</p><textarea id="a-question-words-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">i'd have to see a table to analyze</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section><section class="set" id="set-sets-pronouns"><h3>Pronouns<small>outside itself it waits on Gender</small></h3><div class="cl" id="c-personal-pronouns"><h4><a href="grammar/index.html#personal-pronouns">Personal pronouns</a><small>§45</small></h4><p class="waits">Waits on: Subject, object and indirect forms (the rows of the table); Gender (<em>he</em>, <em>she</em> and <em>it</em>). Holds up 3.</p><div class="q answered" id="q39" data-key="personal-pronouns/1" data-q="Which subject pronouns, and are there words for *she* and *it*?"><p class="line"><a class="qn" href="#q39">39</a><label for="a-personal-pronouns-1">Which subject pronouns, and are there words for <em>she</em> and <em>it</em>?</label></p><p class="today">Today six subject forms picked like any other word, with no <em>she</em> and no <em>it</em>.</p><textarea id="a-personal-pronouns-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">haha! of course we need 'she' . i'd have to see a table to analyze</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-polite-you"><h4><a href="grammar/index.html#polite-you">Familiar and polite <em>you</em></a><small>§46</small></h4><p class="waits">Waits on: Personal pronouns (it is a row of the same table). Nothing waits on it.</p><div class="q answered" id="q40" data-key="polite-you/1" data-q="Is there a polite *you* apart from the familiar one (Spanish *usted*, French *vous*)?"><p class="line"><a class="qn" href="#q40">40</a><label for="a-polite-you-1">Is there a polite <em>you</em> apart from the familiar one (Spanish <em>usted</em>, French <em>vous</em>)?</label></p><p class="today">Nothing is written. The word list has one <em>you</em> for one person and one for several.</p><textarea id="a-polite-you-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, but must be </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-reflexive"><h4><a href="grammar/index.html#reflexive">Reflexive pronouns</a><small>§49</small></h4><p class="waits">Waits on: Subject, object and indirect forms (it is an object form). Holds up 1.</p><div class="q answered" id="q43" data-key="reflexive/1" data-q="Is there a reflexive pronoun (*se*)?"><p class="line"><a class="qn" href="#q43">43</a><label for="a-reflexive-1">Is there a reflexive pronoun (<em>se</em>)?</label></p><p class="today">Nothing is written.</p><textarea id="a-reflexive-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, probably 'se' . depends on competing homophones</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-possessives"><h4><a href="grammar/index.html#possessives">Possessives</a><small>§52</small></h4><p class="waits">Waits on: Personal pronouns (one for each person); Gender (whether they agree). Holds up 1.</p><div class="q answered" id="q46" data-key="possessives/1" data-q="Which words for *my, your, his, her, our, their*, and do they agree like adjectives?"><p class="line"><a class="qn" href="#q46">46</a><label for="a-possessives-1">Which words for <em>my, your, his, her, our, their</em>, and do they agree like adjectives?</label></p><p class="today">Today none.</p><textarea id="a-possessives-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, and yes </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section><section class="set" id="set-sets-verbs"><h3>Verbs<small class="done">closed on itself</small></h3><div class="cl" id="c-verb-picks"><h4><a href="grammar/index.html#verb-picks">Your picks so far</a><small>§59</small></h4><p class="waits">Waits on: Tenses and moods (the rows to fill). Holds up 1.</p><div class="q answered" id="q51" data-key="verb-picks/1" data-q="Which forms for the verbs your notes have not finished?"><p class="line"><a class="qn" href="#q51">51</a><label for="a-verb-picks-1">Which forms for the verbs your notes have not finished?</label></p><p class="today">The clause counts what is written.</p><textarea id="a-verb-picks-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">still working on all. </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-verb-endings"><h4><a href="grammar/index.html#verb-endings">Regular verb endings</a><small>§60</small></h4><p class="waits">Waits on: Tenses and moods (the rows to fill). Holds up 2.</p><div class="q answered" id="q52" data-key="verb-endings/1" data-q="Which endings does a regular verb take in each tense and person?"><p class="line"><a class="qn" href="#q52">52</a><label for="a-verb-endings-1">Which endings does a regular verb take in each tense and person?</label></p><p class="today">Today none is picked, and the build attaches endings nobody chose.</p><textarea id="a-verb-endings-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">still working on it</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-nonfinite"><h4><a href="grammar/index.html#nonfinite">Infinitive, participles, imperative</a><small>§61</small></h4><p class="waits">Waits on: Tenses and moods (which participles there are). Holds up 3.</p><div class="q answered" id="q53" data-key="nonfinite/1" data-q="Which endings for the infinitive, the participles and the imperative?"><p class="line"><a class="qn" href="#q53">53</a><label for="a-nonfinite-1">Which endings for the infinitive, the participles and the imperative?</label></p><p class="today">Today the build attaches ones nobody chose.</p><textarea id="a-nonfinite-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">infinitive: -ar,-ir,-er,-ere ; needs table for analysis; imperative is ongoing via verb table</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-to-be"><h4><a href="grammar/index.html#to-be">To be</a><small>§63</small></h4><p class="waits">Waits on: Tenses and moods (the rows to fill). Holds up 2.</p><div class="q answered" id="q55" data-key="to-be/1" data-q="Which forms does *to be* have?"><p class="line"><a class="qn" href="#q55">55</a><label for="a-to-be-1">Which forms does <em>to be</em> have?</label></p><p class="today">Today the code's placeholder present.</p><textarea id="a-to-be-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">ser</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section><section class="set" id="set-sets-numerals"><h3>Numerals<small>outside itself it waits on Gender, Adjective forms</small></h3><div class="cl" id="c-cardinals"><h4><a href="grammar/index.html#cardinals">One to ten</a><small>§66</small></h4><p class="waits">Waits on: Gender (<em>one</em> and <em>two</em> have two forms in many daughters). Holds up 7.</p><div class="q answered" id="q59" data-key="cardinals/1" data-q="Which words for nought to ten?"><p class="line"><a class="qn" href="#q59">59</a><label for="a-cardinals-1">Which words for nought to ten?</label></p><p class="today">Today one to five are picked like any other word.</p><textarea id="a-cardinals-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">picked like any word, but needs special care for concordance. 1-20 are special cases also in ordinal form, but extends </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-higher-numbers"><h4><a href="grammar/index.html#higher-numbers">Tens, hundreds and the numbers between</a><small>§67</small></h4><p class="waits">Waits on: One to ten (they are built from them). Nothing waits on it.</p><div class="q answered" id="q60" data-key="higher-numbers/1" data-q="Which words for the tens, hundred and thousand, and is *eleven* one word or *ten and one*?"><p class="line"><a class="qn" href="#q60">60</a><label for="a-higher-numbers-1">Which words for the tens, hundred and thousand, and is <em>eleven</em> one word or <em>ten and one</em>?</label></p><p class="today">Nothing is picked.</p><textarea id="a-higher-numbers-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">tbd by analysis. mil for sure is 1000; eleven one word. ... </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-ordinals"><h4><a href="grammar/index.html#ordinals">Ordinals</a><small>§68</small></h4><p class="waits">Waits on: One to ten (whether they are built from them); Adjective forms (an ordinal agrees like an adjective). Holds up 1.</p><div class="q answered" id="q61" data-key="ordinals/1" data-q="Is an ordinal a word of its own or built from its cardinal?"><p class="line"><a class="qn" href="#q61">61</a><label for="a-ordinals-1">Is an ordinal a word of its own or built from its cardinal?</label></p><p class="today">Nothing is picked.</p><textarea id="a-ordinals-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">built from cardinal</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-fractions"><h4><a href="grammar/index.html#fractions">Fractions, multiples and groups</a><small>§69</small></h4><p class="waits">Waits on: Ordinals (the daughters build fractions from them). Nothing waits on it.</p><div class="q answered" id="q62" data-key="fractions/1" data-q="How are fractions (*a half*, *three quarters*), multiples (*double*) and groups (*a dozen*) said?"><p class="line"><a class="qn" href="#q62">62</a><label for="a-fractions-1">How are fractions (<em>a half</em>, <em>three quarters</em>), multiples (<em>double</em>) and groups (<em>a dozen</em>) said?</label></p><p class="today">Nothing is written.</p><textarea id="a-fractions-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">developed based on ordinal...</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section></section><section class="chapter stage" id="stage-lexicon" data-stage="lexicon"><h2>4. The lexicon</h2><p>Every other word. It comes last because it gives way to everything above: the closed sets have taken their forms, and the endings are counted in each root's length.</p><p class="note">Every clause here also waits on all the rules of the game.</p><section class="set" id="set-lexicon-the-lexicon"><div class="cl" id="c-meanings"><h4><a href="grammar/index.html#meanings">The list of meanings</a><small>§3</small></h4><p class="waits">Waits only on the rules. Holds up 1.</p><div class="q answered" id="q2" data-key="meanings/1" data-q="Is the Latin Bible the list of meanings, with five modern Bibles as the guide where no Latin word survived?"><p class="line"><a class="qn" href="#q2">2</a><label for="a-meanings-1">Is the Latin Bible the list of meanings, with five modern Bibles as the guide where no Latin word survived?</label></p><p class="today">My suggestion in the log: yes.</p><textarea id="a-meanings-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, but will continue to remaining dictionaries</textarea><label class="keep"><input type="checkbox"> Take the suggestion</label><p class="was" hidden=""></p></div><div class="q answered" id="q3" data-key="meanings/2" data-q="Which list supplies the modern meanings, and how far down it?"><p class="line"><a class="qn" href="#q3">3</a><label for="a-meanings-2">Which list supplies the modern meanings, and how far down it?</label></p><p class="today">My suggestion in the log: GATITOS first, then IDS and NorthEuraLex.</p><textarea id="a-meanings-2" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">sure ... down the line we shall go to 50,000+ words though , recall</textarea><label class="keep"><input type="checkbox"> Take the suggestion</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-sex-pairs"><h4><a href="grammar/index.html#sex-pairs">Male and female of one noun</a><small>§32</small></h4><p class="waits">Waits on: Gender (the feminine ending it would take); Derived words and compounds (it would be a derived word). Holds up 1.</p><div class="q answered" id="q26" data-key="sex-pairs/1" data-q="Is the female of a person or an animal a word of its own, or the male's root with a feminine ending (*gato*, *gata*)?"><p class="line"><a class="qn" href="#q26">26</a><label for="a-sex-pairs-1">Is the female of a person or an animal a word of its own, or the male's root with a feminine ending (<em>gato</em>, <em>gata</em>)?</label></p><p class="today">Today the build picks each as a meaning of its own.</p><textarea id="a-sex-pairs-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">ofc it depends. nuera/ yerno</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-derivation"><h4><a href="grammar/index.html#derivation">Derived words and compounds</a><small>§79</small></h4><p class="waits">Waits only on the rules. Holds up 3.</p><div class="q answered" id="q71" data-key="derivation/1" data-q="Must a derived word share its parent's root (*solar* and *sun*)?"><p class="line"><a class="qn" href="#q71">71</a><label for="a-derivation-1">Must a derived word share its parent's root (<em>solar</em> and <em>sun</em>)?</label></p><p class="today">My suggestion in the log: yes, when most daughters that have the word build it from the same parts.</p><textarea id="a-derivation-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, of course, and this is so difficult</textarea><label class="keep"><input type="checkbox"> Take the suggestion</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-loans"><h4><a href="grammar/index.html#loans">Loans and learned coinages</a><small>§80</small></h4><p class="waits">Waits only on the rules. Holds up 1.</p><div class="q answered" id="q72" data-key="loans/1" data-q="Does a loan from outside Romance (*computer*) or a learned coinage (*televisione*) count as a daughter's form?"><p class="line"><a class="qn" href="#q72">72</a><label for="a-loans-1">Does a loan from outside Romance (<em>computer</em>) or a learned coinage (<em>televisione</em>) count as a daughter's form?</label></p><p class="today">My suggestion in the log: coinages count, and a loan only where no daughter has a word of its own.</p><textarea id="a-loans-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, coinages are fine</textarea><label class="keep"><input type="checkbox"> Take the suggestion</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-word-list"><h4><a href="grammar/index.html#word-list">Word list</a><small>§82</small></h4><p class="waits">Waits on: The list of meanings (which rows there are); Loans and learned coinages (which forms compete); Derived words and compounds (whether a word is picked alone or with its family); Male and female of one noun (whether <em>she-cat</em> is a row); The plural (it is counted in every noun's length); Adjective forms (they are counted in every adjective's length); Regular verb endings (they are counted in every verb's length); Adjective position (a phrase is built noun first); The definite article (it takes its form first); The indefinite article (it takes its form first); Prepositions (it takes its form first); Conjunctions (it takes its form first); Yes, no and not (it takes its form first); Personal pronouns (it takes its form first); Possessives (it takes its form first); Demonstratives (it takes its form first); The relative pronoun (it takes its form first); Question words (it takes its form first); Adverbs of place, time and manner (it takes its form first); To be (it takes its form first); One to ten (it takes its form first). Nothing waits on it.</p><p class="waits">No question of its own: this is the building of the lexicon itself.</p></div></section></section><section class="chapter stage" id="stage-anytime" data-stage="anytime"><h2>Any time</h2><p>Nothing in the stages above waits on these. Each can be answered as soon as the words it uses exist.</p><section class="set" id="set-anytime-spelling"><h3>Spelling</h3><div class="cl" id="c-no-letter"><h4><a href="grammar/index.html#no-letter">Sounds that have no letter yet</a><small>§11</small></h4><p class="waits">Waits on: Sounds outside the inventory (only a sound that stays needs a letter). Nothing waits on it.</p><div class="q answered" id="q8" data-key="no-letter/1" data-q="Which letter, pair of letters or context rule writes each sound that has none? Inside the inventory these are /ɛ/, /ɔ/ and /d͡ʒ/."><p class="line"><a class="qn" href="#q8">8</a><label for="a-no-letter-1">Which letter, pair of letters or context rule writes each sound that has none? Inside the inventory these are /ɛ/, /ɔ/ and /d͡ʒ/.</label></p><p class="today">Today such a sound is printed as its phonetic sign in brackets.</p><textarea id="a-no-letter-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">phonetic in brakcets is fine</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-r-sounds"><h4><a href="grammar/index.html#r-sounds">The r sounds</a><small>§13</small></h4><p class="waits">Waits on: Sounds outside the inventory (whether the back r stays a sound of its own). Nothing waits on it.</p><div class="q answered" id="q9" data-key="r-sounds/1" data-q="Is *ř* a letter of the language for a back r, or do all r sounds become one *r*?"><p class="line"><a class="qn" href="#q9">9</a><label for="a-r-sounds-1">Is <em>ř</em> a letter of the language for a back r, or do all r sounds become one <em>r</em>?</label></p><p class="today">Today <em>ř</em> is written only on the two-language pages.</p><textarea id="a-r-sounds-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">ř is trilled r. not sure how useful.  </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-letters"><h4><a href="grammar/index.html#letters">The letters</a><small>§14</small></h4><p class="waits">Waits on nothing. Nothing waits on it.</p><div class="q answered" id="q10" data-key="letters/1" data-q="Do you confirm the letter table, with *x* for &quot;sh&quot;, *c* for &quot;ch&quot;, and *k* and *g* always hard?"><p class="line"><a class="qn" href="#q10">10</a><label for="a-letters-1">Do you confirm the letter table, with <em>x</em> for "sh", <em>c</em> for "ch", and <em>k</em> and <em>g</em> always hard?</label></p><p class="today">Today it is the code's table.</p><textarea id="a-letters-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">for my eyes, please use sh and ch. that way, we can simplify later. </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-hiatus-spelling"><h4><a href="grammar/index.html#hiatus-spelling">Writing a hiatus, and the letter y</a><small>§17</small></h4><p class="waits">Waits on nothing. Holds up 1.</p><div class="q answered" id="q11" data-key="hiatus-spelling/1" data-q="Is a vowel of its own beside another vowel marked with an acute (*fría*), and is /j/ between two vowels written *y* (*oyes*)?"><p class="line"><a class="qn" href="#q11">11</a><label for="a-hiatus-spelling-1">Is a vowel of its own beside another vowel marked with an acute (<em>fría</em>), and is /j/ between two vowels written <em>y</em> (<em>oyes</em>)?</label></p><p class="today">Today this is my draft, and every report spells so.</p><textarea id="a-hiatus-spelling-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">sure, but dipthongs exist. accent breaks dipthong. sure, 'y' is fine but dipthongs should subsume. naturally, oyes must be inferred from /j/ in orthography. 'oes' wouldn't imply a /j/ sensibly</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-capitals"><h4><a href="grammar/index.html#capitals">Capital letters</a><small>§19</small></h4><p class="waits">Waits on nothing. Nothing waits on it.</p><div class="q answered" id="q13" data-key="capitals/1" data-q="Which words take a capital letter: names only, or also the first word of a sentence?"><p class="line"><a class="qn" href="#q13">13</a><label for="a-capitals-1">Which words take a capital letter: names only, or also the first word of a sentence?</label></p><p class="today">Today names keep theirs and the sample sentences begin with one.</p><textarea id="a-capitals-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">follow the rules of the major romance . capitalize sentence starts and proper nouns while keeping days, months, seasons, languages, and nationalities lowercase [Fin del texto destacado] </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-punctuation"><h4><a href="grammar/index.html#punctuation">Punctuation</a><small>§20</small></h4><p class="waits">Waits on nothing. Nothing waits on it.</p><div class="q answered" id="q14" data-key="punctuation/1" data-q="Which punctuation marks does Vulgultra use?"><p class="line"><a class="qn" href="#q14">14</a><label for="a-punctuation-1">Which punctuation marks does Vulgultra use?</label></p><p class="today">Today only the full stop appears.</p><textarea id="a-punctuation-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">{,-?!} </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-stress"><h4><a href="grammar/index.html#stress">Stress</a><small>§24</small></h4><p class="waits">Waits on: Writing a hiatus, and the letter y (the acute is already in use there). Nothing waits on it.</p><div class="q answered" id="q18" data-key="stress/1" data-q="Where does stress fall, and what marks it in a word that departs from the rule?"><p class="line"><a class="qn" href="#q18">18</a><label for="a-stress-1">Where does stress fall, and what marks it in a word that departs from the rule?</label></p><p class="today">Today the chapter says the syllable before the last, unmarked. The code keeps no stress at all.</p><textarea id="a-stress-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">paroxyton is the default stress pattern in orthography</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section><section class="set" id="set-anytime-the-sentence"><h3>The sentence</h3><div class="cl" id="c-elision"><h4><a href="grammar/index.html#elision">Vowels that meet between words</a><small>§25</small></h4><p class="waits">Waits on: The definite article (the word that would lose its vowel); Prepositions (the same). Nothing waits on it.</p><div class="q answered" id="q19" data-key="elision/1" data-q="When a word that ends in a vowel meets one that begins with one, is a vowel dropped or are the two said as one syllable (French *l'ami*)?"><p class="line"><a class="qn" href="#q19">19</a><label for="a-elision-1">When a word that ends in a vowel meets one that begins with one, is a vowel dropped or are the two said as one syllable (French <em>l'ami</em>)?</label></p><p class="today">Nothing is written. Every word is counted on its own.</p><textarea id="a-elision-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">see 22. we have articles:= {u,a,us,as} with optional "l'+noun" if starting with vowel/h muet. Elision when convenient</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-article-contraction"><h4><a href="grammar/index.html#article-contraction">Article and preposition together</a><small>§28</small></h4><p class="waits">Waits on: The definite article (one half of it); Prepositions (the other half). Nothing waits on it.</p><div class="q answered" id="q22" data-key="article-contraction/1" data-q="Does an article fuse with a preposition before it (Portuguese *do*, Italian *del*)?"><p class="line"><a class="qn" href="#q22">22</a><label for="a-article-contraction-1">Does an article fuse with a preposition before it (Portuguese <em>do</em>, Italian <em>del</em>)?</label></p><p class="today">Nothing is written. It waits on the article and the prepositions.</p><textarea id="a-article-contraction-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">hell yea</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-article-use"><h4><a href="grammar/index.html#article-use">Where an article is used</a><small>§29</small></h4><p class="waits">Waits on: The definite article (there must be one); The indefinite article (there must be one). Nothing waits on it.</p><div class="q answered" id="q23" data-key="article-use/1" data-q="Where does an article stand and where is it left out: before a name, before a title, before a whole kind (*man is mortal*)?"><p class="line"><a class="qn" href="#q23">23</a><label for="a-article-use-1">Where does an article stand and where is it left out: before a name, before a title, before a whole kind (<em>man is mortal</em>)?</label></p><p class="today">Nothing is written.</p><textarea id="a-article-use-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">no articles before names/title . before whole kind, always. e.g. 'L'homme est cruel' ; We bake in an retrograde elision 'L' into nouns starting with vowels/"h muet"  e.g. to the effect of  " o chat "= the cat  ; "l'hom = the man" .  For simplicity!</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-apposition"><h4><a href="grammar/index.html#apposition">A noun beside a noun</a><small>§36</small></h4><p class="waits">Waits on nothing. Nothing waits on it.</p><div class="q answered" id="q29" data-key="apposition/1" data-q="May a noun stand right after another to describe it, with nothing between (*virgin forest*, *the river Po*)?"><p class="line"><a class="qn" href="#q29">29</a><label for="a-apposition-1">May a noun stand right after another to describe it, with nothing between (<em>virgin forest</em>, <em>the river Po</em>)?</label></p><p class="today">Nothing is written.</p><textarea id="a-apposition-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">tbd. what's the overwhelming norm?</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-comparison"><h4><a href="grammar/index.html#comparison">Comparison</a><small>§41</small></h4><p class="waits">Waits on: Adjective forms (what is compared). Nothing waits on it.</p><div class="q answered" id="q35" data-key="comparison/1" data-q="How are *more*, *most*, *less* and *as ... as* said?"><p class="line"><a class="qn" href="#q35">35</a><label for="a-comparison-1">How are <em>more</em>, <em>most</em>, <em>less</em> and <em>as ... as</em> said?</label></p><p class="today">Nothing is written.</p><textarea id="a-comparison-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">tbd via table</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-adjective-as-noun"><h4><a href="grammar/index.html#adjective-as-noun">Adjectives used as nouns</a><small>§42</small></h4><p class="waits">Waits on: The definite article (<em>the good</em>); Adjective forms (the form it keeps). Nothing waits on it.</p><div class="q answered" id="q36" data-key="adjective-as-noun/1" data-q="May an adjective stand alone as a noun (*the good*, *the small one*), and does it then take an article and a plural?"><p class="line"><a class="qn" href="#q36">36</a><label for="a-adjective-as-noun-1">May an adjective stand alone as a noun (<em>the good</em>, <em>the small one</em>), and does it then take an article and a plural?</label></p><p class="today">Nothing is written.</p><textarea id="a-adjective-as-noun-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">requires articles/plurality</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-adverb-formation"><h4><a href="grammar/index.html#adverb-formation">Adverbs made from adjectives</a><small>§43</small></h4><p class="waits">Waits on: Adjective forms (what an adverb is built on); Derived words and compounds (it is a derived word). Nothing waits on it.</p><div class="q answered" id="q37" data-key="adverb-formation/1" data-q="How is an adverb made from an adjective (the *-mente* kind)?"><p class="line"><a class="qn" href="#q37">37</a><label for="a-adverb-formation-1">How is an adverb made from an adjective (the <em>-mente</em> kind)?</label></p><p class="today">Nothing is picked.</p><textarea id="a-adverb-formation-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">table needed. ~ment most likely</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-pro-drop"><h4><a href="grammar/index.html#pro-drop">Leaving out the subject</a><small>§48</small></h4><p class="waits">Waits on: Regular verb endings (the ending must show the person). Nothing waits on it.</p><div class="q answered" id="q42" data-key="pro-drop/1" data-q="May the subject pronoun be left out?"><p class="line"><a class="qn" href="#q42">42</a><label for="a-pro-drop-1">May the subject pronoun be left out?</label></p><p class="today">Today the chapter says yes, and the sample sentences print it.</p><textarea id="a-pro-drop-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">definitely </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-impersonal"><h4><a href="grammar/index.html#impersonal">An unnamed subject</a><small>§50</small></h4><p class="waits">Waits on: Reflexive pronouns (one way the daughters say it). Nothing waits on it.</p><div class="q answered" id="q44" data-key="impersonal/1" data-q="How is an unnamed subject said (*one says*, French *on dit*, Spanish *se dice*)?"><p class="line"><a class="qn" href="#q44">44</a><label for="a-impersonal-1">How is an unnamed subject said (<em>one says</em>, French <em>on dit</em>, Spanish <em>se dice</em>)?</label></p><p class="today">Nothing is written.</p><textarea id="a-impersonal-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">the former. one says, </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-pronoun-position"><h4><a href="grammar/index.html#pronoun-position">Where an object pronoun stands</a><small>§51</small></h4><p class="waits">Waits on: Subject, object and indirect forms (there must be an object form to place). Nothing waits on it.</p><div class="q answered" id="q45" data-key="pronoun-position/1" data-q="Does an object pronoun stand before the verb or after it (Spanish *lo veo*, *verlo*), and in what order do two of them go?"><p class="line"><a class="qn" href="#q45">45</a><label for="a-pronoun-position-1">Does an object pronoun stand before the verb or after it (Spanish <em>lo veo</em>, <em>verlo</em>), and in what order do two of them go?</label></p><p class="today">Nothing is written. It waits on the object forms.</p><textarea id="a-pronoun-position-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">io do verb, like italian/es/pt</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-infinitive-uses"><h4><a href="grammar/index.html#infinitive-uses">Uses of the infinitive</a><small>§62</small></h4><p class="waits">Waits on: Infinitive, participles, imperative (the infinitive itself); Prepositions (the small word before it). Nothing waits on it.</p><div class="q answered" id="q54" data-key="infinitive-uses/1" data-q="Which small word, if any, stands before an infinitive (*easy to open*, *in order to see*), and may an infinitive be used as a noun?"><p class="line"><a class="qn" href="#q54">54</a><label for="a-infinitive-uses-1">Which small word, if any, stands before an infinitive (<em>easy to open</em>, <em>in order to see</em>), and may an infinitive be used as a noun?</label></p><p class="today">Nothing is written.</p><textarea id="a-infinitive-uses-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">none needed. "j'aime etre". yes, as a noun</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-compound-tenses"><h4><a href="grammar/index.html#compound-tenses">Compound tenses</a><small>§64</small></h4><p class="waits">Waits on: Infinitive, participles, imperative (the participle); Your picks so far (<em>have</em> and <em>stare</em>). Nothing waits on it.</p><div class="q answered" id="q56" data-key="compound-tenses/1" data-q="Is there a past made of *have* and a participle (Spanish *he comido*)?"><p class="line"><a class="qn" href="#q56">56</a><label for="a-compound-tenses-1">Is there a past made of <em>have</em> and a participle (Spanish <em>he comido</em>)?</label></p><p class="today">Nothing is written.</p><textarea id="a-compound-tenses-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div><div class="q answered" id="q57" data-key="compound-tenses/2" data-q="Is there a progressive made of *stare* and a participle (Spanish *está comiendo*)?"><p class="line"><a class="qn" href="#q57">57</a><label for="a-compound-tenses-2">Is there a progressive made of <em>stare</em> and a participle (Spanish <em>está comiendo</em>)?</label></p><p class="today">Nothing is written.</p><textarea id="a-compound-tenses-2" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-passive"><h4><a href="grammar/index.html#passive">The passive</a><small>§65</small></h4><p class="waits">Waits on: Infinitive, participles, imperative (the participle); To be (the verb it is built with). Nothing waits on it.</p><div class="q answered" id="q58" data-key="passive/1" data-q="Is the passive *to be* and a participle, with no endings of its own?"><p class="line"><a class="qn" href="#q58">58</a><label for="a-passive-1">Is the passive <em>to be</em> and a participle, with no endings of its own?</label></p><p class="today">Today the chapter's draft says so.</p><textarea id="a-passive-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-number-writing"><h4><a href="grammar/index.html#number-writing">Decimals, dates and the time of day</a><small>§70</small></h4><p class="waits">Waits on: One to ten (the numbers that are read out). Nothing waits on it.</p><div class="q answered" id="q63" data-key="number-writing/1" data-q="How are decimals, sums, dates and the time of day written and said?"><p class="line"><a class="qn" href="#q63">63</a><label for="a-number-writing-1">How are decimals, sums, dates and the time of day written and said?</label></p><p class="today">Nothing is written.</p><textarea id="a-number-writing-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">pi would be 3,14152 ... ; to be determined by analyzing usage across languages. should be simple tho. ~Oggi é .... </textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-word-order"><h4><a href="grammar/index.html#word-order">Word order</a><small>§74</small></h4><p class="waits">Waits on nothing. Nothing waits on it.</p><div class="q answered" id="q67" data-key="word-order/1" data-q="Is the order subject, verb, object, and in a noun phrase article, noun, adjective?"><p class="line"><a class="qn" href="#q67">67</a><label for="a-word-order-1">Is the order subject, verb, object, and in a noun phrase article, noun, adjective?</label></p><p class="today">Today the chapter's draft.</p><textarea id="a-word-order-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes, yes</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-negation"><h4><a href="grammar/index.html#negation">Negation</a><small>§75</small></h4><p class="waits">Waits on: Yes, no and not (the word <em>not</em>). Nothing waits on it.</p><div class="q answered" id="q68" data-key="negation/1" data-q="Is a sentence negated by one short word before the verb?"><p class="line"><a class="qn" href="#q68">68</a><label for="a-negation-1">Is a sentence negated by one short word before the verb?</label></p><p class="today">Today the chapter's draft.</p><textarea id="a-negation-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-questions"><h4><a href="grammar/index.html#questions">Questions</a><small>§76</small></h4><p class="waits">Waits on: Question words (the words that open one). Nothing waits on it.</p><div class="q answered" id="q69" data-key="questions/1" data-q="How is a question formed: by word order, by a word of its own, or by the voice alone?"><p class="line"><a class="qn" href="#q69">69</a><label for="a-questions-1">How is a question formed: by word order, by a word of its own, or by the voice alone?</label></p><p class="today">Nothing is written.</p><textarea id="a-questions-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">Word order as pt/it/es</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div><div class="cl" id="c-subordinate-clauses"><h4><a href="grammar/index.html#subordinate-clauses">A clause inside a sentence</a><small>§77</small></h4><p class="waits">Waits on: The relative pronoun (the same word may serve); Conjunctions (the words that join clauses). Nothing waits on it.</p><div class="q answered" id="q70" data-key="subordinate-clauses/1" data-q="Does one word, *ke*, introduce every clause inside a sentence?"><p class="line"><a class="qn" href="#q70">70</a><label for="a-subordinate-clauses-1">Does one word, <em>ke</em>, introduce every clause inside a sentence?</label></p><p class="today">Today the chapter's draft.</p><textarea id="a-subordinate-clauses-1" rows="2" autocomplete="off" spellcheck="true" placeholder="Your answer">yes</textarea><label class="keep"><input type="checkbox"> Leave it as it stands</label><p class="was" hidden=""></p></div></div></section></section><section class="chapter" id="else"><h2>Anything else</h2><div class="q free" data-key="_note" data-q="Anything else"><p class="line"><label for="a-_note">A decision none of the questions covers, or a question that is put wrongly.</label></p><textarea id="a-_note" rows="4" autocomplete="off" spellcheck="true" placeholder="Your answer"></textarea><p class="was" hidden=""></p></div></section>
+</main>
+</div>
+<script type="application/json" id="answers">
+{
+ "version": 1,
+ "saved": "2027-01-02T00:28:52.794Z",
+ "answers": {
+  "sources/1": {
+   "question": "Do an earlier stage of a language, a written standard nobody speaks, an unproofread scan and \"shared\" Occitan count as a language's forms?",
+   "text": "keep out",
+   "keep": false,
+   "at": "2027-01-01T17:35:59.742Z"
+  },
+  "conjunctions/1": {
+   "question": "Which words for *and, or, but, if, because*?",
+   "text": "i'd have to see a table to analyze",
+   "keep": false,
+   "at": "2027-01-01T23:18:45.934Z"
+  },
+  "questions/1": {
+   "question": "How is a question formed: by word order, by a word of its own, or by the voice alone?",
+   "text": "Word order as pt/it/es",
+   "keep": false,
+   "at": "2027-01-01T18:27:36.989Z"
+  },
+  "subordinate-clauses/1": {
+   "question": "Does one word, *ke*, introduce every clause inside a sentence?",
+   "text": "yes",
+   "keep": false,
+   "at": "2027-01-01T18:27:43.747Z"
+  },
+  "negation/1": {
+   "question": "Is a sentence negated by one short word before the verb?",
+   "text": "yes",
+   "keep": false,
+   "at": "2027-01-01T18:27:49.687Z"
+  },
+  "word-order/1": {
+   "question": "Is the order subject, verb, object, and in a noun phrase article, noun, adjective?",
+   "text": "yes, yes",
+   "keep": false,
+   "at": "2027-01-01T18:27:58.269Z"
+  },
+  "passive/1": {
+   "question": "Is the passive *to be* and a participle, with no endings of its own?",
+   "text": "yes",
+   "keep": false,
+   "at": "2027-01-01T18:28:05.811Z"
+  },
+  "compound-tenses/2": {
+   "question": "Is there a progressive made of *stare* and a participle (Spanish *está comiendo*)?",
+   "text": "yes",
+   "keep": false,
+   "at": "2027-01-01T18:28:11.811Z"
+  },
+  "compound-tenses/1": {
+   "question": "Is there a past made of *have* and a participle (Spanish *he comido*)?",
+   "text": "yes",
+   "keep": false,
+   "at": "2027-01-01T18:28:18.105Z"
+  },
+  "ties/1": {
+   "question": "Which breaks a tie first, recognisability or sound-pair variety, where do sound shares go, and does the same rule hold for the small words?",
+   "text": "recognisability -> sound pair variety -> near misses",
+   "keep": false,
+   "at": "2027-01-01T23:12:54.789Z"
+  },
+  "ties/2": {
+   "question": "Is a root you approve pinned, so that adding words cannot change it?",
+   "text": "yes, the verb stems are to be chosen as I lay out",
+   "keep": false,
+   "at": "2027-01-01T23:13:16.764Z"
+  },
+  "ties/3": {
+   "question": "Which sounds count as close, and how much recognition may be given up to keep two words apart?",
+   "text": "rough ipa classification distance",
+   "keep": false,
+   "at": "2027-01-01T23:14:01.566Z"
+  },
+  "smoothing/1": {
+   "question": "Which sound of the inventory does each outside sound move to? The table is yours to comb row by row.",
+   "text": "tbd",
+   "keep": false,
+   "at": "2027-01-01T23:14:09.990Z"
+  },
+  "double-consonants/1": {
+   "question": "May a word have a double consonant, written twice (*akkua*)?",
+   "text": "yes",
+   "keep": false,
+   "at": "2027-01-01T23:14:21.125Z"
+  },
+  "syllable/1": {
+   "question": "Do you confirm which groups of consonants may begin and end a syllable?",
+   "text": "no, that is open ended",
+   "keep": false,
+   "at": "2027-01-01T23:14:40.672Z"
+  },
+  "repair/1": {
+   "question": "Is a form with a group of consonants no syllable allows repaired with an *e* (French *quatre*, *katre*), or dropped?",
+   "text": "don't auto-repair, because we are not blocking anything apriori, musicality must under go epethesis after lexicon established",
+   "keep": false,
+   "at": "2027-01-01T23:15:34.700Z"
+  },
+  "merges/1": {
+   "question": "Do the merges recorded on 5 October stand (/ʎ/ to /lj/, /ɲ/ to /nj/ and the rest)?",
+   "text": "yes, for now",
+   "keep": false,
+   "at": "2027-01-01T23:15:42.420Z"
+  },
+  "gender/1": {
+   "question": "Two genders or three?",
+   "text": "two",
+   "keep": false,
+   "at": "2027-01-01T23:15:44.952Z"
+  },
+  "gender/2": {
+   "question": "Is a noun's gender read from its source word?",
+   "text": "yes",
+   "keep": false,
+   "at": "2027-01-01T23:15:48.992Z"
+  },
+  "plural/1": {
+   "question": "How does a noun form its plural: with *-s* (18 languages), with a vowel (9), or not at all (3)?",
+   "text": "s",
+   "keep": false,
+   "at": "2027-01-01T23:15:54.839Z"
+  },
+  "adjective-position/1": {
+   "question": "Does the adjective follow its noun (*gato roho*)?",
+   "text": "yes, and  emphasis can be formed with ADJ - NOUN . ",
+   "keep": false,
+   "at": "2027-01-01T23:16:39.571Z"
+  },
+  "definite-article/1": {
+   "question": "Does Vulgultra have a definite article, and which forms?",
+   "text": "o, a, os, as. keep in mind it's [u],[u]s sounding. maybe, we rewrite as 'u' for now",
+   "keep": false,
+   "at": "2027-01-01T23:17:20.121Z"
+  },
+  "indefinite-article/1": {
+   "question": "Does Vulgultra have an indefinite article, and which forms?",
+   "text": "yes, as yet to be determined tbh. for sure sing.-f,sing-m,plur-f,plur-m variations. i'd have to see a table to analyze",
+   "keep": false,
+   "at": "2027-01-01T23:18:39.910Z"
+  },
+  "possession/1": {
+   "question": "Which preposition marks the owner (*of*)?",
+   "text": "not sure, sing.-f,sing-m,plur-f,plur-m variations for sure though. i'd have to see a table to analyze",
+   "keep": false,
+   "at": "2027-01-01T23:18:41.397Z"
+  },
+  "prepositions/1": {
+   "question": "Which words for *in, to, of, from, with, on, for, by, without*?",
+   "text": "i'd have to see a table to analyze",
+   "keep": false,
+   "at": "2027-01-01T23:18:35.543Z"
+  },
+  "yes-no/1": {
+   "question": "Which words for *yes*, *no* and *not*?",
+   "text": "i'd have to see a table to analyze",
+   "keep": false,
+   "at": "2027-01-01T23:18:49.050Z"
+  },
+  "proper-names/1": {
+   "question": "Does a name's form come from the daughters like any word, or from one fixed source adapted by rule?",
+   "text": "from daughters, adopted sound-wise to vulgultra inventory",
+   "keep": false,
+   "at": "2027-01-01T23:19:39.148Z"
+  },
+  "proper-names/2": {
+   "question": "Does a name take a plural or a gender?",
+   "text": "yes. as determined by daughter",
+   "keep": false,
+   "at": "2027-01-01T23:20:25.534Z"
+  },
+  "small-adverbs/1": {
+   "question": "Which words for *now, here, there, also, already, still, never, always*?",
+   "text": "sure, go for it. ",
+   "keep": false,
+   "at": "2027-01-01T23:20:35.749Z"
+  },
+  "demonstratives/1": {
+   "question": "Which words for *this* and *that*?",
+   "text": "i'd have to see a table to analyze. ",
+   "keep": false,
+   "at": "2027-01-01T23:20:46.770Z"
+  },
+  "question-words/1": {
+   "question": "Which words for *who, what, where, when, how, why*?",
+   "text": "i'd have to see a table to analyze",
+   "keep": false,
+   "at": "2027-01-01T23:21:09.747Z"
+  },
+  "personal-pronouns/1": {
+   "question": "Which subject pronouns, and are there words for *she* and *it*?",
+   "text": "haha! of course we need 'she' . i'd have to see a table to analyze",
+   "keep": false,
+   "at": "2027-01-01T23:21:31.367Z"
+  },
+  "polite-you/1": {
+   "question": "Is there a polite *you* apart from the familiar one (Spanish *usted*, French *vous*)?",
+   "text": "yes, but must be ",
+   "keep": false,
+   "at": "2027-01-01T23:21:42.448Z"
+  },
+  "reflexive/1": {
+   "question": "Is there a reflexive pronoun (*se*)?",
+   "text": "yes, probably 'se' . depends on competing homophones",
+   "keep": false,
+   "at": "2027-01-01T23:29:48.619Z"
+  },
+  "possessives/1": {
+   "question": "Which words for *my, your, his, her, our, their*, and do they agree like adjectives?",
+   "text": "yes, and yes ",
+   "keep": false,
+   "at": "2027-01-01T23:29:55.336Z"
+  },
+  "verb-picks/1": {
+   "question": "Which forms for the verbs your notes have not finished?",
+   "text": "still working on all. ",
+   "keep": false,
+   "at": "2027-01-01T23:30:04.851Z"
+  },
+  "verb-endings/1": {
+   "question": "Which endings does a regular verb take in each tense and person?",
+   "text": "still working on it",
+   "keep": false,
+   "at": "2027-01-01T23:30:16.373Z"
+  },
+  "nonfinite/1": {
+   "question": "Which endings for the infinitive, the participles and the imperative?",
+   "text": "infinitive: -ar,-ir,-er,-ere ; needs table for analysis; imperative is ongoing via verb table",
+   "keep": false,
+   "at": "2027-01-01T23:56:27.154Z"
+  },
+  "to-be/1": {
+   "question": "Which forms does *to be* have?",
+   "text": "ser",
+   "keep": false,
+   "at": "2027-01-01T23:57:42.218Z"
+  },
+  "cardinals/1": {
+   "question": "Which words for nought to ten?",
+   "text": "picked like any word, but needs special care for concordance. 1-20 are special cases also in ordinal form, but extends ",
+   "keep": false,
+   "at": "2027-01-01T23:58:36.338Z"
+  },
+  "higher-numbers/1": {
+   "question": "Which words for the tens, hundred and thousand, and is *eleven* one word or *ten and one*?",
+   "text": "tbd by analysis. mil for sure is 1000; eleven one word. ... ",
+   "keep": false,
+   "at": "2027-01-02T00:00:18.367Z"
+  },
+  "ordinals/1": {
+   "question": "Is an ordinal a word of its own or built from its cardinal?",
+   "text": "built from cardinal",
+   "keep": false,
+   "at": "2027-01-02T00:00:23.840Z"
+  },
+  "fractions/1": {
+   "question": "How are fractions (*a half*, *three quarters*), multiples (*double*) and groups (*a dozen*) said?",
+   "text": "developed based on ordinal...",
+   "keep": false,
+   "at": "2027-01-02T00:00:35.876Z"
+  },
+  "meanings/1": {
+   "question": "Is the Latin Bible the list of meanings, with five modern Bibles as the guide where no Latin word survived?",
+   "text": "yes, but will continue to remaining dictionaries",
+   "keep": false,
+   "at": "2027-01-02T00:01:06.342Z"
+  },
+  "meanings/2": {
+   "question": "Which list supplies the modern meanings, and how far down it?",
+   "text": "sure ... down the line we shall go to 50,000+ words though , recall",
+   "keep": false,
+   "at": "2027-01-02T00:02:15.533Z"
+  },
+  "sex-pairs/1": {
+   "question": "Is the female of a person or an animal a word of its own, or the male's root with a feminine ending (*gato*, *gata*)?",
+   "text": "ofc it depends. nuera/ yerno",
+   "keep": false,
+   "at": "2027-01-02T00:04:17.403Z"
+  },
+  "derivation/1": {
+   "question": "Must a derived word share its parent's root (*solar* and *sun*)?",
+   "text": "yes, of course, and this is so difficult",
+   "keep": false,
+   "at": "2027-01-02T00:04:34.090Z"
+  },
+  "loans/1": {
+   "question": "Does a loan from outside Romance (*computer*) or a learned coinage (*televisione*) count as a daughter's form?",
+   "text": "yes, coinages are fine",
+   "keep": false,
+   "at": "2027-01-02T00:04:50.540Z"
+  },
+  "relative/1": {
+   "question": "Is the relative one word that never changes (*ke*)?",
+   "text": "no, it has variations.      ",
+   "keep": false,
+   "at": "2027-01-02T00:07:34.568Z"
+  },
+  "adjective-forms/1": {
+   "question": "Does an adjective that ends in a consonant take a feminine vowel only where every source that has the word does (Romansh *grond*, *gronda*)?",
+   "text": "yes",
+   "keep": false,
+   "at": "2027-01-02T00:07:52.142Z"
+  },
+  "agreement/1": {
+   "question": "Does an adjective agree with its noun in gender and number, also after *to be*?",
+   "text": "yes",
+   "keep": false,
+   "at": "2027-01-02T00:08:11.393Z"
+  },
+  "pronoun-roles/1": {
+   "question": "Does a pronoun keep separate subject, object and indirect forms (Spanish *yo, me, mí*)?",
+   "text": "yes. requires table to analyze",
+   "keep": false,
+   "at": "2027-01-02T00:08:52.787Z"
+  },
+  "tenses/1": {
+   "question": "Which tenses and moods does a verb have: the ten rows of your notes?",
+   "text": "pretty much all of the above",
+   "keep": false,
+   "at": "2027-01-02T00:09:03.437Z"
+  },
+  "no-letter/1": {
+   "question": "Which letter, pair of letters or context rule writes each sound that has none? Inside the inventory these are /ɛ/, /ɔ/ and /d͡ʒ/.",
+   "text": "phonetic in brakcets is fine",
+   "keep": false,
+   "at": "2027-01-02T00:09:49.373Z"
+  },
+  "r-sounds/1": {
+   "question": "Is *ř* a letter of the language for a back r, or do all r sounds become one *r*?",
+   "text": "ř is trilled r. not sure how useful.  ",
+   "keep": false,
+   "at": "2027-01-02T00:10:56.264Z"
+  },
+  "letters/1": {
+   "question": "Do you confirm the letter table, with *x* for \"sh\", *c* for \"ch\", and *k* and *g* always hard?",
+   "text": "for my eyes, please use sh and ch. that way, we can simplify later. ",
+   "keep": false,
+   "at": "2027-01-02T00:11:43.781Z"
+  },
+  "comparison/1": {
+   "question": "How are *more*, *most*, *less* and *as ... as* said?",
+   "text": "tbd via table",
+   "keep": false,
+   "at": "2027-01-02T00:12:49.557Z"
+  },
+  "infinitive-uses/1": {
+   "question": "Which small word, if any, stands before an infinitive (*easy to open*, *in order to see*), and may an infinitive be used as a noun?",
+   "text": "none needed. \"j'aime etre\". yes, as a noun",
+   "keep": false,
+   "at": "2027-01-02T00:13:36.418Z"
+  },
+  "pronoun-position/1": {
+   "question": "Does an object pronoun stand before the verb or after it (Spanish *lo veo*, *verlo*), and in what order do two of them go?",
+   "text": "io do verb, like italian/es/pt",
+   "keep": false,
+   "at": "2027-01-02T00:14:04.635Z"
+  },
+  "impersonal/1": {
+   "question": "How is an unnamed subject said (*one says*, French *on dit*, Spanish *se dice*)?",
+   "text": "the former. one says, ",
+   "keep": false,
+   "at": "2027-01-02T00:14:30.171Z"
+  },
+  "pro-drop/1": {
+   "question": "May the subject pronoun be left out?",
+   "text": "definitely ",
+   "keep": false,
+   "at": "2027-01-02T00:15:30.471Z"
+  },
+  "adverb-formation/1": {
+   "question": "How is an adverb made from an adjective (the *-mente* kind)?",
+   "text": "table needed. ~ment most likely",
+   "keep": false,
+   "at": "2027-01-02T00:15:39.766Z"
+  },
+  "adjective-as-noun/1": {
+   "question": "May an adjective stand alone as a noun (*the good*, *the small one*), and does it then take an article and a plural?",
+   "text": "requires articles/plurality",
+   "keep": false,
+   "at": "2027-01-02T00:17:17.451Z"
+  },
+  "apposition/1": {
+   "question": "May a noun stand right after another to describe it, with nothing between (*virgin forest*, *the river Po*)?",
+   "text": "tbd. what's the overwhelming norm?",
+   "keep": false,
+   "at": "2027-01-02T00:24:33.386Z"
+  },
+  "article-use/1": {
+   "question": "Where does an article stand and where is it left out: before a name, before a title, before a whole kind (*man is mortal*)?",
+   "text": "no articles before names/title . before whole kind, always. e.g. 'L'homme est cruel' ; We bake in an retrograde elision 'L' into nouns starting with vowels/\"h muet\"  e.g. to the effect of  \" o chat \"= the cat  ; \"l'hom = the man\" .  For simplicity!",
+   "keep": false,
+   "at": "2027-01-02T00:26:40.136Z"
+  },
+  "article-contraction/1": {
+   "question": "Does an article fuse with a preposition before it (Portuguese *do*, Italian *del*)?",
+   "text": "hell yea",
+   "keep": false,
+   "at": "2027-01-02T00:18:51.498Z"
+  },
+  "punctuation/1": {
+   "question": "Which punctuation marks does Vulgultra use?",
+   "text": "{,-?!} ",
+   "keep": false,
+   "at": "2027-01-02T00:20:34.425Z"
+  },
+  "stress/1": {
+   "question": "Where does stress fall, and what marks it in a word that departs from the rule?",
+   "text": "paroxyton is the default stress pattern in orthography",
+   "keep": false,
+   "at": "2027-01-02T00:21:42.651Z"
+  },
+  "hiatus-spelling/1": {
+   "question": "Is a vowel of its own beside another vowel marked with an acute (*fría*), and is /j/ between two vowels written *y* (*oyes*)?",
+   "text": "sure, but dipthongs exist. accent breaks dipthong. sure, 'y' is fine but dipthongs should subsume. naturally, oyes must be inferred from /j/ in orthography. 'oes' wouldn't imply a /j/ sensibly",
+   "keep": false,
+   "at": "2027-01-02T00:23:08.433Z"
+  },
+  "capitals/1": {
+   "question": "Which words take a capital letter: names only, or also the first word of a sentence?",
+   "text": "follow the rules of the major romance . capitalize sentence starts and proper nouns while keeping days, months, seasons, languages, and nationalities lowercase [Fin del texto destacado] ",
+   "keep": false,
+   "at": "2027-01-02T00:24:22.968Z"
+  },
+  "elision/1": {
+   "question": "When a word that ends in a vowel meets one that begins with one, is a vowel dropped or are the two said as one syllable (French *l'ami*)?",
+   "text": "see 22. we have articles:= {u,a,us,as} with optional \"l'+noun\" if starting with vowel/h muet. Elision when convenient",
+   "keep": false,
+   "at": "2027-01-02T00:27:38.295Z"
+  },
+  "number-writing/1": {
+   "question": "How are decimals, sums, dates and the time of day written and said?",
+   "text": "pi would be 3,14152 ... ; to be determined by analyzing usage across languages. should be simple tho. ~Oggi é .... ",
+   "keep": false,
+   "at": "2027-01-02T00:28:37.009Z"
+  }
+ },
+ "kept": []
+}
+</script>
+<script>
+(function () {
+  var NOTE = '_note';
+  var LOCAL = 'vulgultra.decision_order.answers';
+  var store = document.getElementById('answers');
+  var file = JSON.parse(store.textContent);            // what this file holds
+  var fields = {};
+  document.querySelectorAll('.q[data-key]').forEach(function (el) { fields[el.dataset.key] = el; });
+  var answers = {};                                    // what the page shows
+  var fresh = {};                                      // answers this file does not hold yet
+  var state = document.getElementById('state');
+  var handle = null;                                   // the file the last save went to
+
+  function given(a) { return !!a && !!((a.text && a.text.trim()) || a.keep); }
+  function same(a, b) { return !!a && !!b && (a.text || '') === (b.text || '') && !!a.keep === !!b.keep; }
+
+  // an answer belongs under the question it was given to: by its words, then by its place
+  function home(key, a) {
+    var clause = key.split('/')[0], found = null;
+    Object.keys(fields).forEach(function (k) {
+      if (k.split('/')[0] === clause && fields[k].dataset.q === a.question) found = k;
+    });
+    return found || (fields[key] ? key : null);
+  }
+
+  Object.keys(file.answers || {}).forEach(function (k) { if (fields[k]) answers[k] = file.answers[k]; });
+  // what was typed here and never saved into this file is kept by the browser
+  var local = {};
+  try { local = JSON.parse(localStorage.getItem(LOCAL) || '{}') || {}; } catch (e) { local = {}; }
+  Object.keys(local).forEach(function (k) {
+    var mine = local[k], at = home(k, mine || {});
+    if (!mine || !at) return;
+    var theirs = answers[at];
+    if (same(mine, theirs)) return;
+    if (theirs ? (mine.at || '') > (theirs.at || '') : given(mine)) { answers[at] = mine; fresh[at] = true; }
+  });
+
+  function remember() {
+    try { localStorage.setItem(LOCAL, JSON.stringify(answers)); } catch (e) {}
+  }
+
+  function mark(key) {
+    var el = fields[key], a = answers[key], was = el.querySelector('.was');
+    el.classList.toggle('answered', given(a));
+    el.classList.toggle('fresh', !!fresh[key]);
+    if (was) {
+      var reworded = given(a) && key !== NOTE && !!a.question && a.question !== el.dataset.q;
+      was.hidden = !reworded;
+      was.textContent = reworded ? 'You answered when the question read: ' + a.question.replace(/[*`]/g, '') : '';
+    }
+  }
+
+  function when(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function tally() {
+    var keys = Object.keys(fields).filter(function (k) { return k !== NOTE; });
+    var done = keys.filter(function (k) { return given(answers[k]); }).length;
+    document.getElementById('tally').textContent = done + ' of ' + keys.length + ' answered';
+    document.querySelectorAll('[data-tally]').forEach(function (out) {
+      var all = document.querySelectorAll('section.stage[data-stage="' + out.dataset.tally + '"] .q');
+      var n = document.querySelectorAll('section.stage[data-stage="' + out.dataset.tally + '"] .q.answered').length;
+      out.textContent = n + '/' + all.length;
+    });
+    var waiting = Object.keys(fresh).length;
+    state.classList.toggle('wait', waiting > 0);
+    state.textContent = waiting
+      ? waiting + (waiting === 1 ? ' answer is' : ' answers are') + ' not in the file yet'
+      : (file.saved ? 'Saved ' + when(file.saved) : '');
+  }
+
+  Object.keys(fields).forEach(function (key) {
+    var el = fields[key], text = el.querySelector('textarea'), box = el.querySelector('input[type=checkbox]');
+    var a = answers[key];
+    text.value = a ? a.text || '' : '';
+    if (box) box.checked = !!(a && a.keep);
+    function changed() {
+      answers[key] = { question: el.dataset.q, text: text.value, keep: box ? box.checked : false,
+                       at: new Date().toISOString() };
+      fresh[key] = true;
+      remember(); mark(key); tally();
+    }
+    text.addEventListener('input', changed);
+    if (box) box.addEventListener('change', changed);
+    mark(key);
+  });
+
+  // the page as a file: this document, with the answers written into it
+  function page() {
+    var out = { version: 1, saved: new Date().toISOString(), answers: {}, kept: file.kept || [] };
+    Object.keys(answers).forEach(function (k) { if (given(answers[k])) out.answers[k] = answers[k]; });
+    var doc = document.documentElement.cloneNode(true);
+    doc.querySelector('#answers').textContent = '\n' + JSON.stringify(out, null, 1).replace(/</g, '\\u003c') + '\n';
+    doc.querySelectorAll('.q[data-key]').forEach(function (el) {
+      var a = out.answers[el.dataset.key], box = el.querySelector('input[type=checkbox]');
+      el.querySelector('textarea').textContent = a ? a.text || '' : '';
+      if (box) { if (a && a.keep) box.setAttribute('checked', ''); else box.removeAttribute('checked'); }
+      el.classList.remove('fresh');
+    });
+    doc.querySelectorAll('.gone').forEach(function (el) { el.classList.remove('gone'); });
+    doc.querySelectorAll('[data-live]').forEach(function (el) { el.textContent = ''; });
+    doc.querySelector('#only').setAttribute('aria-pressed', 'false');
+    return { text: '<!doctype html>\n' + doc.outerHTML + '\n', data: out };
+  }
+  window.decisionForm = { page: page };                // for a check from outside
+
+  function saved(made, where) {
+    file = made.data;
+    fresh = {};
+    Object.keys(fields).forEach(mark);
+    tally();
+    state.textContent = 'Saved ' + where;
+  }
+
+  async function save() {
+    var made = page();
+    if (window.showSaveFilePicker) {
+      try {
+        if (!handle) {
+          handle = await window.showSaveFilePicker({
+            suggestedName: 'decision_order.html',
+            types: [{ description: 'Web page', accept: { 'text/html': ['.html'] } }]
+          });
+        }
+        var out = await handle.createWritable();
+        await out.write(made.text);
+        await out.close();
+        saved(made, 'to ' + handle.name);
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;        // the user closed the dialogue
+        handle = null;                                   // no leave to write there: hand the file over instead
+      }
+    }
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([made.text], { type: 'text/html' }));
+    link.download = 'decision_order.html';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 2000);
+    saved(made, 'as decision_order.html in your downloads');
+  }
+
+  document.getElementById('save').addEventListener('click', save);
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
+  });
+
+  // "only unanswered" hides what is answered at the moment it is pressed, not while you type
+  var only = document.getElementById('only');
+  only.addEventListener('click', function () {
+    var on = only.getAttribute('aria-pressed') !== 'true';
+    only.setAttribute('aria-pressed', on ? 'true' : 'false');
+    Object.keys(fields).forEach(function (k) {
+      if (k !== NOTE) fields[k].classList.toggle('gone', on && given(answers[k]));
+    });
+    document.querySelectorAll('.cl, section.set').forEach(function (box) {
+      box.classList.toggle('gone', on && !box.querySelector('.q:not(.gone)'));
+    });
+  });
+
+  // a question opened by its link is shown, whatever is hidden
+  function reveal() {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && (target.classList.contains('gone') || target.closest('.gone'))) {
+      document.querySelectorAll('.gone').forEach(function (el) { el.classList.remove('gone'); });
+      only.setAttribute('aria-pressed', 'false');
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', reveal);
+
+  tally();
+  reveal();
+})();
+</script>
+
+
+</body></html>
