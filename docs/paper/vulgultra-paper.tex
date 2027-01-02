@@ -1,11 +1,11 @@
 % Vulgultra research paper: technical write-up of how the language is built,
 % with the experiments (two-lect mixture, corpus ablation, source-language
-% ablation, tie-break stability).
+% ablation, tie-break stability, a running text).
 %
 % Build: ./build.sh  (LuaLaTeX + BibTeX; see that file)
 %
 % Figures in the Experiments section are copied by hand from the generated
-% reports under docs/eval/ as they stood on 2027-01-01. Each table names its
+% reports under docs/eval/ as they stood on 2027-01-02. Each table names its
 % report and the input hash the report records. Regenerate the reports and
 % recheck every number before this goes anywhere.
 \documentclass[11pt,a4paper]{article}
@@ -42,17 +42,19 @@
 \maketitle
 
 \begin{abstract}
-\todo{Write last.} Vulgultra is a constructed Romance language built by
-rule from attested forms. Every meaning takes one of the shortest legal
-forms its 36 daughter lects attest, measured in phonemic syllables. A
-tie-break chooses among equally short forms. Latin is the process being
-reversed, never a source. This paper sets out the data, the transcription
-and repair steps, the two-stage selection and its exact check. It then
-reports four experiments: a two-lect mixture of Spanish and Portuguese
-(\emph{Portugespanhol}); corpus ablations that ask whether the lexicon
-converges as the word list grows; leave-one-lect-out and
-leave-one-branch-out ablations of the sources; and the stability of the
-tie-break across seeds.
+Vulgultra is a constructed Romance language built from attested forms of 36
+daughters of Latin. Its small words, numerals and verb endings are picked by
+hand. Every other root is chosen by rule: of the forms that enough daughters
+recognise, the one with the fewest syllables, with homophones held under
+1.2\% of the words. Latin is the process being reversed, never a source. This
+paper sets out the data, the transcription and repair of the forms, and the
+selection, which is solved exactly in slices of 250 words. The rule now gives
+4,347 roots for the vocabulary of the Latin Bible, at 2.57 syllables a root,
+and a first 6,000 modern words. Five experiments follow: the method on pairs
+of languages; the growth of the word list; leaving out each source language
+and branch; the stability of an earlier tie-break; and a running text, the
+Our Father, which takes 78 syllables against the Latin's 97. Recognition is
+measured on the forms and has not yet been tested with speakers.
 \end{abstract}
 
 % ============================================================================
@@ -85,8 +87,8 @@ sense, deeply schematic.
 This first version is thus only an approximation of $V^*(L^*)$, the Platonic
 ideal of a reconstituted Latin.
 
-The design axioms, in priority order, are those of the specification
-(\texttt{docs/grammar/grammar.tex}, ch.~1):
+The first design axioms, in priority order, are those of the specification
+(\path{docs/grammar/grammar.tex}, ch.~1):
 \begin{enumerate}
   \item minimise the phonemic syllable count $\sigma$;
   \item daughters only: Latin and English are reserved tables, never sources;
@@ -99,10 +101,12 @@ The design axioms, in priority order, are those of the specification
   \item A meaning-aligned grid of 36 Romance lects in nine branches, with a transcription and repair step
         that puts every form on one syllable count
         (\S\ref{sec:data}, \S\ref{sec:prep}).
-  \item A two-stage selection: first a hard shortlist of each meaning's
-        shortest legal forms, then a ranked tie-break, checked exactly with
-        CP-SAT (\S\ref{sec:selection}).
-  \item Four experiments on what drives the result
+  \item A rule that chooses each root from the forms enough daughters
+        recognise, by syllables, then homophones, then recognisability, and
+        is solved exactly in slices with CP-SAT (\S\ref{sec:selection}).
+  \item A first lexicon under that rule: 4,347 roots for the Bible's
+        vocabulary and 6,000 modern words (\S\ref{sec:data}).
+  \item Five experiments on what drives the result
         (\S\ref{sec:experiments}).
 \end{itemize}
 
@@ -112,9 +116,13 @@ The design axioms, in priority order, are those of the specification
 
 \paragraph{Naturalistic auxiliary languages.}
 Interlingua \citep{gode1951interlingua} draws its vocabulary from a small
-set of control languages by prototype. \todo{Other Romance zonal languages
-(Lingua Franca Nova, Romanova, Neolatino, \ldots): check sources and
-dates before citing.} Vulgultra differs in three ways. First,
+set of control languages by prototype. Others build on the Romance languages
+alone. Romanid, by Zolt\'an Magyar, was first published in 1956
+\citep{romaniddoc}. Lingua Franca Nova, which George Boeree put online in
+1998, takes its words from Catalan, French, Italian, Portuguese and Spanish
+and reduces the grammar in the manner of the Romance creoles
+\citep{boereelfn}. Neolatino is designed as a common standard for the whole
+family \citep{cassany2019neolatino}. Vulgultra differs in three ways. First,
 the initial forks (some pronouns, prepositions and endings) are settled by
 hand, chosen principally for a mixture of concision, recognisability and
 aesthetics, and selection of the wider lexicon is then mechanical. Second,
@@ -123,9 +131,14 @@ every root is taken whole from a daughter.
 
 \paragraph{Computational historical linguistics.}
 Proto-form reconstruction \citep{bouchardcote2013} and automatic cognate
-detection \citep{list2012lexstat} model the daughters' history. Vulgultra
-does not reconstruct anything; it picks among attested reflexes.
-\todo{Position against reconstruction work more carefully.}
+detection \citep{list2012lexstat} model the daughters' history. For Romance
+the task has been to predict the Latin word from its daughters
+\citep{ciobanu2018abinitio,meloni2021abantiquo}. Such a system is right when
+it returns the form that Latin had. Vulgultra starts from the same kind of
+data and asks another question: the Latin word is already known and only
+labels the row, and the answer is one of the daughters' own forms. It
+therefore makes no claim about an earlier stage of the language, and
+accuracy against Latin does not measure it.
 
 \paragraph{Resources.}
 Segments are handled with PanPhon \citep{mortensen2016panphon}; grapheme to
@@ -205,16 +218,23 @@ the vetted routes this gives 202,977 legal rows and 6,997 words with a legal
 form in at least one lect.
 
 \paragraph{Roots.} Words that the daughters say with one and the same word
-share a root. On 1 January 2027 the list has 4,369 roots, which serve 7,156
-of the 7,864 open-class words; 3,547 of the roots are shared by ten or more
-daughters. They average 2.55 syllables, 8.75 daughters recognise each, and
-1.19\% of them share their spelling with another. The small words, the
-numerals and nine irregular verbs are picked by hand, outside this list. The
-roots are drafts: none is approved one by one yet.
-\src{data/shared\_words.json; docs/eval/shared\_words.html, 1 January 2027}
+share a root. On 2 January 2027 the list has 4,347 roots, 3,513 of them shared
+by ten or more daughters. Together with the words picked by hand they give
+7,184 of the 7,864 open-class words a form; the 680 without one are 0.5\% of
+the text's uses. The roots average 2.57 syllables, 8.72 daughters recognise
+each, and 1.15\% of them share their spelling with another. The small words,
+the numerals and nine irregular verbs are picked by hand, outside this list,
+and no root may take one of their 636 forms. The roots are drafts: none is
+approved one by one yet.
+\src{data/shared\_words.json; docs/eval/shared\_words.html, 2 January 2027}
 
-\paragraph{Modern words.} The Bible has no car, hospital or computer. The
-sources for a modern list are gathered, but the list is not built.
+\paragraph{Modern words.} The Bible has no car, hospital or computer. A first
+6,000 modern senses come from the translation tables of the English
+Wiktionary, commonest first by the English word's count in film subtitles.
+They are chosen by the same rule after the Bible's roots, which they cannot
+move: 2.94 syllables a root and 1.08\% homophones. Loans count like any other
+form there until a rule for them is settled.
+\src{docs/eval/modern\_words.html, 2 January 2027}
 
 \paragraph{Routes.} A row reaches a lect by one of five vetted routes:
 \emph{reflex}, \emph{etymology}, \emph{cognate}, \emph{translation} and
@@ -237,14 +257,42 @@ their own terms, listed in \path{data/sources/LICENSES.md}.
 \section{Transcription and repair}
 \label{sec:prep}
 
-\todo{Expand from \texttt{grammar.tex} ch.~2 and \texttt{docs/architecture.md}.}
-Each row is transcribed by \texttt{vulgultra.g2p}, segmented with PanPhon,
-and repaired \emph{before} scoring:
-glide formation on both sides of a vowel (so \form{ai} and \form{eu} are
-$1\sigma$), collapse of identical vowels, and epenthesis as a last resort.
-Forms that cannot be repaired are discarded. The segment inventory is not
-fixed in advance; it is the set of segments the grid uses, after the
-merges listed in \texttt{grammar.tex} \S2.4.
+Each row is transcribed, merged and repaired \emph{before} scoring, in that
+order.
+
+\paragraph{Transcription.} \texttt{vulgultra.g2p} reads each spelling with
+the reader of its lect (\S\ref{sec:related}), and PanPhon segments the
+result. Where scholarly transcriptions of the same words exist, the readings
+were compared with them: of 1,492 cells, 1,484 (99\%) have the same number of
+syllables and 1,179 (79\%) the same segments. The syllable count, which the
+selection minimises, is thus much safer than the exact sounds.
+\src{docs/eval/readers.md}
+
+\paragraph{Merges.} A segment is merged into another on one of two grounds.
+Either it is a predictable variant in the lects named, such as Occitan
+\ipa{β} for \ipa{b} between vowels; or it arose in Vulgar Latin from a
+sequence, which is restored: \ipa{ʎ}$\to$\ipa{lj}, \ipa{ɲ}$\to$\ipa{nj}.
+\texttt{grammar.tex} \S2.4 lists every merge with its reason.
+
+\paragraph{Syllables.} A syllable is
+$(s)(C_1)(C_2)\,V\,(C_3)(C_4)$. An onset is a single consonant, an obstruent
+with a liquid or glide, a sonorant with a glide, or one of these after
+\ipa{s}, so that Latin \form{st-} needs no vowel before it. A coda is a single
+consonant, a sonorant with a consonant, or \ipa{s} with a stop. The number of
+syllables is the number of vowels, by one algorithm for every lect.
+
+\paragraph{Repair.} Three steps, in order:
+\begin{enumerate}
+  \item \ipa{i} and \ipa{u} beside another vowel become glides, so \form{ai}
+        and \form{eu} are one syllable and Italian \form{acqua} is two; an
+        accent in the spelling (\form{día}) keeps the vowel;
+  \item two identical vowels in a row become one (Romanian \form{cîine});
+  \item as a last resort an \ipa{e} breaks an illegal cluster, at the cost of
+        a syllable; after a final obstruent and liquid it follows the cluster,
+        as in French \form{quatre}.
+\end{enumerate}
+A form that is still illegal is discarded. The roots then go through one more
+step, smoothing (\S\ref{sec:selection}).
 
 % ============================================================================
 \section{Selection}
@@ -272,8 +320,9 @@ roots use. \S\ref{sec:exp-seeds} shows that this term saturates, so that
 the result is decided by the seed.
 
 \paragraph{The present rule.} For the root list (\S\ref{sec:data}) one rule,
-in \texttt{scripts/shared\_words.py}, replaces both stages; the experiments
-of \S\ref{sec:experiments} were run on the two stages above. A word may take any form that enough
+in \texttt{scripts/shared\_words.py}, replaces both stages; the ablations
+and the seed test (\S\ref{sec:exp-corpus}--\S\ref{sec:exp-seeds}) were run on
+the two stages above. A word may take any form that enough
 daughters recognise, that is, have within one sound of their own: half of
 those that have the word, at least two and at most five. Where no form has
 enough, the best recognised stands. Among those forms, in strict
@@ -298,7 +347,8 @@ vowels, and the tapped and throat \form{r} beside the rolled one. The rest
 move to the sound they came from or the nearest kept one: \ipa{y}$\to$\ipa{u},
 \ipa{ø}$\to$\ipa{o}, \ipa{ə}$\to$\ipa{e} (\ipa{a} in the Eastern lects),
 \ipa{θ} and \ipa{t͡s}$\to$\ipa{s}, \ipa{ʒ}$\to$\ipa{d͡ʒ}, \ipa{x}$\to$\ipa{ʃ},
-among others. The full table is \texttt{scripts/smoothing.py}.
+among others. A sound with no rule of its own is read as the sound it is a
+variant of. The full table is \texttt{scripts/smoothing.py}.
 
 \paragraph{Exact check.} Each slice is solved exactly, tier by tier, with
 CP-SAT \citep{ortools}.
@@ -314,10 +364,10 @@ are still tentative.
 \section{Experiments}
 \label{sec:experiments}
 
-\subsection{A two-lect mixture: Portugespanhol}
+\subsection{Two-lect mixtures}
 \label{sec:exp-espt}
 
-\paragraph{Setup.} The root method run on Spanish and Portuguese only.
+\paragraph{Portugespanhol.} The root method run on Spanish and Portuguese only.
 Every sound is first smoothed onto the 20 sounds the two share, plus the
 nasal vowels Portuguese writes with a tilde (Castilian
 \ipa{θ}$\to$\ipa{s}, the jota and Portuguese \form{j}$\to$\ipa{j},
@@ -363,9 +413,38 @@ a homophone 1. Three sample sentences, in the notation of the report:
         comemos})
 \end{itemize}
 
-\todo{Discussion: the mixture is 7.7\% shorter than Spanish and 3.7\%
-shorter than Portuguese; Portuguese gives more roots. Is a two-lect mixture
-a fair small-scale model of the 36-lect method?}
+The mixture is 7.7\% shorter than Spanish and 3.7\% shorter than Portuguese,
+and Portuguese gives more of the roots.
+
+\paragraph{Pairs under the present rule.} The rule of \S\ref{sec:selection}
+was then run on the Bible's words with three pairs of lects alone and nothing
+picked by hand (Table~\ref{tab:pairs}). A form can have two recognisers at
+most here, so the floor on recognition does little, and where no choice keeps
+homophones under 1.2\% the ceiling gives way.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+sources & roots & syllables a root & one syllable & homophones & near misses \\
+\midrule
+All 36 daughters & 4,347 & 2.57 & 13.7\% & 1.15\% & 8.4\% \\
+Spanish and Portuguese & 4,145 & 2.84 & 3.1\% & 0.24\% & 3.9\% \\
+Italian and French & 4,550 & 2.67 & 12.5\% & 1.32\% & 9.6\% \\
+Romanian and Romansh & 2,892 & 2.52 & 15.0\% & 1.52\% & 6.5\% \\
+\bottomrule
+\end{tabular}
+\caption{The present rule on all the daughters and on three pairs. Each run
+covers the words its own lects have, so the lists differ.}
+\label{tab:pairs}
+\src{docs/eval/pairs.html, 2 January 2027}
+\end{table}
+
+Two lects are a fair test of the procedure but not a small-scale model of its
+result. Spanish and Portuguese seldom offer a word of one syllable, so their
+mixture is long and has few homophones; the tension between short words and
+distinct ones, which the full list has to settle, hardly arises. Italian and
+French come nearer to it.
 
 \subsection{Corpus ablation: does the lexicon converge?}
 \label{sec:exp-corpus}
@@ -526,25 +605,89 @@ not, so their distances are not comparable with the others.}
 \src{docs/eval/root\_selection.md, 21 December 2026; input sha256 5b4af9dda6ba9e2b}
 \end{table}
 
+\subsection{A running text: the Our Father}
+\label{sec:exp-text}
+
+Roots are counted one by one above; a text also needs endings and small
+words. Matthew 6:9--13 was put together from the hand-picked words, the
+tentative ending tables and the roots, with nothing added for the occasion:
+\begin{quote}
+\form{Par nostre, que es nus chels, sia santificat teu nom. Veña teu reñ; sia
+fata tua volunta, com nu chel e na ter. Da nos oi nostre pan ordinariu, e
+perdona nos nostres debits, com noi perdonamo a nostres debitors. E nu nos
+indusas en tentasion, ma libra nos du mau.}
+\end{quote}
+It has 78 syllables, against 97 in the Vulgate and a median of 99 over
+fifteen texts in the daughters. The nearest are French and Walloon with 81;
+Portuguese has 103 and Italian 114. One word shows a weakness of the rule:
+\form{ordinariu} stands for ``daily'' because dictionaries gloss
+\form{cotidianus} with words for ``ordinary''.
+\src{docs/eval/our\_father.html, 2 January 2027}
+
 % ============================================================================
 \section{Discussion}
 \label{sec:discussion}
-\todo{}
+
+\paragraph{Shortness alone does not make a lexicon.} Among the commonest 100
+words the two older stages leave 88\% of the choices to chance, and neither a
+longer list nor a count of distinct sounds settles them
+(\S\ref{sec:exp-corpus}, \S\ref{sec:exp-seeds}). The daughters offer many
+equally short forms, so what the language looks like depends on what is asked
+after length. That is why the present rule ranks homophones and
+recognisability, and proves its choice within each slice, where the older one
+drew lots.
+
+\paragraph{What the many sources buy.} All 36 daughters together give shorter
+roots than Spanish and Portuguese or Italian and French, although the full
+run demands more recognition and keeps 636 forms out of reach. Romanian and
+Romansh alone are slightly shorter, on a smaller list with more homophones.
+The sources do not count equally. Under the older stages the Oïl lects kept
+the words short, French changed the most choices, and the Eastern lects supplied sounds that no
+other branch has (\S\ref{sec:exp-lects}). Whether this holds under the
+present rule has not been measured.
+
+\paragraph{Concision against recognition.} The two aims of
+\S\ref{sec:intro} pull apart: the shortest form is often one that few
+daughters would know. The rule meets this with a floor, so a form that too
+few recognise cannot win by being short. On average 8.72 of the 36 daughters recognise a
+root. That is a modest figure, and 5.8\% of the roots are recognised by one
+daughter only. Raising the floor could only add syllables; the present value is a
+choice, not a result.
+
+\paragraph{In running text.} The Our Father is 20\% shorter than the Latin
+but only 4\% shorter than the French. French already went far down the same
+road, and the margin over it is the fairer measure of what the method adds.
+It is one short text, set against translations that were not written to be
+brief.
 
 \section{Limitations}
 \label{sec:limits}
 \begin{itemize}
+  \item A daughter ``recognises'' a form when it has a form within one sound
+        of it. No speaker has been asked.
   \item Transcription is rule-based and not proofread for every lect.
-  \item Gloss, scan and bridge rows wait on a sense check; the
-        experiments use vetted routes only.
-  \item The Swadesh list is small, and the Bible's vocabulary is not
-        everyday vocabulary.
+  \item Gloss, scan and bridge rows wait on a sense check; the ablations use
+        vetted routes only.
+  \item The ablations and the seed test ran on the older two-stage selection,
+        not on the present rule.
+  \item The Swadesh list is small, the Bible's vocabulary is not everyday
+        vocabulary, and the modern list is a first draft.
+  \item No root is approved one by one, several ending tables are tentative,
+        and the syntax is not written.
   \item The thinnest lects, \lect{ruq} (1,733 firm words) and \lect{ruo}
         (1,804), compete on attested cells only.
 \end{itemize}
 
 \section{Conclusion}
-\todo{}
+Vulgultra chooses the words of a Romance language by a stated rule from forms
+its daughters already have. The rule gives 4,347 roots for the Bible's
+vocabulary and a first 6,000 modern words, holds homophones under 1.2\%, and
+yields an Our Father shorter than any of the fifteen daughter texts it was
+compared with. The experiments show that length by itself leaves most common
+words undecided, so the ranking after length does much of the work. What
+remains is to approve the roots, settle the endings and the syntax, repeat the
+ablations under the present rule, and ask speakers of the daughters whether
+they recognise the result.
 
 \appendix
 \section{Reproducing the figures}
@@ -555,9 +698,12 @@ not, so their distances are not comparable with the others.}
 \toprule
 Figure & Script (report under \texttt{docs/eval/}) \\
 \midrule
+Roots (\S\ref{sec:data}) & \texttt{scripts/shared\_words.py}, \texttt{scripts/modern\_words.py} \\
 Table~\ref{tab:espt}     & \texttt{scripts/portugespanhol.py} \\
+Table~\ref{tab:pairs}    & \texttt{scripts/shared\_words.py --lects}, \texttt{scripts/compare\_pairs.py} \\
 Tables~\ref{tab:growth}--\ref{tab:branches} & \texttt{scripts/ablation\_convergence.py} \\
 \S\ref{sec:exp-seeds}    & \texttt{scripts/anneal\_measure.py}, \texttt{scripts/anneal\_exact.py} \\
+\S\ref{sec:exp-text}     & \texttt{scripts/our\_father.py} \\
 \bottomrule
 \end{tabular}
 \end{center}
