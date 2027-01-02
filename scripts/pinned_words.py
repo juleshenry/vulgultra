@@ -35,6 +35,10 @@ PINNED_VERBS = {
     "vado": "andare", "sapio": "savere", "venio": "venire", "pono": "ponere",
 }
 IRREGULAR = frozenset(PINNED_VERBS.values())
+# Roots the user chose over the rule's form: the Latin word, and the form as written.
+PINNED_ROOTS = {
+    "carus": "sher",    # dear: "chere, from french then huh?" French *cher, chère*, said /ʃɛʀ/
+}
 _NOT_A_WORD = re.compile(r"^(n/a|-.*|)$")
 
 

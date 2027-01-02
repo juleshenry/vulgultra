@@ -474,10 +474,14 @@ def main() -> None:
     options = stage("options", args.fresh, read_options)
     # Taken by hand first (form answer 5): the user's nine verbs are not chosen, and no root takes a form
     # the user picked for a small word, a number or a verb, unless it has no other form.
-    from pinned_words import PINNED_VERBS, pinned
+    from pinned_words import PINNED_ROOTS, PINNED_VERBS, pinned
     taken = pinned()
     options = {w: [o for o in opts if o["spelling"] not in taken] or opts
                for w, opts in options.items() if w not in PINNED_VERBS}
+    for w, form in PINNED_ROOTS.items():    # a root the user chose over the rule's
+        options[w] = [o for o in options[w] if o["spelling"] == form]
+        if not options[w]:
+            raise SystemExit(f"{w}: no daughter has the form picked by hand, {form}")
     senses = one_word_two_senses(pool, sounds)
     order = sorted(options, key=lambda w: (-pool[w]["today"], -pool[w]["count"], w))
     chosen, homophones, proven = choose(order, options, senses, args.floor, args.ceiling, args.near_worth)

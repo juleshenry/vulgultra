@@ -702,6 +702,9 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
       *vint* (Catalan, Occitan), no longer *vingt*.
       These forms are now taken, so three roots moved: wagon *car* to *shar*, dear *car* to *quer*, use *us*
       to *uz*.
+    - Dear is *sher*, not *quer*. You: "chere, from french then huh?" French *cher, chère* is said /ʃɛʀ/, which
+      is *sher* in your letters; *chere* would be said with the *ch* of *church* and two syllables. Fewer
+      daughters recognise it (4, against 13 for *quer*). Fixed in `scripts/pinned_words.py`.
 - **1 January 2027, the root count after the sound picks.** Measured against today's code with the old picks, your
   three sound picks cost recognition: the tapped r 3,518 daughter-recognitions over all roots, the throat r 1,008,
   the nasal vowels 992 (the average root fell from 9.7 daughters to 8.5). The r's cost was mostly the count's:
