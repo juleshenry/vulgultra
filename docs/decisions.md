@@ -690,8 +690,15 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     - "no 'k' please; use qu": *c* before a, o and u (*cantar*), and *qu* before e and i (*quest, qui, que*).
     - *Qu* before a or o says /kw/ ("yes kw"): *quate, quand*.
     - Open e and o are plain *e* and *o*. An accent marks stress, "and what not" (*prè, à, só*).
-  - Not yet respelled: the picked words. Those the new letters would change are listed in the chat of
-    1 January for you to pass.
+  - **The picked words, respelled** the same night ("finish the job"), wherever a rule settles it; earlier
+    entries above keep the old spelling:
+    - no *k*: *quest, questa, questes, questas; quel, quela, queles, quelas; qui* (who, whom); *que* (what,
+      which, that, than). Most are now words a daughter writes, which *kest, ki, ke* were not.
+    - *ñ*: *beña* (perhaps). *Ly*: *milyòn* (million). No silent *h*: *uitante* (80). *J*: the sample verb
+      of the *-er* class is *manjer*.
+    - Kept as you chose them: *cent* ("sent", with its *c*) and *sinq*, where the rule would write *sinc*.
+    - Open: *că* (because), whose *ă* is no letter of the language and which would be *ca*, "here"; *gl*
+      (the, before a vowel), which by the rule is *ly*; *vingt* (20), if its *g* is silent.
 - **1 January 2027, the root count after the sound picks.** Measured against today's code with the old picks, your
   three sound picks cost recognition: the tapped r 3,518 daughter-recognitions over all roots, the throat r 1,008,
   the nasal vowels 992 (the average root fell from 9.7 daughters to 8.5). The r's cost was mostly the count's:

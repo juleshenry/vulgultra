@@ -771,12 +771,12 @@ Not decided. The word list has two, picked like any other word:
 ## The relative pronoun {#relative}
 status: open
 open: 2.6
-ask: Is the relative one word that never changes (*ke*)? | Today the chapter's draft says so.
+ask: Is the relative one word that never changes (*que*)? | Today the chapter's draft says so.
 ia: 74-77
 stage: sets
 set: pointing and asking words
 
-Not decided. The chapter's draft is one word that never changes, *ke*.
+Not decided. The chapter's draft is one word that never changes, *que*.
 
 ## Question words {#question-words}
 status: open
@@ -1058,13 +1058,13 @@ roadmap lists questions under syntax.
 
 ## A clause inside a sentence {#subordinate-clauses}
 status: draft
-ask: Does one word, *ke*, introduce every clause inside a sentence? | Today the chapter's draft.
+ask: Does one word, *que*, introduce every clause inside a sentence? | Today the chapter's draft.
 ia: 90; 117
 stage: anytime
 set: the sentence
 after: relative | the same word may serve; conjunctions | the words that join clauses
 
-The chapter's draft: a clause inside another is introduced by one word, *ke*, for *that* and for
+The chapter's draft: a clause inside another is introduced by one word, *que*, for *that* and for
 the relative *who, which* alike (see [the relative pronoun](#relative)).
 
 # Word formation

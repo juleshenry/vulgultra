@@ -83,7 +83,7 @@ STAGES = [
                      "a, o, u, *qu* before e, i, and *qu* before a, o says kw (*quate*); *ñ* (*beña*), *ly*; open e "
                      "and o plain; every r is *r*; a nasal vowel takes a tilde (*vẽ*), replacing the rule above."),
                 ],
-                "open": ["Respelling the words already picked (*kest* to *quest*, *begna* to *beña*)."],
+                "open": ["Four picked words the new letters leave unsettled: *că* (because), *gl* (the, before a vowel), *vingt* (20), *sinq* (5)."],
                 "waits": [("sounds", "which sounds need a letter")],
                 "evidence": [("Sounds with no letter", "eval/orthography_gaps.md")],
             },
@@ -217,11 +217,11 @@ STAGES = [
                 "sub": "with the other words that never change",
                 "ref": "2.3",
                 "status": "partly",
-                "line": "*si, no, nu*; *e, ou, ma, se, ke*; *con, por, per*. Fourteen prepositions are still tentative.",
+                "line": "*si, no, nu*; *e, ou, ma, se, que*; *con, por, per*. Fourteen prepositions are still tentative.",
                 "decided": [
-                    ("2027-01-01", "Yes *si*, no *no*, not *nu*; *rien, nion, nul, mai*. Conjunctions: *e, ou, ma, se, că, ke, dun, com, ni, "
+                    ("2027-01-01", "Yes *si*, no *no*, not *nu*; *rien, nion, nul, mai*. Conjunctions: *e, ou, ma, se, că, que, dun, com, ni, "
                      "quoique, tan, poi, donc*. Prepositions: *con* (with), *por* (for), *per* (by, through), *enbà* (under, over *sub* "
-                     "and *sot*), *prè* (near). An overloaded word is fine: *nu* is also \"in the\", and *ke* has five jobs."),
+                     "and *sot*), *prè* (near). An overloaded word is fine: *nu* is also \"in the\", and *que* has five jobs."),
                 ],
                 "open": [
                     "Tentative prepositions: *de, a, en, sobre, sen, entre, avant, dopo, fin, contra, vers, dre, durant, des*.",
@@ -264,12 +264,12 @@ STAGES = [
                 "sub": "possessives, demonstratives, question words",
                 "ref": "2.5 to 2.7",
                 "status": "decided",
-                "line": "*meu, teu, seu, nostre, vostre*; *kest, kel*; *ki, ke, on, quand*; *ya, ca, la, anca*.",
+                "line": "*meu, teu, seu, nostre, vostre*; *quest, quel*; *qui, que, on, quand*; *ya, ca, la, anca*.",
                 "decided": [
                     ("2027-01-01", "2.5 Possessives: *meu, mia; teu, tua; seu, sua; nostre, nostra; vostre, vostra*, plural in *-s*. *Their* is the *seu* word, not *lor*."),
-                    ("2027-01-01", "2.6 *kest* (this) and *kel* (that): two words, not three, alike but for *-st-* and *-l-*. The relative is *ke*."),
-                    ("2027-01-01", "2.7 Question words: *ki, ke, cui, on, quand, comme, porque, quant*. Small adverbs: *ya, ca, la, anca, core, mai, "
-                     "sempre, so, mui, bien, quasi, begna, oi, ier, demàn*. Comparison: *mais, meno, tan, ke, mior, pior*. Adverbs end in *-ment*."),
+                    ("2027-01-01", "2.6 *quest* (this) and *quel* (that): two words, not three, alike but for *-st-* and *-l-*. The relative is *que*."),
+                    ("2027-01-01", "2.7 Question words: *qui, que, cui, on, quand, comme, porque, quant*. Small adverbs: *ya, ca, la, anca, core, mai, "
+                     "sempre, só, mui, bien, quasi, beña, oi, ier, demàn*. Comparison: *mais, meno, tan, que, mior, pior*. Adverbs end in *-ment*."),
                 ],
                 "waits": [("pronouns", "the person and role table")],
                 "evidence": [
@@ -341,8 +341,8 @@ STAGES = [
                 "line": "*um, dos, trei, quate, sinq, seis, set, ot, nov, diz*; *vingt, trente, cent, mil*.",
                 "decided": [
                     ("2027-01-01", "*zero, um, dos, trei, quate, sinq, seis, set, ot, nov, diz*. Eleven to sixteen are fused (*onze* to *seize*), then "
-                     "*dizet, dizot, diznov, vingt*. Tens: *trente, quarante, sinquante, seisante, septante, huitante, nonante*. *cent* (said "
-                     "\"sent\", the one spelling exception), *mil*, *millòn*."),
+                     "*dizet, dizot, diznov, vingt*. Tens: *trente, quarante, sinquante, seisante, septante, uitante, nonante*. *cent* (said "
+                     "\"sent\", the one spelling exception), *mil*, *milyòn*."),
                     ("2027-01-01", "Ordinals: *prim, segond, tercer* are words of their own; from the fourth they are built with *-è* "
                      "(*quatrè, sinquè … dizè*). *mez, quart, doble, douzia*."),
                 ],
@@ -508,7 +508,7 @@ STAGES = [
                 "status": "none",
                 "line": "Word order, negation, questions, clauses. One paragraph in the spec today.",
                 "open": [
-                    "Noun-phrase order, how roles are marked, negation, questions, *ke* clauses, "
+                    "Noun-phrase order, how roles are marked, negation, questions, *que* clauses, "
                     "pronoun placement, coordination, comparison, possession.",
                 ],
                 "waits": [("verb-endings", "the verb table"), ("irregulars", "the full copula")],

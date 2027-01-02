@@ -145,7 +145,7 @@ PAGES: dict[str, dict] = {
         rows=[(f"{p} the", {s: ("contraction", p, s) for s in SHAPES}) for p in CONTRACT]),
     "conjunctions": dict(
         title="Conjunctions: and, or, but", ask=(65, 70), heads={"word": "word"},
-        note="<i>That</i> is filled in with <i>ke</i>, from your answer to question 70.",
+        note="<i>That</i> is filled in with <i>que</i>, from your answer to question 70.",
         rows=words("and", "or", "but", "if", "because", "that", "while", "as", "than", "nor", "although", "so",
                    "then", "therefore", pos=PREP)),
     "yes_no": dict(
@@ -189,7 +189,7 @@ SEEDS = {
     "articles": {"the/m sg": "u (?)", "the/f sg": "a (?)", "the/m pl": "us (?)", "the/f pl": "as (?)",
                  "the-before-a-vowel/m sg": "l' (?)", "the-before-a-vowel/f sg": "l' (?)"},
     "pronouns": {"you-polite/subject": "lei (?)", "oneself/reflexive": "se (?)"},
-    "conjunctions": {"that/word": "ke"},
+    "conjunctions": {"that/word": "que"},
     "numbers": {"1000/word": "mil"},
     "infinitives_participles": {"are-verbs/inf": "-ar", "ēre-verbs/inf": "-er", "ere-verbs/inf": "-ere", "ire-verbs/inf": "-ir"},
 }

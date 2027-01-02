@@ -45,7 +45,7 @@ BAD: list[str] = []                          # citations the harvest does not ha
 
 # (page, slot) → (the pick explained, fit, [(daughter word, lects, other slot or None)], what changed and why)
 # Fit None: the harvest decides (the pick is there as written) and the text is only a remark.
-K = "*k* for the sound /k/"
+NO_K = "First spelled with *k*; you: \"no 'k' please; use qu\""
 ACCENT = "The accent is gone: an accent marks stress only, and only where stress is irregular."
 NOTES: dict[tuple[str, str], tuple] = {
     ("articles", "the/m sg"): ("u", None, [], "Your form answer was *o*, said /u/; written *u*. Corsican and Sicilian write it so."),
@@ -53,17 +53,17 @@ NOTES: dict[tuple[str, str], tuple] = {
         "Portuguese *os* is said /uʃ/: written by its sound, as *u* is. No daughter spells it *us*."),
     ("articles", "the-before-a-vowel/m pl"): ("gl", RESPELLED, [("gl'", "eml", None)], "The apostrophe is left out. *L'* in the singular keeps its own."),
     ("articles", "the-before-a-vowel/f pl"): ("gl", RESPELLED, [("gl'", "eml", None)], "As the masculine."),
-    ("articles", "a-some/f sg"): ("une", None, [], "The feminine has *-e* here but *-a* in the article *a* and in *kesta, kela*."),
-    ("demonstratives", "this-these/m sg"): ("kest", RESPELLED, [("chest", "lmo fur lld", None)], f"{K}, where these three write *ch*. Lombard and Friulian say exactly /kest/."),
-    ("demonstratives", "this-these/f sg"): ("kesta", RESPELLED, [("chesta", "lmo lld", None)], f"{K}. Lombard says exactly /kesta/."),
-    ("demonstratives", "this-these/m pl"): ("kestes", BUILT, [("aquestes", "pt gl oc", None)],
-        "*Kest* with the plural *-es* (plural in *-s*, question 27). The closest whole word has one more syllable in front, *a-*; *kestes* is that word without it."),
-    ("demonstratives", "this-these/f pl"): ("kestas", BUILT, [("aquestas", "pt gl oc", None)], "*Kesta* with *-s*. Again the closest whole word without its *a-*."),
-    ("demonstratives", "that-those/m sg"): ("kel", RESPELLED, [("chel", "fur", None), ("quel", "rm", None)], f"{K}. Friulian says exactly /kel/; Romansh has /kwel/."),
-    ("demonstratives", "that-those/f sg"): ("kela", BUILT, [("aquela", "pt gl", None), ("quella", "it rm", None)],
-        "*Kel* with the feminine *-a*, to match *kesta*. It is *aquela* without its *a-*."),
-    ("demonstratives", "that-those/m pl"): ("keles", BUILT, [("aqueles", "pt gl", None)], "*Kel* with the plural *-es*; *aqueles* without its *a-*."),
-    ("demonstratives", "that-those/f pl"): ("kelas", BUILT, [("aquelas", "pt gl", None)], "*Kela* with *-s*; *aquelas* without its *a-*."),
+    ("articles", "a-some/f sg"): ("une", None, [], "The feminine has *-e* here but *-a* in the article *a* and in *questa, quela*."),
+    ("demonstratives", "this-these/m sg"): ("quest", None, [("chest", "lmo fur lld", None)], f"{NO_K}. Lombard and Friulian say exactly /kest/."),
+    ("demonstratives", "this-these/f sg"): ("questa", None, [("chesta", "lmo lld", None)], f"{NO_K}. Lombard says exactly /kesta/."),
+    ("demonstratives", "this-these/m pl"): ("questes", BUILT, [("aquestes", "pt gl oc", None)],
+        "*Quest* with the plural *-es* (plural in *-s*, question 27). The closest whole word has one more syllable in front, *a-*; *questes* is that word without it."),
+    ("demonstratives", "this-these/f pl"): ("questas", BUILT, [("aquestas", "pt gl oc", None)], "*Questa* with *-s*. Again the closest whole word without its *a-*."),
+    ("demonstratives", "that-those/m sg"): ("quel", None, [("chel", "fur", None)], f"{NO_K}. Friulian says exactly /kel/; Romansh has /kwel/."),
+    ("demonstratives", "that-those/f sg"): ("quela", BUILT, [("aquela", "pt gl", None), ("quella", "it rm", None)],
+        "*Quel* with the feminine *-a*, to match *questa*. It is *aquela* without its *a-*."),
+    ("demonstratives", "that-those/m pl"): ("queles", BUILT, [("aqueles", "pt gl", None)], "*Quel* with the plural *-es*; *aqueles* without its *a-*."),
+    ("demonstratives", "that-those/f pl"): ("quelas", BUILT, [("aquelas", "pt gl", None)], "*Quela* with *-s*; *aquelas* without its *a-*."),
     ("possessives", "my/f sg"): ("mia", None, [], "Was *meua* (Catalan), until you asked \"teuas? tuas, you mean\"."),
     ("possessives", "my/f pl"): ("mias", RESPELLED, [("mías", "es", None)], f"{ACCENT} It is also *mia* with a regular *-s*."),
     ("possessives", "your-one/f pl"): ("tuas", None, [], "Your correction of *teuas*, a form no daughter has."),
@@ -72,20 +72,18 @@ NOTES: dict[tuple[str, str], tuple] = {
         "Catalan's masculine singular is *vostre*, unchanged; the dictionary on disk files only its plural under this meaning."),
     ("possessives", "their/f sg"): ("lor", RESPELLED, [("lor", "ro", "possessives/their/m sg")], "No feminine of its own, which you said is fine. Romanian *lor* never changes either; the harvest files it under the masculine."),
     ("possessives", "their/f pl"): ("lors", RESPELLED, [("lors", "frp", "possessives/their/m pl"), ("lor", "frp rup", None)], "The masculine plural, used for both genders: no feminine of its own."),
-    ("question_words", "who/word"): ("ki", RESPELLED, [("chi", "lmo eml it lld sc", None), ("qui", "an ca fr", None)],
-        f"First picked as *chi*. {K}, so *who* and *whom* are one word. Walloon writes *kî*."),
-    ("question_words", "whom/word"): ("ki", RESPELLED, [("qui", "an ca fr", None), ("chi", "eml it sc", None)], "First picked as *qui*. One word with *who*, by your decision on *ki* and *ke*."),
-    ("question_words", "what/word"): ("ke", None, [("che", "lmo it rm", None), ("que", "pt gl ast fr", None)], f"First picked as *che*. {K}. Ladino's own spelling; in Italian *ke* is an informal one."),
-    ("question_words", "which/word"): ("ke", RESPELLED, [("que", "es pt gl ast oc ca", None), ("che", "rgn it", None)],
-        f"First picked as *que*. {K}. The only daughter with *ke* in this cell is Italian, where it is an informal spelling of *che*."),
-    ("question_words", "the-relative-the-man-who-that/word"): ("ke", None, [], f"First picked as *que*. {K}; one relative for all uses."),
+    ("question_words", "who/word"): ("qui", None, [("chi", "lmo eml it lld sc", None)], f"{NO_K}. *Who* and *whom* are one word. Walloon writes *kî*."),
+    ("question_words", "whom/word"): ("qui", None, [("chi", "eml it sc", None)], "One word with *who*, by your decision on *qui* and *que*."),
+    ("question_words", "what/word"): ("que", None, [("che", "lmo it rm", None)], f"{NO_K}."),
+    ("question_words", "which/word"): ("que", None, [("che", "rgn it", None)], f"{NO_K}."),
+    ("question_words", "the-relative-the-man-who-that/word"): ("que", None, [], f"{NO_K}; one relative for all uses."),
     ("question_words", "where/word"): ("on", None, [], "My suggestion, which you accepted."),
     ("question_words", "when/word"): ("quand", None, [], "My suggestion, which you accepted."),
     ("question_words", "why/word"): ("porque", None, [], "Galician has both senses, *why* and *because*. In Spanish and Portuguese *porque* is *because*, so a reader may take it so."),
     ("conjunctions", "because/word"): ("că", None, [("ca", "ast scn", None)],
         "The letter *ă* is the sound /ə/, which is outside the inventory; the draft table smooths Romanian /ə/ to *a*. That gives *ca*, which Asturian and Sicilian have for *because*, but *ca* is already *here*."),
-    ("conjunctions", "that/word"): ("ke", None, [], "From your answer to question 70: one word introduces every clause."),
-    ("conjunctions", "than/word"): ("ke", None, [], f"First picked as *que*. {K}."),
+    ("conjunctions", "that/word"): ("que", None, [], "From your answer to question 70: one word introduces every clause."),
+    ("conjunctions", "than/word"): ("que", None, [], f"{NO_K}."),
     ("conjunctions", "while/word"): ("dun", None, [], "One dictionary entry in one language stands behind this."),
     ("yes_no", "yes/word"): ("si", None, [("sì", "it co fur", None), ("sí", "es ast ca", None)], f"Picked as *sì*. {ACCENT} The French *si* only contradicts a *no*."),
     ("yes_no", "nobody/word"): ("nion", None, [], "One language stands behind this."),
@@ -95,12 +93,12 @@ NOTES: dict[tuple[str, str], tuple] = {
     ("small_adverbs", "still-yet/word"): ("core", None, [], "One word for *still* and *again*, as in French *encore* and Italian *ancora*. Was *gia*, from Italian *già*, which is *already*."),
     ("small_adverbs", "again/word"): ("core", None, [], "The dictionary only points to French *encore*, which is both *again* and *still*."),
     ("small_adverbs", "only/word"): ("só", None, [("só", "pt gl", None)], "The accent tells it from *so*, *I know*."),
-    ("small_adverbs", "perhaps/word"): ("begna", RESPELLED, [("bègna", "ist", None)],
-        f"{ACCENT} You kept it over *forse* \"just for fun\". The sound /ɲ/ is *gn* here but *ñ* in *teño, tiña*."),
+    ("small_adverbs", "perhaps/word"): ("beña", RESPELLED, [("bègna", "ist", None)],
+        "The sound /ɲ/ is written *ñ*: \"begna -> beña if we're being honest\". You kept it over *forse* \"just for fun\"."),
     ("small_adverbs", "yesterday/word"): ("ier", None, [("ièr", "oc", None)], f"Picked as *ièr*, so Occitan. {ACCENT}"),
     ("small_adverbs", "tomorrow/word"): ("demàn", RESPELLED, [("deman", "oc", None)], "The accent is added: a word in *-n* is stressed on the last syllable but one, and this one is stressed on the last."),
     ("comparison", "least/word"): ("mìnim", RESPELLED, [("minim", "lld", None)], "The accent is added: a word in *-m* is stressed on the last syllable, and this one is stressed on the first."),
-    ("comparison", "than/word"): ("ke", None, [], f"First picked as *che*. {K}; the same word as in the conjunctions."),
+    ("comparison", "than/word"): ("que", None, [], f"{NO_K}; the same word as in the conjunctions."),
     ("comparison", "better/word"): ("mior", RESPELLED, [("miôr", "fur", None)], ACCENT),
     ("comparison", "enough/word"): ("basta", None, [], "In Portuguese, Galician and French it is a cry, *enough!*; Romanian also has it as an adverb."),
     ("infinitives_participles", "ere-verbs/inf"): ("-ere", RESPELLED, [("-ere", "it sc", "infinitives_participles/ēre-verbs/inf"), ("-re", "ca fr oc", None)],
@@ -118,9 +116,10 @@ NOTES: dict[tuple[str, str], tuple] = {
     ("numbers", "19/word"): ("diznov", BUILT, [("dix-neuf", "fr nrf", None), ("dṡnôv", "eml", None)], "*Diz* and *nov*. Picked as *dixnov*, then respelled with *diz*. French says /diznœf/."),
     ("numbers", "50/word"): ("sinquante", RESPELLED, [("cinquante", "fr", None)], "Picked as *cinquante*. The s-sound is written *s*, following *sinq*."),
     ("numbers", "60/word"): ("seisante", BUILT, [("seissanta", "oc", None), ("sessante", "fur", None)], "*Seis* with the *-ante* of *quarante* and *sinquante*. Occitan has the stem, Friulian the ending."),
+    ("numbers", "80/word"): ("uitante", RESPELLED, [("huitante", "fr", None)], "No silent *h* anywhere."),
     ("numbers", "100/word"): ("cent", None, [], "Said /sent/. You kept the *c*: the one exception to writing the s-sound with *s*."),
     ("numbers", "1000/word"): ("mil", None, [], "From your form answer."),
-    ("numbers", "million/word"): ("millòn", RESPELLED, [("millón", "es gl ast", None)], "The accent stays, as a grave: a word in *-n* stressed on the last syllable. *Ll* is unsettled (the recorded merge writes /lj/)."),
+    ("numbers", "million/word"): ("milyòn", RESPELLED, [("millón", "es gl ast", None)], "The sound /ʎ/ is written *ly*. The accent stays, as a grave: a word in *-n* stressed on the last syllable."),
     ("numbers", "1st/word"): ("prim", None, [], "*[a]* adds the feminine, *prima*."),
     ("numbers", "4th/word"): ("quatrè", BUILT, [("quatrième", "fr nrf", None), ("quatren", "oc", None)],
         "The Catalan ordinal ending *-è* on *quatr-*. Catalan itself has *quart*. The cardinal is *quate*, without the *r*."),
@@ -138,6 +137,7 @@ RULE_TEXT = {
     "es-": ("the *es-* or *s-* of *stare* is dropped", "Your notes on *stare*: \"dropping 'es' fixes\" the length. It saves a syllable wherever the daughter has *es-*."),
     "ss": ("a double consonant becomes single", "Your words on *stare*: \"might as well remove 'ss' and 'mm'\". *Fuses* in *esse* follows."),
     "-am": ("*-amos* becomes *-am*", "As in your *tem* (Gascon) and in Occitan *siam*. One syllable less."),
+    "h-": ("a silent *h* goes", "Your words: \"i'm in favor of removing h muet entirely\"."),
     "hub-": ("*hubie-, houb-* become *hubi-, hub-*", "One past stem through every row, to go with *tub-* in *stare*."),
     "fu-": ("*fue-, fo-* become *fu-*", "One past stem through every row."),
     "ser-": ("*sar-* becomes *ser-*", "One future stem through every row, that of Spanish and Portuguese."),
@@ -240,6 +240,7 @@ def rules(section: str, tam: str, slot: str) -> dict:
         out["ser-"] = sub(r"^sar", "ser")
     if section == "habere":
         out["hub-"] = lambda f: re.sub(r"^hubie", "hubi", re.sub(r"^houb", "hub", f))
+        out["h-"] = sub(r"^h", "")
     if section in NAMED:
         out["ss"] = lambda f: f.replace("ss", "s").replace("mm", "m")
     else:
@@ -327,7 +328,7 @@ def verb_slots():
 
 # ---- the page ----------------------------------------------------------------
 
-TITLES = {"esse": "esse, to be", "stare": "stare, to stand, to be", "tenere": "tenere, to have, to hold", "habere": "havere, to have",
+TITLES = {"esse": "esse, to be", "stare": "stare, to stand, to be", "tenere": "tenere, to have, to hold", "habere": "avere, to have",
           "a": "Verbs in -ar", "e": "Verbs in -er", "re": "Verbs in -ere", "i": "Verbs in -ir"}
 
 # (the picks a point depends on, the point): shown only while every pick is still the one named
@@ -340,12 +341,8 @@ CHECKS = (
      "*Havere* is written with and without its silent *h*: *ajam, ajamo, ajatz* in the subjunctive, *haja, hajam, hajan* in the imperative. So *ajam* \"they\" and *hajam* \"let us\" sound the same."),
     ({"conjunctions/because/word": "că"},
      "*Că* (because) keeps a letter and a sound outside the inventory. Smoothed, it is *ca*, already *here*."),
-    ({"small_adverbs/perhaps/word": "begna", "tenere/indicative.present/1sg": "teño"},
-     "The sound /ɲ/ has two spellings: *gn* in *begna*, *ñ* in *teño, teña, tiña*. The merge recorded on 5 October would write neither, but /nj/."),
-    ({"question_words/what/word": "ke", "question_words/why/word": "porque"},
-     "The sound /k/ is *k* in *ke, ki, kest, kel* and *qu* or *c* elsewhere: *porque, quand, quasi, quoique, sinq*. `decisions.md` leaves this to the spelling rules."),
-    ({"articles/a-some/f sg": "une", "articles/the/f sg": "a", "demonstratives/this-these/f sg": "kesta"},
-     "The feminine is *-e* in *une, unes* and *-a, -as* everywhere else (*a, as, kesta, kestas, mia, mias*). Eight daughters have *una*, three have *une*."),
+    ({"articles/a-some/f sg": "une", "articles/the/f sg": "a", "demonstratives/this-these/f sg": "questa"},
+     "The feminine is *-e* in *une, unes* and *-a, -as* everywhere else (*a, as, questa, questas, mia, mias*). Eight daughters have *una*, three have *une*."),
     ({"yes_no/none-not-any/word": "no"},
      "*No* for *none, not any*: no dictionary on disk gives *no* that meaning in any daughter."),
 )

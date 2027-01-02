@@ -33,7 +33,7 @@ GROUPS = (
     ("Irregular, after those four", (("dare", "dare", "to give, like stare", ""), ("andare", "andare", "to go, mostly like stare in the present", ""),
                                      ("savere", "savere", "to know, like avere", ""), ("venire", "venire", "to come, like tenere", ""),
                                      ("ponere", "ponere", "to put, like tenere", ""))),
-    ("Regular", (("a", "-ar", "cantar", "cant"), ("e", "-er", "manger", "mang"),
+    ("Regular", (("a", "-ar", "cantar", "cant"), ("e", "-er", "manjer", "manj"),
                  ("re", "-ere", "vivere", "viv"), ("i", "-ir", "ecrir", "ecr"))),
 )
 LABEL = {

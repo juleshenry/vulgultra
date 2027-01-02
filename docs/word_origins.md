@@ -3,19 +3,18 @@
 
 Every pick on the [picker pages](tables/index.html), with the daughter word it comes from. Where no daughter has it as written, the closest one is named, with what was changed and why.
 
-- **Words: 165 picks.** 129 are a daughter's word as written, 23 are one daughter's word respelled, 13 are built from parts.
-- **Verb forms and endings: 472.** 257 are in a daughter whole, 206 are a daughter's form changed by [a rule](#rules), 9 are blends or one-off changes, each with a note.
+- **Words: 274 picks.** 198 are a daughter's word as written, 18 are one daughter's word respelled, 13 are built from parts.
+- **Verb forms and endings: 472.** 235 are in a daughter whole, 219 are a daughter's form changed by [a rule](#rules), 7 are blends or one-off changes, each with a note.
+- **56 have no reason written yet**, because the pick changed or is new.
 
 ## To check {#check}
 
 Found while tracing the picks. Nothing was changed.
 
-- The grammar says [nothing is invented](grammar/index.html#attested): a word is a source's word, whole. These 13 are not: *kestes*, *kestas*, *kela*, *keles*, *kelas*, *dizet*, *dizot*, *diznov*, *seisante*, *quatrè*, *seisè*, *otè*, *dizè*. Nor are the verb forms with a rule or a note. Either the clause gets an exception for the closed sets, or they change.
+- The grammar says [nothing is invented](grammar/index.html#attested): a word is a source's word, whole. These 13 are not: *questes*, *questas*, *quela*, *queles*, *quelas*, *dizet*, *dizot*, *diznov*, *seisante*, *quatrè*, *seisè*, *otè*, *dizè*. Nor are the verb forms with a rule or a note. Either the clause gets an exception for the closed sets, or they change.
 - *Tenere*, "you have": the page has *tens* (Portuguese, Catalan); `decisions.md` and the page's own note say *tiens*, chosen to go with *tien*.
 - *Că* (because) keeps a letter and a sound outside the inventory. Smoothed, it is *ca*, already *here*.
-- The sound /ɲ/ has two spellings: *gn* in *begna*, *ñ* in *teño, teña, tiña*. The merge recorded on 5 October would write neither, but /nj/.
-- The sound /k/ is *k* in *ke, ki, kest, kel* and *qu* or *c* elsewhere: *porque, quand, quasi, quoique, sinq*. `decisions.md` leaves this to the spelling rules.
-- The feminine is *-e* in *une, unes* and *-a, -as* everywhere else (*a, as, kesta, kestas, mia, mias*). Eight daughters have *una*, three have *une*.
+- The feminine is *-e* in *une, unes* and *-a, -as* everywhere else (*a, as, questa, questas, mia, mias*). Eight daughters have *una*, three have *une*.
 
 ## How to read it {#read}
 
@@ -42,7 +41,7 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | the, before a vowel, masc. plural | **gl** | respelled | *gl'* (Emilian) | The apostrophe is left out. *L'* in the singular keeps its own. |
 | the, before a vowel, fem. plural | **gl** | respelled | *gl'* (Emilian) | As the masculine. |
 | a, some, masculine | **un** | same | *un* (Spanish, Galician, Ladino, Mirandese and 13 more) |  |
-| a, some, feminine | **une** | same | *une* (French, Friulian and Aromanian) | The feminine has *-e* here but *-a* in the article *a* and in *kesta, kela*. |
+| a, some, feminine | **une** | same | *une* (French, Friulian and Aromanian) | The feminine has *-e* here but *-a* in the article *a* and in *questa, quela*. |
 | a, some, masc. plural | **uns** | same | *uns* (Portuguese, Galician and Catalan) |  |
 | a, some, fem. plural | **unes** | same | *unes* (Catalan) |  |
 
@@ -50,7 +49,60 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 
 | Meaning | Pick | Fit | Daughter word | What changed, and why |
 |---|---|---|---|---|
+| I, subject | **io** (?) | same | *io* (Italian and Istro-Romanian) |  |
+| I, object | **me** (?) | same | *me* (Spanish, Portuguese, Asturian, Ladino and French) |  |
+| I, indirect | **me** (?) | same | *me* (Spanish, Portuguese, Aragonese, Asturian and 4 more) |  |
+| I, stressed | **mi** (?) | ? |  | No reason written yet. |
+| I, reflexive | **me** (?) | same | *me* (Spanish, Portuguese and Ladino) |  |
+| you (one), subject | **tu** (?) | same | *tu* (Galician, Asturian, Ladino, Mirandese and 9 more) |  |
+| you (one), object | **te** (?) | same | *te* (Spanish, Portuguese and Occitan) |  |
+| you (one), indirect | **te** (?) | same | *te* (Spanish, Aragonese, Asturian, Occitan and 2 more) |  |
+| you (one), stressed | **ti** (?) | same | *ti* (Picard) |  |
+| you (one), reflexive | **te** (?) | same | *te* (Spanish, Catalan, French and Romanian) |  |
 | you, polite, subject | **lei** (?) | same | *lei* (Italian) |  |
+| you, polite, object | **la** (?) | ? |  | No reason written yet. |
+| you, polite, indirect | **li** (?) | ? |  | No reason written yet. |
+| you, polite, stressed | **lei** (?) | ? |  | No reason written yet. |
+| you, polite, reflexive | **se** (?) | ? |  | No reason written yet. |
+| he, subject | **el** (?) | same | *el* (Galician, Ladino, Mirandese, Occitan and 4 more) |  |
+| he, object | **lo** (?) | same | *lo* (Spanish, Aragonese, Catalan, Franco-Provençal and Italian) |  |
+| he, indirect | **li** (?) | same | *li* (Aragonese, Catalan and Corsican) |  |
+| he, stressed | **el** | same | *el* (Romanian) |  |
+| he, reflexive | **se** (?) | same | *se* (Spanish, Portuguese, Galician, Ladino and 3 more) |  |
+| she, subject | **ela** (?) | same | *ela* (Galician and Occitan) |  |
+| she, object | **la** (?) | same | *la* (Spanish, Aragonese, Asturian, Catalan and 5 more) |  |
+| she, indirect | **li** (?) | same | *li* (Catalan and Corsican) |  |
+| she, stressed | **ela** (?) | ? |  | No reason written yet. |
+| she, reflexive | **se** (?) | same | *se* (Spanish, Portuguese, Galician, Ladino and 3 more) |  |
+| it, subject | **n/a** | ? |  | No reason written yet. |
+| it, object | **n/a** | ? |  | No reason written yet. |
+| it, indirect | **n/a** | ? |  | No reason written yet. |
+| it, stressed | **n/a** | ? |  | No reason written yet. |
+| it, reflexive | **n/a** | ? |  | No reason written yet. |
+| we, subject | **noi** | same | *noi* (Piedmontese, Italian, Corsican, Romanian and Aromanian) |  |
+| we, object | **nos** (?) | same | *nos* (Spanish and Sardinian) |  |
+| we, indirect | **nos** (?) | same | *nos* (Spanish, Aragonese, Asturian, Occitan and 2 more) |  |
+| we, stressed | **noi** | same | *noi* (Corsican and Romanian) |  |
+| we, reflexive | **nos** (?) | same | *nos* (Spanish and Occitan) |  |
+| you (several), subject | **voi** (?) | same | *voi* (Piedmontese, Italian, Corsican, Dalmatian and 2 more) |  |
+| you (several), object | **vos** (?) | ? |  | No reason written yet. |
+| you (several), indirect | **vos** (?) | same | *vos* (Aragonese, Occitan, Catalan and Franco-Provençal) |  |
+| you (several), stressed | **voi** (?) | same | *voi* (Romanian) |  |
+| you (several), reflexive | **vos** (?) | ? |  | No reason written yet. |
+| they (m), subject | **eles** (?) | same | *eles* (Portuguese, Galician and Occitan) |  |
+| they (m), object | **los** (?) | same | *los* (Spanish, Aragonese, Ladino and Franco-Provençal) |  |
+| they (m), indirect | **lis** (?) | same | *lis* (Aragonese) |  |
+| they (m), stressed | **eles** (?) | same | *eles* (Portuguese) |  |
+| they (m), reflexive | **se** (?) | same | *se* (Galician, Ladin and Romanian) |  |
+| they (f), subject | **elas** (?) | same | *elas* (Portuguese, Galician and Occitan) |  |
+| they (f), object | **las** (?) | same | *las* (Spanish and Aragonese) |  |
+| they (f), indirect | **lis** (?) | same | *lis* (Aragonese) |  |
+| they (f), stressed | **elas** (?) | ? |  | No reason written yet. |
+| they (f), reflexive | **se** (?) | same | *se* (Spanish, Portuguese, Galician, French and 2 more) |  |
+| oneself, subject | **un** (?) | ? |  | No reason written yet. |
+| oneself, object | **n/a** | ? |  | No reason written yet. |
+| oneself, indirect | **n/a** | ? |  | No reason written yet. |
+| oneself, stressed | **se** (?) | ? |  | No reason written yet. |
 | oneself, reflexive | **se** (?) | same | *se* (Spanish, Portuguese, Galician, French and 3 more) |  |
 
 ### Possessives: my, your, his {#possessives}
@@ -86,23 +138,23 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 
 | Meaning | Pick | Fit | Daughter word | What changed, and why |
 |---|---|---|---|---|
-| this, these, masculine | **kest** | respelled | *chest* (Lombard, Friulian and Ladin) | *k* for the sound /k/, where these three write *ch*. Lombard and Friulian say exactly /kest/. |
-| this, these, feminine | **kesta** | respelled | *chesta* (Lombard and Ladin) | *k* for the sound /k/. Lombard says exactly /kesta/. |
-| this, these, masc. plural | **kestes** | built | *aquestes* (Portuguese, Galician and Occitan) | *Kest* with the plural *-es* (plural in *-s*, question 27). The closest whole word has one more syllable in front, *a-*; *kestes* is that word without it. |
-| this, these, fem. plural | **kestas** | built | *aquestas* (Portuguese, Galician and Occitan) | *Kesta* with *-s*. Again the closest whole word without its *a-*. |
-| that, those, masculine | **kel** | respelled | *chel* (Friulian); *quel* (Romansh) | *k* for the sound /k/. Friulian says exactly /kel/; Romansh has /kwel/. |
-| that, those, feminine | **kela** | built | *aquela* (Portuguese and Galician); *quella* (Italian and Romansh) | *Kel* with the feminine *-a*, to match *kesta*. It is *aquela* without its *a-*. |
-| that, those, masc. plural | **keles** | built | *aqueles* (Portuguese and Galician) | *Kel* with the plural *-es*; *aqueles* without its *a-*. |
-| that, those, fem. plural | **kelas** | built | *aquelas* (Portuguese and Galician) | *Kela* with *-s*; *aquelas* without its *a-*. |
+| this, these, masculine | **quest** | same | *quest* (Romagnol and Romansh); *chest* (Lombard, Friulian and Ladin) | First spelled with *k*; you: "no 'k' please; use qu". Lombard and Friulian say exactly /kest/. |
+| this, these, feminine | **questa** | same | *questa* (Romagnol, Italian, Corsican and Romansh); *chesta* (Lombard and Ladin) | First spelled with *k*; you: "no 'k' please; use qu". Lombard says exactly /kesta/. |
+| this, these, masc. plural | **questes** | built | *aquestes* (Portuguese, Galician and Occitan) | *Quest* with the plural *-es* (plural in *-s*, question 27). The closest whole word has one more syllable in front, *a-*; *questes* is that word without it. |
+| this, these, fem. plural | **questas** | built | *aquestas* (Portuguese, Galician and Occitan) | *Questa* with *-s*. Again the closest whole word without its *a-*. |
+| that, those, masculine | **quel** | same | *quel* (Romansh); *chel* (Friulian) | First spelled with *k*; you: "no 'k' please; use qu". Friulian says exactly /kel/; Romansh has /kwel/. |
+| that, those, feminine | **quela** | built | *aquela* (Portuguese and Galician); *quella* (Italian and Romansh) | *Quel* with the feminine *-a*, to match *questa*. It is *aquela* without its *a-*. |
+| that, those, masc. plural | **queles** | built | *aqueles* (Portuguese and Galician) | *Quel* with the plural *-es*; *aqueles* without its *a-*. |
+| that, those, fem. plural | **quelas** | built | *aquelas* (Portuguese and Galician) | *Quela* with *-s*; *aquelas* without its *a-*. |
 
 ### Question words and relatives {#question_words}
 
 | Meaning | Pick | Fit | Daughter word | What changed, and why |
 |---|---|---|---|---|
-| who | **ki** | respelled | *chi* (Lombard, Emilian, Italian, Ladin and Sardinian); *qui* (Aragonese, Catalan and French) | First picked as *chi*. *k* for the sound /k/, so *who* and *whom* are one word. Walloon writes *kî*. |
-| whom | **ki** | respelled | *qui* (Aragonese, Catalan and French); *chi* (Emilian, Italian and Sardinian) | First picked as *qui*. One word with *who*, by your decision on *ki* and *ke*. |
-| what | **ke** | same | *ke* (Ladino and Italian); *che* (Lombard, Italian and Romansh); *que* (Portuguese, Galician, Asturian and French) | First picked as *che*. *k* for the sound /k/. Ladino's own spelling; in Italian *ke* is an informal one. |
-| which | **ke** | respelled | *que* (Spanish, Portuguese, Galician, Asturian and 2 more); *che* (Romagnol and Italian) | First picked as *que*. *k* for the sound /k/. The only daughter with *ke* in this cell is Italian, where it is an informal spelling of *che*. |
+| who | **qui** | same | *qui* (Aragonese, Catalan and French); *chi* (Lombard, Emilian, Italian, Ladin and Sardinian) | First spelled with *k*; you: "no 'k' please; use qu". *Who* and *whom* are one word. Walloon writes *kî*. |
+| whom | **qui** | same | *qui* (Aragonese, Catalan and French); *chi* (Emilian, Italian and Sardinian) | One word with *who*, by your decision on *qui* and *que*. |
+| what | **que** | same | *que* (Portuguese, Galician, Asturian and French); *che* (Lombard, Italian and Romansh) | First spelled with *k*; you: "no 'k' please; use qu". |
+| which | **que** | same | *que* (Spanish, Portuguese, Galician, Asturian and 2 more); *che* (Romagnol and Italian) | First spelled with *k*; you: "no 'k' please; use qu". |
 | whose | **cui** | same | *cui* (Italian and Romanian) |  |
 | where | **on** | same | *on* (Occitan, Catalan and Gascon) | My suggestion, which you accepted. |
 | when | **quand** | same | *quand* (French, Franco-Provençal and Emilian) | My suggestion, which you accepted. |
@@ -110,7 +162,73 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | why | **porque** | same | *porque* (Galician) | Galician has both senses, *why* and *because*. In Spanish and Portuguese *porque* is *because*, so a reader may take it so. |
 | how much | **quant** | same | *quant* (Occitan and Catalan) |  |
 | how many | **quant** | same | *quant* (Occitan and Catalan) |  |
-| the relative (the man who, that) | **ke** | same | *ke* (Ladino and Italian) | First picked as *que*. *k* for the sound /k/; one relative for all uses. |
+| the relative (the man who, that) | **que** | same | *que* (Spanish, Portuguese, Galician, Asturian and 3 more) | First spelled with *k*; you: "no 'k' please; use qu"; one relative for all uses. |
+
+### Prepositions {#prepositions}
+
+| Meaning | Pick | Fit | Daughter word | What changed, and why |
+|---|---|---|---|---|
+| of | **de** (?) | same | *de* (Spanish, Portuguese, Galician, Asturian and 11 more) |  |
+| to | **a** (?) | same | *a* (Spanish, Portuguese, Galician, Asturian and 11 more) |  |
+| in | **en** (?) | same | *en* (Spanish, Galician, Asturian, Ladino and 3 more) |  |
+| from | **de** (?) | same | *de* (Spanish, Galician, Asturian, Ladino and 8 more) |  |
+| with | **con** | same | *con* (Spanish, Galician, Aragonese, Asturian and 4 more) |  |
+| on | **sobre** (?) | same | *sobre* (Spanish, Portuguese, Galician, Asturian and Catalan) |  |
+| for | **por** | same | *por* (Spanish, Portuguese, Galician, Asturian and Ladino) |  |
+| by | **per** | same | *per* (Ladin and Sardinian) |  |
+| without | **sen** (?) | same | *sen* (Galician and Franco-Provençal) |  |
+| at | **a** (?) | same | *a* (Ladino, Occitan, Catalan, Walloon and 6 more) |  |
+| between | **entre** (?) | same | *entre* (Spanish, Portuguese, Galician, Ladino and 4 more) |  |
+| under | **enbà** | ? |  | No reason written yet. |
+| over, above | **sobre** (?) | same | *sobre* (Spanish, Portuguese, Asturian and Catalan) |  |
+| before | **avant** (?) | same | *avant* (French, Norman, Franco-Provençal and Romansh) |  |
+| after | **dopo** (?) | same | *dopo* (Italian and Venetan) |  |
+| until | **fin** (?) | same | *fin* (Romansh) |  |
+| against | **contra** (?) | same | *contra* (Spanish, Portuguese, Galician, Occitan and 3 more) |  |
+| through | **per** | same | *per* (Aragonese, Asturian, Catalan, Ladin and Sardinian) |  |
+| towards | **vers** (?) | same | *vers* (Catalan and French) |  |
+| near | **prè** | ? |  | No reason written yet. |
+| behind | **dre** (?) | ? |  | No reason written yet. |
+| during | **durant** (?) | same | *durant* (Aragonese, Occitan, Catalan and French) |  |
+| about | **sobre** (?) | same | *sobre* (Spanish, Portuguese, Galician, Asturian and Catalan) |  |
+| since | **des** (?) | same | *des* (Galician) |  |
+
+### Preposition and article in one: of the, in the {#contractions}
+
+| Meaning | Pick | Fit | Daughter word | What changed, and why |
+|---|---|---|---|---|
+| of the, masculine | **du** (?) | same | *du* (French) |  |
+| of the, feminine | **da** (?) | same | *da* (Portuguese, Galician and Ligurian) |  |
+| of the, masc. plural | **dus** (?) | ? |  | No reason written yet. |
+| of the, fem. plural | **das** (?) | same | *das* (Galician) |  |
+| from the, masculine | **du** (?) | ? |  | No reason written yet. |
+| from the, feminine | **da** (?) | same | *da* (Portuguese, Galician and Ligurian) |  |
+| from the, masc. plural | **dus** (?) | ? |  | No reason written yet. |
+| from the, fem. plural | **das** (?) | same | *das* (Galician) |  |
+| to the, masculine | **au** | same | *au* (French) |  |
+| to the, feminine | **à** | ? |  | No reason written yet. |
+| to the, masc. plural | **aus** | ? |  | No reason written yet. |
+| to the, fem. plural | **às** | ? |  | No reason written yet. |
+| in the, masculine | **nu** | ? |  | No reason written yet. |
+| in the, feminine | **na** | same | *na* (Portuguese, Galician and Asturian) |  |
+| in the, masc. plural | **nus** | ? |  | No reason written yet. |
+| in the, fem. plural | **nas** | same | *nas* (Portuguese and Galician) |  |
+| on the, masculine | **sobru** (?) | ? |  | No reason written yet. |
+| on the, feminine | **sobra** (?) | ? |  | No reason written yet. |
+| on the, masc. plural | **sobrus** (?) | ? |  | No reason written yet. |
+| on the, fem. plural | **sobras** (?) | ? |  | No reason written yet. |
+| by the, masculine | **pelu** (?) | ? |  | No reason written yet. |
+| by the, feminine | **pela** (?) | ? |  | No reason written yet. |
+| by the, masc. plural | **pelus** (?) | ? |  | No reason written yet. |
+| by the, fem. plural | **pelas** (?) | ? |  | No reason written yet. |
+| for the, masculine | **pu** (?) | ? |  | No reason written yet. |
+| for the, feminine | **pa** (?) | ? |  | No reason written yet. |
+| for the, masc. plural | **pus** (?) | ? |  | No reason written yet. |
+| for the, fem. plural | **pas** (?) | ? |  | No reason written yet. |
+| with the, masculine | **cu** (?) | ? |  | No reason written yet. |
+| with the, feminine | **cua** (?) | ? |  | No reason written yet. |
+| with the, masc. plural | **cus** (?) | ? |  | No reason written yet. |
+| with the, fem. plural | **cuas** (?) | ? |  | No reason written yet. |
 
 ### Conjunctions: and, or, but {#conjunctions}
 
@@ -121,10 +239,10 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | but | **ma** | same | *ma* (Ladino, Ligurian, Italian, Istriot and 2 more) |  |
 | if | **se** | same | *se* (Portuguese, Galician, Franco-Provençal, Ligurian and 3 more) |  |
 | because | **că** | same | *că* (Romanian); *ca* (Asturian and Sicilian) | The letter *ă* is the sound /ə/, which is outside the inventory; the draft table smooths Romanian /ə/ to *a*. That gives *ca*, which Asturian and Sicilian have for *because*, but *ca* is already *here*. |
-| that | **ke** | same | *ke* (Ladino) | From your answer to question 70: one word introduces every clause. |
+| that | **que** | same | *que* (Spanish, Portuguese, Galician, Occitan and 2 more) | From your answer to question 70: one word introduces every clause. |
 | while | **dun** | same | *dun* (Asturian) | One dictionary entry in one language stands behind this. |
 | as | **com** | same | *com* (Catalan) |  |
-| than | **ke** | same | *ke* (Ladino) | First picked as *que*. *k* for the sound /k/. |
+| than | **que** | same | *que* (Spanish, Portuguese, Galician, Occitan and 2 more) | First spelled with *k*; you: "no 'k' please; use qu". |
 | nor | **ni** | same | *ni* (Catalan, French and Ligurian) |  |
 | although | **quoique** | same | *quoique* (French) |  |
 | so | **tan** | same | *tan* (Spanish, Galician and Catalan) |  |
@@ -156,11 +274,11 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | never | **mai** | same | *mai* (Catalan, Italian, Istriot and Friulian) |  |
 | always | **sempre** | same | *sempre* (Portuguese, Galician, Occitan, Catalan and Italian) |  |
 | again | **core** | same | *core* (Picard) | The dictionary only points to French *encore*, which is both *again* and *still*. |
-| only | **só** | same | *só* (Portuguese and Galician) | The accent tells it from *so*, *I know*. |
+| only | **só** | same | *só* (Portuguese and Galician); *só* (Portuguese and Galician) | The accent tells it from *so*, *I know*. |
 | very | **mui** | same | *mui* (Asturian) |  |
 | well | **bien** | same | *bien* (Spanish, Asturian, Ladino and French) |  |
 | almost | **quasi** | same | *quasi* (Catalan, French, Norman and Italian) |  |
-| perhaps | **begna** | respelled | *bègna* (Istriot) | The accent is gone: an accent marks stress only, and only where stress is irregular. You kept it over *forse* "just for fun". The sound /ɲ/ is *gn* here but *ñ* in *teño, tiña*. |
+| perhaps | **beña** | respelled | *bègna* (Istriot) | The sound /ɲ/ is written *ñ*: "begna -> beña if we're being honest". You kept it over *forse* "just for fun". |
 | today | **oi** | same | *oi* (Sicilian and Sardinian) |  |
 | yesterday | **ier** | same | *ier* (Gascon and Romansh); *ièr* (Occitan) | Picked as *ièr*, so Occitan. The accent is gone: an accent marks stress only, and only where stress is irregular. |
 | tomorrow | **demàn** | respelled | *deman* (Occitan) | The accent is added: a word in *-n* is stressed on the last syllable but one, and this one is stressed on the last. |
@@ -174,7 +292,7 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | less | **meno** | same | *meno* (Italian) |  |
 | least | **mìnim** | respelled | *minim* (Ladin) | The accent is added: a word in *-m* is stressed on the last syllable, and this one is stressed on the first. |
 | as (as big as) | **tan** | same | *tan* (Spanish, Galician and Catalan) |  |
-| than | **ke** | same | *ke* (Ladino and Italian) | First picked as *che*. *k* for the sound /k/; the same word as in the conjunctions. |
+| than | **que** | same | *que* (Spanish, Portuguese, Galician, Occitan and 2 more) | First spelled with *k*; you: "no 'k' please; use qu"; the same word as in the conjunctions. |
 | better | **mior** | respelled | *miôr* (Friulian) | The accent is gone: an accent marks stress only, and only where stress is irregular. |
 | worse | **pior** | same | *pior* (Galician) |  |
 | much | **molt** | same | *molt* (Catalan) |  |
@@ -234,11 +352,11 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | 50 | **sinquante** | respelled | *cinquante* (French) | Picked as *cinquante*. The s-sound is written *s*, following *sinq*. |
 | 60 | **seisante** | built | *seissanta* (Occitan); *sessante* (Friulian) | *Seis* with the *-ante* of *quarante* and *sinquante*. Occitan has the stem, Friulian the ending. |
 | 70 | **septante** | same | *septante* (French, Walloon and Norman) |  |
-| 80 | **huitante** | same | *huitante* (French) |  |
+| 80 | **uitante** | respelled | *huitante* (French) | No silent *h* anywhere. |
 | 90 | **nonante** | same | *nonante* (French, Walloon and Friulian) |  |
 | 100 | **cent** | same | *cent* (Occitan, Catalan, French, Franco-Provençal and 2 more) | Said /sent/. You kept the *c*: the one exception to writing the s-sound with *s*. |
 | 1000 | **mil** | same | *mil* (Spanish, Portuguese, Galician, Aragonese and 5 more) | From your form answer. |
-| million | **millòn** | respelled | *millón* (Spanish, Galician and Asturian) | The accent stays, as a grave: a word in *-n* stressed on the last syllable. *Ll* is unsettled (the recorded merge writes /lj/). |
+| million | **milyòn** | respelled | *millón* (Spanish, Galician and Asturian) | The sound /ʎ/ is written *ly*. The accent stays, as a grave: a word in *-n* stressed on the last syllable. |
 | 1st | **prim** [a] | same | *prim* (Ladin and Romanian) | *[a]* adds the feminine, *prima*. |
 | 2nd | **segond** [a] | same | *segond* (Occitan) |  |
 | 3rd | **tercer** [a] | same | *tercer* (Catalan) |  |
@@ -254,8 +372,6 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | double | **doble** | same | *doble* (Spanish, Occitan and Catalan) |  |
 | dozen | **douzia** | respelled | *dúzia* (Portuguese) | *Ou* for /u/, as in *douze*, and no accent, since stress is regular. |
 
-Nothing is picked yet in: [prepositions](tables/prepositions.html), [preposition and article in one](tables/contractions.html).
-
 ## Verbs
 
 Under each form is the daughter that has it, accents aside, or *←* and the closest form, with the rules that turn it into the pick. Each derivation was checked letter for letter by the script.
@@ -264,18 +380,19 @@ Under each form is the daughter that has it, accents aside, or *←* and the clo
 
 | Rule | Change | Why | Forms |
 |---|---|---|---|
-| -mo | *-mos* (Aragonese *-nos*) becomes *-mo* | The ending of your *tamo*, and of *fuimo*, where you wrote "no -s". It is Italian's *-mo*. | 35 |
-| -tz | whatever "you all" ends in becomes *-tz* | You asked to "normalize" to one ending, and chose to keep this one. It is the daughters' own: Latin *-tis* (*cantatis*) without its *i* is Occitan and Gascon *cantatz*. Aragonese has it in some tenses. Your first *stare* notes (17 October) had it beside *-is* and *-z*. | 55 |
-| es- | the *es-* or *s-* of *stare* is dropped | Your notes on *stare*: "dropping 'es' fixes" the length. It saves a syllable wherever the daughter has *es-*. | 55 |
+| -mo | *-mos* (Aragonese *-nos*) becomes *-mo* | The ending of your *tamo*, and of *fuimo*, where you wrote "no -s". It is Italian's *-mo*. | 40 |
+| -tz | whatever "you all" ends in becomes *-tz* | You asked to "normalize" to one ending, and chose to keep this one. It is the daughters' own: Latin *-tis* (*cantatis*) without its *i* is Occitan and Gascon *cantatz*. Aragonese has it in some tenses. Your first *stare* notes (17 October) had it beside *-is* and *-z*. | 48 |
+| es- | the *es-* or *s-* of *stare* is dropped | Your notes on *stare*: "dropping 'es' fixes" the length. It saves a syllable wherever the daughter has *es-*. | 54 |
 | ss | a double consonant becomes single | Your words on *stare*: "might as well remove 'ss' and 'mm'". *Fuses* in *esse* follows. | 6 |
-| -am | *-amos* becomes *-am* | As in your *tem* (Gascon) and in Occitan *siam*. One syllable less. | 10 |
-| hub- | *hubie-, houb-* become *hubi-, hub-* | One past stem through every row, to go with *tub-* in *stare*. | 13 |
+| -am | *-amos* becomes *-am* | As in your *tem* (Gascon) and in Occitan *siam*. One syllable less. | 12 |
+| h- | a silent *h* goes | Your words: "i'm in favor of removing h muet entirely". | 40 |
+| hub- | *hubie-, houb-* become *hubi-, hub-* | One past stem through every row, to go with *tub-* in *stare*. | 12 |
 | fu- | *fue-, fo-* become *fu-* | One past stem through every row. | 4 |
 | ser- | *sar-* becomes *ser-* | One future stem through every row, that of Spanish and Portuguese. | 3 |
-| -ie | *-ia* becomes *-ie* | The conditional follows Mirandese, a syllable shorter than *-ía*. | 6 |
+| -ie | *-ia* becomes *-ie* | The conditional follows Mirandese, a syllable shorter than *-ía*. | 3 |
 | v | *-ib-* becomes *-iv-* | The *v* of the *-ar* and *-er* imperfects. | 1 |
-| subj | the form is the subjunctive's | The daughters use the subjunctive for these persons of the imperative. | 6 |
-| -er | the form is that of the *-er* verbs | At your request *-ere* verbs take the *-er* endings. Only the infinitive differs. | 48 |
+| subj | the form is the subjunctive's | The daughters use the subjunctive for these persons of the imperative. | 4 |
+| -er | the form is that of the *-er* verbs | At your request *-ere* verbs take the *-er* endings. Only the infinitive differs. | 47 |
 
 ### esse, to be
 
@@ -288,7 +405,7 @@ Under each form is the daughter that has it, accents aside, or *←* and the clo
 | pluperfect | *fura*<br><small>mwl</small> | *furas*<br><small>mwl</small> | *fura*<br><small>mwl</small> | *fùramo*<br>← fúramos <small>mwl</small><br><small>-mo</small> | *furatz*<br>← fúrades <small>mwl</small><br><small>-tz</small> | *furan*<br><small>mwl</small> |
 | subj. present | *sia*<br><small>pms it scn vec +2</small> | *sias*<br><small>oc</small> | *sia*<br><small>oc pms it scn +2</small> | *siam*<br><small>oc</small> | *siatz*<br><small>oc</small> | *sian*<br><small>oc sc</small> |
 | subj. imperfect | *fuse*<br><small>vec</small> | *fuses*<br>← fusses <small>mwl fr nrf</small><br><small>ss</small> | *fuse*<br><small>vec</small> | *fusemo*<br>← fósemos <small>gl</small><br><small>fu-, -mo</small> | *fusetz*<br>← fuesetz <small>an</small><br><small>fu-</small> | *fusen*<br>← fosen <small>gl</small><br><small>fu-</small> |
-| subj. future | *fur*<br><small>mwl</small> | *fures*<br><small>mwl</small> | *fur*<br><small>mwl</small> | *furmos*<br><small>mwl</small> | *furetz*<br>← furdes <small>mwl</small><br><small>-tz</small> | *furen*<br><small>mwl</small> |
+| subj. future | *fur*<br><small>mwl</small> | *fures*<br><small>mwl</small> | *fur*<br><small>mwl</small> | **furmo**<br>← furmos <small>mwl</small><br><small>-mo</small> | **furdetz**<br>no reason written yet | *furen*<br><small>mwl</small> |
 | conditional | *serei*<br>← sarei <small>it</small><br><small>ser-</small> | *series*<br><small>ast mwl ca</small> | *serie*<br><small>mwl</small> | *seriemo*<br>← sarièmo <small>ist</small><br><small>ser-</small> | *serietz*<br>← seriez <small>fr nrf</small><br><small>-tz</small> | *serien*<br><small>ast mwl ca</small> |
 | imperative |  | *sei*<br><small>fur</small> | *sia*<br><small>pms it vec</small> | *siam*<br><small>oc</small> | *siatz*<br><small>oc</small> | *sian*<br>← sián <small>oc sc</small><br><small>subj</small> |
 
@@ -304,7 +421,7 @@ Under each form is the daughter that has it, accents aside, or *←* and the clo
 | pluperfect | **tubira**<br>← stubira <small>mwl</small><br><small>es-</small> | **tubiras**<br>← stubiras <small>mwl</small><br><small>es-</small> | **tubira**<br>← stubira <small>mwl</small><br><small>es-</small> | **tubìramo**<br>← stubíramos <small>mwl</small><br><small>es-, -mo</small> | **tubiratz**<br>← stubírades <small>mwl</small><br><small>es-, -tz</small> | **tubiran**<br>← stubíran <small>mwl</small><br><small>es-</small> |
 | subj. present | **tea**<br>← estea <small>gl</small><br><small>es-</small> | **teas**<br>← esteas <small>gl</small><br><small>es-</small> | **tea**<br>← estea <small>gl</small><br><small>es-</small> | **team**<br>← esteamos <small>gl</small><br><small>es-, -am</small> | **teatz**<br>← esteades <small>gl</small><br><small>es-, -tz</small> | **tean**<br>← estean <small>gl</small><br><small>es-</small> |
 | subj. imperfect | **tesi**<br>← stessi <small>it</small><br><small>es-, ss</small> | **teses**<br>← estèsses <small>gsc</small><br><small>es-, ss</small> | **tese**<br>← estèsse <small>gsc</small><br><small>es-, ss</small> | **tesimo**<br>← stessimo <small>it</small><br><small>es-, ss</small> | **tesetz**<br>← estèssetz <small>gsc</small><br><small>es-, ss</small> | **tesen**<br>← estèsson <small>gsc</small><br><small>note 2</small> |
-| subj. future | **tubir**<br>← stubir <small>mwl</small><br><small>es-</small> | **tubires**<br>← stubires <small>mwl</small><br><small>es-</small> | **tubir**<br>← stubir <small>mwl</small><br><small>es-</small> | **tubirmos**<br>← stubirmos <small>mwl</small><br><small>es-</small> | **tubiretz**<br>← stubirdes <small>mwl</small><br><small>es-, -tz</small> | **tubiren**<br>← stubíren <small>mwl</small><br><small>es-</small> |
+| subj. future | **tubir**<br>← stubir <small>mwl</small><br><small>es-</small> | **tubires**<br>← stubires <small>mwl</small><br><small>es-</small> | **tubir**<br>← stubir <small>mwl</small><br><small>es-</small> | **tubirmo**<br>← stubirmos <small>mwl</small><br><small>es-, -mo</small> | **tubirdetz**<br>no reason written yet | **tubiren**<br>← stubíren <small>mwl</small><br><small>es-</small> |
 | conditional | **tarbei**<br>← estarba <small>an</small><br><small>note 3</small> | **tarbas**<br>← estarbas <small>an</small><br><small>es-</small> | **tarba**<br>← estarba <small>an</small><br><small>es-</small> | **tarbemo**<br>← estárbanos <small>an</small><br><small>note 4</small> | **tarbatz**<br>← estarbaz <small>an</small><br><small>es-, -tz</small> | **tarban**<br>← estarban <small>an</small><br><small>es-</small> |
 | imperative |  | **ta**<br>← está <small>es pt gl</small><br><small>es-</small> | **tea**<br>← estea <small>gl</small><br><small>subj, es-</small> | **team**<br>← esteamos <small>gl</small><br><small>es-, -am</small> | **tatz**<br>← estatz <small>an gsc</small><br><small>es-</small> | **tean**<br>← estean <small>gl</small><br><small>es-</small> |
 
@@ -324,30 +441,28 @@ Under each form is the daughter that has it, accents aside, or *←* and the clo
 | pluperfect | *tivera*<br><small>pt gl</small> | *tiveras*<br><small>pt gl</small> | *tivera*<br><small>pt gl</small> | *tivèramo*<br>← tivéramos <small>pt</small><br><small>-mo</small> | *tiveratz*<br>← tiverades <small>gl</small><br><small>-tz</small> | *tiveran*<br><small>gl</small> |
 | subj. present | *teña*<br><small>gl</small> | *teñas*<br><small>gl</small> | *teña*<br><small>gl</small> | *teñam*<br>← teñamos <small>gl</small><br><small>-am</small> | *teñatz*<br>← teñades <small>gl</small><br><small>-tz</small> | *teñan*<br><small>gl</small> |
 | subj. imperfect | *tivese*<br><small>gl</small> | *tiveses*<br><small>gl</small> | *tivese*<br><small>gl</small> | *tivesemo*<br>← tivésemos <small>gl</small><br><small>-mo</small> | *tivesetz*<br>← tivésedes <small>gl</small><br><small>-tz</small> | *tivesen*<br><small>gl</small> |
-| subj. future | *tiver*<br><small>pt gl</small> | *tiveres*<br><small>pt gl</small> | *tiver*<br><small>pt gl</small> | *tivermos*<br><small>pt gl</small> | *tiveretz*<br>← tiverdes <small>pt gl</small><br><small>-tz</small> | *tiveren*<br><small>gl</small> |
+| subj. future | *tiver*<br><small>pt gl</small> | *tiveres*<br><small>pt gl</small> | *tiver*<br><small>pt gl</small> | **tivermo**<br>← tivermos <small>pt gl</small><br><small>-mo</small> | **tiverdetz**<br>no reason written yet | *tiveren*<br><small>gl</small> |
 | conditional | *tendrei*<br>← terrei <small>it</small><br><small>note 2</small> | *tendries*<br><small>ast</small> | *tendrie*<br>← tendría <small>es an ast</small><br><small>-ie</small> | *tendriemo*<br>← tendríamos <small>es ast</small><br><small>-ie, -mo</small> | *tendrietz*<br>← tendríatz <small>an</small><br><small>-ie</small> | *tendrien*<br><small>ast</small> |
 | imperative |  | *tien*<br><small>an</small> | *teña*<br>← teña <small>gl</small><br><small>subj</small> | *teñam*<br>← teñamos <small>gl</small><br><small>-am</small> | *tenetz*<br><small>an oc gallo</small> | *teñan*<br>← teñan <small>gl</small><br><small>subj</small> |
 
 1. *tendrò* (future, I), closest *tendré* (Spanish, Aragonese, Asturian and Ladino). The row's stem with the *-ò* of Italian *terrò*, as in every future.
 2. *tendrei* (conditional, I), closest *terrei* (Italian). Italian *-ei* on the row's stem *tendr-*.
 
-### havere, to have
+### avere, to have
 
 | | I | you | he, she | we | you all | they |
 |---|---|---|---|---|---|---|
-| present | **ho**<br><small>it</small> | *has*<br><small>es pt gl an +4</small> | *ha*<br><small>es pt gl an +6</small> | *hemo*<br>← hemos <small>es an ast mwl</small><br><small>-mo</small> | *hetz*<br>← hez <small>an</small><br><small>-tz</small> | *han*<br><small>es gl an ast +4</small> |
-| imperfect | *heba*<br><small>an</small> | *hebas*<br><small>an</small> | *heba*<br><small>an</small> | *hebamo*<br>← hebanos <small>an</small><br><small>-mo</small> | *hebatz*<br>← hebaz <small>an</small><br><small>-tz</small> | *heban*<br><small>an</small> |
-| preterite | *hube*<br><small>es</small> | *hubiste*<br><small>es</small> | *hubo*<br><small>es</small> | *hubimo*<br>← hubimos <small>es ast</small><br><small>-mo</small> | *hubistetz*<br>← hubisteis <small>es</small><br><small>-tz</small> | *hubiron*<br>← hubieron <small>es ast</small><br><small>hub-</small> |
-| future | *habrò*<br>← habré <small>es an ast</small><br><small>note 1</small> | *habràs*<br><small>es an ast</small> | *habrà*<br><small>es an ast</small> | *habremo*<br>← habremos <small>es an ast</small><br><small>-mo</small> | *habretz*<br>← habréis <small>es ast</small><br><small>-tz</small> | *habràn*<br><small>es an ast</small> |
-| pluperfect | *hubira*<br>← hubiera <small>ast</small><br><small>hub-</small> | *hubiras*<br>← hubieras <small>ast</small><br><small>hub-</small> | *hubira*<br>← hubiera <small>ast</small><br><small>hub-</small> | *hubìramo*<br>← hubiéramos <small>ast</small><br><small>hub-, -mo</small> | *hubiratz*<br>← hubierais <small>ast</small><br><small>hub-, -tz</small> | *hubiran*<br>← hubieran <small>ast</small><br><small>hub-</small> |
-| subj. present | **aja**<br><small>gsc</small> | **ajas**<br><small>gsc</small> | **aja**<br><small>oc gsc</small> | **ajam**<br><small>oc gsc</small> | **ajatz**<br><small>oc gsc</small> | **ajan**<br><small>oc gsc</small> |
-| subj. imperfect | *hese*<br><small>an</small> | *heses*<br><small>an</small> | *hese*<br><small>an</small> | *hesemo*<br>← hesenos <small>an</small><br><small>-mo</small> | *hesetz*<br>← hesez <small>an</small><br><small>-tz</small> | *hesen*<br><small>an</small> |
-| subj. future | *hubir*<br>← houbir <small>mwl</small><br><small>hub-</small> | *hubires*<br>← hubieres <small>es</small><br><small>hub-</small> | *hubir*<br>← houbir <small>mwl</small><br><small>hub-</small> | *hubirmos*<br>← houbirmos <small>mwl</small><br><small>hub-</small> | *hubiretz*<br>← hubiereis <small>es</small><br><small>hub-, -tz</small> | *hubiren*<br>← hubieren <small>es</small><br><small>hub-</small> |
-| conditional | *habrei*<br>← avrei <small>it</small><br><small>note 2</small> | *habries*<br><small>ast</small> | *habrie*<br>← habría <small>es an ast</small><br><small>-ie</small> | *habriemo*<br>← habríamos <small>es ast</small><br><small>-ie, -mo</small> | *habrietz*<br>← habríais <small>es ast</small><br><small>-ie, -tz</small> | *habrien*<br><small>ast</small> |
-| imperative |  | *ha*<br><small>pt gl mwl</small> | **aja**<br>← aja <small>oc gsc</small><br><small>subj</small> | **ajam**<br><small>oc gsc</small> | **hetz**<br><small>an</small> | **ajan**<br>← ajan <small>oc gsc</small><br><small>subj</small> |
+| present | **o**<br><small>lij eml rgn</small> | **as**<br><small>ext oc gsc fr +5</small> | **à**<br><small>ext oc gsc fr +7</small> | **em**<br>← hem <small>ca</small><br><small>h-</small> | **avetz**<br><small>oc gsc</small> | **an**<br><small>ext oc gsc lij +1</small> |
+| imperfect | *eba*<br>← heba <small>an</small><br><small>h-</small> | *ebas*<br>← hebas <small>an</small><br><small>h-</small> | *eba*<br>← heba <small>an</small><br><small>h-</small> | *ebamo*<br>← hebanos <small>an</small><br><small>h-, -mo</small> | *ebatz*<br>← hebaz <small>an</small><br><small>h-, -tz</small> | *eban*<br>← heban <small>an</small><br><small>h-</small> |
+| preterite | *ube*<br>← hube <small>es</small><br><small>h-</small> | *ubiste*<br>← hubiste <small>es</small><br><small>h-</small> | *ubo*<br>← hubo <small>es</small><br><small>h-</small> | *ubimo*<br>← hubimos <small>es ast</small><br><small>h-, -mo</small> | *ubistetz*<br>← hubisteis <small>es</small><br><small>h-, -tz</small> | *ubiron*<br>← hubieron <small>es ast</small><br><small>hub-, h-</small> |
+| future | **avrò**<br><small>it</small> | **avràs**<br><small>pms</small> | **avrà**<br><small>pms it dlm</small> | **avremo**<br><small>it</small> | **avretz**<br>← avrete <small>it</small><br><small>-tz</small> | **avràn**<br><small>pms</small> |
+| pluperfect | *ubira*<br>← hubiera <small>ast</small><br><small>hub-, h-</small> | *ubiras*<br>← hubieras <small>ast</small><br><small>hub-, h-</small> | *ubira*<br>← hubiera <small>ast</small><br><small>hub-, h-</small> | *ubìramo*<br>← hubiéramos <small>ast</small><br><small>hub-, h-, -mo</small> | *ubiratz*<br>← hubierais <small>ast</small><br><small>hub-, h-, -tz</small> | *ubiran*<br>← hubieran <small>ast</small><br><small>hub-, h-</small> |
+| subj. present | **aya**<br>← haya <small>es</small><br><small>h-</small> | **ayas**<br>← hayas <small>es</small><br><small>h-</small> | **aya**<br>← haya <small>es</small><br><small>h-</small> | **ayam**<br>← hayamos <small>es</small><br><small>h-, -am</small> | **ayatz**<br>← hayáis <small>es</small><br><small>h-, -tz</small> | **ayan**<br>← hayan <small>es</small><br><small>h-</small> |
+| subj. imperfect | *ese*<br>← hese <small>an</small><br><small>h-</small> | *eses*<br>← heses <small>an</small><br><small>h-</small> | *ese*<br>← hese <small>an</small><br><small>h-</small> | *esemo*<br>← hesenos <small>an</small><br><small>h-, -mo</small> | *esetz*<br>← hesez <small>an</small><br><small>h-, -tz</small> | *esen*<br>← hesen <small>an</small><br><small>h-</small> |
+| subj. future | *ubir*<br>← houbir <small>mwl</small><br><small>hub-, h-</small> | *ubires*<br>← hubieres <small>es</small><br><small>hub-, h-</small> | *ubir*<br>← houbir <small>mwl</small><br><small>hub-, h-</small> | **ubirmo**<br>← houbirmos <small>mwl</small><br><small>hub-, h-, -mo</small> | **ubirdetz**<br>no reason written yet | *ubiren*<br>← hubieren <small>es</small><br><small>hub-, h-</small> |
+| conditional | **avrei**<br><small>it</small> | **avries**<br><small>pms</small> | **avrie**<br>no reason written yet | **avriemo**<br>no reason written yet | **avrietz**<br>← avrìës <small>pms</small><br><small>-tz</small> | **avrien**<br>no reason written yet |
+| imperative |  | **à**<br>← há <small>pt mwl</small><br><small>h-</small> | **aya**<br>← haya <small>es</small><br><small>h-</small> | **ayam**<br>← hayamos <small>es</small><br><small>h-, -am</small> | **avetz**<br>← aveți <small>ro</small><br><small>-tz</small> | **ayan**<br>← hayan <small>es</small><br><small>h-</small> |
 
-1. *habrò* (future, I), closest *habré* (Spanish, Aragonese and Asturian). The row's stem with the *-ò* of Italian *avrò*, as in every future.
-2. *habrei* (conditional, I), closest *avrei* (Italian). Italian *-ei* on the row's stem *habr-*.
 
 ### Verbs in -ar
 
@@ -360,7 +475,7 @@ Under each form is the daughter that has it, accents aside, or *←* and the clo
 | pluperfect | *-ara*<br><small>pt gl mwl</small> | *-aras*<br><small>pt gl mwl</small> | *-ara*<br><small>pt gl mwl</small> | *-àramo*<br>← -áramos <small>pt mwl</small><br><small>-mo</small> | *-aratz*<br>← -arades <small>gl</small><br><small>-tz</small> | *-aran*<br><small>gl mwl</small> |
 | subj. present | *-e*<br><small>es pt gl an +9</small> | *-es*<br><small>es pt gl an +10</small> | *-e*<br><small>es pt gl an +10</small> | *-em*<br><small>oc ca</small> | *-etz*<br><small>oc</small> | *-en*<br><small>es gl an ast +5</small> |
 | subj. imperfect | *-ase*<br><small>gl an vec</small> | *-ases*<br><small>gl an</small> | *-ase*<br><small>gl an vec</small> | *-asemo*<br>← -ásemos <small>gl</small><br><small>-mo</small> | *-asetz*<br>← -ásedes <small>gl</small><br><small>-tz</small> | *-asen*<br><small>gl an</small> |
-| subj. future | *-ar*<br><small>pt gl mwl</small> | *-ares*<br><small>es pt gl mwl</small> | *-ar*<br><small>pt gl mwl</small> | *-armos*<br><small>pt gl mwl</small> | *-aretz*<br>← -ardes <small>pt gl mwl</small><br><small>-tz</small> | *-aren*<br><small>es gl mwl</small> |
+| subj. future | *-ar*<br><small>pt gl mwl</small> | *-ares*<br><small>es pt gl mwl</small> | *-ar*<br><small>pt gl mwl</small> | **-armo**<br>← -armos <small>pt gl mwl</small><br><small>-mo</small> | **-ardetz**<br>no reason written yet | *-aren*<br><small>es gl mwl</small> |
 | conditional | *-arei*<br>← -erei <small>it</small><br><small>note 1</small> | *-aries*<br><small>ast mwl ca</small> | *-arie*<br><small>mwl</small> | *-ariemo*<br>← -ariemos <small>mwl</small><br><small>-mo</small> | *-arietz*<br>← -ariedes <small>mwl</small><br><small>-tz</small> | *-arien*<br><small>ast mwl ca lmo</small> |
 | imperative |  | *-a*<br><small>gl ca vec</small> | *-e*<br><small>gl</small> | *-em*<br><small>ca</small> | *-atz*<br>← -ade <small>gl</small><br><small>-tz</small> | *-en*<br><small>gl</small> |
 
@@ -377,7 +492,7 @@ Under each form is the daughter that has it, accents aside, or *←* and the clo
 | pluperfect | *-era*<br><small>pt gl</small> | *-eras*<br><small>pt gl</small> | *-era*<br><small>pt gl</small> | *-èramo*<br>← -êramos <small>pt</small><br><small>-mo</small> | *-eratz*<br>← -erades <small>gl</small><br><small>-tz</small> | *-eran*<br><small>gl</small> |
 | subj. present | *-a*<br><small>es pt gl an +8</small> | *-as*<br><small>es pt gl an +4</small> | *-a*<br><small>es pt gl an +7</small> | *-am*<br>← -amos <small>es pt gl an +2</small><br><small>-am</small> | *-atz*<br>← -ais <small>pt ext sc</small><br><small>-tz</small> | *-an*<br><small>es gl an ast +2</small> |
 | subj. imperfect | *-ese*<br><small>gl an vec</small> | *-eses*<br><small>gl an</small> | *-ese*<br><small>gl an vec</small> | *-esemo*<br>← -ésemos <small>gl</small><br><small>-mo</small> | *-esetz*<br><small>an</small> | *-esen*<br><small>gl an</small> |
-| subj. future | *-er*<br><small>pt gl</small> | *-eres*<br><small>pt gl</small> | *-er*<br><small>pt gl</small> | *-ermos*<br><small>pt gl</small> | *-eretz*<br>← -erdes <small>pt gl</small><br><small>-tz</small> | *-eren*<br><small>gl</small> |
+| subj. future | *-er*<br><small>pt gl</small> | *-eres*<br><small>pt gl</small> | *-er*<br><small>pt gl</small> | **-ermo**<br>← -ermos <small>pt gl</small><br><small>-mo</small> | **-erdetz**<br>no reason written yet | *-eren*<br><small>gl</small> |
 | conditional | *-erei*<br><small>it</small> | *-eries*<br><small>ast mwl ca</small> | *-erie*<br><small>mwl</small> | *-eriemo*<br>← -eríemos <small>ast</small><br><small>-mo</small> | *-erietz*<br>← -eríeis <small>pt ast</small><br><small>-tz</small> | *-erien*<br><small>ast mwl ca</small> |
 | imperative |  | *-e*<br><small>gl</small> | *-a*<br><small>gl vec</small> | *-am*<br>← -amos <small>gl</small><br><small>-am</small> | *-etz*<br>← -ede <small>gl</small><br><small>-tz</small> | *-an*<br><small>gl</small> |
 
@@ -393,7 +508,7 @@ Under each form is the daughter that has it, accents aside, or *←* and the clo
 | pluperfect | *-era*<br>← -era <small>pt gl</small><br><small>-er</small> | *-eras*<br>← -eras <small>pt gl</small><br><small>-er</small> | *-era*<br>← -era <small>pt gl</small><br><small>-er</small> | *-èramo*<br>← -êramos <small>pt</small><br><small>-er, -mo</small> | *-eratz*<br>← -erades <small>gl</small><br><small>-er, -tz</small> | *-eran*<br>← -eran <small>gl</small><br><small>-er</small> |
 | subj. present | *-a*<br><small>pms eml</small> | *-as*<br>← -as <small>es pt gl an +4</small><br><small>-er</small> | *-a*<br><small>pms eml</small> | *-am*<br>← -amos <small>es pt gl an +2</small><br><small>-er, -am</small> | *-atz*<br>← -ais <small>pt ext sc</small><br><small>-er, -tz</small> | *-an*<br>← -an <small>es gl an ast +2</small><br><small>-er</small> |
 | subj. imperfect | *-ese*<br>← -ese <small>gl an vec</small><br><small>-er</small> | *-eses*<br>← -eses <small>gl an</small><br><small>-er</small> | *-ese*<br>← -ese <small>gl an vec</small><br><small>-er</small> | *-esemo*<br>← -ésemos <small>gl</small><br><small>-er, -mo</small> | *-esetz*<br>← -esetz <small>an</small><br><small>-er</small> | *-esen*<br>← -esen <small>gl an</small><br><small>-er</small> |
-| subj. future | *-er*<br>← -er <small>pt gl</small><br><small>-er</small> | *-eres*<br>← -eres <small>pt gl</small><br><small>-er</small> | *-er*<br>← -er <small>pt gl</small><br><small>-er</small> | *-ermos*<br>← -ermos <small>pt gl</small><br><small>-er</small> | *-eretz*<br>← -erdes <small>pt gl</small><br><small>-er, -tz</small> | *-eren*<br>← -eren <small>gl</small><br><small>-er</small> |
+| subj. future | *-er*<br>← -er <small>pt gl</small><br><small>-er</small> | *-eres*<br>← -eres <small>pt gl</small><br><small>-er</small> | *-er*<br>← -er <small>pt gl</small><br><small>-er</small> | **-ermo**<br>← -ermos <small>pt gl</small><br><small>-er, -mo</small> | **-erdetz**<br>no reason written yet | *-eren*<br>← -eren <small>gl</small><br><small>-er</small> |
 | conditional | *-erei*<br>← -erei <small>it</small><br><small>-er</small> | *-eries*<br>← -eries <small>ast mwl ca</small><br><small>-er</small> | *-erie*<br>← -erie <small>mwl</small><br><small>-er</small> | *-eriemo*<br>← -eríemos <small>ast</small><br><small>-er, -mo</small> | *-erietz*<br>← -eríeis <small>pt ast</small><br><small>-er, -tz</small> | *-erien*<br>← -erien <small>ast mwl ca</small><br><small>-er</small> |
 | imperative |  | *-e*<br>← -e <small>gl</small><br><small>-er</small> | *-a*<br>← -a <small>gl vec</small><br><small>-er</small> | *-am*<br>← -amos <small>gl</small><br><small>-er, -am</small> | *-etz*<br>← -ede <small>gl</small><br><small>-er, -tz</small> | *-an*<br>← -an <small>gl</small><br><small>-er</small> |
 
@@ -409,7 +524,7 @@ Under each form is the daughter that has it, accents aside, or *←* and the clo
 | pluperfect | *-ira*<br><small>pt gl mwl</small> | *-iras*<br><small>pt gl mwl</small> | *-ira*<br><small>pt gl mwl</small> | *-ìramo*<br>← -íramos <small>pt mwl</small><br><small>-mo</small> | *-iratz*<br>← -irades <small>gl</small><br><small>-tz</small> | *-iran*<br><small>gl mwl</small> |
 | subj. present | *-a*<br><small>es pt gl an +4</small> | *-as*<br><small>es pt gl an +2</small> | *-a*<br><small>es pt gl an +4</small> | *-am*<br>← -amos <small>es pt gl an +2</small><br><small>-am</small> | *-atz*<br>← -áis <small>es ast</small><br><small>-tz</small> | *-an*<br><small>es gl an ast +1</small> |
 | subj. imperfect | *-ise*<br><small>gl an vec</small> | *-ises*<br><small>gl an</small> | *-ise*<br><small>gl an vec</small> | *-isemo*<br>← -ísemos <small>gl</small><br><small>-mo</small> | *-isetz*<br>← -ísedes <small>gl</small><br><small>-tz</small> | *-isen*<br><small>gl an</small> |
-| subj. future | *-ir*<br><small>pt gl mwl</small> | *-ires*<br><small>pt gl mwl</small> | *-ir*<br><small>pt gl mwl</small> | *-irmos*<br><small>pt gl mwl</small> | *-iretz*<br>← -irdes <small>pt gl mwl</small><br><small>-tz</small> | *-iren*<br><small>gl mwl</small> |
+| subj. future | *-ir*<br><small>pt gl mwl</small> | *-ires*<br><small>pt gl mwl</small> | *-ir*<br><small>pt gl mwl</small> | **-irmo**<br>← -irmos <small>pt gl mwl</small><br><small>-mo</small> | **-irdetz**<br>no reason written yet | *-iren*<br><small>gl mwl</small> |
 | conditional | *-irei*<br><small>it</small> | *-iries*<br><small>ast mwl ca</small> | *-irie*<br><small>mwl</small> | *-iriemo*<br>← -iríemos <small>ast</small><br><small>-mo</small> | *-irietz*<br>← -iríeis <small>pt ast</small><br><small>-tz</small> | *-irien*<br><small>ast mwl ca</small> |
 | imperative |  | *-e*<br><small>gl</small> | *-a*<br><small>gl</small> | *-am*<br>← -amos <small>gl</small><br><small>-am</small> | *-itz*<br>← -ide <small>gl</small><br><small>-tz</small> | *-an*<br><small>gl</small> |
 
