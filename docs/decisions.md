@@ -633,3 +633,16 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     'A'!". *No* stays the answer.
 - **1 January 2027, *por* is for, *per* is by and through.** You: "#1, yes" (to keeping two words, so that
   "made for her" and "made by her" differ).
+- **1 January 2027, under: *sub*. Withdrawn the same evening, see below.** You: "sub", over *sot*. Romanian *sub*, Portuguese *sob*, and the
+  prefix every daughter knows. *Sur* (on) and *sobre* (over, about) beside it are still tentative.
+  - You then: "right, sub/sur doesn't seem a natuarl pair". So *sur* is dropped and *sobre* is tentatively
+    on as well as over and about (Spanish, Portuguese, Catalan *sobre*): the pair is *sub / sobre*. "On
+    the" is tentatively *sobru, sobra, sobrus, sobras*.
+- **1 January 2027, near: *pres*.** You: "'close' stays as 'pres' , which in our orthography is probably
+  prai". The word is decided; its spelling is open. *Ai* is so far the diphthong (*mai*, *mais*), and the
+  open e has no letter yet (form answer 8: "phonetic in brakcets is fine"), so *prai* would be read
+  "pry". Kept as *pres* until you say which *ai* is.
+- **1 January 2027, under: *enba*.** You: "i like 'enba' <= 'en bas' for under actually" and "sub/sobre are
+  too close". French *en bas*; Brazilian Portuguese says *embaixo de* for under. Open: by the stress rule
+  *enba* is stressed on *en*; said as French, on the last syllable, it would be written *enbà*. *Sobre*
+  (on, over, about) beside it is still tentative.
