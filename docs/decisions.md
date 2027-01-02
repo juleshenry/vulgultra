@@ -772,6 +772,14 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   spanish", and "reloj -> relogio in portuguese, so that tracks". The jota [x] (`smoothing.jota`) is d͡ʒ, written
   *j*, at the start of a word, after a consonant and at the end, where Portuguese has *j* or *g* (*juvenil*;
   *franja*; *objeción, objeção*; *reloj, relógio*), and stays ʃ between vowels, where Portuguese has *x* (*faja,
-  faixa*; *quejar, queixar*; *vejiga, bexiga*). It touched 14 roots, all taken from a Spanish word with *j*; the
-  roots are not yet rebuilt with it.
+  faixa*; *quejar, queixar*; *vejiga, bexiga*). Rebuilt the same day: 29 roots changed, among them *reloj*,
+  *juntar*, *judaísmo*, *juventu*, *perjurio*, *conjunsion* and *anjel* (was *anshel*); the totals hardly moved
+  (4,347 roots, 2.57 syllables a root, homophones 1.15%).
+- **2 January 2027, Vulgultrassima** (`scripts/vulgultrassima.py`, on `eval/our_father.html`). You: "an absolute
+  shortest word in any language attempt on our father, and just kind of fudged the conjugation", "naturalistically
+  without sound smoothing; just syllable focus", and of *sant[σ]*, "isnt the stem santific[sigma]?". Every word the
+  shortest any daughter has, as it writes and says it; a verb the shortest stem of a real verb and a one-syllable
+  ending [σ] (*santo*, "holy", is no verb: Romanian *a sfinți*, "to sanctify", gives *sfinț[σ]*). 61 syllables
+  against Vulgultra's 78: about 9 of the 17 are the verbs' real endings, 8 the longer words many daughters share
+  (*ordinariu*, *tentasion*, *debitors*).
 

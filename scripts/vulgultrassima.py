@@ -16,7 +16,9 @@ without sound smoothing; just syllable focus").
   (``pinned_words.pick_cells``).
 - **A verb** is the shortest stem any daughter's infinitive gives (its final
   vowels and *r* taken off: *vir* → *v-*, *scusâ* → *scus-*) and a stand-in
-  ending of one syllable, [σ]: the user's "[-syl1]".
+  ending of one syllable, [σ]: the user's "[-syl1]". Only a form shaped like an
+  infinitive counts (``looks_infinitive``): the stem of the adjective *santo*
+  would be no verb.
 - ``WRONG`` strikes by hand the forms left with another sense.
 
     .venv/bin/python scripts/vulgultrassima.py
@@ -28,6 +30,7 @@ from __future__ import annotations
 
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +54,7 @@ WRONG = {
     "terra": {"pays", "sol"},                                                # country, soil
 }
 RHOTICS = {"r", "ɾ", "ʀ", "ʁ", "ɹ"}
+EASTERN = {"ro", "rup", "ruo", "ruq", "ist", "dlm"}   # infinitives without -r: a sfinți, a veni
 LETTER_VOWELS = "aeiouyàáâãäåèéêëìíîïòóôõöùúûüăąęǫ"
 
 
@@ -75,6 +79,15 @@ def stem(seq: list[str]) -> list[str]:
     return s
 
 
+def looks_infinitive(form: str, lect: str) -> bool:
+    """A verb's dictionary form, so that a stem and [σ] build a verb: -r, -re, -ri (ser, faire, scusari), a
+    stressed final vowel (Venetan santificà, Friulian scusâ), or in the eastern lects whatever form their
+    dictionaries cite a verb by, the infinitive without -r, the first person or the stem (Romanian sfinți,
+    Aromanian ljertu, ljert). Venetan santo, "holy", is no verb."""
+    form = unicodedata.normalize("NFC", form.lower())
+    return lect in EASTERN or bool(re.search(r"r[ei]?$|[àáâèéêìíîòóôùúû]$", form))
+
+
 def letter_stem(form: str) -> str:
     return re.sub(rf"[{LETTER_VOWELS}]*r?[{LETTER_VOWELS}]*$", "", form) or form[:1]
 
@@ -83,7 +96,7 @@ def shortest(candidates: list[tuple[str, str]], pos: str | None, verb: bool = Fa
     """The shortest of (lect, form), in the daughter's own syllables; ties to more daughters, then fewer sounds."""
     by: dict[str, dict] = {}
     for lect, form in candidates:
-        if not form or " " in form or form.strip("-'") != form:
+        if not form or " " in form or form.strip("-'") != form or verb and not looks_infinitive(form, lect):
             continue
         seq = sounds(form, lect, pos)
         if not seq:
