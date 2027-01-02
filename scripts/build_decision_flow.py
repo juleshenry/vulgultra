@@ -193,68 +193,89 @@ STAGES = [
                 "id": "articles",
                 "title": "Articles",
                 "ref": "2.2",
-                "status": "open",
-                "line": "A definite and an indefinite one, only one of them, or none?",
+                "status": "partly",
+                "line": "Both articles, agreeing in gender and number: *u, a, us, as* and *un, une, uns, unes*.",
+                "decided": [
+                    ("2027-01-01", "Indefinite *un, une, uns, unes*. Before a vowel the plural article is *gl*. A preposition and the "
+                     "article join as tightly as they go, in your words \"maximally elided/combined\": *au, à, aus, às* (to the) and "
+                     "*nu, na, nus, nas* (in the). *À* carries an accent to stand apart from *a*: an accent on a one-syllable word is fine."),
+                ],
                 "open": [
-                    "Latin had none. Every daughter has both, agreeing in gender and number.",
-                    "Then the forms themselves.",
+                    "The definite *u, a, us, as*, and *l'* before a vowel, are still marked tentative.",
+                    "Tentative contractions: *du, da, dus, das* (of the), *pu, pa* (for the), *cu, cua* (with the), *pelu, pela* (by the), *sobru, sobra* (on the).",
                 ],
                 "today": ["In code as a placeholder: *o, a, os, as*."],
-                "evidence": [("Articles, by gender and number", BLOCKS + "#articles-by-gender-and-number")],
+                "evidence": [("Articles, by gender and number", BLOCKS + "#articles-by-gender-and-number"),
+                             ("Your picks: articles", "tables/articles.html"),
+                             ("Your picks: of the, in the", "tables/contractions.html")],
             },
             {
                 "id": "yes-no",
                 "title": "Yes / no",
                 "sub": "with the other words that never change",
                 "ref": "2.3",
-                "status": "open",
-                "line": "*and, in, to, not, of, with, on*, then *or, but, if, because, for, by, without, yes, no*.",
+                "status": "partly",
+                "line": "*si, no, nu*; *e, ou, ma, se, ke*; *con, por, per*. Fourteen prepositions are still tentative.",
+                "decided": [
+                    ("2027-01-01", "Yes *si*, no *no*, not *nu*; *rien, nion, nul, mai*. Conjunctions: *e, ou, ma, se, că, ke, dun, com, ni, "
+                     "quoique, tan, poi, donc*. Prepositions: *con* (with), *por* (for), *per* (by, through), *enba* (under, over *sub* "
+                     "and *sot*), *prè* (near). An overloaded word is fine: *nu* is also \"in the\", and *ke* has five jobs."),
+                ],
                 "open": [
-                    "Each is picked by hand. The order follows the Bible: *et* is 1 word in 12 of the text.",
-                    "The shortlist does not show collisions yet: a candidate that equals a root, an "
-                    "ending or another small word.",
+                    "Tentative prepositions: *de, a, en, sobre, sen, entre, avant, dopo, fin, contra, vers, dre, durant, des*.",
+                    "*enba* or *enbà*: where its stress falls.",
                 ],
                 "waits": [("ties", "probably the same rule")],
                 "evidence": [
                     ("Prepositions", BLOCKS + "#prepositions"),
                     ("Conjunctions", BLOCKS + "#conjunctions"),
                     ("Adverbs and particles", BLOCKS + "#adverbs-and-particles"),
+                    ("Your picks: prepositions", "tables/prepositions.html"),
+                    ("Your picks: conjunctions", "tables/conjunctions.html"),
+                    ("Your picks: yes, no, not", "tables/yes_no.html"),
                 ],
             },
             {
                 "id": "pronouns",
                 "title": "Personal pronouns",
                 "ref": "2.4",
-                "status": "open",
-                "line": "Which role forms to keep (subject, object, indirect), then the table.",
+                "status": "partly",
+                "line": "*noi* is picked. The rest is a tentative table around *el / ela*: *io, tu, el, ela, noi, voi, eles, elas*.",
+                "decided": [
+                    ("2027-01-01", "*We* is *noi*. After a preposition *he* is *el*: *con el*."),
+                ],
                 "open": [
-                    "Every daughter keeps subject, object and indirect forms. This picks which of them Vulgultra keeps.",
-                    "The harvested pronoun tables are noisy and need sorting into clean paradigms first.",
+                    "Tentative: subjects *io, tu, lei* (polite), *el, ela, voi, eles, elas*; objects *me, te, lo, la, nos, vos, los, las*; "
+                    "indirect *li, lis*; after a preposition *mi, ti*; reflexive *se*.",
+                    "In that set *it* has no word of its own.",
                 ],
                 "today": ["In code: six subject pronouns, and no object or possessive forms."],
                 "waits": [
                     ("case", "settled for nouns"),
                     ("verb-endings", "person labels, and whether the subject pronoun can be dropped"),
                 ],
-                "evidence": [("Pronouns, by person and role", BLOCKS + "#personal-pronouns-by-person-and-role")],
+                "evidence": [("Pronouns, by person and role", BLOCKS + "#personal-pronouns-by-person-and-role"),
+                             ("Your picks: pronouns", "tables/pronouns.html")],
             },
             {
                 "id": "other-small",
                 "title": "Other small words",
                 "sub": "possessives, demonstratives, question words",
                 "ref": "2.5 to 2.7",
-                "status": "open",
-                "line": "*his, your, my*; *this, that, who, which*; *where, when, how, why, now, here, also, still, never*.",
-                "open": [
-                    "2.5 Possessives.",
-                    "2.6 Demonstratives and the relative.",
-                    "2.7 Question words and the small adverbs.",
+                "status": "decided",
+                "line": "*meu, teu, seu, nostre, vostre*; *kest, kel*; *ki, ke, on, quand*; *ya, ca, la, anca*.",
+                "decided": [
+                    ("2027-01-01", "2.5 Possessives: *meu, mia; teu, tua; seu, sua; nostre, nostra; vostre, vostra*, plural in *-s*. *Their* is the *seu* word, not *lor*."),
+                    ("2027-01-01", "2.6 *kest* (this) and *kel* (that): two words, not three, alike but for *-st-* and *-l-*. The relative is *ke*."),
+                    ("2027-01-01", "2.7 Question words: *ki, ke, cui, on, quand, comme, porque, quant*. Small adverbs: *ya, ca, la, anca, core, mai, "
+                     "sempre, so, mui, bien, quasi, begna, oi, ier, demàn*. Comparison: *mais, meno, tan, ke, mior, pior*. Adverbs end in *-ment*."),
                 ],
                 "waits": [("pronouns", "the person and role table")],
                 "evidence": [
                     ("Possessives", BLOCKS + "#possessives"),
                     ("Articles and demonstratives", BLOCKS + "#articles-and-demonstratives"),
                     ("Interrogatives and relatives", BLOCKS + "#interrogatives-and-relatives"),
+                    ("Your picks: every table", "tables/index.html"),
                 ],
             },
         ],
@@ -315,19 +336,22 @@ STAGES = [
                 "id": "numbers",
                 "title": "Numbers",
                 "ref": "4.1",
-                "status": "open",
-                "line": "One to ten, the tens, hundred, thousand, and how the numbers between are built.",
-                "open": [
-                    "The numbers between: a fused word, or ten-and-one.",
-                    "Whether an ordinal is a word of its own or built from its cardinal. Ordinals "
-                    "inflect like the adjectives of step 3.",
+                "status": "decided",
+                "line": "*um, dos, trei, quate, sinq, seis, set, ot, nov, diz*; *vingt, trente, cent, mil*.",
+                "decided": [
+                    ("2027-01-01", "*zero, um, dos, trei, quate, sinq, seis, set, ot, nov, diz*. Eleven to sixteen are fused (*onze* to *seize*), then "
+                     "*dizet, dizot, diznov, vingt*. Tens: *trente, quarante, sinquante, seisante, septante, huitante, nonante*. *cent* (said "
+                     "\"sent\", the one spelling exception), *mil*, *millòn*."),
+                    ("2027-01-01", "Ordinals: *prim, segond, tercer* are words of their own; from the fourth they are built with *-è* "
+                     "(*quatrè, sinquè … dizè*). *mez, quart, doble, douzia*."),
                 ],
+                "open": ["Decimals, sums, dates and the time of day."],
                 "today": [
                     "Harvested: zero to twelve, the tens to fifty, hundred, thousand, first to third, half.",
                     "In code: the numerals 1 to 5.",
                 ],
                 "waits": [("adjectives", "for the ordinals")],
-                "evidence": [("Numerals", BLOCKS + "#numerals")],
+                "evidence": [("Numerals", BLOCKS + "#numerals"), ("Your picks: numbers", "tables/numbers.html")],
             },
         ],
     },
