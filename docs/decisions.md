@@ -697,8 +697,11 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     - *ñ*: *beña* (perhaps). *Ly*: *milyòn* (million). No silent *h*: *uitante* (80). *J*: the sample verb
       of the *-er* class is *manjer*.
     - Kept as you chose them: *cent* ("sent", with its *c*) and *sinq*, where the rule would write *sinc*.
-    - Open: *că* (because), whose *ă* is no letter of the language and which would be *ca*, "here"; *gl*
-      (the, before a vowel), which by the rule is *ly*; *vingt* (20), if its *g* is silent.
+    - The three the rules left open, by your answer "use 'car'; drop 2; vint, yea": because is *car*
+      (French), no longer *că*; "the" plural before a vowel is plain *us, as*, and *gl* is dropped; 20 is
+      *vint* (Catalan, Occitan), no longer *vingt*.
+      These forms are now taken, so three roots moved: wagon *car* to *shar*, dear *car* to *quer*, use *us*
+      to *uz*.
 - **1 January 2027, the root count after the sound picks.** Measured against today's code with the old picks, your
   three sound picks cost recognition: the tapped r 3,518 daughter-recognitions over all roots, the throat r 1,008,
   the nasal vowels 992 (the average root fell from 9.7 daughters to 8.5). The r's cost was mostly the count's:

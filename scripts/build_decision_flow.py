@@ -83,7 +83,7 @@ STAGES = [
                      "a, o, u, *qu* before e, i, and *qu* before a, o says kw (*quate*); *ñ* (*beña*), *ly*; open e "
                      "and o plain; every r is *r*; a nasal vowel takes a tilde (*vẽ*), replacing the rule above."),
                 ],
-                "open": ["Four picked words the new letters leave unsettled: *că* (because), *gl* (the, before a vowel), *vingt* (20), *sinq* (5)."],
+                "open": [],
                 "waits": [("sounds", "which sounds need a letter")],
                 "evidence": [("Sounds with no letter", "eval/orthography_gaps.md")],
             },
@@ -198,7 +198,7 @@ STAGES = [
                 "status": "partly",
                 "line": "Both articles, agreeing in gender and number: *u, a, us, as* and *un, une, uns, unes*.",
                 "decided": [
-                    ("2027-01-01", "Indefinite *un, une, uns, unes*. Before a vowel the plural article is *gl*. A preposition and the "
+                    ("2027-01-01", "Indefinite *un, une, uns, unes*. Before a vowel the plural article stays *us, as*. A preposition and the "
                      "article join as tightly as they go, in your words \"maximally elided/combined\": *au, à, aus, às* (to the) and "
                      "*nu, na, nus, nas* (in the). *À* carries an accent to stand apart from *a*: an accent on a one-syllable word is fine."),
                 ],
@@ -219,7 +219,7 @@ STAGES = [
                 "status": "partly",
                 "line": "*si, no, nu*; *e, ou, ma, se, que*; *con, por, per*. Fourteen prepositions are still tentative.",
                 "decided": [
-                    ("2027-01-01", "Yes *si*, no *no*, not *nu*; *rien, nion, nul, mai*. Conjunctions: *e, ou, ma, se, că, que, dun, com, ni, "
+                    ("2027-01-01", "Yes *si*, no *no*, not *nu*; *rien, nion, nul, mai*. Conjunctions: *e, ou, ma, se, car, que, dun, com, ni, "
                      "quoique, tan, poi, donc*. Prepositions: *con* (with), *por* (for), *per* (by, through), *enbà* (under, over *sub* "
                      "and *sot*), *prè* (near). An overloaded word is fine: *nu* is also \"in the\", and *que* has five jobs."),
                 ],
@@ -338,10 +338,10 @@ STAGES = [
                 "title": "Numbers",
                 "ref": "4.1",
                 "status": "decided",
-                "line": "*um, dos, trei, quate, sinq, seis, set, ot, nov, diz*; *vingt, trente, cent, mil*.",
+                "line": "*um, dos, trei, quate, sinq, seis, set, ot, nov, diz*; *vint, trente, cent, mil*.",
                 "decided": [
                     ("2027-01-01", "*zero, um, dos, trei, quate, sinq, seis, set, ot, nov, diz*. Eleven to sixteen are fused (*onze* to *seize*), then "
-                     "*dizet, dizot, diznov, vingt*. Tens: *trente, quarante, sinquante, seisante, septante, uitante, nonante*. *cent* (said "
+                     "*dizet, dizot, diznov, vint*. Tens: *trente, quarante, sinquante, seisante, septante, uitante, nonante*. *cent* (said "
                      "\"sent\", the one spelling exception), *mil*, *milyòn*."),
                     ("2027-01-01", "Ordinals: *prim, segond, tercer* are words of their own; from the fourth they are built with *-è* "
                      "(*quatrè, sinquè … dizè*). *mez, quart, doble, douzia*."),

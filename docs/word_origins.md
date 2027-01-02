@@ -13,7 +13,6 @@ Found while tracing the picks. Nothing was changed.
 
 - The grammar says [nothing is invented](grammar/index.html#attested): a word is a source's word, whole. These 13 are not: *questes*, *questas*, *quela*, *queles*, *quelas*, *dizet*, *dizot*, *diznov*, *seisante*, *quatrè*, *seisè*, *otè*, *dizè*. Nor are the verb forms with a rule or a note. Either the clause gets an exception for the closed sets, or they change.
 - *Tenere*, "you have": the page has *tens* (Portuguese, Catalan); `decisions.md` and the page's own note say *tiens*, chosen to go with *tien*.
-- *Că* (because) keeps a letter and a sound outside the inventory. Smoothed, it is *ca*, already *here*.
 - The feminine is *-e* in *une, unes* and *-a, -as* everywhere else (*a, as, questa, questas, mia, mias*). Eight daughters have *una*, three have *une*.
 
 ## How to read it {#read}
@@ -38,8 +37,8 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | the, fem. plural | **as** (?) | same | *as* (Portuguese, Galician and Aragonese) |  |
 | the, before a vowel, masculine | **l'** (?) | same | *l'* (Asturian, Catalan, French, Ligurian and 3 more) |  |
 | the, before a vowel, feminine | **l'** (?) | same | *l'* (Asturian, Norman, Emilian, Friulian and Ladin) |  |
-| the, before a vowel, masc. plural | **gl** | respelled | *gl'* (Emilian) | The apostrophe is left out. *L'* in the singular keeps its own. |
-| the, before a vowel, fem. plural | **gl** | respelled | *gl'* (Emilian) | As the masculine. |
+| the, before a vowel, masc. plural | **us** | respelled | *os* (Portuguese, Galician and Aragonese) | The same as before a consonant, *os* written by its sound. It was *gl*, which you dropped. |
+| the, before a vowel, fem. plural | **as** | respelled | *as* (Portuguese, Galician and Aragonese) | As the masculine. |
 | a, some, masculine | **un** | same | *un* (Spanish, Galician, Ladino, Mirandese and 13 more) |  |
 | a, some, feminine | **une** | same | *une* (French, Friulian and Aromanian) | The feminine has *-e* here but *-a* in the article *a* and in *questa, quela*. |
 | a, some, masc. plural | **uns** | same | *uns* (Portuguese, Galician and Catalan) |  |
@@ -238,7 +237,7 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | or | **ou** | same | *ou* (Portuguese, Galician, French, Norman and Franco-Provençal) |  |
 | but | **ma** | same | *ma* (Ladino, Ligurian, Italian, Istriot and 2 more) |  |
 | if | **se** | same | *se* (Portuguese, Galician, Franco-Provençal, Ligurian and 3 more) |  |
-| because | **că** | same | *că* (Romanian); *ca* (Asturian and Sicilian) | The letter *ă* is the sound /ə/, which is outside the inventory; the draft table smooths Romanian /ə/ to *a*. That gives *ca*, which Asturian and Sicilian have for *because*, but *ca* is already *here*. |
+| because | **car** | same | *car* (French) | Your pick, in place of Romanian *că*, whose *ă* is no letter of the language. |
 | that | **que** | same | *que* (Spanish, Portuguese, Galician, Occitan and 2 more) | From your answer to question 70: one word introduces every clause. |
 | while | **dun** | same | *dun* (Asturian) | One dictionary entry in one language stands behind this. |
 | as | **com** | same | *com* (Catalan) |  |
@@ -346,7 +345,7 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | 17 | **dizet** | built | *dix-sept* (French); *dissèt* (Piedmontese) | *Diz* and *set* run together with one *s*. Picked as *dixet*, then *x* to *z* as in *diz*. The daughters say /s/ or /z/ here. |
 | 18 | **dizot** | built | *dṡdòt* (Emilian); *dix-huit* (French and Norman) | *Diz* and *ot*. Picked as *dixòt*, then respelled with *diz*. |
 | 19 | **diznov** | built | *dix-neuf* (French and Norman); *dṡnôv* (Emilian) | *Diz* and *nov*. Picked as *dixnov*, then respelled with *diz*. French says /diznœf/. |
-| 20 | **vingt** | same | *vingt* (French and Norman) |  |
+| 20 | **vint** | same | *vint* (Occitan, Catalan, Walloon, Piedmontese and Ladin) |  |
 | 30 | **trente** | same | *trente* (French, Norman and Friulian) |  |
 | 40 | **quarante** | same | *quarante* (French and Norman) |  |
 | 50 | **sinquante** | respelled | *cinquante* (French) | Picked as *cinquante*. The s-sound is written *s*, following *sinq*. |
