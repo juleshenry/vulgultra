@@ -257,11 +257,14 @@ def main() -> None:
     v = next(m for n, _, m in rows if n == "Vulgultra")
     print(f"Vulgultra / Latin: {v['syllables'] / latin['syllables']:.2f} of its syllables; "
           f"/ median daughter: {v['syllables'] / median['syllables']:.2f}")
-    OUT.write_text(page(clauses, ours, rows, latin, median, missing), encoding="utf-8")
+    import vulgultrassima
+    shortest = vulgultrassima.build()
+    print(f"Vulgultrassima: {shortest['syllables']} syllables")
+    OUT.write_text(page(clauses, ours, rows, latin, median, missing, shortest), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}")
 
 
-def page(clauses, ours, rows, latin, median, missing) -> str:
+def page(clauses, ours, rows, latin, median, missing, shortest) -> str:
     esc = html.escape
     words = []
     for clause in clauses:
@@ -275,6 +278,27 @@ def page(clauses, ours, rows, latin, median, missing) -> str:
         f"<td>{m['syllables'] / latin['syllables']:.2f}</td><td>{m['letters']}</td><td>{m['words']}</td>"
         f"<td class=t>{esc(t)}</td></tr>" for n, t, m in rows)
     waits = "".join(f"<li>{esc(w)}</li>" for _, w in missing) or "<li>nothing: every word has a source</li>"
+    # Vulgultrassima: a row of the table in its place by length, and word beside word with Vulgultra
+    sx = shortest["syllables"]
+    extra = (f"<tr class=ux><td>Vulgultrassima (the shortest word any daughter has)</td><td>{sx}</td>"
+             f"<td>{sx / latin['syllables']:.2f}</td><td>{shortest['letters']}</td><td>{shortest['words']}</td>"
+             f"<td class=t>{esc(shortest['text'])}</td></tr>")
+    cut = next((i for i, (_, _, m) in enumerate(rows) if m["syllables"] > sx), len(rows))
+    table = "".join(
+        f"<tr{' class=us' if n == 'Vulgultra' else ''}><td>{esc(n)}</td><td>{m['syllables']}</td>"
+        f"<td>{m['syllables'] / latin['syllables']:.2f}</td><td>{m['letters']}</td><td>{m['words']}</td>"
+        f"<td class=t>{esc(t)}</td></tr>" for n, t, m in rows[:cut]) + extra + "".join(
+        f"<tr{' class=us' if n == 'Vulgultra' else ''}><td>{esc(n)}</td><td>{m['syllables']}</td>"
+        f"<td>{m['syllables'] / latin['syllables']:.2f}</td><td>{m['letters']}</td><td>{m['words']}</td>"
+        f"<td class=t>{esc(t)}</td></tr>" for n, t, m in rows[cut:])
+    ours_words = [(w, kind) for c in clauses for w, kind, _ in c if kind != "punct"]
+    pairs, gap = [], 0
+    for (word, kind), (slot, short, n, lects) in zip(ours_words, shortest["rows"]):
+        mine = vulgultra_syllables(word)
+        gap += mine - n
+        pairs.append(f"<tr{' class=gap' if mine > n else ''}><td class=t>{esc(slot.replace(':', ' › '))}</td>"
+                     f"<td>{esc(word)}</td><td>{mine}</td><td>{esc(short)}</td><td>{n}</td><td class=t>{esc(lects)}</td></tr>")
+    side = "".join(pairs)
     rank = [n for n, _, _ in rows].index("Vulgultra") + 1
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -289,6 +313,7 @@ body {{ font: 16px/1.55 system-ui, sans-serif; max-width: 64rem; margin: 0 auto;
 table {{ border-collapse: collapse; width: 100% }} td, th {{ padding: .3rem .5rem; border-bottom: 1px solid #8884;
   text-align: left; vertical-align: top }} .t {{ font-size: .85rem; opacity: .8 }} tr.us {{ font-weight: 700 }}
 .key span {{ padding: 0 .4rem; border-bottom: 2px solid }}
+tr.ux {{ font-style: italic }} tr.gap td:nth-child(3) {{ color: #b5832f; font-weight: 700 }}
 </style></head><body>
 <h1>The Our Father in Vulgultra</h1>
 <p>Made by <code>scripts/our_father.py</code>; do not edit by hand. Matthew 6:9–13, built only from what is decided or
@@ -301,6 +326,21 @@ tentatively picked. Point at a word to see where it comes from.</p>
 {latin['syllables']}, and {v['syllables'] / median['syllables']:.0%} of the median daughter's {median['syllables']:g}.
 It is number {rank} of {len(rows)} from the shortest. Letters: {v['letters']} against a median of {median['letters']:g}.</p>
 <table><thead><tr><th>text<th>syllables<th>× Latin<th>letters<th>words<th>the text</tr></thead><tbody>{table}</tbody></table>
+<h2>Vulgultrassima: the shortest word any daughter has</h2>
+<p>How short could the words alone make it? Each word here is the shortest any of the 36 daughters has for the
+meaning, written and said as that daughter does: no smoothing, no floor of daughters that must recognise it, no
+ceiling on homophones. A verb is the shortest stem any daughter's infinitive gives and a stand-in ending of one
+syllable, <b>[σ]</b> (<i>s[σ]</i> from <i>ser</i>, <i>v[σ]</i> from Portuguese <i>vir</i>): the conjugation is
+fudged, not built. Only rows that state descent or come from the daughters' Bibles count, since a dictionary's
+gloss carries the Latin word's other senses, and the few forms left with another sense are struck by hand
+(<code>scripts/vulgultrassima.py</code>, <code>WRONG</code>).</p>
+<p class="prayer ux">{esc(shortest['text'])}</p>
+<p><b>{sx} syllables</b>, {sx / latin['syllables']:.0%} of the Latin's. Vulgultra's {v['syllables']} leave
+{v['syllables'] - sx} on the table, word by word below: the verbs' real endings against the one-syllable stand-in,
+and the long learned words the rule keeps because many daughters recognise them (<i>santificat</i>,
+<i>ordinariu</i>, <i>tentasion</i>), where the shortest word is often one daughter's alone (Aromanian <i>ljert</i>,
+"forgive"; Piedmontese <i>preuva</i>, "trial").</p>
+<table><thead><tr><th>slot<th>Vulgultra<th>σ<th>Vulgultrassima<th>σ<th>from</tr></thead><tbody>{side}</tbody></table>
 <h2>Waiting</h2><ul>{waits}</ul>
 </body></html>
 """

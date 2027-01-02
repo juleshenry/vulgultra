@@ -108,7 +108,8 @@ def wanted_latin(roots: dict) -> set[str]:
     return out
 
 
-def main() -> None:
+def build() -> dict:
+    """{text, rows: [(slot, word, syllables, daughters)] in the prayer's order, syllables, words, letters}."""
     cells = pick_cells()
     roots = of.roots()
     forms = bible_slice.lect_forms(wanted_latin(roots))    # every daughter's word files, read once
@@ -147,13 +148,19 @@ def main() -> None:
         for w in words:
             text += w if w in ",.;" else (" " if text else "") + w
     text = re.sub(r"(^|[.] )(\w)", lambda m: m.group(1) + m.group(2).upper(), text.strip())
-    print(text)
+    return {"text": text, "rows": rows, "syllables": total,
+            "words": len(re.findall(r"[^\W\d_]+(?:\[σ\])?", text)),
+            "letters": sum(ch.isalpha() for ch in text.replace("[σ]", ""))}
+
+
+def main() -> None:
+    made = build()
+    print(made["text"])
     print()
-    for what, spelling, n, where in rows:
+    for what, spelling, n, where in made["rows"]:
         print(f"  {what[:38]:38} {spelling:14} {n}  {where[:60]}")
-    words = len(re.findall(r"[^\W\d_]+(?:\[σ\])?", text))
-    print(f"\nVulgultrassima: {total} syllables, {words} words (v1 78 syllables and 51 words, French 81 and 58, "
-          f"Latin 97 and 49, median daughter 99)")
+    print(f"\nVulgultrassima: {made['syllables']} syllables, {made['words']} words (v1 78 syllables and 51 words, "
+          f"French 81 and 58, Latin 97 and 49, median daughter 99)")
 
 
 if __name__ == "__main__":
