@@ -5,7 +5,7 @@
 % Build: ./build.sh  (LuaLaTeX + BibTeX; see that file)
 %
 % Figures in the Experiments section are copied by hand from the generated
-% reports under docs/eval/ as they stood on 2026-12-19. Each table names its
+% reports under docs/eval/ as they stood on 2027-01-01. Each table names its
 % report and the input hash the report records. Regenerate the reports and
 % recheck every number before this goes anywhere.
 \documentclass[11pt,a4paper]{article}
@@ -129,8 +129,10 @@ does not reconstruct anything; it picks among attested reflexes.
 
 \paragraph{Resources.}
 Segments are handled with PanPhon \citep{mortensen2016panphon}; grapheme to
-phoneme conversion \todo{confirm what \texttt{vulgultra.g2p} uses, e.g.\
-Epitran \citep{mortensen2018epitran}, and for which lects}. Many lexical rows
+phoneme conversion uses Epitran \citep{mortensen2018epitran}, with the nearest
+available language's map for lects that have none; espeak-ng reads eight
+lects (\lect{es}, \lect{pt}, \lect{fr}, \lect{it}, \lect{ca}, \lect{an},
+\lect{mwl}, \lect{pcd}), and Walloon has letter rules of its own. Many lexical rows
 come from Wiktionary through Wiktextract and Kaikki \citep{ylonen2022wiktextract}.
 
 % ============================================================================
@@ -161,25 +163,70 @@ from Emilian \lect{eml}; \lect{gallo} is a project code.}
 \label{tab:lects}
 \end{table}
 
-\todo{Per-lect source counts and licences, from \texttt{docs/corpus.md} and
-\path{docs/sources_manifest.md}.}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrr@{\qquad}lrr@{\qquad}lrr@{}}
+\toprule
+lect & words & firm & lect & words & firm & lect & words & firm \\
+\midrule
+\lect{es} & 7,513 & 6,893 & \lect{wa} & 7,279 & 5,644 & \lect{vec} & 6,836 & 4,808 \\
+\lect{pt} & 7,430 & 6,802 & \lect{pcd} & 6,594 & 3,023 & \lect{co} & 7,560 & 6,192 \\
+\lect{gl} & 7,510 & 7,040 & \lect{nrf} & 6,579 & 5,188 & \lect{ist} & 6,854 & 3,984 \\
+\lect{an} & 7,286 & 5,097 & \lect{gallo} & 6,188 & 2,591 & \lect{dlm} & 4,275 & 2,452 \\
+\lect{ast} & 7,332 & 6,073 & \lect{frp} & 7,327 & 4,632 & \lect{rm} & 6,396 & 4,971 \\
+\lect{ext} & 6,842 & 3,029 & \lect{lmo} & 7,110 & 4,847 & \lect{fur} & 7,432 & 6,169 \\
+\lect{lad} & 7,141 & 5,743 & \lect{pms} & 7,355 & 5,936 & \lect{lld} & 6,497 & 4,614 \\
+\lect{mwl} & 6,121 & 3,141 & \lect{lij} & 7,219 & 5,233 & \lect{sc} & 7,561 & 6,491 \\
+\lect{oc} & 7,547 & 7,107 & \lect{eml} & 7,145 & 4,498 & \lect{ro} & 7,320 & 5,835 \\
+\lect{ca} & 7,085 & 5,401 & \lect{rgn} & 7,186 & 4,697 & \lect{rup} & 7,077 & 5,416 \\
+\lect{gsc} & 7,524 & 5,697 & \lect{it} & 7,591 & 6,815 & \lect{ruo} & 4,817 & 1,804 \\
+\lect{fr} & 7,501 & 6,855 & \lect{scn} & 7,340 & 6,361 & \lect{ruq} & 5,231 & 1,733 \\
+\bottomrule
+\end{tabular}
+\caption{Of the 8,069 words of the Latin Bible, those each lect has a form
+for, and those where the form is firm: given by a vetted route, by two
+sources independently, or by one source in a shape that fits the word's
+other forms.}
+\label{tab:coverage}
+\src{docs/eval/bible\_coverage.md, 29 December 2026}
+\end{table}
 
 \subsection{Word lists}
 
 \paragraph{Swadesh grid.} 213 meanings (\texttt{data/concept\_grid.json}),
-7,185 rows over the 36 lects \citep{swadesh1955}.
+7,194 legal rows over the 36 lects \citep{swadesh1955}. It is the small test
+list; the language's own roots come from the Bible's list.
 
-\paragraph{Bible lexicon.} The open-class words of the Vulgate (noun, verb,
-adjective, adverb), each labelled by its Latin headword and ranked by its
-count in the Vulgate; the Latin form itself is never a candidate. On the
-vetted routes this gives 172,030 legal rows and 6,910 words with a legal
+\paragraph{Bible lexicon.} The 612,221 running words of the Clementine
+Vulgate trace to 8,069 dictionary words, 7,864 of them open-class (noun,
+verb, adjective, adverb). Each is labelled by its Latin headword and ranked
+by its count in the Vulgate; the Latin form itself is never a candidate. On
+the vetted routes this gives 202,977 legal rows and 6,997 words with a legal
 form in at least one lect.
+
+\paragraph{Roots.} Words that the daughters say with one and the same word
+share a root. On 1 January 2027 the list has 4,369 roots, which serve 7,156
+of the 7,864 open-class words; 3,547 of the roots are shared by ten or more
+daughters. They average 2.55 syllables, 8.75 daughters recognise each, and
+1.19\% of them share their spelling with another. The small words, the
+numerals and nine irregular verbs are picked by hand, outside this list. The
+roots are drafts: none is approved one by one yet.
+\src{data/shared\_words.json; docs/eval/shared\_words.html, 1 January 2027}
+
+\paragraph{Modern words.} The Bible has no car, hospital or computer. The
+sources for a modern list are gathered, but the list is not built.
 
 \paragraph{Routes.} A row reaches a lect by one of five vetted routes:
 \emph{reflex}, \emph{etymology}, \emph{cognate}, \emph{translation} and
 \emph{bible}. Gloss, scan and two-step (bridge) rows wait on the sense check
-(\texttt{TODO.md} step 6) and are left out of every figure here.
-\todo{Define each route precisely.}
+(\texttt{TODO.md} step 6) and are left out of the experiments. The root list also admits a gloss form that
+two sources give independently.
+A \emph{reflex} is listed under the Latin word in Wiktionary; an
+\emph{etymology} is an entry of the lect that names that Latin word as its
+source; a \emph{cognate} is named by a sister lect's entry from the same
+word; a \emph{translation} stands in one translation table with the Latin
+word; a \emph{bible} form occurs in the lect's own Bible in the verses where
+the Latin has the word.
 
 \subsection{Licensing}
 Vulgultra is released under the MIT licence. Words are facts, so every source
@@ -224,29 +271,44 @@ $E_{\mathrm{root}} = -\Phiroot$, the number of distinct segments the chosen
 roots use. \S\ref{sec:exp-seeds} shows that this term saturates, so that
 the result is decided by the seed.
 
-\paragraph{The ranked tie-break (decision 0.2).} Tiers in strict priority,
-each outweighing every change in all the tiers below it:
+\paragraph{The present rule.} For the root list (\S\ref{sec:data}) one rule,
+in \texttt{scripts/shared\_words.py}, replaces both stages; the experiments
+of \S\ref{sec:experiments} were run on the two stages above. A word may take any form that enough
+daughters recognise, that is, have within one sound of their own: half of
+those that have the word, at least two and at most five. Where no form has
+enough, the best recognised stands. Among those forms, in strict
+priority:
 \begin{enumerate}
-  \item \emph{homophones}: two roots with one form, or a root equal to an
-        article or copula form;
-  \item \emph{recognisability}: the number of lects with a form, of any
-        length, within one sound of the pick;
-  \item \emph{fewer sounds} among forms of the same $\sigma$;
-  \item \emph{inventory}: sound shares closest to the average daughter;
-  \item \emph{alphabet}: a fixed last resort, so nothing is left to chance.
+  \item \emph{fewest syllables}, counted on the words built on the root; a
+        difference under a quarter of a syllable a word is a tie;
+  \item \emph{fewest homophones}, counted on the spelling and never more
+        than 1.2\% of the words; two words that three or more daughters also
+        say alike are one word with two senses;
+  \item \emph{recognisability}: how many daughters recognise the form;
+  \item \emph{variety of sound pairs};
+  \item \emph{fewest near misses}: words that differ in one sound by one
+        property, such as \form{sor} and \form{sol}.
 \end{enumerate}
-Before any tier, segments outside the daughters' consensus inventory (the
-26 sounds that more than half the lects use) can be smoothed onto one
-inside it. \todo{Smoothing table.}
+The commonest words choose first, in slices of 250 that are locked before
+the next. Forms picked by hand are taken before any root is chosen.
 
-\paragraph{Exact check.} Each ranked variant is also solved exactly, tier by
-tier, with CP-SAT \citep{ortools}, to confirm that the anneal reaches the
-optimum.
+\paragraph{Smoothing.} Before the choice, every sound is mapped onto a kept
+one. Kept are the 26 sounds that more than half the lects use, the nasal
+vowels, and the tapped and throat \form{r} beside the rolled one. The rest
+move to the sound they came from or the nearest kept one: \ipa{y}$\to$\ipa{u},
+\ipa{ø}$\to$\ipa{o}, \ipa{ə}$\to$\ipa{e} (\ipa{a} in the Eastern lects),
+\ipa{θ} and \ipa{t͡s}$\to$\ipa{s}, \ipa{ʒ}$\to$\ipa{d͡ʒ}, \ipa{x}$\to$\ipa{ʃ},
+among others. The full table is \texttt{scripts/smoothing.py}.
+
+\paragraph{Exact check.} Each slice is solved exactly, tier by tier, with
+CP-SAT \citep{ortools}.
 
 \subsection{Endings and verbs}
-\todo{Nominal table (gender $\times$ number, no case), the verb table,
-and the pure-AI verb build: each tense taken whole from one daughter,
-solved with CP-SAT (\texttt{scripts/build\_pure\_ai\_verbs.py}).}
+Nouns and adjectives have two genders and two numbers, and no case; the
+plural takes \form{-s}. The verb tables are picked by hand from the
+daughters' endings: four regular classes (\form{-ar}, \form{-er},
+\form{-ere}, \form{-ir}) and nine irregular verbs. Several of these tables
+are still tentative.
 
 % ============================================================================
 \section{Experiments}
@@ -256,45 +318,52 @@ solved with CP-SAT (\texttt{scripts/build\_pure\_ai\_verbs.py}).}
 \label{sec:exp-espt}
 
 \paragraph{Setup.} The root method run on Spanish and Portuguese only.
-Every sound is first smoothed onto the 20 sounds the two share (Castilian
-\ipa{θ}$\to$\ipa{s}, the jota and Portuguese \form{j}$\to$\ipa{j}, nasal
-vowel $\to$ vowel $+$ \ipa{n}, \ldots). For each of the 213 Swadesh meanings
-the shorter form wins; ties go to the ranked tie-break (no homophones, then
-closer to the other language, then fewer sounds, then sound shares closer
-to the average of the two, then the alphabet).
+Every sound is first smoothed onto the 20 sounds the two share, plus the
+nasal vowels Portuguese writes with a tilde (Castilian
+\ipa{θ}$\to$\ipa{s}, the jota and Portuguese \form{j}$\to$\ipa{j},
+\ldots). For each of the 213 Swadesh meanings the shorter form wins; ties go
+to an earlier ranked tie-break (no homophones, then fewer sounds, then closer
+to the other language, then sound shares closer to the average of the two,
+then the alphabet).
 
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{@{}lr@{}}
 \toprule
-Roots from Spanish only    & 69 \\
-Roots from Portuguese only & 101 \\
-Roots the same in both     & 43 \\
+Roots from Spanish only    & 71 \\
+Roots from Portuguese only & 97 \\
+Roots the same in both     & 45 \\
 \midrule
-Syllables, Portugespanhol  & 411 \\
-Syllables, always Spanish  & 446 \\
-Syllables, always Portuguese & 428 \\
+Syllables, Portugespanhol  & 418 \\
+Syllables, always Spanish  & 453 \\
+Syllables, always Portuguese & 434 \\
 \midrule
-Distance of sound shares from the es--pt average: mixture & 0.126 \\
-\hphantom{Distance of sound shares from the es--pt average:} es, pt & 0.150 each \\
-\midrule
-Homophones left & 1 (\form{a}: `at'; feminine article) \\
+Distance of sound shares from the es--pt average: mixture & 0.033 \\
+\hphantom{Distance of sound shares from the es--pt average:} es, pt & 0.085 each \\
 \bottomrule
 \end{tabular}
 \caption{Portugespanhol over 213 Swadesh meanings.}
 \label{tab:espt}
-\src{docs/eval/portugespanhol.md; lexicon sha256 befc8f03a1cc3cb2}
+\src{docs/eval/portugespanhol.md; lexicon sha256 6bdf5c96423549e8, 21 December 2026}
 \end{table}
 
-What settled each root: shorter, or the same in both, 94; fewer sounds 62;
-closer to the average sound shares 41; alphabet (a free choice) 14; avoids
-a homophone 2.
+What settled each root: shorter, or the same in both, 95; fewer sounds 60;
+closer to the average sound shares 33; alphabet (a free choice) 24; avoids
+a homophone 1. Three sample sentences, in the notation of the report:
+\begin{itemize}
+  \item \form{U omem i a muyer komem a karne i bebem a agwa fria.} (es
+        \form{El hombre y la mujer comen la carne y beben el agua fría}, pt
+        \form{O homem e a mulher comem a carne e bebem a água fria})
+  \item \form{Esta muntanya e grande, i ese riu e largo i anto.} (es
+        \form{Esta montaña es grande, y ese río es largo y ancho}, pt
+        \form{Esta montanha é grande, e esse rio é longo e largo})
+  \item \form{U pay korta a karne, a mãy lava a fruta, i todos kumemus.} (es
+        \form{El padre corta la carne, la madre lava la fruta, y todos
+        comemos}, pt \form{O pai corta a carne, a mãe lava a fruta, e todos
+        comemos})
+\end{itemize}
 
-\todo{Two or three of the sample sentences with sources tagged, e.g.\
-\form{O kanwo e grando} (es \form{El perro es grande}, pt \form{O cão é
-grande}). The tap has no letter yet.}
-
-\todo{Discussion: the mixture is 7.8\% shorter than Spanish and 4.0\%
+\todo{Discussion: the mixture is 7.7\% shorter than Spanish and 3.7\%
 shorter than Portuguese; Portuguese gives more roots. Is a two-lect mixture
 a fair small-scale model of the 36-lect method?}
 
@@ -313,46 +382,93 @@ from those odds; the anneal is run only to check them.
 \toprule
 $N$ & list & $|\Phi|$ & left to chance & bits/meaning & seed pairs differ & homophone pairs & mean $\sigma$ \\
 \midrule
-100   & commonest & 68.0 & 89\% & 2.92 & 75\% & 3.7     & 1.02 \\
-100   & random    & 56.8 & 63\% & 1.25 & 44\% & 0.3     & 1.89 \\
-1,000 & commonest & 79.0 & 85\% & 2.19 & 66\% & 184.3   & 1.25 \\
-1,000 & random    & 75.0 & 68\% & 1.46 & 49\% & 36.0    & 1.89 \\
-4,000 & commonest & 89.0 & 74\% & 1.67 & 54\% & 1,018.5 & 1.60 \\
-4,000 & random    & 85.2 & 69\% & 1.47 & 49\% & 577.5   & 1.89 \\
-6,910 & all       & 89.0 & 69\% & 1.48 & 50\% & 1,714.8 & 1.89 \\
+100 & commonest & 70.0 & 88\% & 2.96 & 75\% & 3.6 & 1.02 \\
+100 & random & 56.0 & 62\% & 1.25 & 44\% & 0.3 & 1.85 \\
+1,000 & commonest & 85.0 & 85\% & 2.25 & 66\% & 178.3 & 1.21 \\
+1,000 & random & 78.0 & 69\% & 1.51 & 50\% & 36.8 & 1.85 \\
+4,000 & commonest & 93.0 & 75\% & 1.73 & 55\% & 1,029.7 & 1.55 \\
+4,000 & random & 90.2 & 69\% & 1.52 & 50\% & 570.0 & 1.86 \\
+6,997 & all & 93.0 & 70\% & 1.53 & 50\% & 1,755.8 & 1.85 \\
 \bottomrule
 \end{tabular}
 \caption{Growth of the Bible word list: the commonest $N$ words and $N$
 words at random (5 draws, mean). Full table in the source.}
 \label{tab:growth}
-\src{docs/eval/ablation\_convergence.md; pool sha256 ecec4c4ba9c92feb}
+\src{docs/eval/ablation\_convergence\_2027-01-01.md; pool sha256 277598c87b0204c3}
 \end{table}
 
 \paragraph{Incrementality.} The commonest 100 words were drawn alone and
-inside lists of 250 to 6,910 words. The number of the 100 whose form
-differs (79.4--82.2) never exceeds the floor set by reseeding (79.0--81.6)
-by more than 0.6, and at most 8 words change their odds. Adding words
+inside lists of 250 to 6,997 words. The number of the 100 whose form
+differs (79.0--82.9) never exceeds the floor set by reseeding (78.8--82.5)
+by more than 0.4, and at most 9 words change their odds. Adding words
 changes these roots no more than a new seed does.
 
-\paragraph{Routes.} \todo{Cumulative and leave-one-route-out tables. Headline:
-\emph{translation} and \emph{bible} rows each bring about 3,000 changes
-of odds, and bring most of the homophones (85 pairs on reflex rows alone,
-1,715 on all five routes).}
+\paragraph{Routes.} \emph{Translation} and \emph{bible} rows matter most:
+leaving either out changes the odds of about 3,150 words, and together they
+bring most of the homophones, from 195 pairs to 1,756
+(Table~\ref{tab:routes}).
 
-\todo{Discussion: on the commonest words most choices are left to chance
-(89\% at $N=100$). Recognisability and the other ranked tiers are what
-make the result stable, not more data.}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{with every route down to this one} & \multicolumn{3}{c}{with only this one left out} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+route & words & $|\Phi|$ & homophone pairs & mean $\sigma$ & words & homophone pairs & odds change \\
+\midrule
+reflex & 5,149 & 76 & 85 & 2.40 & 6,944 & 1,785 & 1,727 \\
+etymology & 5,790 & 88 & 183 & 2.34 & 6,883 & 1,770 & 1,907 \\
+cognate & 5,793 & 88 & 195 & 2.33 & 6,995 & 1,752 & 139 \\
+translation & 6,444 & 90 & 1,142 & 2.05 & 6,722 & 1,188 & 3,143 \\
+bible & 6,997 & 93 & 1,756 & 1.85 & 6,444 & 1,142 & 3,168 \\
+\bottomrule
+\end{tabular}
+\caption{The Bible pool by route, strongest route first.}
+\label{tab:routes}
+\src{docs/eval/ablation\_convergence\_2027-01-01.md; pool sha256 277598c87b0204c3}
+\end{table}
+
+On the commonest words most choices are left to chance (88\% at $N=100$),
+and a longer list does not settle them. What does is the rule of
+\S\ref{sec:selection}, which ranks the equally short forms.
 
 \subsection{Source-language ablation}
 \label{sec:exp-lects}
 
-\paragraph{Leave one lect out.} \todo{Table from the source, sorted by roots
-changed beyond seed noise.} French changes the most: without it 3,462
-words change their odds and 487 roots change beyond seed noise. Next come
-Piedmontese and Romanian (194 each), Walloon (149) and Galician (105).
-Romanian alone carries 15 sounds of $|\Phi|$. Italian has the most words
-with a form (5,970) but attests only 6\% of the picks, and dropping it
-changes 27 roots.
+\paragraph{Leave one lect out.} French changes the most: without it 3,420
+words change their odds and 432 roots change beyond seed noise
+(Table~\ref{tab:lectsout}). Romanian alone carries 15 sounds of $|\Phi|$.
+Italian has the most words with a form (6,047) but attests only 5\% of the
+picks, and dropping it changes 24 roots.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+lect left out & has a form & attests the pick & words lost & odds change & roots changed \\
+\midrule
+French & 5,577 & 23\% & 43 & 3,420 & 432 \\
+Piedmontese & 4,521 & 17\% & 47 & 2,083 & 225 \\
+Romanian & 4,838 & 14\% & 20 & 1,993 & 170 \\
+Walloon & 2,612 & 22\% & 10 & 1,714 & 161 \\
+Occitan & 4,485 & 13\% & 30 & 1,930 & 113 \\
+Galician & 4,847 & 10\% & 47 & 1,292 & 102 \\
+Norman & 2,336 & 15\% & 6 & 1,243 & 82 \\
+Aromanian & 2,511 & 10\% & 5 & 783 & 57 \\
+Portuguese & 5,614 & 8\% & 22 & 1,518 & 56 \\
+Spanish & 5,689 & 8\% & 20 & 1,434 & 53 \\
+\bottomrule
+\end{tabular}
+\caption{Leave one lect out: the ten lects that change the most roots beyond
+seed noise. \emph{Attests the pick} is a share of the words the lect has.}
+\label{tab:lectsout}
+\src{docs/eval/ablation\_convergence\_2027-01-01.md; pool sha256 277598c87b0204c3}
+\end{table}
+
+\paragraph{Leave one branch out.} The Eastern branch alone carries 19 sounds.
+Oïl most shapes the choices and keeps words short: without it the mean
+$\sigma$ rises from 1.85 to 1.98. Ibero and Italo-Dalmatian give the most
+words that no other branch has.
 
 \begin{table}[ht]
 \centering\small
@@ -360,44 +476,55 @@ changes 27 roots.
 \toprule
 branch left out & $|\Phi|$ & words lost & odds change & mean $\sigma$ \\
 \midrule
-none (all 36)   & 89 & 0   & 0     & 1.89 \\
-Ibero           & 85 & 156 & 2,874 & 1.91 \\
-Occitano        & 89 & 16  & 2,233 & 1.90 \\
-Oïl             & 90 & 63  & 4,354 & 2.02 \\
-Arpitan         & 89 & 0   & 387   & 1.89 \\
-Gallo-Italian   & 85 & 49  & 2,439 & 1.92 \\
-Italo-Dalmatian & 89 & 126 & 1,542 & 1.86 \\
-Rhaeto          & 85 & 6   & 1,647 & 1.90 \\
-Sardinian       & 87 & 3   & 271   & 1.89 \\
-Eastern         & 72 & 27  & 2,473 & 1.93 \\
+none (all 36) & 93 & 0 & 0 & 1.85 \\
+Ibero & 91 & 134 & 2,700 & 1.87 \\
+Occitano & 93 & 36 & 2,550 & 1.87 \\
+Oïl & 93 & 63 & 4,366 & 1.98 \\
+Arpitan & 92 & 1 & 444 & 1.85 \\
+Gallo-Italian & 92 & 56 & 2,654 & 1.89 \\
+Italo-Dalmatian & 93 & 106 & 1,485 & 1.83 \\
+Rhaeto & 88 & 5 & 1,819 & 1.87 \\
+Sardinian & 91 & 6 & 301 & 1.85 \\
+Eastern & 74 & 29 & 2,448 & 1.89 \\
 \bottomrule
 \end{tabular}
 \caption{Leave one branch out, over the Bible pool.}
 \label{tab:branches}
-\src{docs/eval/ablation\_convergence.md; pool sha256 ecec4c4ba9c92feb}
+\src{docs/eval/ablation\_convergence\_2027-01-01.md; pool sha256 277598c87b0204c3}
 \end{table}
-
-\todo{Check: $|\Phi|$ rises to 90 without Oïl, which the report does not
-explain. Is a sound pinned out of the shortlist by an Oïl form?}
-
-\todo{Discussion: the Eastern branch alone carries 17 sounds; Oïl most
-shapes the choices and keeps words short (mean $\sigma$ 1.89$\to$2.02
-without it); Ibero and Italo-Dalmatian give the most words that no other
-branch has.}
 
 \subsection{Stability of the tie-break}
 \label{sec:exp-seeds}
 
-On the Swadesh grid, prep keeps 2,618 shortest legal forms; 190 of the 213
-meanings have more than one distinct form. Under $-\Phiroot$ alone, all 62
-reachable sounds are used, so the term is saturated: 86\% of single swaps
+On the Swadesh grid, prep keeps 2,561 shortest legal forms; 190 of the 213
+meanings have more than one distinct form. Under $-\Phiroot$ alone, all 61
+reachable sounds are used, so the term is saturated: 88\% of single swaps
 from the final state leave the energy unchanged, and seed 43 instead of 42
-gives 138 different roots of 213.
+gives 142 different roots of 213.
 
-\todo{Table of the ranked variants S1, S2, S3, R1, R0 and today's run, from
-\path{docs/eval/root_selection.md}: restarts at best, exact optimum
-reached, distance from the average daughter, homophone pairs, mean
-recognisability.}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrlrrr@{}}
+\toprule
+ & tier order & best & exact & distance & homophones & recognised by \\
+\midrule
+N1 & H, fewer sounds, R, shares & 5/16 & yes & 0.107 & 1 & 7.6 \\
+N2 & H, fewer sounds, shares & 1/16 & no & 0.065 & 1 & 5.9 \\
+S1 & H, R, fewer sounds, shares & 16/16 & yes & 0.113 & 1 & 11.0 \\
+R0 & more distinct sounds & 3/16 & yes & 0.151 & 12 & 4.9 \\
+-- & $-\Phiroot$ alone & -- & -- & 0.154 & 6 & 6.0 \\
+\bottomrule
+\end{tabular}
+\caption{Ranked tie-breaks tested on the Swadesh grid, each ending with the
+alphabet. H: no homophones; R: recognisability; shares: sound shares closest
+to the average daughter. \emph{Best}: restarts that reach the best score;
+\emph{exact}: the optimum CP-SAT proves is reached; \emph{distance}: from the
+average daughter's sound shares; \emph{homophones}: pairs; \emph{recognised
+by}: mean number of lects. N1, N2 and S1 are smoothed; the last two rows are
+not, so their distances are not comparable with the others.}
+\label{tab:variants}
+\src{docs/eval/root\_selection.md, 21 December 2026; input sha256 5b4af9dda6ba9e2b}
+\end{table}
 
 % ============================================================================
 \section{Discussion}
@@ -408,12 +535,12 @@ recognisability.}
 \label{sec:limits}
 \begin{itemize}
   \item Transcription is rule-based and not proofread for every lect.
-  \item Gloss, scan and bridge rows wait on a sense check; every figure
-        here uses vetted routes only.
+  \item Gloss, scan and bridge rows wait on a sense check; the
+        experiments use vetted routes only.
   \item The Swadesh list is small, and the Bible's vocabulary is not
         everyday vocabulary.
-  \item \todo{Thin lects (\lect{ist}, \lect{dlm}, \lect{rgn}, \lect{ruo},
-        \lect{ruq}) compete on attested cells only.}
+  \item The thinnest lects, \lect{ruq} (1,733 firm words) and \lect{ruo}
+        (1,804), compete on attested cells only.
 \end{itemize}
 
 \section{Conclusion}
@@ -429,7 +556,7 @@ recognisability.}
 Figure & Script (report under \texttt{docs/eval/}) \\
 \midrule
 Table~\ref{tab:espt}     & \texttt{scripts/portugespanhol.py} \\
-Tables~\ref{tab:growth}, \ref{tab:branches} & \texttt{scripts/ablation\_convergence.py} \\
+Tables~\ref{tab:growth}--\ref{tab:branches} & \texttt{scripts/ablation\_convergence.py} \\
 \S\ref{sec:exp-seeds}    & \texttt{scripts/anneal\_measure.py}, \texttt{scripts/anneal\_exact.py} \\
 \bottomrule
 \end{tabular}
