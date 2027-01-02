@@ -692,3 +692,18 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     - Open e and o are plain *e* and *o*. An accent marks stress, "and what not" (*prè, à, só*).
   - Not yet respelled: the picked words. Those the new letters would change are listed in the chat of
     1 January for you to pass.
+- **1 January 2027, the root count after the sound picks.** Measured against today's code with the old picks, your
+  three sound picks cost recognition: the tapped r 3,518 daughter-recognitions over all roots, the throat r 1,008,
+  the nasal vowels 992 (the average root fell from 9.7 daughters to 8.5). The r's cost was mostly the count's:
+  it compares the daughters' words in Vulgultra's sounds, so once the three r's were apart, a daughter with
+  another r than the root's spent its one allowed difference on the r. What you approved ("yea"):
+  - **Recognition hears the three r's as one** (`smoothing.HEARD_AS_ONE`). They stay three sounds.
+  - **Homophones are counted on the spelling**, so two roots written alike are a homophone even if their r
+    differs (*par* father with a throat r, *par* even with a tapped one).
+  - The nasal vowels stay: "i'm fine with liban-> libã. that works well enough".
+  - **The tie order of your form answer 4**: recognisability, then sound-pair variety, then near misses. My
+    draft of 21 December had weighed near misses against recognisability first.
+  - **Your picks are taken first** (form answer 5, `scripts/pinned_words.py`): the nine irregular verbs (*sum,
+    habeo, sto, teneo, do, vado, sapio, venio, pono*) are not chosen by the rule, and no root takes one of the
+    636 forms you picked for small words, numbers and verbs.
+  - Now: 3,520 roots, 2.51 syllables a root, 9.5 daughters recognise each, homophones 1.19%, near misses 7.6%.

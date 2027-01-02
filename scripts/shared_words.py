@@ -8,21 +8,23 @@ The rule:
   Latin word (a reflex, an entry's etymology, a sister entry's cognate note);
   a daughter with no recorded descent joins when its form looks like at least
   a third of the family's spellings (``align_bible.resemblance``). Small words
-  and numerals are left out: they are picked by hand.
+  and numerals are left out: they are picked by hand, as are the user's nine
+  irregular verbs, and no root takes a form picked by hand
+  (``pinned_words.py``).
 - **The forms** a word may take are those at least ``FLOOR`` daughters
-  recognise, that is, have within one sound of theirs; where none is, the
-  best recognised.
+  recognise, that is, have within one sound of theirs, the three r's counted
+  as one (``smoothing.HEARD_AS_ONE``); where none is, the best recognised.
 - **The choice**, commonest words first, in slices that are locked before the
   next: fewest syllables, counted on the words built on the root (a quarter of
-  a syllable a word is a tie), then fewest homophones, then fewest near misses
-  (words one property of one sound apart, *sor* and *sol*:
-  ``vulgultra.near_sounds``) weighed against recognisability, then sound-pair
-  variety. Being rid of a near miss is worth ``NEAR_WORTH`` daughters'
-  recognition and no more: without that limit *part*, which 34 recognise, gave
-  way to *puart*, which 10 do. Homophones never pass ``CEILING`` percent of the
-  words chosen so far.
-- **A homophone** is one form for two words that fewer than three daughters
-  also say alike; where three do, it is one word with two senses.
+  a syllable a word is a tie), then fewest homophones, then the user's order
+  of form answer 4 (1 January 2027): recognisability, sound-pair variety, and
+  last fewest near misses (words one property of one sound apart, *sor* and
+  *sol*: ``vulgultra.near_sounds``). Homophones never pass ``CEILING`` percent
+  of the words chosen so far.
+- **A homophone** is one written form for two words (the letters of
+  ``phonology.written``: every r is *r*, so *par* with a throat r and *par*
+  with a tapped one are a homophone) that fewer than three daughters also say
+  alike; where three do, it is one word with two senses.
 
 Nothing here is an approved pick. Each slice is solved exactly, tier by tier.
 
@@ -212,6 +214,12 @@ def configure(inventory: list[str]) -> None:
     configure_inventory(set(inventory))
 
 
+def heard(seq: Seq) -> list[str]:
+    """A word as a listener takes it: the three r's as one (smoothing.HEARD_AS_ONE)."""
+    from smoothing import HEARD_AS_ONE
+    return [HEARD_AS_ONE.get(s, s) for s in seq]
+
+
 def options_of(jobs: list[tuple[str, str, dict[Seq, set[str]]]]) -> dict[str, list[dict]]:
     from smoothing import spell
     from syllable_units import units
@@ -228,7 +236,7 @@ def options_of(jobs: list[tuple[str, str, dict[Seq, set[str]]]]) -> dict[str, li
             if violations != fewest or syllables > shortest + 2:
                 continue
             near = set(attested[seq]).union(*(lects for other, lects in attested.items() if abs(len(other) - len(seq)) <= 1
-                                              and phonemic_edit_distance(list(seq), list(other)) <= 1))
+                                              and phonemic_edit_distance(heard(seq), heard(other)) <= 1))
             out[latin].append({
                 "sounds": seq, "spelling": spell(list(seq)), "syllables": syllables,
                 "word_length": word_syllables(list(seq), pos, f"bib_{latin}", langs, attested[seq]) / built,
@@ -269,7 +277,7 @@ def choose(order: list[str], options: dict, senses: set, floor: int, ceiling: fl
     """(word → its option, the words in a homophone, whether every tier of every slice is proven)."""
     from ortools.sat.python import cp_model
     chosen: dict[str, dict] = {}
-    holders: dict[Seq, list[str]] = collections.defaultdict(list)
+    holders: dict[str, list[str]] = collections.defaultdict(list)    # a written form → the words that took it
     around: dict[tuple[Seq, Seq], list[str]] = collections.defaultdict(list)    # the sounds chosen words put there
     homophones: set[str] = set()
     used: set[tuple[str, str]] = set()
@@ -281,11 +289,11 @@ def choose(order: list[str], options: dict, senses: set, floor: int, ceiling: fl
         x = {(w, j): m.NewBoolVar("") for w in words for j in range(len(opts[w]))}
         clash = {w: m.NewBoolVar("") for w in words}
         locked: dict[str, cp_model.IntVar] = {}    # words already chosen that a new one would make homophones
-        takers: dict[Seq, list[tuple[str, int]]] = collections.defaultdict(list)
+        takers: dict[str, list[tuple[str, int]]] = collections.defaultdict(list)
         for w in words:
             m.AddExactlyOne(x[w, j] for j in range(len(opts[w])))
             for j, o in enumerate(opts[w]):
-                takers[o["sounds"]].append((w, j))
+                takers[o["spelling"]].append((w, j))    # written alike is a homophone (1 January 2027)
         for seq, rivals in takers.items():
             for w, j in rivals:
                 for old in holders.get(seq, ()):
@@ -326,8 +334,10 @@ def choose(order: list[str], options: dict, senses: set, floor: int, ceiling: fl
         solver.parameters.num_workers = WORKERS
         solver.parameters.max_time_in_seconds = 20
         known = sum(opts[w][j]["recognised_by"] * var for (w, j), var in x.items())
+        # The user's order, form answer 4 (1 January 2027): "recognisability -> sound pair variety -> near
+        # misses", after syllables and homophones. ``worth`` was the earlier draft's price of a near miss.
         for tier in (sum(opts[w][j]["excess"] * var for (w, j), var in x.items()), count,
-                     worth * sum(misses) - known, -sum(fresh)):
+                     -known, -sum(fresh), sum(misses)):
             m.Minimize(tier)
             status = solver.Solve(m)
             if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
@@ -339,10 +349,10 @@ def choose(order: list[str], options: dict, senses: set, floor: int, ceiling: fl
                 m.AddHint(var, solver.Value(var))
         for w in words:
             pick = next(o for j, o in enumerate(opts[w]) if solver.Value(x[w, j]))
-            for old in holders[pick["sounds"]]:
+            for old in holders[pick["spelling"]]:
                 if not alike(senses, w, old):
                     homophones |= {w, old}
-            holders[pick["sounds"]].append(w)
+            holders[pick["spelling"]].append(w)
             for frame, sound in frames(pick["sounds"]):
                 around[frame].append(sound)
             used |= neighbours(pick["sounds"])
@@ -376,16 +386,21 @@ input {{ font: inherit; padding: .4rem; width: 22rem; max-width: 100% }} .f {{ o
 </style></head><body>
 <h1>Words ten or more daughters share</h1>
 <p>Made by <code>scripts/shared_words.py</code> on {summary['made']}; do not edit by hand. The rule is decision 0.2 of
-21 December 2026. No pick here is approved, and spellings are the present draft.</p>
+21 December 2026. No pick here is approved. Words are spelled with the letters of 1 January 2027, in which every r
+sound is <i>r</i> and open and closed e and o are plain <i>e</i> and <i>o</i>.</p>
 <ul>
-<li><b>{summary['words']:,} words</b> of the Bible's list, small words and numerals left out.</li>
-<li>Homophones: <b>{summary['homophones_percent']}%</b> of them, under a ceiling of {summary['ceiling_percent']}%. They are marked ⚠.</li>
+<li><b>{summary['words']:,} words</b> of the Bible's list, small words and numerals left out. Your nine irregular verbs
+({', '.join(summary['verbs_by_hand'])}) are yours, not chosen here, and no root takes one of the
+{summary['taken_by_hand']} forms you picked by hand (<code>scripts/pinned_words.py</code>).</li>
+<li>Homophones: <b>{summary['homophones_percent']}%</b> of them, under a ceiling of {summary['ceiling_percent']}%. They are marked ⚠.
+Two words written alike count as one, even where their r or their e differs.</li>
 <li>Near misses: <b>{summary['near_miss_percent']}%</b> of them are one property of one sound away from another word (as
-<i>lun</i> is from <i>lum</i>, <i>p</i> from <i>b</i>). Among forms equally short, one with fewer near misses is taken if that costs
-at most {summary['near_worth']} daughters' recognition for each.</li>
+<i>lun</i> is from <i>lum</i>, <i>p</i> from <i>b</i>). Among forms equally short and equally free of homophones, the one
+more daughters recognise is taken, then the one that brings new pairs of sounds, and near misses break the last tie.</li>
 <li><b>{summary['syllables_a_root']}</b> syllables a root on average; {summary['one_syllable_percent']}% have one syllable.</li>
 <li>Each form is the one with the fewest syllables among those at least {summary['floor']} daughters recognise, that is,
-have within one sound of theirs.</li>
+have within one sound of theirs. The three r's count as one sound here: a daughter that rolls its r still
+knows a tapped one.</li>
 <li>A daughter shares a word when its form is recorded as coming from the same Latin word or, where no origin is
 recorded, when it looks like the forms that are.</li>
 </ul>
@@ -457,6 +472,12 @@ def main() -> None:
     pool, counts = stage("families", args.fresh, lambda: families(descent))
     sounds = stage("sounds", args.fresh, read_sounds)
     options = stage("options", args.fresh, read_options)
+    # Taken by hand first (form answer 5): the user's nine verbs are not chosen, and no root takes a form
+    # the user picked for a small word, a number or a verb, unless it has no other form.
+    from pinned_words import PINNED_VERBS, pinned
+    taken = pinned()
+    options = {w: [o for o in opts if o["spelling"] not in taken] or opts
+               for w, opts in options.items() if w not in PINNED_VERBS}
     senses = one_word_two_senses(pool, sounds)
     order = sorted(options, key=lambda w: (-pool[w]["today"], -pool[w]["count"], w))
     chosen, homophones, proven = choose(order, options, senses, args.floor, args.ceiling, args.near_worth)
@@ -471,7 +492,7 @@ def main() -> None:
         "one_syllable_percent": round(100 * sum(o["syllables"] == 1 for o in chosen.values()) / n, 1),
         "recognised_by_one_percent": round(100 * sum(o["recognised_by"] == 1 for o in chosen.values()) / n, 1),
         "recognised_by_mean": round(sum(o["recognised_by"] for o in chosen.values()) / n, 2),
-        "proven": proven, **counts,
+        "proven": proven, "taken_by_hand": len(taken), "verbs_by_hand": sorted(PINNED_VERBS), **counts,
     }
     Path(args.output).write_text(json.dumps({"summary": summary, "words": {
         w: {"rank": i, "gloss": pool[w]["gloss"], "pos": pool[w]["pos"], "daughters": pool[w]["daughters"],

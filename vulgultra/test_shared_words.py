@@ -40,12 +40,12 @@ class SharedWordsTest(unittest.TestCase):
 
     def test_a_tie_goes_to_the_form_with_fewer_near_misses(self):
         moon = [option("lun", 1)]
-        light = [option("lum", 1, 14), option("lus", 1, 10)]
+        light = [option("lum", 1, 10), option("lus", 1, 10)]
         chosen, _, _ = sw.choose(["luna", "lumen"], {"luna": moon, "lumen": light}, set(), 5, 0)
-        self.assertEqual(chosen["lumen"]["spelling"], "lus")     # though fewer recognise it
-        light[1] = option("lus", 1, 8)
+        self.assertEqual(chosen["lumen"]["spelling"], "lus")     # equally recognised: the near miss decides
+        light[1] = option("lus", 1, 9)
         chosen, _, _ = sw.choose(["luna", "lumen"], {"luna": moon, "lumen": light}, set(), 5, 0)
-        self.assertEqual(chosen["lumen"]["spelling"], "lum")     # but not at a cost of more than NEAR_WORTH
+        self.assertEqual(chosen["lumen"]["spelling"], "lum")     # recognisability comes first (form answer 4)
         light[1] = option("luse", 2, 20)
         chosen, _, _ = sw.choose(["luna", "lumen"], {"luna": moon, "lumen": light}, set(), 5, 0)
         self.assertEqual(chosen["lumen"]["spelling"], "lum")     # a syllable more is never paid for it
@@ -54,7 +54,7 @@ class SharedWordsTest(unittest.TestCase):
         size, sw.SLICE = sw.SLICE, 1
         try:
             chosen, _, _ = sw.choose(["luna", "lumen"], {"luna": [option("lun", 1)],
-                                     "lumen": [option("lum", 1, 14), option("lus", 1, 10)]}, set(), 5, 0)
+                                     "lumen": [option("lum", 1, 10), option("lus", 1, 10)]}, set(), 5, 0)
         finally:
             sw.SLICE = size
         self.assertEqual(chosen["lumen"]["spelling"], "lus")
