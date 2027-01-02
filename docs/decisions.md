@@ -642,6 +642,8 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   prai". The word is decided; its spelling is open. *Ai* is so far the diphthong (*mai*, *mais*), and the
   open e has no letter yet (form answer 8: "phonetic in brakcets is fine"), so *prai* would be read
   "pry". Kept as *pres* until you say which *ai* is.
+  - Settled: ***prè***. You: "lmao, prè is what it should be". French *près* as it sounds, the grave on a
+    one-syllable word as in *à*. *Ai* stays a + i (*mai*, *mais*).
 - **1 January 2027, under: *enba*.** You: "i like 'enba' <= 'en bas' for under actually" and "sub/sobre are
   too close". French *en bas*; Brazilian Portuguese says *embaixo de* for under. Open: by the stress rule
   *enba* is stressed on *en*; said as French, on the last syllable, it would be written *enbà*. *Sobre*
