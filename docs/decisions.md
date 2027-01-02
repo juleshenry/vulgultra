@@ -720,3 +720,17 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     habeo, sto, teneo, do, vado, sapio, venio, pono*) are not chosen by the rule, and no root takes one of the
     636 forms you picked for small words, numbers and verbs.
   - Now: 3,520 roots, 2.51 syllables a root, 9.5 daughters recognise each, homophones 1.19%, near misses 7.6%.
+- **1 January 2027, every word of the Bible's list, and the Our Father.** You: "go go go and acheive".
+  - **The rarer words by the same rule** (`scripts/shared_words.py`): a word any daughter has gets a root; its form
+    must be recognised by half the daughters that have the word, at least 2 and at most 5 (5 for the words ten or
+    more share, as before). From sources read again the same night: 4,369 roots serve 7,156 of the 7,864
+    open-class words; the 708 without a root are 1.1% of the text's uses, and the commonest of them (*scio, trado,
+    possideo*) belong to the families of your hand-picked verbs. 2.55 syllables a root, homophones 1.19%.
+  - **The Our Father** (`scripts/our_father.py`, `eval/our_father.html`), built only from your picks, your tentative
+    tables and the roots: *Par nostre, que es nus chels, sia santificat teu nom. Veña teu reñ; sia fata tua volunta,
+    com nu chel e na ter. Da nos oi nostre pan ordinariu, e perdona nos nostres debits, com noi perdonamo a nostres
+    debitors. E nu nos indusas en tentasion, ma libra nos du mau.* 78 syllables from "Our Father" to "from evil":
+    0.80 of the Latin's 97 and 0.79 of the median daughter's 99, the shortest of 17 texts (French 81).
+  - *Open:* "daily" is *ordinariu*: the rule serves *cotidianus* with the family of *ordinarius*, which four
+    daughters recognise, since dictionaries gloss "daily" with "ordinary" words. *cotidian* (Spanish, Italian
+    *cotidiano*) is the other form.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The words ten or more daughters share, and a root for each (decision 0.2, 21 December 2026).
+"""The Bible's words and a root for each (decision 0.2, 21 December 2026; every word, 1 January 2027).
 
 The rule:
 
@@ -11,8 +11,9 @@ The rule:
   and numerals are left out: they are picked by hand, as are the user's nine
   irregular verbs, and no root takes a form picked by hand
   (``pinned_words.py``).
-- **The forms** a word may take are those at least ``FLOOR`` daughters
-  recognise, that is, have within one sound of theirs, the three r's counted
+- **The forms** a word may take are those half the daughters that have the
+  word recognise (``floor_for``: at least 2, at most ``FLOOR``, so 5 for the
+  words ten or more daughters share, as decision 0.2 set it), that is, have within one sound of theirs, the three r's counted
   as one (``smoothing.HEARD_AS_ONE``); where none is, the best recognised.
 - **The choice**, commonest words first, in slices that are locked before the
   next: fewest syllables, counted on the words built on the root (a quarter of
@@ -62,7 +63,8 @@ OUT = ROOT / "data" / "shared_words.json"
 PAGE = ROOT / "docs" / "eval" / "shared_words.html"
 WORDS = ROOT / "data" / "bible" / "lexicon" / "la_words.tsv"
 NORMS = ROOT / "data" / "sound_norms.json"
-MIN_DAUGHTERS = 10
+MIN_DAUGHTERS = 1      # every word of the list some daughter has (the user, 1 January 2027: "go go go")
+WIDE = 10              # the words of decision 0.2, shared by ten or more
 FLOOR = 5
 CEILING = 1.2     # percent of the words chosen
 LIKE = 0.55       # as bible_coverage.COGNATE_SHAPE
@@ -97,7 +99,7 @@ def descent_of(lects: list[str]) -> dict[str, dict[str, set[str]]]:
     import build_bible_lexicon as bible
     words, forms = bible.dictionary(), bible.inflected()
     cognates = cov.named_cognates(forms, words)
-    _, foreign = cov.other_editions(words)
+    _, foreign = cov.other_editions(words, forms)
     out = {}
     for lect in lects:
         index: dict[str, set[str]] = collections.defaultdict(set)
@@ -264,6 +266,12 @@ def one_word_two_senses(pool: dict, sounds: dict) -> set[tuple[str, str]]:
     return {pair for pair, n in said_alike.items() if n >= SENSE}
 
 
+def floor_for(daughters: int, floor: int = FLOOR) -> int:
+    """Half the daughters that have the word must recognise its form, at least 2 and at most ``floor``:
+    5 for a word ten or more share, as decision 0.2 set it."""
+    return min(floor, max(2, -(-daughters // 2)))
+
+
 def allowed(options: list[dict], floor: int) -> list[dict]:
     best = max(o["recognised_by"] for o in options)
     kept = [o for o in options if o["recognised_by"] >= min(floor, best)]
@@ -272,7 +280,7 @@ def allowed(options: list[dict], floor: int) -> list[dict]:
     return sorted(kept, key=lambda o: (o["excess"], -o["recognised_by"], o["spelling"]))[:40]
 
 
-def choose(order: list[str], options: dict, senses: set, floor: int, ceiling: float,
+def choose(order: list[str], options: dict, senses: set, floor: int | dict[str, int], ceiling: float,
            worth: int = NEAR_WORTH) -> tuple[dict, set[str], bool]:
     """(word → its option, the words in a homophone, whether every tier of every slice is proven)."""
     from ortools.sat.python import cp_model
@@ -284,7 +292,7 @@ def choose(order: list[str], options: dict, senses: set, floor: int, ceiling: fl
     proven = True
     for start in range(0, len(order), SLICE):
         words = order[start:start + SLICE]
-        opts = {w: allowed(options[w], floor) for w in words}
+        opts = {w: allowed(options[w], floor[w] if isinstance(floor, dict) else floor) for w in words}
         m = cp_model.CpModel()
         x = {(w, j): m.NewBoolVar("") for w in words for j in range(len(opts[w]))}
         clash = {w: m.NewBoolVar("") for w in words}
@@ -375,7 +383,7 @@ def page(pool: dict, chosen: dict, homophones: set[str], summary: dict) -> str:
                     f"<td>{c['words_shared']:,}</td></tr>" for c in summary["curve"] if c["k"] in (5, 10, 15, 20, 25, 30, 33, 35, 36))
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Words ten or more daughters share</title>
+<title>The Bible's words and their roots</title>
 <style>
 :root {{ color-scheme: light dark }}
 body {{ font: 15px/1.5 system-ui, sans-serif; max-width: 76rem; margin: 0 auto; padding: 1rem }}
@@ -384,7 +392,7 @@ td, th {{ padding: .25rem .6rem; border-bottom: 1px solid #8884; text-align: lef
 #words th {{ position: sticky; top: 0; background: Canvas }}
 input {{ font: inherit; padding: .4rem; width: 22rem; max-width: 100% }} .f {{ opacity: .75 }}
 </style></head><body>
-<h1>Words ten or more daughters share</h1>
+<h1>The Bible's words and their roots</h1>
 <p>Made by <code>scripts/shared_words.py</code> on {summary['made']}; do not edit by hand. The rule is decision 0.2 of
 21 December 2026. No pick here is approved. Words are spelled with the letters of 1 January 2027, in which every r
 sound is <i>r</i> and open and closed e and o are plain <i>e</i> and <i>o</i>.</p>
@@ -398,7 +406,10 @@ Two words written alike count as one, even where their r or their e differs.</li
 <i>lun</i> is from <i>lum</i>, <i>p</i> from <i>b</i>). Among forms equally short and equally free of homophones, the one
 more daughters recognise is taken, then the one that brings new pairs of sounds, and near misses break the last tie.</li>
 <li><b>{summary['syllables_a_root']}</b> syllables a root on average; {summary['one_syllable_percent']}% have one syllable.</li>
-<li>Each form is the one with the fewest syllables among those at least {summary['floor']} daughters recognise, that is,
+<li>{summary['widely_shared']:,} of them are shared by ten or more daughters (decision 0.2); the rest by fewer, under the
+same rule (1 January 2027).</li>
+<li>Each form is the one with the fewest syllables among those half the daughters that have the word recognise
+(at least 2, at most {summary['floor']}), that is,
 have within one sound of theirs. The three r's count as one sound here: a daughter that rolls its r still
 knows a tapped one.</li>
 <li>A daughter shares a word when its form is recorded as coming from the same Latin word or, where no origin is
@@ -484,7 +495,8 @@ def main() -> None:
             raise SystemExit(f"{w}: no daughter has the form picked by hand, {form}")
     senses = one_word_two_senses(pool, sounds)
     order = sorted(options, key=lambda w: (-pool[w]["today"], -pool[w]["count"], w))
-    chosen, homophones, proven = choose(order, options, senses, args.floor, args.ceiling, args.near_worth)
+    floors = {w: floor_for(pool[w]["daughters"], args.floor) for w in order}
+    chosen, homophones, proven = choose(order, options, senses, floors, args.ceiling, args.near_worth)
 
     n = len(chosen)
     near = near_misses({w: o["sounds"] for w, o in chosen.items()})
@@ -496,6 +508,7 @@ def main() -> None:
         "one_syllable_percent": round(100 * sum(o["syllables"] == 1 for o in chosen.values()) / n, 1),
         "recognised_by_one_percent": round(100 * sum(o["recognised_by"] == 1 for o in chosen.values()) / n, 1),
         "recognised_by_mean": round(sum(o["recognised_by"] for o in chosen.values()) / n, 2),
+        "widely_shared": sum(pool[w]["daughters"] >= WIDE for w in chosen),
         "proven": proven, "taken_by_hand": len(taken), "verbs_by_hand": sorted(PINNED_VERBS), **counts,
     }
     Path(args.output).write_text(json.dumps({"summary": summary, "words": {
