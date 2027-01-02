@@ -723,9 +723,10 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
 - **1 January 2027, every word of the Bible's list, and the Our Father.** You: "go go go and acheive".
   - **The rarer words by the same rule** (`scripts/shared_words.py`): a word any daughter has gets a root; its form
     must be recognised by half the daughters that have the word, at least 2 and at most 5 (5 for the words ten or
-    more share, as before). From sources read again the same night: 4,369 roots serve 7,156 of the 7,864
-    open-class words; the 708 without a root are 1.1% of the text's uses, and the commonest of them (*scio, trado,
-    possideo*) belong to the families of your hand-picked verbs. 2.55 syllables a root, homophones 1.19%.
+    more share, as before). From sources read again the same night, with the fixes of 2 January below: 4,347
+    roots; with your picks and verbs, 7,184 of the 7,864 open-class words have a word, and the 680 without one
+    are 0.5% of the text's uses (names and rare forms: *azotum, moabites, tryphon*). 2.57 syllables a root,
+    homophones 1.15%.
   - **The Our Father** (`scripts/our_father.py`, `eval/our_father.html`), built only from your picks, your tentative
     tables and the roots: *Par nostre, que es nus chels, sia santificat teu nom. Veña teu reñ; sia fata tua volunta,
     com nu chel e na ter. Da nos oi nostre pan ordinariu, e perdona nos nostres debits, com noi perdonamo a nostres
@@ -734,3 +735,36 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   - *Open:* "daily" is *ordinariu*: the rule serves *cotidianus* with the family of *ordinarius*, which four
     daughters recognise, since dictionaries gloss "daily" with "ordinary" words. *cotidian* (Spanish, Italian
     *cotidiano*) is the other form.
+- **2 January 2027, the roots' fixes, the two-lect experiments and the first modern words.** Still "go go go".
+  - **Three fixes to the root rule** (`scripts/shared_words.py`, `scripts/smoothing.py`, `scripts/pinned_words.py`):
+    - Between two families as large, the Latin word's own goes first: in the Spanish + Portuguese run *facio*
+      had taken *adivinar, adivinhar* over *hacer, fazer*.
+    - A Bible row one of your small words already stands for gets no root: *ubi* is your "where", *non* your
+      "no", *unus* your "one" (it had become *u*). A row counts as your pick's when a third or more of its
+      daughters' words, three at least, are among the forms the pick's table shows; 53 rows.
+    - A sound the table has no rule for is read as the sound it varies from: ɣ and β as g and b (*ba⟨ɣ⟩a* →
+      *baga*, *a⟨β⟩a* → *aba*), and marks come off (Romanian *ie⟨rʲ⟩*, Piedmontese *es⟨ü⟩rdi*). No root is
+      left with a sound it has no letter for.
+  - **The two-lect experiments, redone on the v1 rule** (`shared_words.py --lects es,pt`;
+    `eval/pairs.html`): the same rule on two daughters alone, nothing picked by hand.
+
+    | | roots | syllables a root | one syllable | homophones |
+    |---|---:|---:|---:|---:|
+    | v1, 36 daughters | 4,347 | 2.57 | 13.7% | 1.15% |
+    | Spanish + Portuguese | 4,145 | 2.84 | 3.1% | 0.24% |
+    | Italian + French | 4,550 | 2.67 | 12.5% | 1.32% |
+    | Romanian + Romansh | 2,892 | 2.52 | 15.0% | 1.52% |
+
+    Thirty-six daughters give shorter words than Spanish and Portuguese (2.84) or Italian and French (2.67)
+    together, though 636 forms are kept out of v1's reach for your picks; only Romanian and Romansh, with the
+    fewest words in common, are shorter (2.52). Two daughters alone cannot always keep homophones under 1.2%: the ceiling gives way where no choice
+    keeps it (31 words for Italian + French, 39 for Romanian + Romansh).
+  - **The first modern words** (`scripts/modern_words.py`, `eval/modern_words.html`; decision 6.6): senses from the
+    English Wiktionary's translation tables, ranked by the English word's count in the film subtitles; nouns,
+    verbs and adjectives of one word, in three daughters or more, and a headword's lesser senses left out. 6,399
+    senses met on the way are Bible rows already (*computer* is *ordinador*, the Bible's *ordinator*). The next
+    6,000 get roots by the Bible's rule, every Bible root and picked form taken first: 2.94 syllables a root,
+    homophones 1.08%; *cafe, tomat, patat, bancu, radio, tren, spital, bisicleta, aviõ*.
+  - *Open:* loans count like any form in these rows (*tiquet*, *imeil*) until decision 6.7 is settled; how far
+    the modern list goes (the tables hold 25,600 such senses); thin senses recognised by one daughter
+    (*intendere*).

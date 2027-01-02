@@ -114,15 +114,16 @@ def descent_of(lects: list[str]) -> dict[str, dict[str, set[str]]]:
 
 # ---- 2. the word most daughters share for each meaning
 
-def share(cells: dict, descent: dict, shapes: dict) -> tuple[int, str | None, dict[str, str]]:
-    """(daughters by descent alone, the Latin word they share, lect → form, look-alikes included)."""
+def share(cells: dict, descent: dict, shapes: dict, own: str | None = None) -> tuple[int, str | None, dict[str, str]]:
+    """(daughters by descent alone, the Latin word they share, lect → form, look-alikes included). Between
+    families as large, the Latin word's own (``own``) goes first: facio keeps hacer/fazer over adivinar/adivinhar."""
     by: dict[str, dict[str, str]] = collections.defaultdict(dict)
     for lect, forms in cells.items():
         for form, _, _ in forms:
             for latin in sorted(descent[lect].get(form, ())):
                 by[latin].setdefault(lect, form)
     best: tuple[int, str | None, dict[str, str]] = (0, None, {})
-    for latin, members in sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:6]:
+    for latin, members in sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0] != own, kv[0]))[:6]:
         family = [shapes.setdefault(f, shape(f)) for f in sorted(set(members.values()))]
         grown = dict(members)
         for lect, forms in cells.items():
@@ -139,12 +140,12 @@ def share(cells: dict, descent: dict, shapes: dict) -> tuple[int, str | None, di
     return best
 
 
-def families(descent: dict) -> tuple[dict[str, dict], dict]:
+def families(descent: dict, lects: tuple[str, ...] = tuple(LANGUAGES)) -> tuple[dict[str, dict], dict]:
     """(Latin word → its row, class, gloss, forms and use; the counts for every k)."""
     rows = {r["word"]: r for r in table(WORDS)}
-    cells = bible_slice.lect_forms(set(rows))
+    cells = {w: {l: f for l, f in c.items() if l in lects} for w, c in bible_slice.lect_forms(set(rows)).items()}
     shapes: dict[str, frozenset] = {}
-    shared = {w: share(cells.get(w) or {}, descent, shapes) for w in rows}
+    shared = {w: share(cells.get(w) or {}, descent, shapes, w) for w in rows}
     today = {r["latin"]: float(r["median"]) for r in table(bible_slice.FREQUENCY)
              if r["modern_rank"] and int(r["langs"]) >= 2}
     widest: dict[str, int] = collections.defaultdict(int)
@@ -152,7 +153,7 @@ def families(descent: dict) -> tuple[dict[str, dict], dict]:
         if latin:
             widest[latin] = max(widest[latin], len(members))
     curve = [{"k": k, "meanings_with_a_word": sum(len(cells.get(w) or {}) >= k for w in rows),
-              "words_shared": sum(n >= k for n in widest.values())} for k in range(1, len(LANGUAGES) + 1)]
+              "words_shared": sum(n >= k for n in widest.values())} for k in range(1, len(lects) + 1)]
 
     served: dict[str, list[str]] = collections.defaultdict(list)
     for w, (_, latin, members) in shared.items():
@@ -222,13 +223,13 @@ def heard(seq: Seq) -> list[str]:
     return [HEARD_AS_ONE.get(s, s) for s in seq]
 
 
-def options_of(jobs: list[tuple[str, str, dict[Seq, set[str]]]]) -> dict[str, list[dict]]:
+def options_of(jobs: list[tuple[str, str, dict[Seq, set[str]], tuple[str, ...]]]) -> dict[str, list[dict]]:
     from smoothing import spell
     from syllable_units import units
     from vulgultra.phonology import count_syllables, count_violations, phonemic_edit_distance
     from vulgultra.word_length import word_syllables, words_built
-    langs, out = tuple(LANGUAGES), {}
-    for latin, pos, attested in jobs:
+    out = {}
+    for latin, pos, attested, langs in jobs:
         built = words_built(pos, f"bib_{latin}", langs)
         scored = [(count_violations(list(s)), count_syllables(list(s)), s) for s in attested]
         fewest = min(v for v, _, _ in scored)
@@ -253,8 +254,8 @@ def neighbours(seq: Seq) -> set[tuple[str, str]]:
     return set(zip(edged, edged[1:]))
 
 
-def one_word_two_senses(pool: dict, sounds: dict) -> set[tuple[str, str]]:
-    """Pairs of words that ``SENSE`` or more daughters say alike."""
+def one_word_two_senses(pool: dict, sounds: dict, need: int = SENSE) -> set[tuple[str, str]]:
+    """Pairs of words that ``need`` or more daughters say alike (``SENSE``, or every lect of a pair)."""
     said_alike: collections.Counter = collections.Counter()
     for lect, seqs in sounds.items():
         by: dict[Seq, list[str]] = collections.defaultdict(list)
@@ -263,7 +264,7 @@ def one_word_two_senses(pool: dict, sounds: dict) -> set[tuple[str, str]]:
             if seq:
                 by[seq].append(latin)
         said_alike.update(pair for same in by.values() for pair in combinations(sorted(same), 2))
-    return {pair for pair, n in said_alike.items() if n >= SENSE}
+    return {pair for pair, n in said_alike.items() if n >= need}
 
 
 def floor_for(daughters: int, floor: int = FLOOR) -> int:
@@ -290,6 +291,7 @@ def choose(order: list[str], options: dict, senses: set, floor: int | dict[str, 
     homophones: set[str] = set()
     used: set[tuple[str, str]] = set()
     proven = True
+    over_ceiling = 0    # homophones past the ceiling, where no choice could keep under it
     for start in range(0, len(order), SLICE):
         words = order[start:start + SLICE]
         opts = {w: allowed(options[w], floor[w] if isinstance(floor, dict) else floor) for w in words}
@@ -314,7 +316,8 @@ def choose(order: list[str], options: dict, senses: set, floor: int | dict[str, 
                     m.AddBoolOr(x[a, i].Not(), x[b, j].Not(), clash[a])
                     m.AddBoolOr(x[a, i].Not(), x[b, j].Not(), clash[b])
         count = sum(clash.values()) + sum(locked.values())
-        m.Add(count <= int(ceiling / 100 * (start + len(words))) - len(homophones))
+        over = m.NewIntVar(0, 2 * len(words), "")
+        m.Add(count <= int(ceiling / 100 * (start + len(words))) - len(homophones) + over)
         misses = []    # one term a near miss: with a word already chosen, or between two of this slice
         beside: dict[tuple[Seq, Seq], list[tuple[str, int, str]]] = collections.defaultdict(list)
         for w in words:
@@ -344,7 +347,7 @@ def choose(order: list[str], options: dict, senses: set, floor: int | dict[str, 
         known = sum(opts[w][j]["recognised_by"] * var for (w, j), var in x.items())
         # The user's order, form answer 4 (1 January 2027): "recognisability -> sound pair variety -> near
         # misses", after syllables and homophones. ``worth`` was the earlier draft's price of a near miss.
-        for tier in (sum(opts[w][j]["excess"] * var for (w, j), var in x.items()), count,
+        for tier in (over, sum(opts[w][j]["excess"] * var for (w, j), var in x.items()), count,
                      -known, -sum(fresh), sum(misses)):
             m.Minimize(tier)
             status = solver.Solve(m)
@@ -352,6 +355,8 @@ def choose(order: list[str], options: dict, senses: set, floor: int | dict[str, 
                 raise SystemExit(f"words {start + 1} on: no choice keeps homophones under {ceiling}%")
             proven &= status == cp_model.OPTIMAL
             m.Add(tier <= round(solver.ObjectiveValue()))
+            if tier is over:
+                over_ceiling += round(solver.ObjectiveValue())
             m.ClearHints()
             for var in x.values():
                 m.AddHint(var, solver.Value(var))
@@ -365,12 +370,13 @@ def choose(order: list[str], options: dict, senses: set, floor: int | dict[str, 
                 around[frame].append(sound)
             used |= neighbours(pick["sounds"])
             chosen[w] = pick
+    choose.over_ceiling = over_ceiling
     return chosen, homophones, proven
 
 
 # ---- the outputs
 
-def page(pool: dict, chosen: dict, homophones: set[str], summary: dict) -> str:
+def page(pool: dict, chosen: dict, homophones: set[str], summary: dict, shown: tuple[str, ...] = SHOWN) -> str:
     esc = html.escape
     rows = []
     for w in sorted(chosen, key=lambda w: (-pool[w]["daughters"], -pool[w]["today"], -pool[w]["count"])):
@@ -378,7 +384,7 @@ def page(pool: dict, chosen: dict, homophones: set[str], summary: dict) -> str:
         rows.append(
             f"<tr><td>{p['daughters']}</td><td><i>{esc(w)}</i></td><td>{esc(p['gloss'][:70])}</td><td>{p['pos']}</td>"
             f"<td><b>{esc(o['spelling'])}</b>{' ⚠' if w in homophones else ''}</td><td>{esc(', '.join(o['from'][:5]))}</td>"
-            f"<td>{o['recognised_by']}</td><td class=f>{esc(' · '.join(p['first'].get(l, '–') for l in SHOWN))}</td></tr>")
+            f"<td>{o['recognised_by']}</td><td class=f>{esc(' · '.join(p['first'].get(l, '–') for l in shown))}</td></tr>")
     steps = "".join(f"<tr><td>{'all 36' if c['k'] == 36 else str(c['k']) + ' or more'}</td><td>{c['meanings_with_a_word']:,}</td>"
                     f"<td>{c['words_shared']:,}</td></tr>" for c in summary["curve"] if c["k"] in (5, 10, 15, 20, 25, 30, 33, 35, 36))
     return f"""<!DOCTYPE html>
@@ -419,7 +425,7 @@ recorded, when it looks like the forms that are.</li>
 <table><thead><tr><th>daughters<th>meanings they have a word for<th>words they share</tr></thead><tbody>{steps}</tbody></table>
 <h2>The words</h2>
 <p><input id="q" placeholder="Filter: a word, a meaning, a pick" aria-label="Filter the words"></p>
-<table id="words"><thead><tr><th>daughters<th>Latin word<th>meaning<th>class<th>pick<th>from<th>recognised by<th>{' · '.join(SHOWN)}</tr></thead>
+<table id="words"><thead><tr><th>daughters<th>Latin word<th>meaning<th>class<th>pick<th>from<th>recognised by<th>{' · '.join(shown)}</tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
 <script>
 const rows = [...document.querySelectorAll('#words tbody tr')].map(t => [t, t.textContent.toLowerCase()]);
@@ -447,12 +453,25 @@ def main() -> None:
     ap.add_argument("--near-worth", type=int, default=NEAR_WORTH, help="daughters given up to avoid one near miss")
     ap.add_argument("--output", default=str(OUT))
     ap.add_argument("--page", default=str(PAGE), help="'-' for no page")
+    ap.add_argument("--lects", help="two or more lects, comma-separated: the same rule on them alone (a two-lect "
+                    "experiment), with no hand-picked words; its own cache, data/mix/<lects>.json and "
+                    "docs/eval/pair_<lects>.html unless --output and --page say otherwise")
     args = ap.parse_args()
+    global CACHE
+    lects = tuple(args.lects.split(",")) if args.lects else tuple(LANGUAGES)
+    if args.lects:
+        tag = "_".join(lects)
+        CACHE = CACHE / tag
+        if args.output == str(OUT):
+            args.output = str(ROOT / "data" / "mix" / f"{tag}.json")
+        if args.page == str(PAGE):
+            args.page = str(ROOT / "docs" / "eval" / f"pair_{tag}.html")
+        Path(args.output).parent.mkdir(parents=True, exist_ok=True)
 
     def read_descent() -> dict:
-        lects = list(LANGUAGES)
         with ProcessPoolExecutor(4) as ex:    # each worker holds the whole Latin dictionary
-            return {l: d for part in ex.map(descent_of, [lects[i::4] for i in range(4)]) for l, d in part.items()}
+            parts = [list(lects[i::4]) for i in range(4) if lects[i::4]]
+            return {l: d for part in ex.map(descent_of, parts) for l, d in part.items()}
 
     def read_sounds() -> dict:
         wanted: dict[str, set[tuple[str, str]]] = collections.defaultdict(set)
@@ -474,26 +493,29 @@ def main() -> None:
                     if (form, p["pos"]) in sounds[lect]:
                         attested[sounds[lect][form, p["pos"]]].add(lect)
             if attested:
-                jobs.append((latin, p["pos"], dict(attested)))
+                jobs.append((latin, p["pos"], dict(attested), lects))
         inventory = sorted({s for seqs in sounds.values() for seq in seqs.values() for s in seq})
         with ProcessPoolExecutor(WORKERS, initializer=configure, initargs=(inventory,)) as ex:
             return {w: o for part in ex.map(options_of, [jobs[i::56] for i in range(56)]) for w, o in part.items()}
 
     descent = stage("descent", args.fresh, read_descent)
-    pool, counts = stage("families", args.fresh, lambda: families(descent))
+    pool, counts = stage("families", args.fresh, lambda: families(descent, lects))
     sounds = stage("sounds", args.fresh, read_sounds)
     options = stage("options", args.fresh, read_options)
     # Taken by hand first (form answer 5): the user's nine verbs are not chosen, and no root takes a form
     # the user picked for a small word, a number or a verb, unless it has no other form.
-    from pinned_words import PINNED_ROOTS, PINNED_VERBS, pinned
-    taken = pinned()
+    from pinned_words import PINNED_ROOTS, PINNED_VERBS, pinned, served_by_picks
+    taken = pinned() if not args.lects else {}
+    by_pick = served_by_picks(pool) if not args.lects else {}    # ubi is the "where" picked by hand
+    if args.lects:                          # an experiment: the rule alone
+        PINNED_VERBS, PINNED_ROOTS = {}, {}
     options = {w: [o for o in opts if o["spelling"] not in taken] or opts
-               for w, opts in options.items() if w not in PINNED_VERBS}
+               for w, opts in options.items() if w not in PINNED_VERBS and w not in by_pick}
     for w, form in PINNED_ROOTS.items():    # a root the user chose over the rule's
         options[w] = [o for o in options[w] if o["spelling"] == form]
         if not options[w]:
             raise SystemExit(f"{w}: no daughter has the form picked by hand, {form}")
-    senses = one_word_two_senses(pool, sounds)
+    senses = one_word_two_senses(pool, sounds, min(SENSE, len(lects)))
     order = sorted(options, key=lambda w: (-pool[w]["today"], -pool[w]["count"], w))
     floors = {w: floor_for(pool[w]["daughters"], args.floor) for w in order}
     chosen, homophones, proven = choose(order, options, senses, floors, args.ceiling, args.near_worth)
@@ -509,7 +531,7 @@ def main() -> None:
         "recognised_by_one_percent": round(100 * sum(o["recognised_by"] == 1 for o in chosen.values()) / n, 1),
         "recognised_by_mean": round(sum(o["recognised_by"] for o in chosen.values()) / n, 2),
         "widely_shared": sum(pool[w]["daughters"] >= WIDE for w in chosen),
-        "proven": proven, "taken_by_hand": len(taken), "verbs_by_hand": sorted(PINNED_VERBS), **counts,
+        "served_by_picks": len(by_pick), "lects": list(lects), "over_ceiling": getattr(choose, "over_ceiling", 0), "proven": proven, "taken_by_hand": len(taken), "verbs_by_hand": sorted(PINNED_VERBS), **counts,
     }
     Path(args.output).write_text(json.dumps({"summary": summary, "words": {
         w: {"rank": i, "gloss": pool[w]["gloss"], "pos": pool[w]["pos"], "daughters": pool[w]["daughters"],
@@ -517,7 +539,8 @@ def main() -> None:
             **{k: v for k, v in chosen[w].items() if k not in ("excess", "units")}}
         for i, w in enumerate(order, 1)}}, ensure_ascii=False, indent=1), encoding="utf-8")
     if args.page != "-":
-        Path(args.page).write_text(page(pool, chosen, homophones, summary), encoding="utf-8")
+        shown = lects if args.lects else SHOWN
+        Path(args.page).write_text(page(pool, chosen, homophones, summary, shown), encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k != "curve"}, ensure_ascii=False))
 
 

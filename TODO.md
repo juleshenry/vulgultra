@@ -21,7 +21,7 @@ are queued, step by step, in [`docs/decisions.md`](docs/decisions.md).
 | 3 | Nouns and adjectives | plural patterns only | nothing | a harvest that is not built yet |
 | 4 | Numerals | 23 meanings in all 36 lects | nothing | step 3, for the ordinals |
 | 5 | Proper nouns | nothing | nothing | a rule for where a name's form comes from |
-| 6 | Lexicon: the Bible first, then modern words | 8,069 Bible words, with candidate forms in every lect; the modern words' sources gathered, no list yet | nothing | steps 0 to 5 |
+| 6 | Lexicon: the Bible first, then modern words | 8,069 Bible words, with candidate forms in every lect; 25,600 modern senses from the Wiktionary's tables | by the rule: 4,347 Bible roots and a first 6,000 modern ones (2 January 2027) | loans (6.7) for the modern rows |
 
 After the lexicon: derivation, syntax and a dictionary. With those the
 language is built.
@@ -348,10 +348,11 @@ Sourcing, done (`scripts/fetch_modern_sources.py`, every URL pinned;
       left out; Romagnol has 4 and Norman 88. The six large lects' own
       Wiktionaries join the small lects' (`data/sources/glottosphere/wiktionary/`).
 
-- [ ] **The word list** (decision 6.6). Rows are keyed by sense, not by a
-      Latin word, since most modern words have none. Built from GATITOS, IDS
-      and NorthEuraLex, ranked by the subtitle counts. A meaning the Bible
-      already has keeps its Bible row.
+- [x] **The word list** (decision 6.6), a first 6,000 rows
+      (`scripts/modern_words.py`, `docs/eval/modern_words.html`). Rows are
+      keyed by sense, from the English Wiktionary's translation tables, ranked
+      by the subtitle counts; a sense whose daughters' words are a Bible row's
+      keeps that row. GATITOS, IDS and NorthEuraLex are not read into it yet.
 - [ ] **Forms.** The English Wiktionary's translation tables, one sense per
       table, the six large lects included
       (`data/sources/glottosphere/translations/english.tsv`); the other 19
@@ -371,9 +372,9 @@ Sourcing, done (`scripts/fetch_modern_sources.py`, every URL pinned;
       from the picked words once syntax fixes the order. A part with no row
       yet gets one. One-word derivatives and compounds (*solar* from *sun*,
       *paraguas*) wait on decision 6.8.
-- [ ] **Rows and pins.** Modern rows get their own project-owned ids and go
-      to the optimizer after the Bible slices, with the Bible's roots pinned
-      so that modern words cannot move them.
+- [x] **Rows and pins.** Modern rows go to the choice after the Bible's, with
+      every Bible root and picked form taken first, so that modern words cannot
+      move them.
 - [ ] **Slice by slice**, commonest first, with the homophone count reported
       as for the Bible.
 

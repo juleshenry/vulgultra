@@ -84,6 +84,55 @@ def pinned() -> dict[str, list[str]]:
     return out
 
 
+# The tables of small words a Bible row can stand for; not the verb tables (infinitives_participles) nor the
+# endings (adverb_endings), whose forms are built, not chosen.
+SMALL_WORD_TABLES = ("articles", "comparison", "conjunctions", "contractions", "demonstratives", "numbers",
+                     "possessives", "prepositions", "pronouns", "question_words", "small_adverbs", "yes_no")
+
+
+def pick_cells() -> dict[str, set[tuple[str, str]]]:
+    """Each small word picked by hand (table/meaning/slot) → the daughters' forms its table shows, as (lect, form)."""
+    from bible_slice import norm
+    from verb_ending_candidates import read_picks
+    out: dict[str, set[tuple[str, str]]] = {}
+    for stem in SMALL_WORD_TABLES:
+        page = TABLES / f"{stem}.html"
+        picked = {k for k, v in read_picks(page)["picks"].items() if not _NOT_A_WORD.match(_word(v.get("text") or ""))}
+        text = page.read_text(encoding="utf-8")
+        for cell in re.split(r'<input class="pick"', text)[1:]:
+            key = re.search(r'data-key="([^"]+)"', cell)
+            if not key or key.group(1) not in picked:
+                continue
+            forms = out.setdefault(key.group(1), set())
+            for form, lects in re.findall(r'class="form">([^<]*)</button>((?:<span class="lect[^>]*>[^<]*</span>)+)', cell):
+                forms |= {(lect, norm(html.unescape(form))) for lect in re.findall(r'data-lect="([^"]+)"', lects)}
+    return out
+
+
+def served_by_picks(pool: dict[str, dict]) -> dict[str, str]:
+    """Bible rows a small word picked by hand already stands for → that pick: a third or more of the row's
+    daughters' words, and three at least (all, where it has fewer), are among the forms the pick's table shows
+    for it. A third, since a table shows a meaning's leading forms, not every daughter's: *non* has 11 of its 28
+    in "no", *sic* 13 of 29 in "yes"; under a third the matches go wrong (*novus* "new" and "nine")."""
+    cells = pick_cells()
+    index: dict[tuple[str, str], set[str]] = {}
+    for key, forms in cells.items():
+        for cell in forms:
+            index.setdefault(cell, set()).add(key)
+    out = {}
+    for word, p in pool.items():
+        members = p["first"]
+        hits: dict[str, int] = {}
+        for cell in members.items():
+            for key in index.get(cell, ()):
+                hits[key] = hits.get(key, 0) + 1
+        if hits:
+            key, n = max(sorted(hits.items()), key=lambda kv: kv[1])
+            if 3 * n >= len(members) and n >= min(3, len(members)):
+                out[word] = key
+    return out
+
+
 if __name__ == "__main__":
     forms = pinned()
     print(f"{len(forms)} forms taken by hand; Latin verbs chosen by hand: {', '.join(PINNED_VERBS)}")

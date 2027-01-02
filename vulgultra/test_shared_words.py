@@ -22,6 +22,22 @@ class SharedWordsTest(unittest.TestCase):
         by_descent, latin, members = sw.share(cells, descent, {})
         self.assertEqual((by_descent, latin, set(members)), (2, "aqua", {"es", "pt", "ext"}))
 
+    def test_the_latin_words_own_family_wins_a_tie(self):
+        cells = {"es": [("hacer", "reflex", 2), ("adivinar", "gloss", 2)],
+                 "pt": [("fazer", "reflex", 2), ("adivinhar", "gloss", 2)]}
+        descent = {"es": {"hacer": {"facio"}, "adivinar": {"adivino"}},
+                   "pt": {"fazer": {"facio"}, "adivinhar": {"adivino"}}}
+        self.assertEqual(sw.share(cells, descent, {}, "facio")[1], "facio")
+        self.assertEqual(sw.share(cells, descent, {})[1], "adivino")    # no own word: the alphabet
+
+    def test_a_sound_with_no_rule_is_read_as_the_sound_it_varies_from(self):
+        import smoothing
+        norm = smoothing.norm_inventory(["a", "e", "i", "o", "u", "b", "d", "\u0261", "r", "j", "s"])
+        for seq, lang, want in ((["b", "a", "\u0263", "a"], "oc", "b a \u0261 a"), (["a", "\u03b2", "a"], "sc", "a b a"),
+                                (["j", "e", "r\u02b2"], "ro", "j e r"), (["d", "e\u0325", "r"], "eml", "d e r"),
+                                (["e", "s", "u\u0308", "r"], "pms", "e s u r")):
+            self.assertEqual(" ".join(smoothing.smooth(seq, lang, norm)), want)
+
     def test_a_form_too_few_daughters_recognise_is_dropped(self):
         kept = sw.allowed([option("u", 1, 1), option("sol", 1, 5), option("sole", 2, 8)], floor=5)
         self.assertEqual([o["spelling"] for o in kept], ["sol", "sole"])

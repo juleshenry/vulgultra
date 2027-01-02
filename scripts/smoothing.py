@@ -54,6 +54,19 @@ KEPT: frozenset[str] = frozenset(("ɾ", "ʀ"))
 # compares words through this (scripts/shared_words.py); the user, 1 January
 # 2027, on counting the three r's as one there: "yea".
 HEARD_AS_ONE: dict[str, str] = {"ɾ": "r", "ʀ": "r"}
+# A sound the table has no rule for is read as the sound it is a variant or a spelling of, before it could be kept
+# as it stands: Spanish and Occitan ɣ and β are g and b between vowels (ba⟨ɣ⟩a was a root of 1 January), and a
+# mark comes off: palatal ʲ, aspirated ʰ, labial ʷ, and every combining mark (voiceless, breve, dental, a source's
+# diaeresis: Piedmontese esu\u0308rdi) but the nasal tilde and the tie of an affricate.
+VARIANT_OF: dict[str, str] = {"ɣ": "ɡ", "β": "b", "ü": "y", "ʏ": "y"}
+MARKS = ("ʲ", "ʰ", "ʷ")
+KEPT_MARKS = ("\u0303", "\u0361")
+
+
+def plain_sound(p: str) -> str:
+    """The sound without its marks (``MARKS``, and combining marks but ``KEPT_MARKS``)."""
+    return "".join(ch for ch in p if ch not in MARKS and (ch in KEPT_MARKS or not unicodedata.combining(ch)))
+
 
 SMOOTH: dict[str, Rule] = {
     # --- Oral vowels. With all 36 lects, ɛ and ɔ are in the norm and stay. ---
@@ -212,6 +225,11 @@ def _smooth_segments(seq: list[str], lang: str, norm: set[str], _depth: int) -> 
     out: list[str] = []
     for p in seq:
         rule = None if (p in norm or p in NASAL_VOWELS) else rule_for(p, lang)
+        if rule is None and p not in norm and p not in NASAL_VOWELS and _depth <= 3:
+            plain = VARIANT_OF.get(p) or plain_sound(p)
+            if plain and plain != p:
+                out.extend(_smooth_segments([plain], lang, norm, _depth + 1))
+                continue
         if rule is None or _depth > 3:
             out.append(p)
             continue

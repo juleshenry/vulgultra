@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-AS_OF = "2027-01-01"
+AS_OF = "2027-01-02"
 
 BLOCKS = "eval/building_block_candidates.md"
 
@@ -94,8 +94,14 @@ STAGES = [
                 "sub": "the rule the anneal (S.A.) follows",
                 "ref": "0.2",
                 "status": "partly",
-                "line": "Words 10 or more daughters share, in forms 5 or more recognise; fewest syllables first, homophones at most 1.2%, and ties to the form that sounds least like another word. Pinning is open.",
+                "line": "Every word of the Bible's list: fewest syllables first, homophones at most 1.2%, the form the most daughters recognise, ties to the form that sounds least like another word. 4,347 roots.",
                 "decided": [
+                    ("2027-01-02", "A Bible row a small word you picked already stands for gets no root of its own "
+                     "(*ubi* is your \"where\", *non* your \"no\"): 53 rows."),
+                    ("2027-01-02", "Between two families as large, the Latin word's own goes first: *facio* keeps "
+                     "*hacer, fazer* over *adivinar, adivinhar*."),
+                    ("2027-01-01", "A word fewer than 10 daughters share gets a root by the same rule; its form must "
+                     "be recognised by half the daughters that have it, 2 at least and 5 at most. You: \"go go go\"."),
                     ("2026-12-21", "Roots come from the words 10 or more daughters share, in a form 5 or more recognise."),
                     ("2026-12-21", "Homophones: at most 1.2% of the words, near the standard languages' own rate (1.1%)."),
                     ("2026-12-21", "The order: fewest syllables, then fewest homophones. The commonest words choose first."),
@@ -104,13 +110,14 @@ STAGES = [
                     ("2026-12-19", "Sound-pair variety is a tie-breaker for density."),
                 ],
                 "open": [
-                    "What to do with a word fewer than 10 daughters share.",
                     "Which breaks a tie first, recognisability (the present draft) or sound-pair variety, and where sound shares go.",
                     "Which sounds count as close (a draft table), and how much recognition to give up to avoid a near miss (the present draft: 5 daughters).",
                     "Whether a root you approve is pinned, so that adding words cannot change it.",
                 ],
                 "waits": [("sounds", "the smoothed inventory")],
-                "evidence": [("Words ten or more daughters share", "eval/shared_words.html"), ("Root selection", "eval/root_selection.md")],
+                "evidence": [("The Bible's words and their roots", "eval/shared_words.html"),
+                             ("v1 and the two-lect experiments", "eval/pairs.html"),
+                             ("Root selection", "eval/root_selection.md")],
             },
         ],
     },
@@ -399,7 +406,7 @@ STAGES = [
         "id": "step-6",
         "label": "Step 6",
         "title": "Lexicon: the Bible first, then modern words",
-        "note": "Sourcing is done. Selection has not started: every word needs the classes before it.",
+        "note": "Roots for every Bible word and a first 6,000 modern senses; the Our Father built from them and measured.",
         "anchor": "step-6-lexicon-the-bible-first-then-modern-words",
         "nodes": [
             {
@@ -422,10 +429,12 @@ STAGES = [
                 ],
                 "today": [
                     "8,069 Bible words traced from the Vulgate. Every lect has a form for 2,000 or more of them.",
-                    "Roots: 213 Swadesh meanings from the anneal, not stable from one random seed to the next.",
+                    "4,347 roots serve the open-class words; 2.57 syllables a root, homophones 1.15%.",
+                    "The Our Father, from your picks, tables and the roots: 78 syllables, 0.80 of the Latin's, the shortest of 17 texts.",
                 ],
                 "waits": [("ties", "what the anneal ranks by, and pins"), ("spelling", "to write the roots down")],
                 "evidence": [
+                    ("The Our Father", "eval/our_father.html"),
                     ("Bible lexicon", "eval/bible_lexicon.md"),
                     ("Anchor words", "eval/bible_anchor_words.md"),
                     ("Coverage", "eval/bible_coverage.md"),
@@ -437,14 +446,24 @@ STAGES = [
                 "id": "modern",
                 "title": "Modern word list",
                 "ref": "6.6",
-                "status": "open",
-                "line": "Which list of modern meanings, and how far. The Bible has no car, hospital or computer.",
-                "open": [
-                    "Suggestion on file: GATITOS's 4,000 common words first, then IDS and NorthEuraLex. "
-                    "Each modern row goes in after the Bible's, with the Bible's roots pinned.",
-                    "Expect fewer lects behind each word.",
+                "status": "partly",
+                "line": "A first 6,000 senses the Bible lacks, from the English Wiktionary's translation tables, commonest first, by the Bible's rule.",
+                "decided": [
+                    ("2027-01-02", "The senses come from the English Wiktionary's translation tables, ranked by the "
+                     "English word's count in the film subtitles; nouns, verbs and adjectives of one word, in 3 "
+                     "daughters or more. A sense whose daughters' words are a Bible row's keeps that root "
+                     "(*computer* is *ordinador*); every Bible root and picked form is taken first."),
                 ],
-                "waits": [("lexicon", "the Bible's roots, pinned"), ("loanwords", "settled before any modern row competes")],
+                "open": [
+                    "How far: 6,000 rows reach the English word ranked about 21,000; the tables hold 25,600 such senses.",
+                    "A headword's lesser senses (four rows for *mean*) and thin ones (*intendere*, recognised by one daughter).",
+                ],
+                "today": [
+                    "6,000 roots: 2.94 syllables a root, homophones 1.08%, "
+                    "394 shared by 10 daughters or more; *cafe, tomat, patat, bancu, tren, spital*.",
+                ],
+                "evidence": [("Modern words and their roots", "eval/modern_words.html")],
+                "waits": [("loanwords", "a draft until loans are settled")],
             },
             {
                 "id": "loanwords",
@@ -458,6 +477,7 @@ STAGES = [
                     "Three options: count loans and learned coinages like any form; count the coinages "
                     "but not the loans; or count a loan only where no daughter has a native form "
                     "(*internet*). Suggestion on file: the third.",
+                    "The first modern rows count a loan like any form (*tiquet*, *imeil*): a draft until this is settled.",
                 ],
             },
             {
