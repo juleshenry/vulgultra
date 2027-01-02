@@ -166,7 +166,7 @@ td details summary { cursor: pointer; font-size: .8rem; color: var(--muted); pad
 <script type="application/json" id="picks">
 {
  "version": 1,
- "saved": "2027-01-02T02:09:23.000Z",
+ "saved": "2027-01-02T03:35:14.000Z",
  "picks": {
   "small_adverbs/now/word": {
    "text": "ya",
@@ -201,8 +201,8 @@ td details summary { cursor: pointer; font-size: .8rem; color: var(--muted); pad
    "at": "2027-01-02T01:43:31.540Z"
   },
   "small_adverbs/only/word": {
-   "text": "so",
-   "at": "2027-01-02T01:48:20.000Z"
+   "text": "sò",
+   "at": "2027-01-02T03:35:14.000Z"
   },
   "small_adverbs/very/word": {
    "text": "mui",
@@ -300,7 +300,7 @@ td details summary { cursor: pointer; font-size: .8rem; color: var(--muted); pad
 
   const bare = t => t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/^-/, "");
   const formOf = t => t.trim().replace(/\s*[(\[].*$/, "");
-  const WORDS = new Set(["esse", "stare", "habere", "tenere"]);
+  const WORDS = new Set(["esse", "stare", "habere", "tenere", "dare", "andare", "savere", "venire", "ponere"]);
 
   function mark(key) {
     const box = boxes[key], text = box.value.trim();

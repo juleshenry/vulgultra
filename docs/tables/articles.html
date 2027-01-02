@@ -256,7 +256,7 @@ td details summary { cursor: pointer; font-size: .8rem; color: var(--muted); pad
 
   const bare = t => t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/^-/, "");
   const formOf = t => t.trim().replace(/\s*[(\[].*$/, "");
-  const WORDS = new Set(["esse", "stare", "habere", "tenere"]);
+  const WORDS = new Set(["esse", "stare", "habere", "tenere", "dare", "andare", "savere", "venire", "ponere"]);
 
   function mark(key) {
     const box = boxes[key], text = box.value.trim();

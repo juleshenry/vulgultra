@@ -30,7 +30,7 @@ PERSONS = ("I", "you", "he, she", "we", "you all", "they")
 GROUPS = (
     ("Irregular", (("esse", "esse", "to be", ""), ("stare", "stare", "to stand, be", ""),
                    ("tenere", "tenere", "to have, hold", ""), ("habere", "avere", "to have", ""))),
-    ("Irregular, after those four", (("dare", "dare", "to give, like stare", ""), ("andare", "andare", "to go, present like stare", ""),
+    ("Irregular, after those four", (("dare", "dare", "to give, like stare", ""), ("andare", "andare", "to go, mostly like stare in the present", ""),
                                      ("savere", "savere", "to know, like avere", ""), ("venire", "venire", "to come, like tenere", ""),
                                      ("ponere", "ponere", "to put, like tenere", ""))),
     ("Regular", (("a", "-ar", "cantar", "cant"), ("e", "-er", "manger", "mang"),

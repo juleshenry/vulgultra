@@ -346,10 +346,13 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     avriemo, avrietz, avrien* (Italian *avrò*), to go with *avetz*; *abrà* looked like "open".
   - *Tentative: five more irregular verbs, each copying one of yours* in the present, the future and the
     subjunctive present, with a past of its own. You asked whether the four "set the precedent". *dare*
-    (*doi, das, da*; past *die*) and *andare* (*voi, vas, va*; otherwise regular) after *stare*; *savere*
+    (*doi, das, da*; past *die*) and *andare* (*vo, vas, va*; otherwise regular) after *stare*; *savere*
     (*so, sas, sa, sem, savetz, san*; past *sube*) after *avere*; *venire* (*veño, vens, vien*; past
     *vine*) and *ponere* (*poño, pons, pon*; past *puse*) after *tenere*. "I know" is *so*; *sé* was
     weighed and dropped. *-arba* stays with *stare*.
+  - *andare*, "I go": *vo* (Ladino; Corsican *vò*), picked. It was *voi*, which is also "you all".
+  - *da, das* are both "gives, you give" and "of the" (feminine). You: "da/das happens in portuguese,
+    too. it's fine".
   - *stare*, "we stood": *tiemo* (Aragonese *estiemos*), since *temo* is also "I fear".
   - *stare*, "he stood": *teit* in place of *tèt*, to keep it apart from *tetz* (since replaced by *teatz*).
   - *The conditional in -arba is for stare only* (Aragonese *estarba*). You: "i was just focused on
@@ -568,6 +571,8 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   never *mai*, always *sempre*, again *core*, only *so*, very *mui*, well *bien*, almost *quasi*, perhaps
   *begna*, today *oi*, yesterday *ier*, tomorrow *demàn*. Also *anca*. (Saved as *cá, là, già,
   só, bègna, ièr, deman*; respelled by the rule above.)
+  - *Only* is now *sò*. You: "só should be 'only'". The accent tells it from *so*, "I know", as *à* from
+    *a*; it is written with the grave, the one accent mark.
   - *begna* stays over *forse*. You: "just for fun we choose it. it sounds like bem-ya aka portuguese
     'good-well'".
 - **1 January 2027, this and that (47): *kest, kesta, kestes, kestas; kel, kela, keles, kelas*.** Two

@@ -156,7 +156,7 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | never | **mai** | same | *mai* (Catalan, Italian, Istriot and Friulian) |  |
 | always | **sempre** | same | *sempre* (Portuguese, Galician, Occitan, Catalan and Italian) |  |
 | again | **core** | same | *core* (Picard) | The dictionary only points to French *encore*, which is both *again* and *still*. |
-| only | **so** | respelled | *só* (Portuguese and Galician) | The accent is gone: an accent marks stress only, and only where stress is irregular. |
+| only | **sò** | respelled | *só* (Portuguese and Galician) | The accent tells it from *so*, *I know*; it is the grave, the one accent mark. |
 | very | **mui** | same | *mui* (Asturian) |  |
 | well | **bien** | same | *bien* (Spanish, Asturian, Ladino and French) |  |
 | almost | **quasi** | same | *quasi* (Catalan, French, Norman and Italian) |  |
