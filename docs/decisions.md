@@ -662,3 +662,33 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   *enba* is stressed on *en*; said as French, on the last syllable, it would be written *enbà*. *Sobre*
   (on, over, about) beside it is still tentative.
   - Settled: ***enbà***, stressed on the last syllable. You: "enbà".
+- **1 January 2027, one form for what the lexicon waits on.** You: "unify these under one html" and "i need
+  a decision form cuz i cant just in my head tell every sound change". `tables/lexicon_rules.html`
+  (`scripts/build_lexicon_rules.py`, with `--picks` and `--take`): the 37 sound changes of the draft
+  smoothing table, each with the sound and its target to play, the doubt, words it changes and the
+  choices to press; the letters for /ɛ/, /ɔ/, /d͡ʒ/ and a second r (form questions 8, 9); and what is
+  left of questions 71 and 72. Nothing is picked in it yet. Your form answers to 71 ("yes, of course, and
+  this is so difficult") and 72 ("yes, coinages are fine") stand: I had wrongly called both unanswered.
+- **1 January 2027, sounds and letters, decided apart.** You asked whether `tables/lexicon_rules.html` was
+  "sound inventory or orthography, too, cuz that seems to get mixed up". It was both. The sounds decide
+  which word wins (syllables, homophones and near misses are counted on sounds), while the letters change
+  no root, so the sounds come first. Your form picks stand, with these changes from the chat the same night:
+  - **Sounds** (`scripts/smoothing.py`):
+    - The /ʒ/ of French *je* and Portuguese *joelho* becomes /d͡ʒ/, "j as in judge or 'pagode'", and not
+      /ʃ/ as first picked.
+    - Three r sounds, tapped, rolled and in the throat (3c), all written *r*: ɾ and ʀ are kept although
+      fewer than half the daughters use them. ʁ becomes the rolled r, as you picked.
+    - Every nasal vowel is kept and takes a tilde (3b): French *vin* is *vẽ*. This replaces the
+      19 December rule that wrote the *n* back. The Portuguese reader still keeps the *n* the voice says
+      (*grande*), as you asked then.
+    - d͡z becomes *z* and ɒ becomes *a* (4a).
+    - /ʎ/ becomes *l* + *y*, written *ly* ("ly"), as form answer 17 has it. /ɲ/ is written *ñ*:
+      "begna -> beña if we're being honest".
+  - **Letters** (`phonology.written`, a layer over the sounds. The code's own one-letter notation is unchanged,
+    so no root moves):
+    - *sh*, *ch*, and *j* for /d͡ʒ/; *y* stays the glide.
+    - "no 'k' please; use qu": *c* before a, o and u (*cantar*), and *qu* before e and i (*quest, qui, que*).
+    - *Qu* before a or o says /kw/ ("yes kw"): *quate, quand*.
+    - Open e and o are plain *e* and *o*. An accent marks stress, "and what not" (*prè, à, só*).
+  - Not yet respelled: the picked words. Those the new letters would change are listed in the chat of
+    1 January for you to pass.

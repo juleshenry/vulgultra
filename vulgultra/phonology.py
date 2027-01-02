@@ -19,8 +19,8 @@ import panphon
 from panphon.featuretable import FeatureTable
 from vulgultra.phonology_constants import (
     BACKEND_LEFTOVERS, BACKEND_NATIVE_LETTERS, BACKEND_RESPELL, BACKEND_TYPOS, ESPEAK_NOTATION,
-    ESPEAK_VOICES, GLIDE_ALONE, GLIDE_OF, HIATUS, IPA_TO_ORTHO, LANG_CODES, LECT_MERGES, ORTHO_TO_IPA, RESPELL,
-    RHOTICS, RULES, RULES_AFTER, SEGMENT_MERGES, VOWEL_LETTERS,
+    ESPEAK_VOICES, FRONT_VOWELS, GLIDE_ALONE, GLIDE_OF, HIATUS, IPA_TO_ORTHO, LANG_CODES, LECT_MERGES, ORTHO_TO_IPA,
+    RESPELL, RHOTICS, RULES, RULES_AFTER, SEGMENT_MERGES, VOWEL_LETTERS, WRITTEN, WRITTEN_NASAL,
 )
 
 # ---------------------------------------------------------------------------
@@ -829,6 +829,40 @@ def to_orthography(phoneme_seq: list[str]) -> str:
     """A word as it is written. Mapped sounds take their letters, a glide its
     vowel's letter (agua); a sound without a spelling rule is visibly IPA."""
     return "".join(spelling(phoneme_seq))
+
+
+def written(phoneme_seq: list[str]) -> str:
+    """A word as Vulgultra writes it (the user's letters of 1 January 2027,
+    ``WRITTEN``): sh, ch, j; c before a, o, u and qu before e and i (quest,
+    qui), qu before a or o for kw (quate); ñ for n + y and ly for l + y before
+    a vowel (beña, filyo); a tilde on a nasal vowel. Glides and hiatus as
+    ``spelling``. One way only: e and o stand for both the closed and the open
+    vowel and r for every r, so a word does not read back from these letters;
+    the code's own round trips use ``to_orthography``. Stress is not marked
+    here: a sound sequence does not carry it."""
+    seq = list(phoneme_seq)
+    texts = spelling(seq)
+
+    def vowel(k: int) -> bool:
+        return 0 <= k < len(seq) and seq[k] not in GLIDE_ALONE and _spelt_vowel(seq[k])
+
+    for k, p in enumerate(seq):
+        nxt = seq[k + 1] if k + 1 < len(seq) else None
+        nfd = unicodedata.normalize("NFD", p)
+        if len(nfd) == 2 and nfd[1] == "\u0303" and nfd[0] in WRITTEN_NASAL:
+            texts[k] = WRITTEN_NASAL[nfd[0]]
+        elif p in WRITTEN:
+            texts[k] = WRITTEN[p]
+        elif p == "k":
+            if nxt in FRONT_VOWELS:
+                texts[k] = "qu"
+            elif nxt == "w" and vowel(k + 2) and seq[k + 2] not in FRONT_VOWELS:
+                texts[k] = "q"                  # the glide's own u follows: qua, quo
+            else:
+                texts[k] = "c"
+        elif p in ("n", "l") and nxt == "j" and vowel(k + 2) and texts[k + 1]:
+            texts[k], texts[k + 1] = ("ñ" if p == "n" else "ly"), ""
+    return "".join(texts)
 
 
 def _read(text: str) -> tuple[list[str], list[str]]:

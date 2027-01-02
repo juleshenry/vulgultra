@@ -3,7 +3,7 @@
 Vulgultra's inventory should be as realistic as any real language's
 (the user, 2026-12-19): the sounds more than half the daughters use
 (scripts/sound_norms.py; 26 of them for the 36 lects), plus the nasal vowels
-below. A sound outside that set is smoothed onto one inside it, on a
+below and the sounds the user chose to keep (KEPT). A sound outside that set is smoothed onto one inside it, on a
 philological ground where there is one. This overturns grammar.tex §2.4's
 "a segment that some daughter uses to tell two words apart is kept, however
 rare it is".
@@ -42,6 +42,19 @@ def _nfd(s: str) -> str:
 # bom). These are the vowels a tilde can sit on; NASAL_AS_SPELLED decides.
 NASAL_VOWELS: frozenset[str] = frozenset(_nfd(v) for v in ("ã", "ẽ", "ĩ", "õ", "ũ"))
 
+# The user, 1 January 2027 (docs/tables/lexicon_rules.html and the chat after
+# it): three r sounds, "tapped, rolled, throat" (Spanish pero / perro, French r),
+# all written r. They stay sounds of their own although fewer than half the
+# daughters use them. Every nasal vowel is kept too, written with a tilde
+# (French vin is vẽ); NASAL_AS_SPELLED no longer applies.
+KEPT: frozenset[str] = frozenset(("ɾ", "ʀ"))
+
+# What a listener takes for one sound although the language keeps them apart:
+# a tapped or throat r is still an r to a daughter that rolls it. Recognition
+# compares words through this (scripts/shared_words.py); the user, 1 January
+# 2027, on counting the three r's as one there: "yea".
+HEARD_AS_ONE: dict[str, str] = {"ɾ": "r", "ʀ": "r"}
+
 SMOOTH: dict[str, Rule] = {
     # --- Oral vowels. With all 36 lects, ɛ and ɔ are in the norm and stay. ---
     "ɛ": Rule((("e",),), "Latin ĕ gave ɛ, ē/ĭ gave e; where the norm has one front mid vowel "
@@ -78,7 +91,7 @@ SMOOTH: dict[str, Rule] = {
                     "most French speakers now say ɛ̃ for un: ẽ would follow today's sound"),
     _nfd("ə̃"): Rule(((_nfd("ẽ"),),), "a nasal schwa; the nearest nasal mid vowel",
                     "which lects and words: see the examples"),
-    # --- Rhotics: one r, as the norm has one (r for all 36 lects, ɾ for es+pt). ---
+    # --- Rhotics: ɾ and ʀ are KEPT (the user, 1 January 2027), so only ʁ and an r outside the norm move. ---
     "ɾ": Rule((("r",),), "one r: tap and trill are one Latin r",
               "Spanish, Portuguese and Catalan tell tap from trill (pero / perro, caro / carro): "
               "merging makes such pairs homophones"),
@@ -190,9 +203,9 @@ def denasalize(seq: list[str], lang: str) -> list[str]:
 
 def smooth(seq: list[str], lang: str, norm: set[str], _depth: int = 0) -> list[str]:
     """Replace every sound outside ``norm``; a sound with no rule is kept. A nasal
-    vowel stays only where its lect writes a tilde (NASAL_AS_SPELLED)."""
-    out = _smooth_segments(seq, lang, norm, _depth)
-    return denasalize(out, lang) if _depth == 0 else out
+    vowel stays nasal (the user, 1 January 2027: "every nasal vowel kept as ã, ẽ,
+    õ"); ``denasalize`` was the rule of 19 December."""
+    return _smooth_segments(seq, lang, norm, _depth)
 
 
 def _smooth_segments(seq: list[str], lang: str, norm: set[str], _depth: int) -> list[str]:
@@ -209,22 +222,19 @@ def _smooth_segments(seq: list[str], lang: str, norm: set[str], _depth: int) -> 
 
 
 def spell(seq: list[str], extra: dict[str, str] | None = None) -> str:
-    """The present spelling map, with nasal vowels written as their vowel letter
-    plus a tilde (ã ẽ ĩ õ ũ). ``extra`` spells further sounds (e.g. ɾ as r where
-    it is the only r). Sounds with no letter stay in brackets."""
-    from vulgultra.phonology import spelling
+    """A word as Vulgultra writes it (phonology.written, the user's letters of
+    1 January 2027). ``extra`` spells further sounds letter for letter. Sounds
+    with no letter stay in brackets."""
+    from vulgultra.phonology import spelling, written
 
+    if not extra:
+        return written(list(seq))
     out: list[str] = []
     for p, text in zip(seq, spelling(list(seq))):    # the whole word: a glide's letter depends on its neighbours
-        if p in NASAL_VOWELS:
-            out.append(unicodedata.normalize("NFC", p))
-        elif extra and p in extra:
-            out.append(extra[p])
-        else:
-            out.append(text)
+        out.append(extra[p] if p in extra else written([p]) if p in NASAL_VOWELS else text)
     return "".join(out)
 
 
 def norm_inventory(consensus: list[str] | set[str]) -> set[str]:
-    """The sounds Vulgultra keeps: the consensus plus the nasal vowels."""
-    return set(consensus) | NASAL_VOWELS
+    """The sounds Vulgultra keeps: the consensus, the nasal vowels and KEPT."""
+    return set(consensus) | NASAL_VOWELS | KEPT

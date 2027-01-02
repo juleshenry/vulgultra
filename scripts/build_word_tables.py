@@ -629,12 +629,16 @@ PAGE = """<!doctype html>
 
 # the homepage's groups, in the order to work through them
 GROUPS = (
+    ("Before the lexicon", "The rules every new word passes through.", ("RULES",)),
     ("Start here", "Everything else leans on these.", ("articles", "pronouns", "contractions")),
     ("Verbs", "", ("VERBS", "infinitives_participles")),
     ("Words that point and own", "", ("possessives", "demonstratives", "question_words")),
     ("Words that join", "", ("prepositions", "conjunctions")),
     ("Small words and numbers", "", ("yes_no", "small_adverbs", "comparison", "adverb_endings", "numbers")),
 )
+# scripts/build_lexicon_rules.py writes it
+RULES_PAGE = ("lexicon_rules.html", "Sounds, letters, loans: what each outside sound becomes", (7, 8, 9, 71, 72),
+              "vulgultra.tables.lexicon_rules")
 VERB_PAGE = ("../eval/verb_ending_candidates.html", "Verb endings: -are, -ere, -ire, stare, esse, habere, tenere",
              (50, 51, 52, 55), "vulgultra.verb_picker.picks")
 
@@ -648,6 +652,8 @@ def index_html() -> str:
         for name in names:
             if name == "VERBS":
                 href, label, ask, local = VERB_PAGE
+            elif name == "RULES":
+                href, label, ask, local = RULES_PAGE
             else:
                 href, label, ask, local = f"{name}.html", PAGES[name]["title"], PAGES[name]["ask"], f"vulgultra.tables.{name}"
             rows.append(f'<a class="row" href="{href}" data-local="{local}"><span class="t">{html.escape(label)}</span>'

@@ -59,8 +59,31 @@ tie-break across seeds.
 \section{Introduction}
 \label{sec:intro}
 
-\todo{Motivation: what a ``reverse Vulgar Latin'' means; why shortest
-attested forms; why daughters only.}
+Vulgultra is an attempt at an elegant compression of the major Romance
+languages. It began when I was learning French and noticed that, in my head,
+I could form incredibly terse sentences by mixing it with Spanish and
+Portuguese. To see how far that could go, I gathered source words from 36
+daughters of Latin, the six principal languages and thirty smaller ones,
+some endangered or extinct, and used a computer solver to choose among them.
+
+The resulting program approximates an ideal function $V^*$, which takes the
+daughter languages $L^*$ and returns a language $V_{\mathrm{ultra}}$ whose
+commonest phrases and sentences are as succinct as possible. $V^*$ is also
+constrained to be naturalistic: its output must be recognisable to speakers
+of the six dominant modern Romance languages. Its sound inventory $S^*$
+would be the one that best serves both aims, concision and naturalism.
+
+The initial forks I settled by hand, weighing concision, recognisability and
+aesthetics. The second person plural, for example, takes the Gascon and Occitan ending
+\form{-tz}, hybridised to \form{-rdetz} in the future subjunctive to keep it
+distinct from the future. Other choices follow the majority: the neuter,
+though it survives in Romanian, is dropped because it has atrophied in
+almost all the other daughters. In the pronouns, prepositions, ordinals and
+conjunctions I sought the greatest simplicity, so Vulgultra is also, in a
+sense, deeply schematic.
+
+This first version is thus only an approximation of $V^*(L^*)$, the Platonic
+ideal of a reconstituted Latin.
 
 The design axioms, in priority order, are those of the specification
 (\texttt{docs/grammar/grammar.tex}, ch.~1):
@@ -73,8 +96,7 @@ The design axioms, in priority order, are those of the specification
 
 \paragraph{Contributions.}
 \begin{itemize}
-  \item A meaning-aligned grid of 36 Romance lects in nine branches, built
-        only from licensed sources, with a transcription and repair step
+  \item A meaning-aligned grid of 36 Romance lects in nine branches, with a transcription and repair step
         that puts every form on one syllable count
         (\S\ref{sec:data}, \S\ref{sec:prep}).
   \item A two-stage selection: first a hard shortlist of each meaning's
@@ -92,9 +114,12 @@ The design axioms, in priority order, are those of the specification
 Interlingua \citep{gode1951interlingua} draws its vocabulary from a small
 set of control languages by prototype. \todo{Other Romance zonal languages
 (Lingua Franca Nova, Romanova, Neolatino, \ldots): check sources and
-dates before citing.} Vulgultra differs in three ways: the selection is
-fully mechanical, the criterion is length rather than prototype, and every
-form is taken whole from a daughter.
+dates before citing.} Vulgultra differs in three ways. First,
+the initial forks (some pronouns, prepositions and endings) are settled by
+hand, chosen principally for a mixture of concision, recognisability and
+aesthetics, and selection of the wider lexicon is then mechanical. Second,
+the criterion for that selection is length rather than prototype. Third,
+every root is taken whole from a daughter.
 
 \paragraph{Computational historical linguistics.}
 Proto-form reconstruction \citep{bouchardcote2013} and automatic cognate
@@ -157,8 +182,9 @@ form in at least one lect.
 \todo{Define each route precisely.}
 
 \subsection{Licensing}
-\todo{Policy: licence checked per source; unsettled terms kept out of git;
-the never-scrape list.}
+Vulgultra is released under the MIT licence. Words are facts, so every source
+is used, whatever its licence; source files kept in the repository stay under
+their own terms, listed in \path{data/sources/LICENSES.md}.
 
 % ============================================================================
 \section{Transcription and repair}

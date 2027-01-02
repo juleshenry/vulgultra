@@ -32,6 +32,22 @@ ORTHO_TO_IPA: dict[str, str] = {
     **{letter: sound for sound, letter in GLIDE_ALONE.items()},
     **{letter: sound for sound, letter in HIATUS.items()},
 }
+# How Vulgultra is written, decided by the user on 1 January 2027: a layer over
+# the sounds, not the code's own notation above, which stays one letter a sound
+# so that a word reads back (phonology.written). "for my eyes, please use sh and
+# ch"; j "as in judge or 'pagode'"; "no 'k' please; use qu": c before a, o, u,
+# qu before e and i, and qu before a or o says kw (quate, quand); open e and o
+# are plain e and o, "use the accents for stress"; every r sound is r; a nasal
+# vowel takes a tilde; /nj/ (the ɲ of teño, beña) is ñ and /lj/ (the ʎ of
+# filho) is ly.
+WRITTEN: dict[str, str] = {
+    "ʃ": "sh", "t͡ʃ": "ch", "d͡ʒ": "j", "ɛ": "e", "ɔ": "o", "ɾ": "r", "ʀ": "r",
+    "ɲ": "ñ", "ʎ": "ly",
+}
+WRITTEN_NASAL: dict[str, str] = {"a": "ã", "e": "ẽ", "i": "ĩ", "o": "õ", "u": "ũ"}
+# The vowels before which k is written qu.
+FRONT_VOWELS: frozenset[str] = frozenset(("e", "i", "ɛ", "ẽ", "ĩ", "e\u0303", "i\u0303", "j"))
+
 # The first letter of every vowel sound, for telling a vowel from a consonant
 # in a spelling that puts sounds without a letter in brackets. The Rust build
 # spells the endings with the same list (vulgultra-cli/src/lib.rs).

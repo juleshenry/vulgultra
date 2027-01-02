@@ -7,7 +7,9 @@ everything. Two words of the same length that differ in one sound, by one
 property, are a **near miss**: *lun* and *lum*, *sor* and *sol*.
 
 ``ONE_APART`` is a draft to comb by hand. It covers the 26 kept sounds and the
-nasal vowels; a sound that is not in it is near nothing.
+nasal vowels; a sound that is not in it is near nothing. Two words whose r's
+differ are written alike, so they count as homophones (scripts/shared_words.py),
+not near misses.
 """
 
 from __future__ import annotations

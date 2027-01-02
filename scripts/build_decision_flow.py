@@ -49,8 +49,8 @@ STAGES = [
                 "id": "sounds",
                 "title": "Sound inventory",
                 "ref": "bears on 0.1, 0.2",
-                "status": "partly",
-                "line": "The 26 sounds most daughters share. The smoothing table is still yours to comb.",
+                "status": "decided",
+                "line": "The 26 sounds most daughters share, plus the tapped and throat r and the nasal vowels; the rest smoothed as you picked.",
                 "decided": [
                     ("2026-12-19", "The sounds that more than half the daughters use. Any other sound is "
                      "smoothed onto one of those, and each sound should be about as frequent as in the "
@@ -59,8 +59,11 @@ STAGES = [
                      "letters, plus ɛ, ɔ and d͡ʒ."),
                     ("2026-12-19", "Diphthongs and triphthongs count as one sound, and hiatus is kept "
                      "(*fría* is two syllables)."),
+                    ("2027-01-01", "The smoothing table, row by row, in `tables/lexicon_rules.html`: three r sounds "
+                     "(tapped, rolled, throat), every nasal vowel kept, /ʒ/ to /d͡ʒ/ (\"j as in judge\"), d͡z to z, "
+                     "ɒ to a, h dropped, /ʎ/ to l + y; the rest as the draft."),
                 ],
-                "open": ["The smoothing table, row by row (`scripts/smoothing.py`)."],
+                "open": [],
                 "evidence": [("Sound norms", "eval/sound_norms.md"), ("Smoothing rules", "eval/smoothing.md")],
             },
             {
@@ -68,20 +71,19 @@ STAGES = [
                 "title": "Spelling",
                 "ref": "0.1",
                 "status": "partly",
-                "line": "Glides and the tilde are settled. Letters for the sounds that have none are open.",
+                "line": "sh, ch, j; c before a, o, u and qu before e, i; ñ, ly; plain e and o; accents for stress.",
                 "decided": [
                     ("2026-12-20", "A glide is written with its vowel's letter: /w/ is *u* and /j/ is *i* "
                      "(*agua*, *eu*, *noi*). The finer rules (*oyes*, *fría*, *múitu*) are a draft, not your pick."),
                     ("2026-12-19", "A tilde as in Portuguese, and only where Portuguese writes one (*cão*, "
                      "*mãe*). Elsewhere *n* or *m* is the consonant as said (*grande*, *bom*)."),
+                    ("2027-01-01", "Stress: a word ending in a vowel, *-s* or *-n* is stressed on the last "
+                     "syllable but one, any other on the last; an accent marks stress only where it departs."),
+                    ("2027-01-01", "The letters (`phonology.written`): *sh*, *ch*, *j* (judge); no *k*: *c* before "
+                     "a, o, u, *qu* before e, i, and *qu* before a, o says kw (*quate*); *ñ* (*beña*), *ly*; open e "
+                     "and o plain; every r is *r*; a nasal vowel takes a tilde (*vẽ*), replacing the rule above."),
                 ],
-                "open": [
-                    "A letter, digraph or diacritic for each sound that has none: 39 of the 62 sounds in "
-                    "use, or 3 of the 26 in the agreed inventory (ɛ, ɔ, d͡ʒ).",
-                    "You said on 19 December that 0.1 is too strict as framed: context rules, digraphs "
-                    "and how to write diphthongs are all open.",
-                    "The mark for stress, which may be the same acute.",
-                ],
+                "open": ["Respelling the words already picked (*kest* to *quest*, *begna* to *beña*)."],
                 "waits": [("sounds", "which sounds need a letter")],
                 "evidence": [("Sounds with no letter", "eval/orthography_gaps.md")],
             },

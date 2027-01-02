@@ -199,3 +199,8 @@ Corpus counts: [`docs/corpus.md`](docs/corpus.md). Remaining work, in order:
 [`TODO.md`](TODO.md). Decisions waiting: [`docs/decisions.md`](docs/decisions.md).
 
 If you want to grow the thin lects, the [Wikimedia Incubator](https://incubator.wikimedia.org/) takes entries.
+
+## Licence
+
+[MIT](LICENSE). Source files under `data/` keep their own licences, listed in
+[`data/sources/LICENSES.md`](data/sources/LICENSES.md).
