@@ -129,7 +129,8 @@ SMOOTH: dict[str, Rule] = {
               "ojo < oculu)",
               "ʃ restores Old Spanish x-words and matches Portuguese (baixo); it does not restore ojo/mujer "
               "(Latin cl, li: Portuguese olho, mulher with ʎ > l j). With es+pt, where ʃ is outside the norm, "
-              "the second choice j applies"),
+              "the second choice j applies. Since 2 January 2027 only between vowels: elsewhere ``jota`` "
+              "gives d͡ʒ"),
     "ʃ": Rule((("s",),), "the nearest sibilant (only where ʃ is outside the norm: Portuguese final s [ʃ] "
               "is s in Spanish)"),
     "z": Rule((("s",),), "the voiceless partner (only where z is outside the norm)"),
@@ -221,9 +222,25 @@ def smooth(seq: list[str], lang: str, norm: set[str], _depth: int = 0) -> list[s
     return _smooth_segments(seq, lang, norm, _depth)
 
 
+def jota(seq: list[str], i: int, norm: set[str]) -> str | None:
+    """Spanish jota [x] by its place (the user, 2 January 2027: "spanish 'j' -> 'dj' as in portuges ... if it is
+    a leading 'j'", and "reloj -> relogio in portuguese, so that tracks"): between vowels ʃ, as Portuguese has
+    x there (faja, faixa; quejar, queixar); at the start of a word, after a consonant and at the end d͡ʒ,
+    written j, where Portuguese has j or g (juvenil; franja; objeción, objeção; reloj, relógio)."""
+    from syllable_units import is_vowel
+    if seq[i] != "x" or "x" in norm or "d͡ʒ" not in norm:
+        return None
+    between = 0 < i < len(seq) - 1 and is_vowel(seq[i - 1]) and is_vowel(seq[i + 1])
+    return "ʃ" if between else "d͡ʒ"
+
+
 def _smooth_segments(seq: list[str], lang: str, norm: set[str], _depth: int) -> list[str]:
     out: list[str] = []
-    for p in seq:
+    for i, p in enumerate(seq):
+        placed = jota(seq, i, norm)
+        if placed:
+            out.append(placed)
+            continue
         rule = None if (p in norm or p in NASAL_VOWELS) else rule_for(p, lang)
         if rule is None and p not in norm and p not in NASAL_VOWELS and _depth <= 3:
             plain = VARIANT_OF.get(p) or plain_sound(p)

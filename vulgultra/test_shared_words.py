@@ -38,6 +38,15 @@ class SharedWordsTest(unittest.TestCase):
                                 (["e", "s", "u\u0308", "r"], "pms", "e s u r")):
             self.assertEqual(" ".join(smoothing.smooth(seq, lang, norm)), want)
 
+    def test_spanish_jota_is_dj_but_between_vowels(self):
+        import json
+        import smoothing
+        norm = smoothing.norm_inventory(json.loads(sw.NORMS.read_text(encoding="utf-8"))["consensus"])
+        for word, want in (("x u b e n i l", "d\u0361\u0292 u b e n i l"), ("f r a n x a", "f r a n d\u0361\u0292 a"),
+                           ("r e l o x", "r e l o d\u0361\u0292"), ("f a x a", "f a \u0283 a"),
+                           ("k e x a r", "k e \u0283 a r")):
+            self.assertEqual(" ".join(smoothing.smooth(word.split(), "es", norm)), want)
+
     def test_a_form_too_few_daughters_recognise_is_dropped(self):
         kept = sw.allowed([option("u", 1, 1), option("sol", 1, 5), option("sole", 2, 8)], floor=5)
         self.assertEqual([o["spelling"] for o in kept], ["sol", "sole"])

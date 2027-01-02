@@ -768,3 +768,10 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   - *Open:* loans count like any form in these rows (*tiquet*, *imeil*) until decision 6.7 is settled; how far
     the modern list goes (the tables hold 25,600 such senses); thin senses recognised by one daughter
     (*intendere*).
+- **2 January 2027, Spanish j.** You: "i feel spanish 'j' -> 'dj' as in portuges, tho", "if it is a leading 'j' in
+  spanish", and "reloj -> relogio in portuguese, so that tracks". The jota [x] (`smoothing.jota`) is d͡ʒ, written
+  *j*, at the start of a word, after a consonant and at the end, where Portuguese has *j* or *g* (*juvenil*;
+  *franja*; *objeción, objeção*; *reloj, relógio*), and stays ʃ between vowels, where Portuguese has *x* (*faja,
+  faixa*; *quejar, queixar*; *vejiga, bexiga*). It touched 14 roots, all taken from a Spanish word with *j*; the
+  roots are not yet rebuilt with it.
+
