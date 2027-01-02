@@ -14,7 +14,7 @@ WORDS = [
     ("k j a", "quia"),
     ("d͡ʒ o r n o", "jorno"), ("ʃ a", "sha"), ("t͡ʃ a", "cha"), ("a j a", "aya"),
     ("b ɛ n j a", "beña"), ("t e n j o", "teño"), ("f i l j o", "filyo"), ("b ɛ ɲ a", "beña"),
-    ("n j", "ny"), ("s o l j", "soly"),
+    ("n j", "ñ"), ("r e n j", "reñ"), ("s o l j", "soly"),
     ("p ɾ ɛ", "pre"), ("p e ɾ o", "pero"), ("p e r o", "pero"), ("o t ʀ e", "otre"), ("b ɔ n", "bon"),
     ("v e\u0303", "vẽ"), ("m a\u0303 w", "mãu"), ("b o\u0303", "bõ"),
     ("a ɡ w a", "agua"), ("f r i a", "fría"), ("o j e s", "oyes"), ("n o j", "noi"),

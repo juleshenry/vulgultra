@@ -834,8 +834,8 @@ def to_orthography(phoneme_seq: list[str]) -> str:
 def written(phoneme_seq: list[str]) -> str:
     """A word as Vulgultra writes it (the user's letters of 1 January 2027,
     ``WRITTEN``): sh, ch, j; c before a, o, u and qu before e and i (quest,
-    qui), qu before a or o for kw (quate); ñ for n + y and ly for l + y before
-    a vowel (beña, filyo); a tilde on a nasal vowel. Glides and hiatus as
+    qui), qu before a or o for kw (quate); ñ for n + y and ly for l + y (beña,
+    reñ, filyo); a tilde on a nasal vowel. Glides and hiatus as
     ``spelling``. One way only: e and o stand for both the closed and the open
     vowel and r for every r, so a word does not read back from these letters;
     the code's own round trips use ``to_orthography``. Stress is not marked
@@ -860,8 +860,8 @@ def written(phoneme_seq: list[str]) -> str:
                 texts[k] = "q"                  # the glide's own u follows: qua, quo
             else:
                 texts[k] = "c"
-        elif p in ("n", "l") and nxt == "j" and vowel(k + 2) and texts[k + 1]:
-            texts[k], texts[k + 1] = ("ñ" if p == "n" else "ly"), ""
+        elif p in ("n", "l") and nxt == "j" and texts[k + 1]:
+            texts[k], texts[k + 1] = ("ñ" if p == "n" else "ly"), ""     # also at the end: reñ, as beña
     return "".join(texts)
 
 
