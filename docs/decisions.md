@@ -338,6 +338,8 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   - *avere*, present: *o, as, à, em, avetz, an*, your picks (*ho, as, à, hèmm, avètz, an*) without the *h*,
     the double *m* and the accents the stress rule makes needless. *à* keeps its accent to differ from
     the article *a*; it is also "to the" before a feminine, and *as* is also the feminine plural article.
+  - *esse*, "he, she is": *est* stays, every letter said (/est/), as in Sardinian and Latin, so it keeps
+    the rule that no letter is silent.
   - *avere*, subjunctive present: *aya, ayas, aya, ayam, ayatz, ayan*. First *aja* (Occitan, Gascon); you:
     "i think 'j' is meaning 'y'", "aya it is". The imperative: *à, aya, ayam, avetz, ayan*.
   - *avere*, future *avrò, avràs, avrà, avremo, avretz, avràn* and conditional *avrei, avries, avrie,
@@ -629,3 +631,5 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   every contraction has the article's *u*, and *no* is only the answer.
   - Confirmed against the other route (*non* as the answer, *no, na, nos, nas* for "in the"): you, "oh yea,
     'A'!". *No* stays the answer.
+- **1 January 2027, *por* is for, *per* is by and through.** You: "#1, yes" (to keeping two words, so that
+  "made for her" and "made by her" differ).
