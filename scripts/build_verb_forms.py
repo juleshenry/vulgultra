@@ -29,7 +29,7 @@ PERSONS = ("I", "you", "he, she", "we", "you all", "they")
 # section, heading, gloss, sample stem; the sample verbs are only samples
 GROUPS = (
     ("Irregular", (("esse", "esse", "to be", ""), ("stare", "stare", "to stand, be", ""),
-                   ("tenere", "tenere", "to have, hold", ""), ("habere", "havere", "to have", ""))),
+                   ("tenere", "tenere", "to have, hold", ""), ("habere", "avere", "to have", ""))),
     ("Regular", (("a", "-ar", "cantar", "cant"), ("e", "-er", "manger", "mang"),
                  ("re", "-ere", "vivere", "viv"), ("i", "-ir", "ecrir", "ecr"))),
 )

@@ -147,7 +147,7 @@ STAGES = [
                 "title": "Irregular verbs",
                 "ref": "step 1",
                 "status": "partly",
-                "line": "*stare* is picked in full. *havere*, *esse* and *tenere* are mostly tentative.",
+                "line": "*stare* is picked in full. *avere*, *esse* and *tenere* are mostly tentative. No silent *h*.",
                 "decided": [
                     ("2026-10-17", "*stare*: every tense and mood picked (59 forms: 53 found in the harvest, 6 built)."),
                     ("2027-01-01", "The 2nd person plural always ends in *-tz* (*-rdetz* in the subjunctive future), the 1st never in *-mos*. In *stare*: *tubiratz* in the "
@@ -156,7 +156,7 @@ STAGES = [
                 "open": [
                     "Inside *stare*: whether its picks carry over to *tener* and *andar*.",
                     "*tenere*: *teño* is picked; the rest of its table is tentative.",
-                    "*havere*: the subjunctive (*aja*) is picked; most of the table is tentative.",
+                    "*avere*: the present (*o*), its subjunctive (*aya*), the imperative, the future (*avrò*) and the conditional are picked; the rest is tentative.",
                     "*esse*: a tentative table in the picker. *To be* is the Bible's third commonest word.",
                     "The other irregulars, lect by lect, at the end of the shortlist.",
                 ],

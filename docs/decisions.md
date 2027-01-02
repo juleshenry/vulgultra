@@ -327,15 +327,21 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     *stare* no longer has any: later that day you said "might as well remove 'ss' and 'mm' from
     estare", so *tarbemo* and *tesi, teses, tese, tesimo, tesetz, tesen*.
   - *Subjunctive future, "you all": -rdetz* in every verb: *cantardetz, mangerdetz, viverdetz, ecrirdetz,
-    furdetz, tubirdetz, tiverdetz, hubirdetz*. A blend no language has whole: *-rd-* from Portuguese,
+    furdetz, tubirdetz, tiverdetz, ubirdetz*. A blend no language has whole: *-rd-* from Portuguese,
     Galician and Mirandese (*-ardes, -erdes, -irdes*), *-tz* from Gascon. It keeps "if you all sing"
     (*cantardetz*) apart from "you all will sing" (*cantaretz*), at no cost in syllables.
   - *"We" never ends in -mos*: the subjunctive future, the last row that had it, is *cantarmo, tubirmo,
-    furmo, tivermo, hubirmo*. You: "yup, remove the 's'".
+    furmo, tivermo, ubirmo*. You: "yup, remove the 's'".
   - *stare*, subjunctive present: *tea, teas, tea, team, teatz, tean* (Asturian of Somiedo *tea*, Galician
     *estea*), since *te* is also "you" and *ten, tem* "has". The imperative takes *tea, team, tean* from it.
-  - *havere*, subjunctive present: *aja, ajas, aja, ajam, ajatz, ajan* (Occitan, Gascon), in place of
-    *am, ai, aij, ajam*. The imperative takes *aja, ajam, ajan* from it, so *haja* loses its *h*.
+  - *No silent h, anywhere.* You: "i'm in favor of removing h muet entirely". So *havere* is written *avere*.
+  - *avere*, present: *o, as, à, em, avetz, an*, your picks (*ho, as, à, hèmm, avètz, an*) without the *h*,
+    the double *m* and the accents the stress rule makes needless. *à* keeps its accent to differ from
+    the article *a*; it is also "to the" before a feminine, and *as* is also the feminine plural article.
+  - *avere*, subjunctive present: *aya, ayas, aya, ayam, ayatz, ayan*. First *aja* (Occitan, Gascon); you:
+    "i think 'j' is meaning 'y'", "aya it is". The imperative: *à, aya, ayam, avetz, ayan*.
+  - *avere*, future *avrò, avràs, avrà, avremo, avretz, avràn* and conditional *avrei, avries, avrie,
+    avriemo, avrietz, avrien* (Italian *avrò*), to go with *avetz*; *abrà* looked like "open".
   - *stare*, "we stood": *tiemo* (Aragonese *estiemos*), since *temo* is also "I fear".
   - *stare*, "he stood": *teit* in place of *tèt*, to keep it apart from *tetz* (since replaced by *teatz*).
   - *The conditional in -arba is for stare only* (Aragonese *estarba*). You: "i was just focused on
@@ -353,9 +359,8 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     imperfect *era*, the other pasts on *fu-*, future *serò*, conditional *serei*, subjunctive *sia*.
     "We were" is *fuimo*, your pick: *fumo* is also "I smoke". "He was" is *fu* (Italian), confirmed by you.
     "We are" is *som*, your pick: French *sommes* as it is said, Catalan *som* as it is written.
-    *havere*, built round your seven picks: *hò, has, ha, hemo, hetz, han*, imperfect *heba*, past
-    *hub-*, future *habrò*. Your *haja* and *hetz* moved to "he, she" and "you all" in the imperative,
-    which you agreed to. All forms on one page: `eval/verb_forms.html`.
+    *avere* (its present is now picked, below), imperfect *eba*, past
+    *ub-*. All forms on one page: `eval/verb_forms.html`.
 
 - **1 January 2027, the whole form answered: 72 of 72.** Your words, unedited. An answer that says
   "tbd" or asks for a table leaves its question open. The form: `docs/decision_order.html`. Not yet
@@ -622,3 +627,5 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
 - **1 January 2027, "in the" is *nu, na, nus, nas*; *nu* is also "not".** You: "i forget we spell it
   phonetically. probably should return to nu/na/nus/nas" and "overloaded nu is fine with all meanings". So
   every contraction has the article's *u*, and *no* is only the answer.
+  - Confirmed against the other route (*non* as the answer, *no, na, nos, nas* for "in the"): you, "oh yea,
+    'A'!". *No* stays the answer.
