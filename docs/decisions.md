@@ -661,3 +661,4 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   too close". French *en bas*; Brazilian Portuguese says *embaixo de* for under. Open: by the stress rule
   *enba* is stressed on *en*; said as French, on the last syllable, it would be written *enbà*. *Sobre*
   (on, over, about) beside it is still tentative.
+  - Settled: ***enbà***, stressed on the last syllable. You: "enbà".

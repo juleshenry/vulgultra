@@ -218,12 +218,11 @@ STAGES = [
                 "line": "*si, no, nu*; *e, ou, ma, se, ke*; *con, por, per*. Fourteen prepositions are still tentative.",
                 "decided": [
                     ("2027-01-01", "Yes *si*, no *no*, not *nu*; *rien, nion, nul, mai*. Conjunctions: *e, ou, ma, se, că, ke, dun, com, ni, "
-                     "quoique, tan, poi, donc*. Prepositions: *con* (with), *por* (for), *per* (by, through), *enba* (under, over *sub* "
+                     "quoique, tan, poi, donc*. Prepositions: *con* (with), *por* (for), *per* (by, through), *enbà* (under, over *sub* "
                      "and *sot*), *prè* (near). An overloaded word is fine: *nu* is also \"in the\", and *ke* has five jobs."),
                 ],
                 "open": [
                     "Tentative prepositions: *de, a, en, sobre, sen, entre, avant, dopo, fin, contra, vers, dre, durant, des*.",
-                    "*enba* or *enbà*: where its stress falls.",
                 ],
                 "waits": [("ties", "probably the same rule")],
                 "evidence": [
