@@ -320,12 +320,18 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
 
 - **1 January 2027, verbs: "you (plural)" always ends in *-tz*, and double consonants are allowed.**
   - *-tz*: you said "normalize" to one ending for the 2nd person plural. In *stare*: *tatz, tavatz,
-    tietz, taretz, tubiratz, teatz, tesetz, tubiretz, tarbatz*.
+    tietz, taretz, tubiratz, teatz, tesetz, tubirdetz, tarbatz*.
   - *stare*, subjunctive imperfect: one stem, *te-*, through the row: *tessi, tesses, tesse, tessimo,
     tessetz, tessen* (it had *tases, tase, tasez, tasen* in four of the six).
   - *Double consonants*: in your words, "double consonants fly". I read that as yes, they are allowed.
     *stare* no longer has any: later that day you said "might as well remove 'ss' and 'mm' from
     estare", so *tarbemo* and *tesi, teses, tese, tesimo, tesetz, tesen*.
+  - *Subjunctive future, "you all": -rdetz* in every verb: *cantardetz, mangerdetz, viverdetz, ecrirdetz,
+    furdetz, tubirdetz, tiverdetz, hubirdetz*. A blend no language has whole: *-rd-* from Portuguese,
+    Galician and Mirandese (*-ardes, -erdes, -irdes*), *-tz* from Gascon. It keeps "if you all sing"
+    (*cantardetz*) apart from "you all will sing" (*cantaretz*), at no cost in syllables.
+  - *"We" never ends in -mos*: the subjunctive future, the last row that had it, is *cantarmo, tubirmo,
+    furmo, tivermo, hubirmo*. You: "yup, remove the 's'".
   - *stare*, subjunctive present: *tea, teas, tea, team, teatz, tean* (Asturian of Somiedo *tea*, Galician
     *estea*), since *te* is also "you" and *ten, tem* "has". The imperative takes *tea, team, tean* from it.
   - *havere*, subjunctive present: *aja, ajas, aja, ajam, ajatz, ajan* (Occitan, Gascon), in place of
@@ -338,7 +344,7 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     (`eval/verb_ending_candidates.html`): six rows read off *stare*; the preterite, pluperfect and
     subjunctive future suggested by me; the conditional is *-arei, -aries, -arie,
     -ariemo, -arietz, -arien*, your pick of Italian for "I" and Mirandese for the rest, a syllable
-    shorter than *-aría*. *-aretz* stands in both the future and the subjunctive future.
+    shorter than *-aría*.
   - *tenere*, "I have": *teño* (Galician), your pick.
   - *Also tentative:* *-er*, *-ir* and *-ere* built on the *-are* table at your request (*-ere* takes the
     *-er* endings), and the rest of *tenere*: *teño, tiens, tien, tenemo, tenetz, tienen*, past stem
@@ -603,3 +609,16 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   its first consonant and takes the article. *du da dus das; au à aus às; nu na nus nas; su sa sus sas;
   pu pa pus pas; cu cua cus cuas; pelu pela pelus pelas*. Open: *nu* is also *not*; *à* sounds as *a*
   (the); *cua* and *pel-* step aside from the rule to keep clear of *ca* (here) and *pu, pa*.
+- **1 January 2027, "not" is *no*, no longer *nu*. Withdrawn minutes later, see below.** You: "no-> not". One word for *no* and *not*, as
+  Spanish and Italian have it. That frees *nu* for "in the": *nu, na, nus, nas* are no longer tentative.
+- **1 January 2027, "to the": *au, à, aus, às*.** You: "accents on monosyllables is fine". This amends the
+  stress rule (18), which had no accent on a one-syllable word. My reading, to be checked: the accent is
+  allowed there only to tell two words apart (*à* to the, *a* the); one-syllable words respelled earlier
+  (*ca, ya*) stay without.
+- **1 January 2027, "not" is *nu* after all, and "in the" is *no, na, nos, nas*. The second half withdrawn, see below.** You: "i feel, then, we
+  can actually do 'nu' as not and no/na/nos/nas . \"NO\" is \"no\", not \"not\"". So *no* answers a
+  question and *nu* negates a verb. *No* (in the, masculine) is spelled as *no* (the answer); it is the one
+  contraction with *o* where the others have *u* (*du, au, cu*).
+- **1 January 2027, "in the" is *nu, na, nus, nas*; *nu* is also "not".** You: "i forget we spell it
+  phonetically. probably should return to nu/na/nus/nas" and "overloaded nu is fine with all meanings". So
+  every contraction has the article's *u*, and *no* is only the answer.

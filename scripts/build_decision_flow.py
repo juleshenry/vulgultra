@@ -150,7 +150,7 @@ STAGES = [
                 "line": "*stare* is picked in full. *havere*, *esse* and *tenere* are mostly tentative.",
                 "decided": [
                     ("2026-10-17", "*stare*: every tense and mood picked (59 forms: 53 found in the harvest, 6 built)."),
-                    ("2027-01-01", "The 2nd person plural always ends in *-tz*. In *stare*: *tubiratz* in the "
+                    ("2027-01-01", "The 2nd person plural always ends in *-tz* (*-rdetz* in the subjunctive future), the 1st never in *-mos*. In *stare*: *tubiratz* in the "
                      "pluperfect, *teit* in the preterite, *te-* all through the subjunctive imperfect. Double consonants are allowed, but *stare* has none (*tesi, tarbemo*)."),
                 ],
                 "open": [
