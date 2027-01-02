@@ -3,7 +3,7 @@
 
 Every pick on the [picker pages](tables/index.html), with the daughter word it comes from. Where no daughter has it as written, the closest one is named, with what was changed and why.
 
-- **Words: 165 picks.** 128 are a daughter's word as written, 24 are one daughter's word respelled, 13 are built from parts.
+- **Words: 165 picks.** 129 are a daughter's word as written, 23 are one daughter's word respelled, 13 are built from parts.
 - **Verb forms and endings: 472.** 257 are in a daughter whole, 206 are a daughter's form changed by [a rule](#rules), 9 are blends or one-off changes, each with a note.
 
 ## To check {#check}
@@ -156,7 +156,7 @@ Why one daughter's word was chosen over another's is mostly not written down yet
 | never | **mai** | same | *mai* (Catalan, Italian, Istriot and Friulian) |  |
 | always | **sempre** | same | *sempre* (Portuguese, Galician, Occitan, Catalan and Italian) |  |
 | again | **core** | same | *core* (Picard) | The dictionary only points to French *encore*, which is both *again* and *still*. |
-| only | **sò** | respelled | *só* (Portuguese and Galician) | The accent tells it from *so*, *I know*; it is the grave, the one accent mark. |
+| only | **só** | same | *só* (Portuguese and Galician) | The accent tells it from *so*, *I know*. |
 | very | **mui** | same | *mui* (Asturian) |  |
 | well | **bien** | same | *bien* (Spanish, Asturian, Ladino and French) |  |
 | almost | **quasi** | same | *quasi* (Catalan, French, Norman and Italian) |  |

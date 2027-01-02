@@ -571,8 +571,10 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
   never *mai*, always *sempre*, again *core*, only *so*, very *mui*, well *bien*, almost *quasi*, perhaps
   *begna*, today *oi*, yesterday *ier*, tomorrow *demàn*. Also *anca*. (Saved as *cá, là, già,
   só, bègna, ièr, deman*; respelled by the rule above.)
-  - *Only* is now *sò*. You: "só should be 'only'". The accent tells it from *so*, "I know", as *à* from
-    *a*; it is written with the grave, the one accent mark.
+  - *Only* is now *só*. You: "só should be 'only'". The accent tells it from *so*, "I know", as *à* from
+    *a*. I had written it *sò*; you: "no, i'm fine with both accents". So the acute is allowed beside the
+    grave, which amends "always the grave" in the stress rule (18). Words already written with the grave
+    keep it. Open: whether the two marks differ in meaning.
   - *begna* stays over *forse*. You: "just for fun we choose it. it sounds like bem-ya aka portuguese
     'good-well'".
 - **1 January 2027, this and that (47): *kest, kesta, kestes, kestas; kel, kela, keles, kelas*.** Two

@@ -94,7 +94,7 @@ NOTES: dict[tuple[str, str], tuple] = {
     ("small_adverbs", "there/word"): ("la", None, [("là", "fr eml it rm", None)], f"Picked as *là*. {ACCENT}"),
     ("small_adverbs", "still-yet/word"): ("core", None, [], "One word for *still* and *again*, as in French *encore* and Italian *ancora*. Was *gia*, from Italian *già*, which is *already*."),
     ("small_adverbs", "again/word"): ("core", None, [], "The dictionary only points to French *encore*, which is both *again* and *still*."),
-    ("small_adverbs", "only/word"): ("sò", RESPELLED, [("só", "pt gl", None)], "The accent tells it from *so*, *I know*; it is the grave, the one accent mark."),
+    ("small_adverbs", "only/word"): ("só", None, [("só", "pt gl", None)], "The accent tells it from *so*, *I know*."),
     ("small_adverbs", "perhaps/word"): ("begna", RESPELLED, [("bègna", "ist", None)],
         f"{ACCENT} You kept it over *forse* \"just for fun\". The sound /ɲ/ is *gn* here but *ñ* in *teño, tiña*."),
     ("small_adverbs", "yesterday/word"): ("ier", None, [("ièr", "oc", None)], f"Picked as *ièr*, so Occitan. {ACCENT}"),
