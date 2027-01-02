@@ -154,7 +154,7 @@ STAGES = [
                      "pluperfect, *teit* in the preterite, *te-* all through the subjunctive imperfect. Double consonants are allowed, but *stare* has none (*tesi, tarbemo*)."),
                 ],
                 "open": [
-                    "Inside *stare*: whether its picks carry over to *tener* and *andar*.",
+                    "*dare, andare* (after *stare*), *savere* (after *avere*), *venire, ponere* (after *tenere*): tentative tables in the picker.",
                     "*tenere*: *teño* is picked; the rest of its table is tentative.",
                     "*avere*: the present (*o*), its subjunctive (*aya*), the imperative, the future (*avrò*) and the conditional are picked; the rest is tentative.",
                     "*esse*: a tentative table in the picker. *To be* is the Bible's third commonest word.",

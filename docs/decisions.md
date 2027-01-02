@@ -344,6 +344,12 @@ New on 7 October. The Vulgate has about 4,000 name forms that are no dictionary 
     "i think 'j' is meaning 'y'", "aya it is". The imperative: *à, aya, ayam, avetz, ayan*.
   - *avere*, future *avrò, avràs, avrà, avremo, avretz, avràn* and conditional *avrei, avries, avrie,
     avriemo, avrietz, avrien* (Italian *avrò*), to go with *avetz*; *abrà* looked like "open".
+  - *Tentative: five more irregular verbs, each copying one of yours* in the present, the future and the
+    subjunctive present, with a past of its own. You asked whether the four "set the precedent". *dare*
+    (*doi, das, da*; past *die*) and *andare* (*voi, vas, va*; otherwise regular) after *stare*; *savere*
+    (*so, sas, sa, sem, savetz, san*; past *sube*) after *avere*; *venire* (*veño, vens, vien*; past
+    *vine*) and *ponere* (*poño, pons, pon*; past *puse*) after *tenere*. "I know" is *so*; *sé* was
+    weighed and dropped. *-arba* stays with *stare*.
   - *stare*, "we stood": *tiemo* (Aragonese *estiemos*), since *temo* is also "I fear".
   - *stare*, "he stood": *teit* in place of *tèt*, to keep it apart from *tetz* (since replaced by *teatz*).
   - *The conditional in -arba is for stare only* (Aragonese *estarba*). You: "i was just focused on

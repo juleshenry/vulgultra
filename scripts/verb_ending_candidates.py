@@ -241,12 +241,41 @@ NAMED_VERBS: dict[str, dict[str, tuple[str, ...]]] = {
         "nrf": ("tenir",), "pcd": ("tnir",), "gallo": ("teni",), "it": ("tenere",), "vec": ("tegner",),
         "rm": ("tener",), "ro": ("ține", "ținea"),
     },
+    "dare": {
+        "an": ("dar",), "lad": ("dar",), "mwl": ("dar",), "it": ("dare",), "rm": ("dar",),
+        "ruq": ("dare",),
+    },
+    "andare": {
+        "es": ("ir",), "pt": ("ir",), "gl": ("ir",), "an": ("ir",), "lad": ("ir",), "mwl": ("ir",),
+        "ca": ("anar",), "gsc": ("anar",), "fr": ("aller",), "pcd": ("aller",), "nrf": ("aller",),
+        "gallo": ("aler",), "pms": ("andè", "andé"), "it": ("andare",), "co": ("andà",),
+        "rm": ("ir",), "fur": ("lâ",), "sc": ("andare",),
+    },
+    "savere": {
+        "gl": ("saber",), "lad": ("saver",), "oc": ("saber",), "ca": ("saber",), "nrf": ("saver",),
+        "gallo": ("saveir",), "eml": ("savair",), "it": ("sapere",), "scn": ("sapiri",),
+        "rm": ("savair",), "lld": ("savei",),
+    },
+    "venire": {
+        "es": ("venir",), "pt": ("vir",), "gl": ("vir",), "an": ("venir",), "ext": ("venir",),
+        "lad": ("venir",), "oc": ("venir",), "ca": ("venir",), "fr": ("venir",),
+        "pcd": ("vnir", "vir"), "nrf": ("venir",), "gallo": ("veni",), "frp": ("venir",),
+        "it": ("venire",), "lld": ("vegnì",),
+    },
+    "ponere": {
+        "es": ("poner",), "pt": ("pôr",), "gl": ("pôr", "pór"), "an": ("poner",), "ast": ("poner",),
+    },
 }
 NAMED_TITLE = {
     "esse": "esse (to be)",
     "stare": "stare (to stand / be)",
     "habere": "habere (to have)",
     "tenere": "tenere (to have / hold)",
+    "dare": "dare (to give)",
+    "andare": "andare (to go)",
+    "savere": "savere (to know)",
+    "venire": "venire (to come)",
+    "ponere": "ponere (to put)",
 }
 
 
@@ -551,7 +580,7 @@ def render_html(tree: dict, notes: dict, named: dict, named_lemmas: dict, irregu
     )
     body.append(
         '<section class="verb" id="irregular"><h2>Other irregulars</h2>'
-        '<p class="note">Present indicative, full words, for verbs outside the four themes and esse / stare / habere / tenere.</p>'
+        '<p class="note">Present indicative, full words, for verbs that have no section above.</p>'
         f"{groups}</section>"
     )
     not_listed = []
@@ -627,7 +656,7 @@ FORM_SCRIPT = r"""
 
   const bare = t => t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/^-/, "");
   const formOf = t => t.trim().replace(/\s*[(\[].*$/, "");
-  const WORDS = new Set(["esse", "stare", "habere", "tenere"]);
+  const WORDS = new Set(["esse", "stare", "habere", "tenere", "dare", "andare", "savere", "venire", "ponere"]);
 
   function mark(key) {
     const box = boxes[key], text = box.value.trim();
