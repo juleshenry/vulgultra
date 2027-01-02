@@ -11,6 +11,10 @@ Each pick is looked up in the harvest the shortlist reads, so every cell shows
 the attested forms it comes from, or that no lect has it whole. A row with a
 form too few and no empty slot gets its gap where the most forms line up with
 the harvest.
+
+Picks are made in the picker page too (docs/eval/verb_ending_candidates.html,
+see verb_ending_candidates.py). load_picks() gives both as one: the notes, with
+every slot the user touched in the page taken from the page.
 """
 
 from __future__ import annotations
@@ -39,7 +43,7 @@ SHORT = {
     "subjunctive.imperfect": "subj. impf.", "subjunctive.future": "subj. fut.",
     "conditional": "cond.", "imperative": "imp.",
 }
-ALIASES = {"havere": "habere", "avere": "habere", "essere": "esse", "estar": "stare"}
+ALIASES = {"havere": "habere", "avere": "habere", "essere": "esse", "estar": "stare", "tener": "tenere", "ter": "tenere"}
 TAM_LABEL = {
     tam: re.compile(r"^\s*" + r"\s*·\s*".join(map(re.escape, tam.split("."))) + r"(?=\s|-|$)(?P<rest>.*)$", re.I)
     for tam in vec.TAMS
@@ -77,16 +81,17 @@ def split_items(text: str) -> list:
     raws = [raw.strip() for raw in text.split(",")]
     if raws and not raws[-1]:
         raws.pop()  # a trailing comma is not a slot
-    items: list = []
-    for raw in raws:
-        if not raw:
-            items.append(MISSING)
-        elif raw.lower() == "n/a":
-            items.append(None)
-        else:
-            m = ITEM.match(raw)
-            items.append((m["form"], (m["note"] or "").strip()) if m else (raw, ""))
-    return items
+    return [read_item(raw) for raw in raws]
+
+
+def read_item(raw: str):
+    """One slot as written: (form, note), None for n/a, MISSING when empty."""
+    if not raw:
+        return MISSING
+    if raw.lower() == "n/a":
+        return None
+    m = ITEM.match(raw)
+    return (m["form"], (m["note"] or "").strip()) if m else (raw, "")
 
 
 def is_heading(line: str) -> bool:
@@ -174,6 +179,58 @@ def place(items: list, kind: str | None, slots: dict) -> list:
 
     best = max(combinations(range(len(SLOTS)), missing), key=lambda g: (score(g), g))
     return laid(best)
+
+
+def section_of(title: str) -> str | None:
+    """The picker's section for a heading: a theme, or esse / stare / habere."""
+    key = verb_key(title)
+    for name in vec.NAMED_VERBS:
+        if key.startswith(name):
+            return name
+    for theme in vec.THEMES:
+        if key.startswith(f"{theme}-theme") or key == theme:
+            return theme
+    return None
+
+
+def noted(verbs: list[dict], named: dict, regular: dict) -> dict[str, str]:
+    """The notes as the picker's slots: {"stare/indicative.present/1sg": "toi"}."""
+    out: dict[str, str] = {}
+    for verb in verbs:
+        section = section_of(verb["title"])
+        if section is None:
+            print(f"{verb['title']}: no section in the picker; it stays in the notes only", file=sys.stderr)
+            continue
+        if verb["notes"]:
+            out[f"{section}/_note"] = "\n".join(verb["notes"])
+        kind, harvest = harvest_for(verb["title"], named, regular)
+        for tam, items in verb["rows"]:
+            for slot, item in zip(SLOTS, place(items, kind, harvest.get(tam) or {})):
+                if item is not MISSING:
+                    out[f"{section}/{tam}/{slot}"] = "n/a" if item is None else " ".join(filter(None, item))
+    return out
+
+
+def load_picks(named: dict, regular: dict, notes: Path = DEFAULT_NOTES, page: Path = vec.DEFAULT_OUTPUT) -> list[dict]:
+    """Every verb with picks, in parse()'s shape with six items a row: the
+    notes, and over them each slot touched in the picker page."""
+    verbs = parse(notes)
+    slots = noted(verbs, named, regular)
+    slots.update({key: pick["text"].strip() for key, pick in vec.read_picks(page)["picks"].items()})
+    out = [verb for verb in verbs if section_of(verb["title"]) is None]
+    titles = {section_of(verb["title"]): verb["title"] for verb in verbs}
+    order = [s for s in titles if s] + [s for s in (*vec.NAMED_VERBS, *vec.THEMES) if s not in titles]
+    for section in order:
+        rows = []
+        for tam in vec.TAMS:
+            items = [read_item(slots.get(f"{section}/{tam}/{slot}", "")) for slot in SLOTS]
+            if any(item is not MISSING for item in items):
+                rows.append((tam, items))
+        note = slots.get(f"{section}/_note", "")
+        if rows or note:
+            out.append({"title": titles.get(section) or vec.THEME_TITLE.get(section, section),
+                        "notes": [line for line in note.splitlines() if line.strip()], "rows": rows})
+    return out
 
 
 def chips(lects) -> str:
@@ -331,7 +388,8 @@ PAGE = """<!doctype html>
 <body>
 <main>
 <h1>Verb picks</h1>
-<p class="lede">Paradigms picked by hand, from <code>{source}</code>. Under each form: your note, then the
+<p class="lede">Paradigms picked by hand, from <code>{source}</code> and the
+<a href="verb_ending_candidates.html">picker page</a>. Under each form: your note, then the
 harvested forms it matches (a word may drop up to two initial letters, as <i>estié</i> → <i>tié</i>).
 <span class="flag built">built</span> means no lect has the form whole.
 Rebuild with <code>.venv/bin/python3 scripts/build_verb_picks.py</code>.</p>
@@ -349,7 +407,7 @@ def main() -> int:
     args = parser.parse_args()
     named, _lemmas = vec.load_named()
     regular, _notes = vec.load_regular()
-    verbs = parse(args.notes)
+    verbs = load_picks(named, regular, args.notes)
     args.output.write_text(render(verbs, named, regular, args.notes), encoding="utf-8")
     print(f"{args.output.relative_to(ROOT)}: {sum(1 for v in verbs if v['rows'])} verb(s)")
     return 0

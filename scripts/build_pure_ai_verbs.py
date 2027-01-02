@@ -520,11 +520,11 @@ def chips(lects, limit: int = 5) -> str:
 
 
 def manual_stare(named: dict) -> dict:
-    """(tam, slot) → the user's form for stare, from verb_ending_notes.txt."""
+    """(tam, slot) → the user's form for stare, from the notes and the picker page."""
     out = {}
     if not picks.DEFAULT_NOTES.is_file():
         return out
-    for verb in picks.parse(picks.DEFAULT_NOTES):
+    for verb in picks.load_picks(named, {}):
         if picks.verb_key(verb["title"]) != "stare":
             continue
         for tam, items in verb["rows"]:

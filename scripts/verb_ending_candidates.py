@@ -13,9 +13,18 @@ Nothing is dropped for length: 2σ endings (`-amos`) compete whole. σ is
 counted in the source lect's own phonology, faithful to the original
 inventory (see `ending_sigma`).
 
-esse, stare and habere get full-word sections; other irregulars are listed
+esse, stare, habere and tenere get full-word sections; other irregulars are listed
 as full words at the end. Output is one self-contained HTML page with a
 3 × 2 grid (person × number) per tense.
+
+The page is also the form the user picks in: a box in every slot, filled by
+typing or by pressing a candidate. Save writes the page, picks included, as
+one file, so that file holds the user's picks (the JSON in <script id="picks">).
+A build reads them out first and writes them back. A slot never touched in the
+page shows what verb_ending_notes.txt has for it; a slot touched there wins.
+
+    python scripts/verb_ending_candidates.py --picks [FILE]   # print the picks
+    python scripts/verb_ending_candidates.py --take FILE      # take in a copy saved elsewhere
 """
 
 from __future__ import annotations
@@ -226,11 +235,18 @@ NAMED_VERBS: dict[str, dict[str, tuple[str, ...]]] = {
         "co": ("avè",), "dlm": ("avar",), "rm": ("haver", "avair"), "lld": ("avei",),
         "ist": ("avì",), "ro": ("avea",), "rup": ("am",), "ruq": ("habere",),
     },
+    "tenere": {
+        "es": ("tener",), "pt": ("ter",), "gl": ("ter",), "an": ("tener",), "ast": ("tener",),
+        "lad": ("tener",), "mwl": ("tener",), "oc": ("téner",), "ca": ("tenir",), "fr": ("tenir",),
+        "nrf": ("tenir",), "pcd": ("tnir",), "gallo": ("teni",), "it": ("tenere",), "vec": ("tegner",),
+        "rm": ("tener",), "ro": ("ține", "ținea"),
+    },
 }
 NAMED_TITLE = {
     "esse": "esse (to be)",
     "stare": "stare (to stand / be)",
     "habere": "habere (to have)",
+    "tenere": "tenere (to have / hold)",
 }
 
 
@@ -243,6 +259,11 @@ def load_named() -> dict:
         if not path.is_file():
             continue
         paradigms = json.loads(path.read_text(encoding="utf-8")).get("paradigms") or []
+        # the main file is capped per class, so a verb may stand only in a second source (es_verbix.json)
+        second = [p for extra in sorted(SOURCES.glob(f"{lect}_*.json"))
+                  for p in json.loads(extra.read_text(encoding="utf-8")).get("paradigms") or []]
+        main_lemmas = {p.get("lemma") for p in paradigms}
+        paradigms += [p for p in second if p.get("lemma") not in main_lemmas]
         for verb, by_lect in NAMED_VERBS.items():
             wanted = by_lect.get(lect, ())
             for paradigm in paradigms:
@@ -369,7 +390,8 @@ def _lect(lect: str, support: int | None = None, class_source: str = "") -> str:
 
 def _cand(text: str, sigma: int, lects: str, codes: list[str]) -> str:
     return (
-        f'<div class="cand" data-lects="{" ".join(codes)}"><span class="form">{html.escape(text)}</span>'
+        f'<div class="cand" data-lects="{" ".join(codes)}">'
+        f'<button type="button" class="form">{html.escape(text)}</button>'
         f'<span class="sig s{min(sigma, 3)}">{sigma}σ</span><span class="lects">{lects}</span></div>'
     )
 
@@ -395,10 +417,55 @@ def _word_cell(forms: dict) -> str:
     ) or '<span class="none">—</span>'
 
 
-def _grid(slots: dict, cell) -> str:
+_PICKS = re.compile(r'<script\b[^>]*\bid="picks"[^>]*>(.*?)</script>', re.S)
+
+
+def no_picks() -> dict:
+    return {"version": 1, "saved": None, "picks": {}}
+
+
+def read_picks(path: Path = DEFAULT_OUTPUT) -> dict:
+    """The picks a copy of the page holds: {"stare/indicative.present/1sg": {text, at}}.
+    A page whose picks cannot be read stops the build: it is never written over."""
+    if not path.exists():
+        return no_picks()
+    text = path.read_text(encoding="utf-8")
+    m = _PICKS.search(text)
+    if not m:
+        if 'id="picks"' in text:
+            raise SystemExit(f"{path}: it holds picks that cannot be found. Not writing over it.")
+        return no_picks()
+    try:
+        found = json.loads(m.group(1))
+        picks = {str(k): {"text": str(v["text"]), "at": str(v.get("at") or "")} for k, v in found["picks"].items()}
+    except (ValueError, TypeError, AttributeError, KeyError) as error:
+        raise SystemExit(f"{path}: the picks in it cannot be read ({error}). Not writing over it.")
+    return {"version": 1, "saved": found.get("saved"), "picks": picks}
+
+
+def newer_picks(mine: dict, other: dict) -> dict:
+    """Two saved copies as one: for each slot, the pick written last."""
+    picks = dict(mine["picks"])
+    for key, pick in other["picks"].items():
+        if key not in picks or pick["at"] > picks[key]["at"]:
+            picks[key] = pick
+    return {"version": 1, "saved": max(mine["saved"] or "", other["saved"] or "") or None, "picks": picks}
+
+
+def _box(anchor: str, tam: str, slot: str, was: dict) -> str:
+    key = f"{anchor}/{tam}/{slot}"
+    label = f"{anchor}, {tam.replace('.', ' ')}, {slot}"
+    return (
+        f'<input class="pick" id="p-{key.replace("/", "-")}" data-key="{key}" value="{html.escape(was.get(key, ""))}"'
+        f' aria-label="{label}" placeholder="your pick" autocomplete="off" autocapitalize="off" spellcheck="false">'
+    )
+
+
+def _grid(anchor: str, tam: str, slots: dict, cell, was: dict) -> str:
     rows = "".join(
-        f'<tr><th scope="row">{person}</th><td>{cell(slots.get(sg) or {})}</td>'
-        f"<td>{cell(slots.get(pl) or {})}</td></tr>"
+        f'<tr><th scope="row">{person}</th>'
+        + "".join(f"<td>{_box(anchor, tam, slot, was)}{cell(slots.get(slot) or {})}</td>" for slot in (sg, pl))
+        + "</tr>"
         for person, sg, pl in GRID
     )
     return (
@@ -407,17 +474,31 @@ def _grid(slots: dict, cell) -> str:
     )
 
 
-def _section(anchor: str, title: str, intro: str, tams: dict, cell) -> str:
-    present = [tam for tam in TAMS if tams.get(tam)]
-    tabs = "".join(f'<a href="#{anchor}-{tam}">{tam.replace(".", " ")}</a>' for tam in present)
+def _chosen(anchor: str, was: dict) -> str:
+    """The section's picks so far, tense × person; the page keeps it current."""
+    rows = "".join(
+        f'<tr><th scope="row"><a href="#{anchor}-{tam}">{tam.replace(".", " ")}</a></th>'
+        + "".join(f'<td data-show="{anchor}/{tam}/{slot}"></td>' for slot in PERSON_SLOTS) + "</tr>"
+        for tam in TAMS
+    )
+    note = html.escape(was.get(f"{anchor}/_note", ""))
+    return (
+        f'<div class="chosen"><table><thead><tr><th>Your picks <span data-tally="{anchor}"></span></th>'
+        + "".join(f"<th>{slot}</th>" for slot in PERSON_SLOTS)
+        + f'</tr></thead><tbody>{rows}</tbody></table></div><textarea class="pick" data-key="{anchor}/_note" rows="3"'
+        f' aria-label="Notes on {anchor}" placeholder="Notes">\n{note}</textarea>'
+    )
+
+
+def _section(anchor: str, title: str, intro: str, tams: dict, cell, was: dict) -> str:
     blocks = "".join(
         f'<section class="tam" id="{anchor}-{tam}"><h3>{tam.replace(".", " · ")}</h3>'
-        f"{_grid(tams[tam], cell)}</section>"
-        for tam in present
+        f"{_grid(anchor, tam, tams.get(tam) or {}, cell, was)}</section>"
+        for tam in TAMS
     )
     return (
         f'<section class="verb" id="{anchor}"><h2>{html.escape(title)}</h2>{intro}'
-        f'<nav class="tams">{tabs}</nav>{blocks}</section>'
+        f'{_chosen(anchor, was)}{blocks}</section>'
     )
 
 
@@ -430,7 +511,8 @@ def _mini(forms: dict[str, str]) -> str:
     return f'<table class="mini"><tbody>{rows}</tbody></table>'
 
 
-def render_html(tree: dict, notes: dict, named: dict, named_lemmas: dict, irregular: dict) -> str:
+def render_html(tree: dict, notes: dict, named: dict, named_lemmas: dict, irregular: dict,
+                was: dict, found: dict) -> str:
     covered = sorted(
         {lect for tams in tree.values() for slots in tams.values()
          for endings in slots.values() for srcs in endings.values() for lect, _c, _s in srcs},
@@ -445,7 +527,7 @@ def render_html(tree: dict, notes: dict, named: dict, named_lemmas: dict, irregu
             body.append(_section(
                 theme, THEME_TITLE[theme],
                 '<p class="note">Regular endings. Number = verbs in that lect-class that follow the row.</p>',
-                tree[theme], _ending_cell,
+                tree[theme], _ending_cell, was,
             ))
     for verb in NAMED_VERBS:
         if verb in named:
@@ -455,7 +537,7 @@ def render_html(tree: dict, notes: dict, named: dict, named_lemmas: dict, irregu
             body.append(_section(
                 verb, NAMED_TITLE[verb],
                 f'<p class="note">Full words (suppletive stems). Lemmas: {listed}.</p>',
-                named[verb], _word_cell,
+                named[verb], _word_cell, was,
             ))
     groups = "".join(
         f'<details class="irr" data-lects="{lect}"><summary>{_lect(lect)} {html.escape(LECT_NAMES.get(lect, lect))}'
@@ -469,7 +551,7 @@ def render_html(tree: dict, notes: dict, named: dict, named_lemmas: dict, irregu
     )
     body.append(
         '<section class="verb" id="irregular"><h2>Other irregulars</h2>'
-        '<p class="note">Present indicative, full words, for verbs outside the four themes and esse / stare / habere.</p>'
+        '<p class="note">Present indicative, full words, for verbs outside the four themes and esse / stare / habere / tenere.</p>'
         f"{groups}</section>"
     )
     not_listed = []
@@ -491,16 +573,177 @@ def render_html(tree: dict, notes: dict, named: dict, named_lemmas: dict, irregu
         chips=chips,
         body="".join(body),
         notes="".join(f"<li>{html.escape(n)}</li>" for n in not_listed),
+        form_style=FORM_STYLE,
+        form_script=FORM_SCRIPT,
+        picks=json.dumps(found, ensure_ascii=False, indent=1).replace("<", "\\u003c"),
     )
     return page
 
+
+FORM_STYLE = """
+.verb, .tam, .pick { scroll-margin-top: 11rem; }
+.saving { display: flex; gap: 12px; align-items: baseline; font-size: .85rem; color: var(--muted); }
+#save { font: inherit; font-weight: 600; padding: 3px 16px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--bg); }
+#state.wait { color: var(--accent); }
+.pick { font: 600 1.05rem "Iowan Old Style", Georgia, serif; width: 100%; padding: 4px 8px; margin-bottom: 4px;
+  color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: 6px; }
+.pick::placeholder { color: var(--muted); font-weight: 400; font-size: .85rem; }
+.pick.full { border: 2px solid var(--accent); padding: 3px 7px; }
+textarea.pick { font: inherit; margin-top: 8px; resize: vertical; }
+button.form { color: inherit; background: none; border: 1px solid transparent; border-radius: 5px; padding: 0 4px; cursor: pointer; }
+button.form:hover { border-color: var(--accent); }
+.cand.from { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.cand.from button.form { color: var(--accent); }
+.chosen { overflow-x: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.chosen table { width: 100%; min-width: 680px; border-collapse: collapse; }
+.chosen th, .chosen td { text-align: left; padding: 3px 8px; font-size: .85rem; border-top: 1px solid var(--line); }
+.chosen thead th { border-top: 0; color: var(--muted); }
+.chosen th a { color: var(--ink); }
+.chosen td a { font: 600 1rem "Iowan Old Style", Georgia, serif; color: var(--accent); text-decoration: none; }
+.chosen td a.open { color: var(--muted); font-weight: 400; }
+"""
+
+FORM_SCRIPT = r"""
+(() => {
+  const NAME = "verb_ending_candidates.html", LOCAL = "vulgultra.verb_picker.picks";
+  const store = document.getElementById("picks"), state = document.getElementById("state");
+  let file = JSON.parse(store.textContent);          // what this file holds
+  const picks = { ...file.picks }, fresh = new Set(); // what the page shows; what the file lacks
+  const boxes = {}, shows = {};
+  let handle = null;                                 // the file the last save went to
+  document.querySelectorAll(".pick[data-key]").forEach(el => { boxes[el.dataset.key] = el; });
+  document.querySelectorAll("[data-show]").forEach(el => { shows[el.dataset.show] = el; });
+
+  // what was picked here and never saved is kept by the browser; for each slot the later one counts
+  let local = {};
+  try { local = JSON.parse(localStorage.getItem(LOCAL) || "{}") || {}; } catch (e) {}
+  for (const [key, mine] of Object.entries(local)) {
+    const theirs = picks[key];
+    if (!boxes[key] || (theirs && (theirs.at || "") >= (mine.at || ""))) continue;
+    picks[key] = mine;
+    fresh.add(key);
+  }
+
+  const bare = t => t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/^-/, "");
+  const formOf = t => t.trim().replace(/\s*[(\[].*$/, "");
+  const WORDS = new Set(["esse", "stare", "habere", "tenere"]);
+
+  function mark(key) {
+    const box = boxes[key], text = box.value.trim();
+    box.classList.toggle("full", !!text);
+    const show = shows[key];
+    if (!show) return;
+    const link = document.createElement("a");
+    link.href = "#" + box.id;
+    link.textContent = formOf(text) || "·";
+    link.classList.toggle("open", !text);
+    link.setAttribute("aria-label", box.getAttribute("aria-label") + ": " + (text || "not picked"));
+    show.replaceChildren(link);
+    // light up the forms the pick comes from: a word may have lost up to two letters at its start
+    const want = bare(formOf(text)), word = WORDS.has(key.split("/")[0]);
+    box.parentElement.querySelectorAll(".cand").forEach(c => {
+      const from = [...c.querySelectorAll(".form")].some(f => {
+        const have = bare(f.textContent);
+        return have === want || (word && have.endsWith(want) && have.length - want.length <= 2);
+      });
+      c.classList.toggle("from", !!want && from);
+    });
+  }
+
+  function tally() {
+    const keys = Object.keys(shows), done = k => !!boxes[k].value.trim();
+    document.getElementById("tally").textContent = keys.filter(done).length + " of " + keys.length + " slots picked";
+    document.querySelectorAll("[data-tally]").forEach(el => {
+      const own = keys.filter(k => k.startsWith(el.dataset.tally + "/"));
+      el.textContent = own.filter(done).length + "/" + own.length;
+    });
+    state.classList.toggle("wait", fresh.size > 0);
+    state.textContent = fresh.size ? fresh.size + (fresh.size === 1 ? " change" : " changes") + " not saved to the file yet"
+      : file.saved ? "Saved " + new Date(file.saved).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+  }
+
+  for (const [key, box] of Object.entries(boxes)) {
+    if (picks[key]) box.value = picks[key].text;
+    box.addEventListener("input", () => {
+      picks[key] = { text: box.value, at: new Date().toISOString() };
+      fresh.add(key);
+      try { localStorage.setItem(LOCAL, JSON.stringify(picks)); } catch (e) {}
+      mark(key); tally();
+    });
+    mark(key);
+  }
+
+  document.addEventListener("click", e => {
+    const form = e.target.closest("button.form");
+    if (!form) return;
+    const box = form.closest("td").querySelector("input.pick");
+    const text = formOf(box.value) === form.textContent ? "" : form.textContent;
+    box.focus({ preventScroll: true });
+    box.select();
+    // typed in, not set, so that undo brings back what stood there
+    const typed = text ? document.execCommand("insertText", false, text) : document.execCommand("delete");
+    if (!typed || box.value !== text) { box.value = text; box.dispatchEvent(new Event("input")); }
+  });
+
+  // the page as a file: this document with the picks written into it
+  function page() {
+    const data = { version: 1, saved: new Date().toISOString(), picks: { ...picks } };
+    const doc = document.documentElement.cloneNode(true);
+    doc.querySelector("#picks").textContent = "\n" + JSON.stringify(data, null, 1).replace(/</g, "\\u003c") + "\n";
+    doc.querySelector("body").removeAttribute("class");
+    doc.querySelectorAll(".hit, .sel, .on, .from, .full, .wait").forEach(el => el.classList.remove("hit", "sel", "on", "from", "full", "wait"));
+    doc.querySelectorAll("[data-show], [data-tally], #tally, #state").forEach(el => { el.textContent = ""; });
+    return { text: "<!doctype html>\n" + doc.outerHTML + "\n", data };
+  }
+  window.verbPicker = { page };                      // for a check from outside
+
+  function saved(data, where) {
+    file = data;
+    // a slot changed while the file was being written is still unsaved
+    for (const k of [...fresh]) if (data.picks[k] === picks[k]) fresh.delete(k);
+    tally();
+    if (!fresh.size) state.textContent = "Saved " + where;
+  }
+
+  async function save() {
+    const made = page();
+    if (window.showSaveFilePicker) {
+      try {
+        handle = handle || await window.showSaveFilePicker({ suggestedName: NAME,
+          types: [{ description: "Web page", accept: { "text/html": [".html"] } }] });
+        const out = await handle.createWritable();
+        await out.write(made.text);
+        await out.close();
+        return saved(made.data, "to " + handle.name);
+      } catch (e) {
+        if (e && e.name === "AbortError") return;    // the dialogue was closed
+        handle = null;                               // no leave to write there: hand the file over instead
+      }
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([made.text], { type: "text/html" }));
+    link.download = NAME;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+    saved(made.data, "as " + NAME + " in your downloads");
+  }
+  document.getElementById("save").addEventListener("click", save);
+  document.addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "s") { e.preventDefault(); save(); }
+  });
+  tally();
+})();
+"""
 
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verb Ending Shortlist</title>
+<title>Verb ending picker</title>
 <style>
 :root {{
   --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1c1a; --muted: #6b675f; --line: #e4e0d8;
@@ -597,11 +840,16 @@ table.mini td {{ padding: 1px 4px; }}
   table.grid thead th:first-child, table.grid tbody th {{ width: 24px; }}
   .form {{ font-size: .95rem; }}
 }}
+{form_style}
 </style>
 </head>
 <body>
 <header>
-  <h1>Verb ending shortlist</h1>
+  <h1>Verb ending picker</h1>
+  <p class="lede"><b>Press a form to pick it</b>, or type your own in the box: <i>toi</i>, <i>tié (an)</i> with a
+  note in brackets, <i>n/a</i> for a slot with no form. Press a picked form again to clear it; ⌘Z undoes.
+  <b>Save</b> (or ⌘S) writes this page, picks included, as one file: save it over this one or anywhere else.
+  Until then this browser keeps what you picked.</p>
   <p class="lede">Every lect's regular ending for each theme, tense and person, laid out as
   person × number. Candidates are ordered by σ (syllables, counted in the source lect's own
   phonology), then by support. <i>Thin</i> = fewer than {thin} verbs back it.
@@ -616,6 +864,7 @@ table.mini td {{ padding: 1px 4px; }}
   </dl></details>
 </header>
 <div class="bar"><div class="bar-inner">
+  <div class="saving"><button type="button" id="save">Save</button><span id="tally"></span><span id="state" role="status"></span></div>
   <nav>{nav}</nav>
   <div class="chips"><span class="label">Highlight lects:</span>{chips}</div>
   <div class="tools">
@@ -628,6 +877,9 @@ table.mini td {{ padding: 1px 4px; }}
 {body}
 <section class="verb"><h2>Not in the shortlist</h2><ul>{notes}</ul></section>
 </main>
+<script type="application/json" id="picks">
+{picks}
+</script>
 <script>
 (() => {{
   const KEY = "verb-shortlist";
@@ -659,6 +911,8 @@ table.mini td {{ padding: 1px 4px; }}
   apply();
 }})();
 </script>
+<script>
+{form_script}</script>
 </body>
 </html>
 """
@@ -667,12 +921,31 @@ table.mini td {{ padding: 1px 4px; }}
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-o", "--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--picks", type=Path, nargs="?", const=DEFAULT_OUTPUT, metavar="FILE",
+                        help="print the picks a saved copy of the page holds, and build nothing")
+    parser.add_argument("--take", type=Path, metavar="FILE", help="take in the picks of a copy saved elsewhere")
     args = parser.parse_args()
+    for given in (args.picks, args.take):
+        if given is not None and not given.exists():
+            raise SystemExit(f"{given}: no such file")
+    if args.picks is not None:
+        found = read_picks(args.picks)
+        print(f"{len(found['picks'])} slots changed in the page (saved {found['saved'] or 'never'})")
+        for key, pick in found["picks"].items():
+            print(f"{key}: {pick['text'] or '(cleared)'}")
+        return 0
+    import build_verb_picks  # imports this module, so not at the top
+    found = read_picks(args.output)
+    if args.take is not None:
+        found = newer_picks(found, read_picks(args.take))
     tree, notes = load_regular()
     named, named_lemmas = load_named()
-    page = render_html(tree, notes, named, named_lemmas, irregular_rows())
+    was = build_verb_picks.noted(build_verb_picks.parse(build_verb_picks.DEFAULT_NOTES), named, tree)
+    page = render_html(tree, notes, named, named_lemmas, irregular_rows(), was, found)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(page, encoding="utf-8")
+    part = args.output.with_name(args.output.name + ".part")
+    part.write_text(page, encoding="utf-8")
+    part.replace(args.output)
     print(f"wrote {args.output} ({len(page):,} chars)")
     return 0
 

@@ -862,7 +862,7 @@ def t_verb_picks(d: Data, _: dict) -> str:
     named, _lemmas = picks.vec.load_named()
     regular, _notes = picks.vec.load_regular()
     out = []
-    for verb in picks.parse(VERB_NOTES):
+    for verb in picks.load_picks(named, regular, VERB_NOTES):
         if not verb["rows"]:
             continue
         kind, harvest = picks.harvest_for(verb["title"], named, regular)

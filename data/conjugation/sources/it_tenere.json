@@ -1,0 +1,274 @@
+{
+  "schema": "vulgultra.conjugation.v1",
+  "metadata": {
+    "lect": "it",
+    "purpose": "Italian tenere, which the capped harvest leaves out",
+    "provider": "Kaikki (data/sources/kaikki_full/it_forms.tsv): the forms; the person of each was placed by hand",
+    "ending_inventories": {},
+    "optimizer_involved": false
+  },
+  "paradigms": [
+    {
+      "lect": "it",
+      "lemma": "tenere",
+      "class_source": "-ere",
+      "source": {
+        "attested": true,
+        "title": "Kaikki Italian forms of tenere"
+      },
+      "cells": {
+        "indicative.present": {
+          "1sg": {
+            "form": "tengo",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2sg": {
+            "form": "tieni",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3sg": {
+            "form": "tiene",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "1pl": {
+            "form": "teniamo",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2pl": {
+            "form": "tenete",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3pl": {
+            "form": "tengono",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          }
+        },
+        "indicative.imperfect": {
+          "1sg": {
+            "form": "tenevo",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2sg": {
+            "form": "tenevi",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3sg": {
+            "form": "teneva",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "1pl": {
+            "form": "tenevamo",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2pl": {
+            "form": "tenevate",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3pl": {
+            "form": "tenevano",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          }
+        },
+        "indicative.preterite": {
+          "1sg": {
+            "form": "tenni",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2sg": {
+            "form": "tenesti",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3sg": {
+            "form": "tenne",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "1pl": {
+            "form": "tenemmo",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2pl": {
+            "form": "teneste",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3pl": {
+            "form": "tennero",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          }
+        },
+        "indicative.future": {
+          "1sg": {
+            "form": "terrò",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2sg": {
+            "form": "terrai",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3sg": {
+            "form": "terrà",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "1pl": {
+            "form": "terremo",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2pl": {
+            "form": "terrete",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3pl": {
+            "form": "terranno",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          }
+        },
+        "subjunctive.present": {
+          "1sg": {
+            "form": "tenga",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2sg": {
+            "form": "tenga",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3sg": {
+            "form": "tenga",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "1pl": {
+            "form": "teniamo",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2pl": {
+            "form": "teniate",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3pl": {
+            "form": "tengano",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          }
+        },
+        "subjunctive.imperfect": {
+          "1sg": {
+            "form": "tenessi",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2sg": {
+            "form": "tenessi",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3sg": {
+            "form": "tenesse",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "1pl": {
+            "form": "tenessimo",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2pl": {
+            "form": "teneste",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3pl": {
+            "form": "tenessero",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          }
+        },
+        "conditional": {
+          "1sg": {
+            "form": "terrei",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2sg": {
+            "form": "terresti",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3sg": {
+            "form": "terrebbe",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "1pl": {
+            "form": "terremmo",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2pl": {
+            "form": "terreste",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3pl": {
+            "form": "terrebbero",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          }
+        },
+        "imperative": {
+          "2sg": {
+            "form": "tieni",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3sg": {
+            "form": "tenga",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "1pl": {
+            "form": "teniamo",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "2pl": {
+            "form": "tenete",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          },
+          "3pl": {
+            "form": "tengano",
+            "phonemes": [],
+            "source_label": "it_forms.tsv"
+          }
+        }
+      }
+    }
+  ]
+}
